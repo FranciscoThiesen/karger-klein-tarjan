@@ -1,0 +1,84 @@
+{
+  "command": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/lca-branches/build01/sanitizer/wrapper-off",
+    "leaf_hierarchy4",
+    "1024",
+    "19000013",
+    "3001"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-packed-minimum",
+  "pgid": 37354,
+  "exit_code": 2,
+  "validation": "failed",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "start_utc_ns": 1792178625911734000,
+  "started_monotonic_ns": 3711111663644166,
+  "exit_monotonic_ns": 3711111754571458,
+  "deadline_seconds": 300,
+  "rss_limit_bytes": 12884901888,
+  "observations": [
+    {
+      "utc": "2026-10-16T19:23:46.002038+00:00",
+      "monotonic_ns": 3711111753931166,
+      "process_group": 37354,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 0,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "error": "RuntimeError('nonzero native exit')",
+  "cleanup": {
+    "started_monotonic_ns": 3711111754603916,
+    "process_group": 37354,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 2,
+    "group_verification": {
+      "utc": "2026-10-16T19:23:46.002695+00:00",
+      "monotonic_ns": 3711111754608458,
+      "process_group": 37354,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 3711111754741250,
+    "native_process_may_still_be_running": false
+  },
+  "finished_monotonic_ns": 3711111754793333,
+  "end_utc_ns": 1792178626002879000,
+  "duration_s": 0.091149167,
+  "rss_samples": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "2d665dbcabb2a3d104d24b276313eef40cffcf6711c580315b085067b2437e95"
+}

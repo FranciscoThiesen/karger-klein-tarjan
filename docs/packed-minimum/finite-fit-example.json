@@ -1,0 +1,162 @@
+{
+  "schema": "hypothetical_bounded_cost_finite_fit_v1",
+  "hypothetical": true,
+  "measured_data_read": false,
+  "parameter_sets_evaluated": 1,
+  "parameters": {
+    "a": 1,
+    "b": 1,
+    "K": 4325376,
+    "N": "33*n"
+  },
+  "time_unit": "arbitrary",
+  "formula": "N*(a+b*N/(N+K))",
+  "objective": "zero-intercept least squares; RMS residual divided by mean(T)",
+  "logarithm_base": 2,
+  "points": [
+    {
+      "vertex_equivalent_n": 1024,
+      "N": 33792,
+      "T_exact": "1464320/43",
+      "T": 34053.95348837209,
+      "T_per_N_exact": "130/129",
+      "T_per_N": 1.0077519379844961,
+      "adjacent_alpha": null
+    },
+    {
+      "vertex_equivalent_n": 2048,
+      "N": 67584,
+      "T_exact": "4460544/65",
+      "T": 68623.75384615385,
+      "T_per_N_exact": "66/65",
+      "T_per_N": 1.0153846153846153,
+      "adjacent_alpha": 1.0108857487247986
+    },
+    {
+      "vertex_equivalent_n": 4096,
+      "N": 135168,
+      "T_exact": "139264",
+      "T": 139264.0,
+      "T_per_N_exact": "34/33",
+      "T_per_N": 1.0303030303030303,
+      "adjacent_alpha": 1.0210424155618871
+    },
+    {
+      "vertex_equivalent_n": 8192,
+      "N": 270336,
+      "T_exact": "4866048/17",
+      "T": 286238.1176470588,
+      "T_per_N_exact": "18/17",
+      "T_per_N": 1.0588235294117647,
+      "adjacent_alpha": 1.039393438300087
+    },
+    {
+      "vertex_equivalent_n": 16384,
+      "N": 540672,
+      "T_exact": "1802240/3",
+      "T": 600746.6666666666,
+      "T_per_N_exact": "10/9",
+      "T_per_N": 1.1111111111111112,
+      "adjacent_alpha": 1.0695409332530772
+    },
+    {
+      "vertex_equivalent_n": 32768,
+      "N": 1081344,
+      "T_exact": "6488064/5",
+      "T": 1297612.8,
+      "T_per_N_exact": "6/5",
+      "T_per_N": 1.2,
+      "adjacent_alpha": 1.111031312388744
+    },
+    {
+      "vertex_equivalent_n": 65536,
+      "N": 2162688,
+      "T_exact": "2883584",
+      "T": 2883584.0,
+      "T_per_N_exact": "4/3",
+      "T_per_N": 1.3333333333333333,
+      "adjacent_alpha": 1.15200309344505
+    },
+    {
+      "vertex_equivalent_n": 131072,
+      "N": 4325376,
+      "T_exact": "6488064",
+      "T": 6488064.0,
+      "T_per_N_exact": "3/2",
+      "T_per_N": 1.5,
+      "adjacent_alpha": 1.1699250014423124
+    },
+    {
+      "vertex_equivalent_n": 262144,
+      "N": 8650752,
+      "T_exact": "14417920",
+      "T": 14417920.0,
+      "T_per_N_exact": "5/3",
+      "T_per_N": 1.6666666666666667,
+      "adjacent_alpha": 1.15200309344505
+    },
+    {
+      "vertex_equivalent_n": 524288,
+      "N": 17301504,
+      "T_exact": "155713536/5",
+      "T": 31142707.2,
+      "T_per_N_exact": "9/5",
+      "T_per_N": 1.8,
+      "adjacent_alpha": 1.111031312388744
+    },
+    {
+      "vertex_equivalent_n": 1048576,
+      "N": 34603008,
+      "T_exact": "196083712/3",
+      "T": 65361237.333333336,
+      "T_per_N_exact": "17/9",
+      "T_per_N": 1.8888888888888888,
+      "adjacent_alpha": 1.0695409332530772
+    }
+  ],
+  "fits": [
+    {
+      "model": "1",
+      "coefficient": 11156368.347725598,
+      "sse": 4133287795106606.5,
+      "normalized_rms": 1.737515291451329,
+      "normalized_rms_percent": 173.7515291451329
+    },
+    {
+      "model": "lgN",
+      "coefficient": 655319.0617610203,
+      "sse": 3557211840326679.0,
+      "normalized_rms": 1.6118910251158716,
+      "normalized_rms_percent": 161.18910251158715
+    },
+    {
+      "model": "N",
+      "coefficient": 1.8549227265017096,
+      "sse": 9291844018490.777,
+      "normalized_rms": 0.08238189315639736,
+      "normalized_rms_percent": 8.238189315639737
+    },
+    {
+      "model": "NlgN",
+      "coefficient": 0.0750918762479881,
+      "sse": 1278366455862.617,
+      "normalized_rms": 0.03055684390864787,
+      "normalized_rms_percent": 3.055684390864787
+    },
+    {
+      "model": "N^2",
+      "coefficient": 5.8066498104449676e-08,
+      "sse": 346130790669549.94,
+      "normalized_rms": 0.5028065537475066,
+      "normalized_rms_percent": 50.28065537475066
+    },
+    {
+      "model": "N^3",
+      "coefficient": 1.651044058530144e-15,
+      "sse": 748609253221782.0,
+      "normalized_rms": 0.739449310015962,
+      "normalized_rms_percent": 73.9449310015962
+    }
+  ],
+  "selected_model": "NlgN"
+}

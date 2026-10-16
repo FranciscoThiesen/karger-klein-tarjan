@@ -1,0 +1,75 @@
+{
+  "analysis_row_counts": {
+    "branches": 72,
+    "buckets": 768,
+    "endpoint_changes": 12,
+    "inputs": 24,
+    "interval_changes": 18,
+    "middle_levels": 768
+  },
+  "artifacts_sha256": {
+    "INTERPRETATION.md": "6164ce2c1fd192eebd897a1e7c21e5af99b611afcd5c21af99f7fc53ce40f131",
+    "analysis01/analysis.json": "cf78907ac68038970115699847a1da5c922588c0eb82f3a6f9aca391dc0da2a0",
+    "analysis01/endpoint_changes.csv": "eea1d0d1075681784ac4c6fd318d5b4335f891ccc89e4af5d0f322523c4abba5",
+    "analysis01/inputs.csv": "ce3ad478656586ab3c0c9d557b006d8363d2621f75a5bf280a861e32d2e394c1",
+    "analysis01/interval_changes.csv": "6357f70e4f4d7b5d2cc9c09e33f436ab5d80dda4bb40d0ac9935d24b82a1e230",
+    "analysis01/middle_levels.csv": "a093af782b35d2da65f6f918f4efadfadff9722d5ac51a123bbd2c5f10df1df2",
+    "codegen01/review.json": "96c31bea2dd9ab71403183b5edd36966fa0e3e5571455cc9e218b255f8ecadbc",
+    "correctness01/correctness.json": "0a874ad5ec551f4793a54845ec775501d7eac91522579b2682913aae2b4a194c",
+    "counts01/capture.json": "551c3e8187b8c7049e6ec65529671ca9a9751714e0dd8bf38a443855a2d16dfa"
+  },
+  "current_record_validation": {
+    "analysis01/analysis.json": {
+      "schema": "kkt_lca_branch_analysis_v1",
+      "validation": "pass"
+    },
+    "codegen01/review.json": {
+      "schema": "kkt_lca_branch_codegen_review_v1",
+      "validation": "pass"
+    },
+    "correctness01/correctness.json": {
+      "schema": "kkt_lca_branch_correctness_v1",
+      "validation": "pass"
+    },
+    "counts01/capture.json": {
+      "schema": "kkt_lca_branch_capture_v1",
+      "validation": "pass"
+    }
+  },
+  "date": "2026-10-16",
+  "execution_owner": "/root",
+  "executions_reported_by_root": [
+    {
+      "action": "complete 24-input LCA counts capture",
+      "exit_code": 0,
+      "tool_chunk": "3009ff"
+    },
+    {
+      "action": "strict capture reload",
+      "exit_code": 0,
+      "tool_chunk": "9b4f9d"
+    },
+    {
+      "action": "analyzer synthetic tests",
+      "exit_code": 0,
+      "test_groups": 6,
+      "tool_chunk": "795fe6",
+      "unittest_reported_seconds": 0.36
+    },
+    {
+      "action": "actual counts analysis",
+      "exit_code": 0,
+      "tool_chunk": "0ab5db"
+    }
+  ],
+  "interpretation_author": "/root/packed_runner",
+  "limits": "Tool execution references are supplied by root. This status note does not fabricate standalone process receipts for Python test/tool commands or replace the already completed strict native capture reload.",
+  "read_only_interpretation_actions": "Read small metadata/CSV exports and private query source; checked selected export hashes and metadata status; wrote interpretation/status. No experiment imports, tests, native jobs, rendering or full binary rehash.",
+  "schema": "kkt_lca_branch_executed_status_note_v1",
+  "timing_usable": false,
+  "validation": "root_execution_report_and_current_metadata_pass",
+  "verified_metadata_command_counts": {
+    "correctness": 40,
+    "counts": 24
+  }
+}

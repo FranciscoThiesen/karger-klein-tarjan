@@ -521,6 +521,28 @@ allocation and assertion costs need separate experiments before attribution.
 The next isolated intervention composes quotient maps once per vertex to
 remove a second dependency from each emitted edge.
 
+## Follow-up: query mix versus table size
+
+The separate, counts-only [LCA diagnostic](../../benchmark/results/lca-branches-2026-10-16/INTERPRETATION.md)
+has now completed all 24 inputs with native/sanitizer correctness checks and
+independent arithmetic review. From 16,384 to 1,048,576 vertices, queries per
+input unit rise only 1.04–3.23%. The middle-block path already handles
+97.78–99.08% of queries at the smaller endpoint, increasing to 99.54–99.76%.
+Meanwhile, query-weighted sparse-table dimensions grow 56.77–67.71 times.
+
+The selected sparse-table level increases with size, but it remains an index
+for two direct reads; the query does not loop over preceding levels. These
+observations narrow explanations based on query volume or a large branch-mix
+change. They do not measure cache misses or establish why each query costs
+more. The 1,024-vertex endpoint is less flat and remains in the complete tables.
+The instrumented diagnostic's clocks are unusable for performance conclusions.
+
+A separate [hypothetical mathematical example](FINITE_FIT_EXAMPLE.md) shows
+why the finite fit alone cannot establish a logarithmic factor: a function
+bounded strictly between N and 2N can still fit N log N better across these
+eleven sizes. It uses no measured timings and does not change any actual
+Google Benchmark label.
+
 ## Scope and evidence
 
 This is the selected experimental configuration on the recorded Apple M3 Max
