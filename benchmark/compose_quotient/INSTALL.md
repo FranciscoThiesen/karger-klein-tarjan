@@ -1,0 +1,13 @@
+# Install only after the packed campaign is accepted
+
+This temporary package is not executable in place: its import paths intentionally target an installed repository package, and its parent revision is unresolved. No native jobs or mock tests have run for it.
+
+1. Finish current packed evidence/report and commit it. Record the exact accepted commit SHA. Do not reuse b97eece as the new baseline: that revision predates packed minimum.
+2. Create the isolated worktree `/Users/random_person/Desktop/kkt-compose-quotient` at that accepted commit, on a separate experimental branch. Leave existing worktrees/evidence untouched.
+3. Copy run.py, test_run.py, correctness.py, test_correctness.py, analyze.py, test_analyze.py, PROTOCOL.md, CODEGEN.md, ANALYSIS.md and the focused test into `benchmark/compose_quotient/`. Copy the focused test's `before/kkt` and `original/kkt` headers from `/tmp/kkt-compose-quotient-map-prep`; these are needed by its independent helper oracles. Apply only that prepared compose patch to production source.
+4. Explicitly bind run.py REVISION to the recorded full 40-character accepted SHA. Keep EXPECTED_ROOT as the declared worktree. This source edit happens before inventory freeze; the runner never infers or silently updates the parent.
+5. Independently review the adapted runner/test/protocol and source patch. Run prepared pure mock tests in a quiet window. The separate focused/full native+ASan/UBSan correctness harness and its mock tests are now prepared but unrun. Review and execute their pure mock tests in the quiet window. The actual codegen and native/sanitizer gates require the build in the next step. No placeholder pass receipts are supplied here.
+6. Freeze sources, build once with `python3 benchmark/compose_quotient/run.py build .build/compose-quotient/build01`, then collect the actual independently reviewed codegen proof and native/sanitizer gate with exact build/source/artifact bindings, and run smoke/work. Only root may launch native processes.
+7. Capture timing/phase/control in distinct exclusive directories with the three required `--gate` arguments. Strictly reload each capture before arithmetic/reporting. The prepared analysis companion is described in ANALYSIS.md; its pure tests remain unrun, and its changed counter must retain explicit per-policy values. Use a fresh attempt for any later source or protocol repair.
+
+`packed-runner-before.py` preserves the exact reviewed source used as the adaptation template. It is not part of the installed experiment inventory. Do not add a full-size or Google campaign implicitly; the current package contains only the declared screen.

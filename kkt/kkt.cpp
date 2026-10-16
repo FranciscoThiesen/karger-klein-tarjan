@@ -7,6 +7,9 @@
 #if defined(KKT_EXPERIMENT_PACKED_MINIMUM) && !defined(KKT_EXPERIMENT_RETAIN_PARALLEL)
 #error "packed minimum requires retained parallel contraction"
 #endif
+#if defined(KKT_EXPERIMENT_COMPOSE_QUOTIENT_MAP) && !defined(KKT_EXPERIMENT_PACKED_MINIMUM)
+#error "composed quotient map requires packed minimum"
+#endif
 #include "../common/work_stats.hpp"
 #include "../common/phase_stats.hpp"
 #include "../verifier/verifier_v2.hpp"
@@ -324,7 +327,9 @@ static void kkt_internal(problem& P, std::mt19937& rng, vector<int>& result)
 
     // Apply Boruvka Step twice
 #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
-#ifdef KKT_EXPERIMENT_PACKED_MINIMUM
+#ifdef KKT_EXPERIMENT_COMPOSE_QUOTIENT_MAP
+    auto [edges1, reduced1] = kkt_experiment::retain_parallel_step_compose_quotient_map(P);
+#elif defined(KKT_EXPERIMENT_PACKED_MINIMUM)
     auto [edges1, reduced1] = kkt_experiment::retain_parallel_step_policy<true>(P);
 #else
     auto [edges1, reduced1] = kkt_experiment::retain_parallel_step(P);
@@ -339,7 +344,9 @@ static void kkt_internal(problem& P, std::mt19937& rng, vector<int>& result)
     }
 
 #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
-#ifdef KKT_EXPERIMENT_PACKED_MINIMUM
+#ifdef KKT_EXPERIMENT_COMPOSE_QUOTIENT_MAP
+    auto [edges2, reduced2] = kkt_experiment::retain_parallel_step_compose_quotient_map(reduced1);
+#elif defined(KKT_EXPERIMENT_PACKED_MINIMUM)
     auto [edges2, reduced2] = kkt_experiment::retain_parallel_step_policy<true>(reduced1);
 #else
     auto [edges2, reduced2] = kkt_experiment::retain_parallel_step(reduced1);

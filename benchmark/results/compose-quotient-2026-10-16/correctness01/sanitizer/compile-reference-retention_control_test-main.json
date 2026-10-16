@@ -1,0 +1,114 @@
+{
+  "command": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/opt/homebrew/opt/llvm/bin/clang++",
+    "-std=c++17",
+    "-O1",
+    "-march=native",
+    "-Wall",
+    "-Wextra",
+    "-I/Users/random_person/Desktop/kkt-compose-quotient",
+    "-DKKT_EXPERIMENT_RETAIN_PARALLEL",
+    "-DKKT_EXPERIMENT_EDGE_VIEW",
+    "-DKKT_EXPERIMENT_COMPRESSED_QUERIES",
+    "-DKKT_EXPERIMENT_EIGHTH_SAMPLING",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-fno-omit-frame-pointer",
+    "-DKKT_EXPERIMENT_DEPTH_QUERIES",
+    "-c",
+    "/Users/random_person/Desktop/kkt-compose-quotient/test/retention_control_test.cpp",
+    "-o",
+    "/Users/random_person/Desktop/kkt-compose-quotient/benchmark/results/compose-quotient-2026-10-16/correctness01/sanitizer/reference-retention_control_test-main.o"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-compose-quotient",
+  "pgid": 52138,
+  "exit_code": 0,
+  "validation": "pass",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "start_utc_ns": 1792179061044747000,
+  "started_monotonic_ns": 3711546794042916,
+  "exit_monotonic_ns": 3711549815603916,
+  "deadline_seconds": 180,
+  "rss_limit_bytes": 4294967296,
+  "observations": [
+    {
+      "utc": "2026-10-16T19:31:03.057588+00:00",
+      "monotonic_ns": 3711548806853583,
+      "process_group": 52138,
+      "validation": "pass",
+      "members": [
+        {
+          "pid": 52138,
+          "rss_kib": 304880,
+          "command": "/opt/homebrew/Cellar/llvm/22.1.8/bin/clang-22"
+        }
+      ],
+      "rss_kib": 304880
+    },
+    {
+      "utc": "2026-10-16T19:31:04.065886+00:00",
+      "monotonic_ns": 3711549815158500,
+      "process_group": 52138,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 312197120,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "cleanup": {
+    "started_monotonic_ns": 3711549815639833,
+    "process_group": 52138,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 0,
+    "group_verification": {
+      "utc": "2026-10-16T19:31:04.066369+00:00",
+      "monotonic_ns": 3711549815647375,
+      "process_group": 52138,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 3711549815777333,
+    "native_process_may_still_be_running": false
+  },
+  "finished_monotonic_ns": 3711549815817375,
+  "end_utc_ns": 1792179064066539000,
+  "duration_s": 3.021774459,
+  "rss_samples": 2,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

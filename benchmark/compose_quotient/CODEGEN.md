@@ -1,0 +1,13 @@
+# Pending composed-map dispatch and loop proof
+
+No disassembly has been generated for this preparation. These are required checks for the fresh isolated build, not completed evidence.
+
+1. Bind the exact accepted packed commit and archive its native source/headers. Compare the existing `retain_parallel_step_policy<true>` body byte-for-byte with that parent. The prepared candidate preserves this body and adds a separate composed function; verify again after installation.
+2. Verify exact compile argv: PACKED is enabled for reference, composed and old_packed KKT TUs; COMPOSE is enabled only for composed. All depth/verifier/retention/eighth flags match. The only differing production object between current reference and composed is kkt.o.
+3. Obtain demangled symbols and arm64 disassembly from all three actual uninstrumented KKT objects, preserving commands, SHA256 and bounded owned receipts. Check both first and second Borůvka call sites dispatch to the correct body; if the compiler inlines or clones it, follow each emitted copy rather than demanding a source function symbol.
+4. Locate the composed-only n-iteration pass after compact component IDs have been assigned. It must overwrite vertex→component entries with vertex→compact entries exactly once per vertex when the early return was not taken. Verify the old/current reference has no equivalent extra pass unless the optimizer independently composed it.
+5. Locate the output edge scan. The reference computes compact endpoints through two arrays; the composed body reads the already composed per-vertex IDs. Check actual memory operations and dependencies in emitted code. Ensure sorting endpoint order, cost/ID stores, edge order, crossing test and output materialization remain equivalent. Do not infer exact cache behavior or a prescribed instruction count from source alone.
+6. Check packed minimum scan code for unintended changes. The source block remains identical, but larger code placement can alter branches/register allocation. Report any meaningful compiler differences and retain old_packed control timings.
+7. Focused native and ASan/UBSan tests verify selected edges, compact IDs, edge vectors/order, metadata and exact local n-or-zero counter delta. Full solver smoke/work proves positive composed dispatch somewhere while allowing valid zero-delta inputs. These complement codegen inspection; one does not replace the other.
+
+The eventual correctness gate may mark `dispatch_codegen_pass=true` only after these observations are archived and independently reviewed. This is a source/dispatch validation requirement, not a demand for a particular performance outcome.
