@@ -1,0 +1,32 @@
+--- prepared/plot_results.py
++++ installed/plot_results.py
+@@ -215,7 +215,8 @@
+                  ha='center',fontsize=9.2,linespacing=1.5)
+         save(fig,mode+'-ratios')
+     if phase_points:
+-        fig,axes=plt.subplots(1,3,figsize=(15,6.7),sharey=True)
++        fig,axes=plt.subplots(1,3,figsize=(15,7.6),sharey=True)
++        phase_extents=[0.0]
+         fig.suptitle('Where does the instrumented time difference occur?',x=.06,y=.96,ha='left',fontsize=19,weight='semibold')
+         fig.text(.06,.89,'Prefix-label depth − depth-query reference · mean elapsed ns / (n + m) · negative is lower time',fontsize=10,color='#58636b')
+         for ax,family,label in zip(axes,FAMILIES,LABELS):
+@@ -229,14 +230,18 @@
+                     ax.bar(x,value,bottom=bottom,color=color,width=.72)
+                     if value>=0:positive+=value
+                     else:negative+=value
++                phase_extents.extend((negative,positive,values['total']))
+                 ax.scatter([x],[values['total']],marker='D',s=28,color='#24303a',zorder=5)
+                 labels.append({1024:'1K',16384:'16K',262144:'256K',1048576:'1M'}[n]+'\nG'+str(GRAPHS.index(g)+1))
+             ax.set_title(label,loc='left');ax.set_xticks(range(8),labels,fontsize=8.5)
+             ax.set_xlabel('Vertices n and graph seed');ax.axhline(0,color='#505760',lw=.9);ax.grid(axis='y',alpha=.16)
+         axes[0].set_ylabel('Mean difference: elapsed ns / (n + m)')
++        low,high=min(phase_extents),max(phase_extents)
++        padding=max((high-low)*.05,1e-6)
++        axes[0].set_ylim(low-padding,high+padding)
+         handles=[Patch(facecolor=c,label=label) for c,label in zip(GROUP_COLORS,GROUP_LABELS)]
+         handles.append(Line2D([0],[0],marker='D',ls='',color='#24303a',label='Total difference'))
+-        fig.subplots_adjust(left=.06,right=.98,top=.78,bottom=.28,wspace=.15)
++        fig.subplots_adjust(left=.06,right=.98,top=.78,bottom=.34,wspace=.15)
+         fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.5,.14),ncol=3,frameon=False,fontsize=9)
+         fig.text(.5,.035,'Signed phase contributions add exactly to the net diamond before float plotting; all phases remain in the exported CSV.\n'
+                  'G1: 19000013; G2: 19000043. Three calls per policy; both construction scopes are included.\n'

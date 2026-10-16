@@ -1,0 +1,851 @@
+{
+  "schema": "kkt_prefix_independent_instruction_source_review_v1",
+  "reviewer": "/root/packed_review",
+  "native_commands_launched_by_reviewer": false,
+  "prepared_modules_imported": false,
+  "tests_executed_by_reviewer": false,
+  "scope": "Independent manual codegen/source observations with read-only stdlib instruction comparisons; not runtime correctness or performance proof.",
+  "build_record": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/build.json",
+  "build_record_sha256": "45935beafe2dc26f0c29c6feff66caf6123ec7dcb1f20c4fcdc0f3f0d4a7ac26",
+  "parent_revision": "92ff6eb3e4cc33e1d082f0b05f1985465314aa23",
+  "parent_policy": "composed",
+  "artifacts": {
+    "old_parent-reference-object": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/old_parent-reference-object.json",
+      "receipt_sha256": "9e6ef1f66e20b01f0f32fe1491bded03fbd7972179dc63e5f0f7179889e871a7",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/old_parent-reference-object.stdout",
+      "stdout_sha256": "0a343b04b5885edfbe43a91535b38813d1451c74b7b8ebe9d6771251fdb70a81",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/old_parent-reference/verifier_v2.o",
+      "artifact_sha256": "e46b51d80c39d6aa5eff5ba63f9f164398f64c08faec3392f3409c5443f71f83",
+      "actual_exit": 0
+    },
+    "old_parent-reference-binary": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/old_parent-reference-binary.json",
+      "receipt_sha256": "b5e1ac87ca7ace5cbad792b959b1aa82f79d62d1b315f8c7f34242025b3b9c00",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/old_parent-reference-binary.stdout",
+      "stdout_sha256": "f0369aa1d4cbc86d8cf1c2b51d80593c16334e302525ba4259b51076e75992fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/old_parent-reference/diagnostic",
+      "artifact_sha256": "d081f79f52491d94aee684d3db212893595f084ca773bc6a73ead74a2e7117b0",
+      "actual_exit": 0
+    },
+    "reference-reference-object": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-reference-object.json",
+      "receipt_sha256": "537b593ba963647c6143fa80cba159e0d4d3c158728cb1839a637c8d8cf19bc0",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-reference-object.stdout",
+      "stdout_sha256": "ba9e0b4d20ce267af878c9c624e74f4604d8186150f9e34143d1217988818936",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/verifier_v2.o",
+      "artifact_sha256": "451ddf52a4439e1c51b200c30913b6384884280065d8eb788934f593c12b9d51",
+      "actual_exit": 0
+    },
+    "reference-reference-binary": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-reference-binary.json",
+      "receipt_sha256": "e2fcf8e0d35a06be35f265e09d4e54b633a79caf4475b331df97dd8ee1ac8c20",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-reference-binary.stdout",
+      "stdout_sha256": "9b25711a4b7336e7838019431f16e3ab3125ebd41e58a911d3a5b258e78ec35a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/diagnostic",
+      "artifact_sha256": "f766692347c65c400ddeb0b1e0377851b99cf791c42f0c2c8e30ef97c8f397fd",
+      "actual_exit": 0
+    },
+    "prefix-reference-object": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-reference-object.json",
+      "receipt_sha256": "e724b44d8cb355a1362c3a15e8ba091407014a65a3237e05b75bc9f113ba7c9f",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-reference-object.stdout",
+      "stdout_sha256": "d1d58aed47b3479e69e87f9d490b8ac50896a70f965f17893c628c0970dd3d7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/verifier_v2.o",
+      "artifact_sha256": "63ce4fb0737bc091369c556acf7118ea43a231ae3d115e5c94cf96f275e5eb99",
+      "actual_exit": 0
+    },
+    "prefix-reference-binary": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-reference-binary.json",
+      "receipt_sha256": "ef7c9ba9147954df5e214d4e1daa35cd1a51e64dc805ecb766d46980323f3b58",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-reference-binary.stdout",
+      "stdout_sha256": "fb664be0baaf0c92a7ca8dca8282f3279340fa37d2a1eff885de75a825207db4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/diagnostic",
+      "artifact_sha256": "5ed75b4c470142636bab30cdf8e26fdc4196f221035691979d9c0d8110ab74ba",
+      "actual_exit": 0
+    },
+    "reference-phase-object": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-phase-object.json",
+      "receipt_sha256": "0eb4a695f78d80b93b96cdd9b6c887d3e6108bf1dd37f6f35f17c4bf499cbdbc",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-phase-object.stdout",
+      "stdout_sha256": "266178ec4208fe70f1c8e5080af2370027f97d3ae800bea79c42c90290c03507",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-phase/verifier_v2.o",
+      "artifact_sha256": "6be36c92e8d2d5de678718888e9a84a29d9781e7ab16d4e90990bd9db488db3f",
+      "actual_exit": 0
+    },
+    "reference-phase-binary": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-phase-binary.json",
+      "receipt_sha256": "44978b70c6d5eaf9237f059ae8bd29bb113236214eb9b58a0289dd952595d906",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/reference-phase-binary.stdout",
+      "stdout_sha256": "8255c090c93b9ef2e49d466d4fe1cb507da6a3ce59ffaf589ba684e0d13916c1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-phase/diagnostic",
+      "artifact_sha256": "bf2c462de86085d4477837a300fb2a257f2081f699ca49b0213cdb098f6d3780",
+      "actual_exit": 0
+    },
+    "prefix-phase-object": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-phase-object.json",
+      "receipt_sha256": "e0c776228d6daba2bfb7690f74fe5e22c08368b15277da91186a666ff9fedbe1",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-phase-object.stdout",
+      "stdout_sha256": "4afad17c2bbbbe5c2f1846abc3df8ce36fc8654c2e02f64a8d0074bf473d4f8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/verifier_v2.o",
+      "artifact_sha256": "6d11999b7c961226a2c1ba0143b78e448925c72662b39d054f5a64098d55b486",
+      "actual_exit": 0
+    },
+    "prefix-phase-binary": {
+      "receipt": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-phase-binary.json",
+      "receipt_sha256": "efe46a9af96256464b0de0db1c37dd73e12add6b067f517ab6f0784eae50960c",
+      "stdout": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-phase-binary.stdout",
+      "stdout_sha256": "a58ee1d4a38b0d1574018a1497f7544696b2d2c694a4fc3ff508d1e3defde088",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/diagnostic",
+      "artifact_sha256": "e35dff1957bc1624d89ec04607f5a47cda90926a18ab36954a3013b1392a3d6f",
+      "actual_exit": 0
+    }
+  },
+  "old_reference_object_word_differences": [
+    {
+      "function": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int) (.cold.1)",
+      "address": "0x731c",
+      "old": "mov\tw2, #0x221              ; =545",
+      "reference": "mov\tw2, #0x22b              ; =555",
+      "old_word": "52804422",
+      "reference_word": "52804562"
+    },
+    {
+      "function": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int) (.cold.1)",
+      "address": "0x7344",
+      "old": "mov\tw2, #0x221              ; =545",
+      "reference": "mov\tw2, #0x22b              ; =555",
+      "old_word": "52804422",
+      "reference_word": "52804562"
+    }
+  ],
+  "retained_depth_bodies": [
+    {
+      "instrumentation": "reference",
+      "function": "verifier_detail::depth_lca::depth_lca(",
+      "reference_object_start": "0x4ff4",
+      "prefix_object_start": "0x51f0",
+      "instruction_words": 90,
+      "all_instruction_words_equal": true
+    },
+    {
+      "instrumentation": "reference",
+      "function": "verifier_detail::depth_lca::precompute(",
+      "reference_object_start": "0x515c",
+      "prefix_object_start": "0x5358",
+      "instruction_words": 631,
+      "all_instruction_words_equal": true
+    },
+    {
+      "instrumentation": "reference",
+      "function": "verifier_detail::depth_lca::query_depth(",
+      "reference_object_start": "0x6744",
+      "prefix_object_start": "0x760c",
+      "instruction_words": 82,
+      "all_instruction_words_equal": true
+    },
+    {
+      "instrumentation": "phase",
+      "function": "verifier_detail::depth_lca::depth_lca(",
+      "reference_object_start": "0x62c0",
+      "prefix_object_start": "0x6614",
+      "instruction_words": 90,
+      "all_instruction_words_equal": true
+    },
+    {
+      "instrumentation": "phase",
+      "function": "verifier_detail::depth_lca::precompute(",
+      "reference_object_start": "0x6428",
+      "prefix_object_start": "0x677c",
+      "instruction_words": 724,
+      "all_instruction_words_equal": true
+    },
+    {
+      "instrumentation": "phase",
+      "function": "verifier_detail::depth_lca::query_depth(",
+      "reference_object_start": "0x7b84",
+      "prefix_object_start": "0x8e9c",
+      "instruction_words": 82,
+      "all_instruction_words_equal": true
+    }
+  ],
+  "candidate_query_paths": [
+    {
+      "instrumentation": "reference",
+      "overload": "tuple helper",
+      "object_eligibility_load": "0x18dc",
+      "object_eligibility_branch": "0x18e0",
+      "object_word_core_start": "0x192c",
+      "linked_word_core_start": "0x10000b4f8",
+      "core_words_identical_object_to_linked": true,
+      "core": [
+        {
+          "address": "0x192c",
+          "word": "ca0a016a",
+          "asm": "eor\tx10, x11, x10"
+        },
+        {
+          "address": "0x1930",
+          "word": "dac0114b",
+          "asm": "clz\tx11, x10"
+        },
+        {
+          "address": "0x1934",
+          "word": "cb0b03ec",
+          "asm": "neg\tx12, x11"
+        },
+        {
+          "address": "0x1938",
+          "word": "9acc228c",
+          "asm": "lsl\tx12, x20, x12"
+        },
+        {
+          "address": "0x193c",
+          "word": "f100017f",
+          "asm": "cmp\tx11, #0x0"
+        },
+        {
+          "address": "0x1940",
+          "word": "9a8c03eb",
+          "asm": "csel\tx11, xzr, x12, eq"
+        },
+        {
+          "address": "0x1944",
+          "word": "f100015f",
+          "asm": "cmp\tx10, #0x0"
+        },
+        {
+          "address": "0x1948",
+          "word": "9a8b028a",
+          "asm": "csel\tx10, x20, x11, eq"
+        },
+        {
+          "address": "0x194c",
+          "word": "8a090108",
+          "asm": "and\tx8, x8, x9"
+        },
+        {
+          "address": "0x1950",
+          "word": "8a0a0108",
+          "asm": "and\tx8, x8, x10"
+        },
+        {
+          "address": "0x1954",
+          "word": "9e670100",
+          "asm": "fmov\td0, x8"
+        },
+        {
+          "address": "0x1958",
+          "word": "0e205800",
+          "asm": "cnt.8b\tv0, v0"
+        },
+        {
+          "address": "0x195c",
+          "word": "2e303800",
+          "asm": "uaddlv.8b\th0, v0"
+        },
+        {
+          "address": "0x1960",
+          "word": "1e260000",
+          "asm": "fmov\tw0, s0"
+        }
+      ],
+      "object_fallback_call": "0x1974",
+      "linked_fallback_call": "0x10000b540",
+      "linked_fallback_target": "0x100010254"
+    },
+    {
+      "instrumentation": "reference",
+      "overload": "Edge direct body",
+      "object_eligibility_load": "0x38f4",
+      "object_eligibility_branch": "0x38f8",
+      "object_word_core_start": "0x3944",
+      "linked_word_core_start": "0x10000d510",
+      "core_words_identical_object_to_linked": true,
+      "core": [
+        {
+          "address": "0x3944",
+          "word": "ca0a016a",
+          "asm": "eor\tx10, x11, x10"
+        },
+        {
+          "address": "0x3948",
+          "word": "dac0114b",
+          "asm": "clz\tx11, x10"
+        },
+        {
+          "address": "0x394c",
+          "word": "cb0b03ec",
+          "asm": "neg\tx12, x11"
+        },
+        {
+          "address": "0x3950",
+          "word": "9acc228c",
+          "asm": "lsl\tx12, x20, x12"
+        },
+        {
+          "address": "0x3954",
+          "word": "f100017f",
+          "asm": "cmp\tx11, #0x0"
+        },
+        {
+          "address": "0x3958",
+          "word": "9a8c03eb",
+          "asm": "csel\tx11, xzr, x12, eq"
+        },
+        {
+          "address": "0x395c",
+          "word": "f100015f",
+          "asm": "cmp\tx10, #0x0"
+        },
+        {
+          "address": "0x3960",
+          "word": "9a8b028a",
+          "asm": "csel\tx10, x20, x11, eq"
+        },
+        {
+          "address": "0x3964",
+          "word": "8a090108",
+          "asm": "and\tx8, x8, x9"
+        },
+        {
+          "address": "0x3968",
+          "word": "8a0a0108",
+          "asm": "and\tx8, x8, x10"
+        },
+        {
+          "address": "0x396c",
+          "word": "9e670100",
+          "asm": "fmov\td0, x8"
+        },
+        {
+          "address": "0x3970",
+          "word": "0e205800",
+          "asm": "cnt.8b\tv0, v0"
+        },
+        {
+          "address": "0x3974",
+          "word": "2e303800",
+          "asm": "uaddlv.8b\th0, v0"
+        },
+        {
+          "address": "0x3978",
+          "word": "1e260000",
+          "asm": "fmov\tw0, s0"
+        }
+      ],
+      "object_fallback_call": "0x398c",
+      "linked_fallback_call": "0x10000d558",
+      "linked_fallback_target": "0x100010254"
+    },
+    {
+      "instrumentation": "phase",
+      "overload": "tuple helper",
+      "object_eligibility_load": "0x1eb0",
+      "object_eligibility_branch": "0x1eb4",
+      "object_word_core_start": "0x1f00",
+      "linked_word_core_start": "0x1000093e0",
+      "core_words_identical_object_to_linked": true,
+      "core": [
+        {
+          "address": "0x1f00",
+          "word": "ca0a016a",
+          "asm": "eor\tx10, x11, x10"
+        },
+        {
+          "address": "0x1f04",
+          "word": "dac0114b",
+          "asm": "clz\tx11, x10"
+        },
+        {
+          "address": "0x1f08",
+          "word": "cb0b03ec",
+          "asm": "neg\tx12, x11"
+        },
+        {
+          "address": "0x1f0c",
+          "word": "9acc226c",
+          "asm": "lsl\tx12, x19, x12"
+        },
+        {
+          "address": "0x1f10",
+          "word": "f100017f",
+          "asm": "cmp\tx11, #0x0"
+        },
+        {
+          "address": "0x1f14",
+          "word": "9a8c03eb",
+          "asm": "csel\tx11, xzr, x12, eq"
+        },
+        {
+          "address": "0x1f18",
+          "word": "f100015f",
+          "asm": "cmp\tx10, #0x0"
+        },
+        {
+          "address": "0x1f1c",
+          "word": "9a8b026a",
+          "asm": "csel\tx10, x19, x11, eq"
+        },
+        {
+          "address": "0x1f20",
+          "word": "8a090108",
+          "asm": "and\tx8, x8, x9"
+        },
+        {
+          "address": "0x1f24",
+          "word": "8a0a0108",
+          "asm": "and\tx8, x8, x10"
+        },
+        {
+          "address": "0x1f28",
+          "word": "9e670100",
+          "asm": "fmov\td0, x8"
+        },
+        {
+          "address": "0x1f2c",
+          "word": "0e205800",
+          "asm": "cnt.8b\tv0, v0"
+        },
+        {
+          "address": "0x1f30",
+          "word": "2e303800",
+          "asm": "uaddlv.8b\th0, v0"
+        },
+        {
+          "address": "0x1f34",
+          "word": "1e260000",
+          "asm": "fmov\tw0, s0"
+        }
+      ],
+      "object_fallback_call": "0x1f48",
+      "linked_fallback_call": "0x100009428",
+      "linked_fallback_target": "0x10000f3f8"
+    },
+    {
+      "instrumentation": "phase",
+      "overload": "Edge direct body",
+      "object_eligibility_load": "0x4bfc",
+      "object_eligibility_branch": "0x4c00",
+      "object_word_core_start": "0x4c4c",
+      "linked_word_core_start": "0x10000c12c",
+      "core_words_identical_object_to_linked": true,
+      "core": [
+        {
+          "address": "0x4c4c",
+          "word": "ca0a016a",
+          "asm": "eor\tx10, x11, x10"
+        },
+        {
+          "address": "0x4c50",
+          "word": "dac0114b",
+          "asm": "clz\tx11, x10"
+        },
+        {
+          "address": "0x4c54",
+          "word": "cb0b03ec",
+          "asm": "neg\tx12, x11"
+        },
+        {
+          "address": "0x4c58",
+          "word": "9acc238c",
+          "asm": "lsl\tx12, x28, x12"
+        },
+        {
+          "address": "0x4c5c",
+          "word": "f100017f",
+          "asm": "cmp\tx11, #0x0"
+        },
+        {
+          "address": "0x4c60",
+          "word": "9a8c03eb",
+          "asm": "csel\tx11, xzr, x12, eq"
+        },
+        {
+          "address": "0x4c64",
+          "word": "f100015f",
+          "asm": "cmp\tx10, #0x0"
+        },
+        {
+          "address": "0x4c68",
+          "word": "9a8b038a",
+          "asm": "csel\tx10, x28, x11, eq"
+        },
+        {
+          "address": "0x4c6c",
+          "word": "8a090108",
+          "asm": "and\tx8, x8, x9"
+        },
+        {
+          "address": "0x4c70",
+          "word": "8a0a0108",
+          "asm": "and\tx8, x8, x10"
+        },
+        {
+          "address": "0x4c74",
+          "word": "9e670100",
+          "asm": "fmov\td0, x8"
+        },
+        {
+          "address": "0x4c78",
+          "word": "0e205800",
+          "asm": "cnt.8b\tv0, v0"
+        },
+        {
+          "address": "0x4c7c",
+          "word": "2e303800",
+          "asm": "uaddlv.8b\th0, v0"
+        },
+        {
+          "address": "0x4c80",
+          "word": "1e260000",
+          "asm": "fmov\tw0, s0"
+        }
+      ],
+      "object_fallback_call": "0x4c94",
+      "linked_fallback_call": "0x10000c174",
+      "linked_fallback_target": "0x10000f3f8"
+    }
+  ],
+  "linked_calls": {
+    "old_parent-reference": [
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000bdb8",
+        "target": "0x10000eeb0",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000bf38",
+        "target": "0x10000fe7c",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000ceac",
+        "target": "0x10000ba94",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000d940",
+        "target": "0x10000eeb0",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000ddb4",
+        "target": "0x10000fe7c",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000e410",
+        "target": "0x10000ba94",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      }
+    ],
+    "reference-reference": [
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000bdb8",
+        "target": "0x10000eeb0",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000bf38",
+        "target": "0x10000fe7c",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000ceac",
+        "target": "0x10000ba94",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000d940",
+        "target": "0x10000eeb0",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000ddb4",
+        "target": "0x10000fe7c",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000e410",
+        "target": "0x10000ba94",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      }
+    ],
+    "prefix-reference": [
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000b2dc",
+        "target": "0x10000e5bc",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000b300",
+        "target": "0x10000e4b4",
+        "callee": "verifier_detail::prefix_label_depth_lca::prepare_labels(std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000b540",
+        "target": "0x100010254",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000c560",
+        "target": "0x10000afa4",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000d000",
+        "target": "0x10000e5bc",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000d024",
+        "target": "0x10000e4b4",
+        "callee": "verifier_detail::prefix_label_depth_lca::prepare_labels(std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000d558",
+        "target": "0x100010254",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000dbf0",
+        "target": "0x10000afa4",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      }
+    ],
+    "reference-phase": [
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x100009c3c",
+        "target": "0x10000dbf0",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x100009f40",
+        "target": "0x10000ed30",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000a704",
+        "target": "0x100009810",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000b230",
+        "target": "0x100009810",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000bf64",
+        "target": "0x10000dbf0",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000c754",
+        "target": "0x100009810",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000cb00",
+        "target": "0x10000ed30",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      }
+    ],
+    "prefix-phase": [
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000902c",
+        "target": "0x10000d2f4",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x100009058",
+        "target": "0x10000d0f0",
+        "callee": "verifier_detail::prefix_label_depth_lca::prepare_labels(std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x100009428",
+        "target": "0x10000f3f8",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x100009c8c",
+        "target": "0x100008bc0",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000a7b8",
+        "target": "0x100008bc0",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000b4dc",
+        "target": "0x10000d2f4",
+        "callee": "verifier_detail::depth_lca::depth_lca(int, std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000b508",
+        "target": "0x10000d0f0",
+        "callee": "verifier_detail::prefix_label_depth_lca::prepare_labels(std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000bd30",
+        "target": "0x100008bc0",
+        "callee": "std::__1::vector<unsigned char, std::__1::allocator<unsigned char>> (anonymous namespace)::verify_tree_marks<std::__1::tuple<int, int, int, int>>(std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)"
+      },
+      {
+        "caller": "verifier_detail::heavy_edge_marks(std::__1::vector<Edge, std::__1::allocator<Edge>> const&, std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>> const&, int)",
+        "call": "0x10000c174",
+        "target": "0x10000f3f8",
+        "callee": "verifier_detail::depth_lca::query_depth(int, int) const"
+      }
+    ]
+  },
+  "paired_nonverifier_objects": {
+    "reference": {
+      "boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+      "kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+      "prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+      "lca.o": "c7d6f8f4c332846ccfe17ccd1435fbfb2780de00f477a060655fb3af309b406c",
+      "union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+      "graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+      "kkt.o": "ab7be8eb75c343f6464f5183eb86972537a1fa089bcdefdc3e6fc479f7482076",
+      "diagnostic.o": "822514f158f4180812eed956a4012d61fa94f599210b6e8e9179a0cf0819205d"
+    },
+    "work": {
+      "boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+      "kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+      "prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+      "lca.o": "a1eb3a9d6f33aa34886ebf9fd66efa6914aa3410b4689e20319e358cd55ea5c4",
+      "union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+      "graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+      "kkt.o": "7be2e78481f5906ad186c63d39fb30ce496c3f0ab778d6d9874c1e974ae12077",
+      "diagnostic.o": "345b37f5bc4475d573307f5d8b1e08014c0fa2f51458f797a64612be9f001cb9"
+    },
+    "phase": {
+      "boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+      "kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+      "prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+      "lca.o": "24d461dce64f8608b3d48a25d722c631a3dca15c9cd476dbca482a9c8c46501e",
+      "union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+      "graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+      "kkt.o": "40bb02d53cc33a19fa4c8ca240f299e00d3761d98c0390f2b9ff6def3cf20d4e",
+      "diagnostic.o": "d186225d9902918f62ce2fd521404cdd5593f0401408e87445f0445dfaff090f"
+    }
+  },
+  "source_checks": {
+    "retained_sources_byte_equal_parent": [
+      "verifier/experimental_depth_queries.hpp",
+      "common/work_stats.hpp",
+      "common/phase_stats.hpp",
+      "kkt/kkt.cpp",
+      "kkt/experimental_multigraph_contraction.hpp"
+    ],
+    "verifier_macro_off_reversal_byte_exact": true,
+    "work_charge_proof": "Retained depth constructor/precompute unchanged; labels two words per V plus one scratch word give +3V initialized_slots. Every successful valid-tree leaf_weights and encode call visits each vertex once, including overflow descendants, giving +2V lca_block_scan_visits. Eligible query charges once locally; fallback returns reference.query_depth before local charge. Other63 fields unchanged by this source intervention. Runtime equality/deltas remain a later gate."
+  },
+  "old_reference_total_instruction_words": 7537,
+  "source_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/experimental_prefix_label_depth.hpp": "e7a8d6db14a513b7760263d972fa89e98c3dd3cc53217f6d1c8846860b5955ed",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/verifier_v2.cpp": "a0c400e450c440cc88e519640b1ab028f5dcdaff0502de938ce2ab77c68e9eb6",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/kkt/kkt.cpp": "116aecc3a5cf86b7d785fa6a7770c5bd002db882a86634b005d9bc85583d6194",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/kkt/experimental_multigraph_contraction.hpp": "68ad802cfdffbd45e1cac3f9aba919222be729405a9b0b266c454ed638d857f0",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/contract.py": "b2fb61337c0c28290ef5beb8eb7f1ae5dffa1a3a29c2363993bc20b49b236336"
+  },
+  "phase_observations": {
+    "lca_build_enum": 11,
+    "entry_size_bytes": 56,
+    "calls_offset": 624,
+    "prefix_prepare_labels_entry_call_increment_object": [
+      "0x64c4",
+      "0x64c8",
+      "0x64cc"
+    ],
+    "retained_precompute_entry_call_increment_object": [
+      "0x6830",
+      "0x6834",
+      "0x6838"
+    ],
+    "label_scratch_delete_object": "0x656c",
+    "label_scope_exit_clock_object": "0x6574",
+    "sequential_construction_call_pairs_object": [
+      [
+        "0x1b4c",
+        "0x1b78"
+      ],
+      [
+        "0x3ffc",
+        "0x4028"
+      ]
+    ],
+    "runtime_phase_count_validation_pending": true
+  },
+  "limitations": [
+    "Word core is inlined whereas retained RMQ query remains an out-of-line call; future gains include call/inlining/layout effects.",
+    "Always retains legacy RMQ and adds16V persistent bytes plus8V temporary weight storage, not a memory reduction.",
+    "No dynamic eligibility/fallback frequency, correctness, work counts, timing, complexity fit or hardware cause is established by disassembly alone."
+  ],
+  "label_traversal_native_phase_comparison": [
+    {
+      "function": "verifier_detail::prefix_label_depth_lca::leaf_weights(std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int, int, std::__1::vector<unsigned long long, std::__1::allocator<unsigned long long>>&)",
+      "native_start": "0x0000000000006934",
+      "phase_start": "0x0000000000007ecc",
+      "instruction_words": 47,
+      "all_instruction_words_equal": true
+    },
+    {
+      "function": "verifier_detail::prefix_label_depth_lca::encode(std::__1::vector<std::__1::vector<int, std::__1::allocator<int>>, std::__1::allocator<std::__1::vector<int, std::__1::allocator<int>>>> const&, int, int, std::__1::vector<unsigned long long, std::__1::allocator<unsigned long long>> const&, verifier_detail::prefix_depth_label, unsigned int)",
+      "native_start": "0x00000000000069f0",
+      "phase_start": "0x0000000000007f88",
+      "instruction_words": 136,
+      "all_instruction_words_equal": true
+    }
+  ]
+}

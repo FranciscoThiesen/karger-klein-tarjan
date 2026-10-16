@@ -1,0 +1,13 @@
+# Root source and actual codegen review
+
+PASS for the inspected source, objects and final linked artifacts, pending independent review binding and correctness execution. This is not a performance result.
+
+The unchanged depth header matches the frozen before header exactly. Both public verifier paths select the new helper only behind its prerequisite-guarded macro. All composed KKT objects are identical within each native/work/phase pair; old-parent controls share the intended reference KKT object. No prefix symbol occurs in either native control or the phase control.
+
+Native object constructor calls at1710 and3434 build the retained depth helper unconditionally, followed by label construction at1734 and3458. Linked label calls are10000b300 and10000d024. Label construction calls leaf_weights at5174 and encode at5198, and deletes temporary weights at51a8 before return. Encoding stores the global eligibility byte false at6a54 when used equals65; branches6bb0 and6bbc avoid append shifts after overflow. It still traverses descendants, so partial labels cannot be queried as valid. Exact64 remains allowed.
+
+Both native eligible query sequences use two 16-byte label records, XOR, CLZ, zero/first-bit guards, intersected boundary masks, SIMD CNT and horizontal sum. Object ranges1918..1964 and3930..397c match40 instruction words in final linked ranges10000b4e4..10000b530 and10000d4fc..10000d548. Eligibility branches at10000b4ac and10000d4c4 reach retained query calls10000b540 and10000d558. This is constant word work with no table traversal on the eligible branch, but it still loads labels and executes bounds assertions. Construction retains old tables and adds labels; there is no memory-footprint reduction claim.
+
+Phase variants likewise build reference first (object1b4c/3ffc) then labels(1b78/4028). Final linked eligible paths1000093cc..100009418 and10000c118..10000c164 contain the same load/XOR/mask/rank structure and fallback calls100009428/10000c174. Label phase code sets phase11 and increments calls at64bc..64cc. Scratch delete656c precedes closing timestamp6574 and restoration65b4; the complete old constructor finishes before this second scope begins. Two sequential lca_build entries are expected, with their total time retained.
+
+Source work review confirms exactly3V additional initialized fields and2V traversal visits, one query charge in either branch, and no extra lca_calls. Actual focused/full-solver native and sanitizer gates must still verify these contracts. ROOT_SOURCE_CHECKS.json records mechanical hashes and selected instruction equality. No cache-miss or asymptotic inference is implied by disassembly.

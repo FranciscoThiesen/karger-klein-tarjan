@@ -13,6 +13,12 @@
 #endif
 #include "experimental_depth_queries.hpp"
 #endif
+#ifdef KKT_EXPERIMENT_PREFIX_LABEL_DEPTH
+#if !defined(KKT_EXPERIMENT_DEPTH_QUERIES) || !defined(KKT_EXPERIMENT_COMPRESSED_QUERIES)
+#error "Prefix-label depth queries require the compressed depth verifier"
+#endif
+#include "experimental_prefix_label_depth.hpp"
+#endif
 #include "../common/edge.hpp"
 #include "../common/work_stats.hpp"
 #include "../common/phase_stats.hpp"
@@ -322,7 +328,9 @@ struct test_graph
 	int root, total_nodes;
 	vector<int> child, sibling, weight;
 	const vector<QueryEdge>& G;
-#ifdef KKT_EXPERIMENT_DEPTH_QUERIES
+#ifdef KKT_EXPERIMENT_PREFIX_LABEL_DEPTH
+	verifier_detail::prefix_label_depth_lca lca;
+#elif defined(KKT_EXPERIMENT_DEPTH_QUERIES)
 	verifier_detail::depth_lca lca;
 #else
 	LCA lca;
@@ -355,7 +363,9 @@ struct test_graph
 			weight[node] = cost;
 			adj[parent].push_back(node);
 		}
-#ifdef KKT_EXPERIMENT_DEPTH_QUERIES
+#ifdef KKT_EXPERIMENT_PREFIX_LABEL_DEPTH
+		lca = verifier_detail::prefix_label_depth_lca(total_nodes, adj, root);
+#elif defined(KKT_EXPERIMENT_DEPTH_QUERIES)
 		lca = verifier_detail::depth_lca(total_nodes, adj, root);
 #else
 		lca = LCA(total_nodes, adj, root);

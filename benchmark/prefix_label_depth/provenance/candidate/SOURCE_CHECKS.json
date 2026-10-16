@@ -1,0 +1,66 @@
+{
+  "schema": "kkt_prefix_label_depth_source_preparation_v1",
+  "status": "source_prepared_independently_reviewed_unexecuted",
+  "parent_revision": "92ff6eb3e4cc33e1d082f0b05f1985465314aa23",
+  "parent_policy": "composed_depth",
+  "tests_executed": false,
+  "imports_executed": false,
+  "native_execution": false,
+  "production_applied": false,
+  "source_checks": {
+    "five_before_snapshots_match_accepted_parent": true,
+    "four_original_after_dependencies_unchanged": true,
+    "caller_only_macro_include_member_constructor_dispatch_changed": true
+  },
+  "declared_oracle": {
+    "policies": 3,
+    "trees": 504,
+    "query_pairs_per_policy": 6276084,
+    "width_checks": 201,
+    "mask_checks": 66,
+    "append_checks": 84,
+    "scalar_queries": 4289,
+    "maximum_depth": 2047,
+    "required_capped_widths": [
+      0,
+      1,
+      31,
+      32,
+      63,
+      64,
+      65
+    ]
+  },
+  "work_contract": {
+    "initialized_slots": "+3*lca_vertices",
+    "lca_block_scan_visits": "+2*lca_vertices",
+    "other_exact_fields": 63
+  },
+  "source_sha256": {
+    "DESIGN.md": "851718f43c638855939b781fc4f1d5d019e2203b97016e1421aeaa20238d2e65",
+    "INDEPENDENT_SOURCE_REVIEW.md": "6630ea15f0d4bc49b8bc03dd25d017162c048eeb812b28927997c00197f05d4a",
+    "ORIGIN_SHA256.json": "148d4b9690a4fb3a46af20ff9ca2a331d0a7a3b6e446137ec5cd4489389a6aca",
+    "PROOF_ORIGINS.json": "1f9dbc0033a2631b5a0cdaa6194e72bc8bab8fb42f14355b7eea5c9c1c62ca58",
+    "after/benchmark/work_metrics.hpp": "fc3e8b9e2afba1e12c1e2c47b9c79a7ef4772c3a0185d36ca80f85f25085d9ef",
+    "after/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "after/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "after/verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "after/verifier/experimental_prefix_label_depth.hpp": "e7a8d6db14a513b7760263d972fa89e98c3dd3cc53217f6d1c8846860b5955ed",
+    "after/verifier/verifier_v2.cpp": "a0c400e450c440cc88e519640b1ab028f5dcdaff0502de938ce2ab77c68e9eb6",
+    "before/benchmark/work_metrics.hpp": "fc3e8b9e2afba1e12c1e2c47b9c79a7ef4772c3a0185d36ca80f85f25085d9ef",
+    "before/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "before/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "before/verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "before/verifier/verifier_v2.cpp": "368e57ad31d34599aed621c4e08e8cf3a6d95449eb438dffdf488d08df6f8be4",
+    "prefix_label_depth.patch": "9d15d1a372454c1117d2c37b190a29bcb05148fffe594460dd6c2c54ea5156db",
+    "prefix_label_depth_test.cpp": "a1ecb97ebadb0bf148cf8527a487590c8a1cf98f394b253849616fb010b3eb22",
+    "proof/INDEPENDENT_REVIEW.md": "023e090c5bc9603c0f0b7b6e1ef0b24dbea80bb3de684443dfd8b66df3e1d7b6",
+    "proof/PROOF.md": "82dccb96952bd181c0fb9f8bad51c9182d3408653bbfff8bd0746af81585afda"
+  },
+  "independent_review": "INDEPENDENT_SOURCE_REVIEW.md",
+  "phase_contract": {
+    "lca_build_entries_per_helper_reference": 1,
+    "lca_build_entries_per_helper_candidate": 2,
+    "scopes": "sequential, retained reference then label preprocessing"
+  }
+}
