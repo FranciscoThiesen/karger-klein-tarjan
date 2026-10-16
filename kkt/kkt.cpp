@@ -4,6 +4,9 @@
 #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
 #include "experimental_multigraph_contraction.hpp"
 #endif
+#if defined(KKT_EXPERIMENT_PACKED_MINIMUM) && !defined(KKT_EXPERIMENT_RETAIN_PARALLEL)
+#error "packed minimum requires retained parallel contraction"
+#endif
 #include "../common/work_stats.hpp"
 #include "../common/phase_stats.hpp"
 #include "../verifier/verifier_v2.hpp"
@@ -321,7 +324,11 @@ static void kkt_internal(problem& P, std::mt19937& rng, vector<int>& result)
 
     // Apply Boruvka Step twice
 #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
+#ifdef KKT_EXPERIMENT_PACKED_MINIMUM
+    auto [edges1, reduced1] = kkt_experiment::retain_parallel_step_policy<true>(P);
+#else
     auto [edges1, reduced1] = kkt_experiment::retain_parallel_step(P);
+#endif
 #else
     auto [edges1, reduced1] = boruvka_step(P);
 #endif
@@ -332,7 +339,11 @@ static void kkt_internal(problem& P, std::mt19937& rng, vector<int>& result)
     }
 
 #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
+#ifdef KKT_EXPERIMENT_PACKED_MINIMUM
+    auto [edges2, reduced2] = kkt_experiment::retain_parallel_step_policy<true>(reduced1);
+#else
     auto [edges2, reduced2] = kkt_experiment::retain_parallel_step(reduced1);
+#endif
 #else
     auto [edges2, reduced2] = boruvka_step(reduced1);
 #endif

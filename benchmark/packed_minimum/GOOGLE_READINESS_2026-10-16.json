@@ -1,0 +1,66 @@
+{
+  "validation": "readiness review complete; native capture not yet launched",
+  "native_launches": 0,
+  "large_artifact_rehashes": 0,
+  "source_review": "Independent Google source review passed; six synthetic test groups passed earlier; historical proof recheck passed earlier. This review does not repeat complete provenance validation.",
+  "existing_prerequisite_metadata": {
+    "build01": "pass previously validated",
+    "smoke01": "pass / 9 children",
+    "work01": "pass / 72 children",
+    "correctness01": "pass; native and sanitizers; native_process_may_still_be_running false; exact build01 path",
+    "phase01": "pass / 48 children",
+    "control01": "pass / 18 children",
+    "full_work": "not present and not required by current Google protocol unless available"
+  },
+  "remaining_before_capture": [
+    "Finish and interpret the separate six-order control replication under the declared no-unexplained-control-regression criterion.",
+    "Compile one shared main and link two current-policy Google binaries; validate the new build.",
+    "Root explicitly releases the capture after readiness assessment; fresh strict gate and artifact rechecks occur in google.py."
+  ],
+  "historical_six_curves": [
+    {
+      "family": "leaf_hierarchy4",
+      "policy": "reference",
+      "duration_s": 224.46052325
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "policy": "depth",
+      "duration_s": 199.867000084
+    },
+    {
+      "family": "leaf_shuffled4",
+      "policy": "depth",
+      "duration_s": 167.768692625
+    },
+    {
+      "family": "leaf_shuffled4",
+      "policy": "reference",
+      "duration_s": 175.699992625
+    },
+    {
+      "family": "gnm_random",
+      "policy": "reference",
+      "duration_s": 93.724740208
+    },
+    {
+      "family": "gnm_random",
+      "policy": "depth",
+      "duration_s": 85.428690792
+    }
+  ],
+  "historical_six_campaign_seconds": 948.445329042,
+  "fourfold_campaign_seconds": 3793.781316168,
+  "fourfold_campaign_minutes": 63.2296886028,
+  "historical_depth_curves_repeated_for_all24_seconds": 3624.515068008,
+  "historical_three_compile_link_seconds": 1.808688958,
+  "duration_interpretation": "Approximately one hour under similar conditions; fourfold historical campaign is 63.23 minutes. New packed speedup does not imply proportional child-process reduction because fixture generation and certification are outside measured solver timing but inside child duration. This is an estimate, not a guarantee. Declared ceilings remain600 s per curve and14400 s overall.",
+  "small_receipt_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/scaling-investigation-2026-10-15/depth-google01/curve-00.json": "545507c6a75b08c331420a4fe760f3b29c62680ba16972024d3fe10be2d9c3d2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/scaling-investigation-2026-10-15/depth-google01/curve-01.json": "dcf4842e4992b6931221a5b2bde7c37b48a9b8a8e903703cfb8470a48de62a5d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/scaling-investigation-2026-10-15/depth-google01/curve-02.json": "f05cff0119f6bab93a293d6250c6360a4077c53b5bdf435eee9deba14227093f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/scaling-investigation-2026-10-15/depth-google01/curve-03.json": "621fdc7f870488c65b2bcce36a4adc147dea2f537a9adc4ba27e7f1a88cea2b3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/scaling-investigation-2026-10-15/depth-google01/curve-04.json": "c51be4b564b4ed1db5bef3cf120a32ab3a6d46df952a70f818de8d1947bed278",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/scaling-investigation-2026-10-15/depth-google01/curve-05.json": "085819c3b5fac06fc80c8831932513c4dab0b48dbcfd3bb7801f905a9c1268f5"
+  }
+}

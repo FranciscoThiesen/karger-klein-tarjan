@@ -1,0 +1,121 @@
+{
+  "schema": "kkt_existing_linked_layout_v1",
+  "validation": "pass",
+  "native_jobs_launched": 0,
+  "address_basis": "Preferred Mach-O virtual addresses, not observed runtime load addresses.",
+  "policies": {
+    "old_depth": {
+      "text": {
+        "name": "__text",
+        "segment": "__TEXT",
+        "address": 4294984164,
+        "size": 102632,
+        "file_offset": 16868,
+        "alignment_exponent": 2
+      },
+      "symbols": {
+        "kkt_internal": {
+          "symbol": "__ZL12kkt_internalR7problemRNSt3__123mersenne_twister_engineIjLm32ELm624ELm397ELm31ELj2567483615ELm11ELj4294967295ELm7ELj2636928640ELm15ELj4022730752ELm18ELj1812433253EEERNS1_6vectorIiNS1_9allocatorIiEEEE",
+          "address": 4295042048,
+          "address_hex": "0x100012400",
+          "offset_in_text": 57884,
+          "address_mod_16": 0,
+          "address_mod_64": 0,
+          "address_mod_128": 0,
+          "symbol_type": 14,
+          "symbol_description": 0
+        },
+        "retained_helper": {
+          "symbol": "__ZN14kkt_experiment20retain_parallel_stepERK7problem",
+          "address": 4295044216,
+          "address_hex": "0x100012c78",
+          "offset_in_text": 60052,
+          "address_mod_16": 8,
+          "address_mod_64": 56,
+          "address_mod_128": 120,
+          "symbol_type": 30,
+          "symbol_description": 128
+        }
+      },
+      "retained_calls": [
+        {
+          "caller_offset": 64,
+          "caller_offset_hex": "0x40",
+          "address": 4295042112,
+          "target": 4295044216
+        },
+        {
+          "caller_offset": 124,
+          "caller_offset_hex": "0x7c",
+          "address": 4295042172,
+          "target": 4295044216
+        }
+      ],
+      "caller_to_helper_bytes": 2168,
+      "total_symbols": 328
+    },
+    "reference": {
+      "text": {
+        "name": "__text",
+        "segment": "__TEXT",
+        "address": 4294984156,
+        "size": 102632,
+        "file_offset": 16860,
+        "alignment_exponent": 2
+      },
+      "symbols": {
+        "kkt_internal": {
+          "symbol": "__ZL12kkt_internalR7problemRNSt3__123mersenne_twister_engineIjLm32ELm624ELm397ELm31ELj2567483615ELm11ELj4294967295ELm7ELj2636928640ELm15ELj4022730752ELm18ELj1812433253EEERNS1_6vectorIiNS1_9allocatorIiEEEE",
+          "address": 4295042040,
+          "address_hex": "0x1000123f8",
+          "offset_in_text": 57884,
+          "address_mod_16": 8,
+          "address_mod_64": 56,
+          "address_mod_128": 120,
+          "symbol_type": 14,
+          "symbol_description": 0
+        },
+        "retained_helper": {
+          "symbol": "__ZN14kkt_experiment27retain_parallel_step_policyILb0EEENSt3__14pairINS1_6vectorIiNS1_9allocatorIiEEEE7problemEERKS7_",
+          "address": 4295044604,
+          "address_hex": "0x100012dfc",
+          "offset_in_text": 60448,
+          "address_mod_16": 12,
+          "address_mod_64": 60,
+          "address_mod_128": 124,
+          "symbol_type": 30,
+          "symbol_description": 128
+        }
+      },
+      "retained_calls": [
+        {
+          "caller_offset": 64,
+          "caller_offset_hex": "0x40",
+          "address": 4295042104,
+          "target": 4295044604
+        },
+        {
+          "caller_offset": 124,
+          "caller_offset_hex": "0x7c",
+          "address": 4295042164,
+          "target": 4295044604
+        }
+      ],
+      "caller_to_helper_bytes": 2564,
+      "total_symbols": 328
+    }
+  },
+  "reference_minus_old_bytes": {
+    "text_start": -8,
+    "caller": -8,
+    "helper": 388,
+    "caller_to_helper": 396
+  },
+  "bound_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/build.json": "f3b69c618be6a24ee25777a9b86786cabee3dfbb65ed3d377570d4f5b2b8fa7f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/codegen_control01/inspect_linked.py": "553bb2193bb61cee73aad36b50cc260e7c39aeaa4e36f4f639908d10b9f98685",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/codegen_control01/comparison.json": "6e566b80db92b85a18e53c2a9a72ae9aca105392c3c09a30699765d3c55c8a87",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/diagnostic": "d40e5c50050ca204a3368a7f06901fe7c40d73a3f54e455673a9c7500c5edfa9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/diagnostic": "1059b87b341e1d4d667d3a5fa1e723b326955bf4f9d5df6f0abf131d83b515bc"
+  }
+}

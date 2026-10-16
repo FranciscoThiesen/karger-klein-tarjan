@@ -1,0 +1,51 @@
+{
+  "case": {
+    "family": "leaf_shuffled4",
+    "n": 1048576,
+    "graph_seed": 19000013,
+    "sampling_seed": 3001
+  },
+  "orders": [
+    [
+      "old_depth",
+      "reference",
+      "packed"
+    ],
+    [
+      "reference",
+      "packed",
+      "old_depth"
+    ],
+    [
+      "packed",
+      "old_depth",
+      "reference"
+    ],
+    [
+      "old_depth",
+      "packed",
+      "reference"
+    ],
+    [
+      "packed",
+      "reference",
+      "old_depth"
+    ],
+    [
+      "reference",
+      "old_depth",
+      "packed"
+    ]
+  ],
+  "warmups": 1,
+  "repetitions": 3,
+  "children": 18,
+  "raw_rows": 72,
+  "warmup_rows": 18,
+  "timed_rows": 54,
+  "child_seconds": 300,
+  "campaign_seconds": 7200,
+  "rss_bytes": 12884901888,
+  "boundary": "unchanged tuple conversion + solver + temporary input destruction",
+  "scope": "one repeated input; permutations balance policy positions, not independent graph samples"
+}

@@ -1,0 +1,343 @@
+{
+  "schema": "kkt_existing_codegen_control_v1",
+  "validation": "pass",
+  "native_jobs_launched": 0,
+  "interpretation": "Object code and existing relocation comparison, not final linked-code addresses or timing causation.",
+  "summaries": {
+    "old_depth": {
+      "text_bytes": 13820,
+      "instructions": 3455,
+      "functions": 22,
+      "symbols": 65,
+      "text_relocations": 250
+    },
+    "reference": {
+      "text_bytes": 13820,
+      "instructions": 3455,
+      "functions": 22,
+      "symbols": 65,
+      "text_relocations": 250
+    }
+  },
+  "functions": [
+    {
+      "function": "ltmp0",
+      "old_name": "ltmp0",
+      "reference_name": "ltmp0",
+      "old_start": 0,
+      "reference_start": 0,
+      "instructions": 817,
+      "word_differences": [
+        {
+          "offset": 2812,
+          "old": {
+            "address": 2812,
+            "word": 1384123522,
+            "assembly": "mov\tw2, #0x64               ; =100"
+          },
+          "reference": {
+            "address": 2812,
+            "word": 1384123618,
+            "assembly": "mov\tw2, #0x67               ; =103"
+          }
+        }
+      ],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "remove_isolated_vertices(problem const&)",
+      "old_name": "remove_isolated_vertices(problem const&)",
+      "reference_name": "remove_isolated_vertices(problem const&)",
+      "old_start": 3268,
+      "reference_start": 3268,
+      "instructions": 54,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "remove_isolated_vertices_owned(problem)",
+      "old_name": "remove_isolated_vertices_owned(problem)",
+      "reference_name": "remove_isolated_vertices_owned(problem)",
+      "old_start": 3484,
+      "reference_start": 3484,
+      "instructions": 159,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "kkt_detail::random_sampling(problem const&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)",
+      "old_name": "kkt_detail::random_sampling(problem const&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)",
+      "reference_name": "kkt_detail::random_sampling(problem const&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)",
+      "old_start": 4120,
+      "reference_start": 4120,
+      "instructions": 219,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "get_solution_cost(problem const&, std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>> const&)",
+      "old_name": "get_solution_cost(problem const&, std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>> const&)",
+      "reference_name": "get_solution_cost(problem const&, std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>> const&)",
+      "old_start": 4996,
+      "reference_start": 4996,
+      "instructions": 74,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "get_mst_edges_from_problem(std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>> const&, problem const&)",
+      "old_name": "get_mst_edges_from_problem(std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>> const&, problem const&)",
+      "reference_name": "get_mst_edges_from_problem(std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>> const&, problem const&)",
+      "old_start": 5292,
+      "reference_start": 5292,
+      "instructions": 174,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "kkt(problem&, unsigned int)",
+      "old_name": "kkt(problem&, unsigned int)",
+      "reference_name": "kkt(problem&, unsigned int)",
+      "old_start": 5988,
+      "reference_start": 5988,
+      "instructions": 88,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+      "old_name": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+      "reference_name": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+      "old_start": 6340,
+      "reference_start": 6340,
+      "instructions": 537,
+      "word_differences": [
+        {
+          "offset": 1668,
+          "old": {
+            "address": 8008,
+            "word": 1384132034,
+            "assembly": "mov\tw2, #0x16e              ; =366"
+          },
+          "reference": {
+            "address": 8008,
+            "word": 1384132386,
+            "assembly": "mov\tw2, #0x179              ; =377"
+          }
+        }
+      ],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::~unordered_set[abi:ue170006]()",
+      "old_name": "std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::~unordered_set[abi:ue170006]()",
+      "reference_name": "std::__1::unordered_set<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::~unordered_set[abi:ue170006]()",
+      "old_start": 8488,
+      "reference_start": 8488,
+      "instructions": 18,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::vector<Edge, std::__1::allocator<Edge>>::__throw_length_error[abi:ue170006]() const",
+      "old_name": "std::__1::vector<Edge, std::__1::allocator<Edge>>::__throw_length_error[abi:ue170006]() const",
+      "reference_name": "std::__1::vector<Edge, std::__1::allocator<Edge>>::__throw_length_error[abi:ue170006]() const",
+      "old_start": 8560,
+      "reference_start": 8560,
+      "instructions": 5,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::__throw_length_error[abi:ue170006](char const*)",
+      "old_name": "std::__1::__throw_length_error[abi:ue170006](char const*)",
+      "reference_name": "std::__1::__throw_length_error[abi:ue170006](char const*)",
+      "old_start": 8580,
+      "reference_start": 8580,
+      "instructions": 20,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::length_error::length_error[abi:ue170006](char const*)",
+      "old_name": "std::length_error::length_error[abi:ue170006](char const*)",
+      "reference_name": "std::length_error::length_error[abi:ue170006](char const*)",
+      "old_start": 8660,
+      "reference_start": 8660,
+      "instructions": 9,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__throw_bad_array_new_length[abi:ue170006]()",
+      "old_name": "std::__throw_bad_array_new_length[abi:ue170006]()",
+      "reference_name": "std::__throw_bad_array_new_length[abi:ue170006]()",
+      "old_start": 8696,
+      "reference_start": 8696,
+      "instructions": 10,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "<retained-helper>",
+      "old_name": "kkt_experiment::retain_parallel_step(problem const&)",
+      "reference_name": "std::__1::pair<std::__1::vector<int, std::__1::allocator<int>>, problem> kkt_experiment::retain_parallel_step_policy<false>(problem const&)",
+      "old_start": 8736,
+      "reference_start": 9132,
+      "instructions": 536,
+      "word_differences": [
+        {
+          "offset": 1852,
+          "old": {
+            "address": 10588,
+            "word": 1384122978,
+            "assembly": "mov\tw2, #0x53               ; =83"
+          },
+          "reference": {
+            "address": 10984,
+            "word": 1384124418,
+            "assembly": "mov\tw2, #0x80               ; =128"
+          }
+        }
+      ],
+      "normalized_relocation_differences": [
+        {
+          "offset": 1828,
+          "old": [
+            {
+              "kind": 3,
+              "pcrel": true,
+              "length": 2,
+              "external": true,
+              "symbol": "l___func__._ZN14kkt_experiment20retain_parallel_stepERK7problem",
+              "cstring": "retain_parallel_step"
+            }
+          ],
+          "reference": [
+            {
+              "kind": 3,
+              "pcrel": true,
+              "length": 2,
+              "external": true,
+              "symbol": "l___func__._ZN14kkt_experiment27retain_parallel_step_policyILb0EEENSt3__14pairINS1_6vectorIiNS1_9allocatorIiEEEE7problemEERKS7_",
+              "cstring": "retain_parallel_step_policy"
+            }
+          ]
+        },
+        {
+          "offset": 1832,
+          "old": [
+            {
+              "kind": 4,
+              "pcrel": false,
+              "length": 2,
+              "external": true,
+              "symbol": "l___func__._ZN14kkt_experiment20retain_parallel_stepERK7problem",
+              "cstring": "retain_parallel_step"
+            }
+          ],
+          "reference": [
+            {
+              "kind": 4,
+              "pcrel": false,
+              "length": 2,
+              "external": true,
+              "symbol": "l___func__._ZN14kkt_experiment27retain_parallel_step_policyILb0EEENSt3__14pairINS1_6vectorIiNS1_9allocatorIiEEEE7problemEERKS7_",
+              "cstring": "retain_parallel_step_policy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "std::__1::tuple<int, int, int, int>& std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>>::emplace_back<int const&, int const&, int const&, int const&>(int const&, int const&, int const&, int const&)",
+      "old_name": "std::__1::tuple<int, int, int, int>& std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>>::emplace_back<int const&, int const&, int const&, int const&>(int const&, int const&, int const&, int const&)",
+      "reference_name": "std::__1::tuple<int, int, int, int>& std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>>::emplace_back<int const&, int const&, int const&, int const&>(int const&, int const&, int const&, int const&)",
+      "old_start": 10880,
+      "reference_start": 8736,
+      "instructions": 83,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::pair<std::__1::vector<int, std::__1::allocator<int>>, problem>::~pair()",
+      "old_name": "std::__1::pair<std::__1::vector<int, std::__1::allocator<int>>, problem>::~pair()",
+      "reference_name": "std::__1::pair<std::__1::vector<int, std::__1::allocator<int>>, problem>::~pair()",
+      "old_start": 11212,
+      "reference_start": 9068,
+      "instructions": 16,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "Edge& std::__1::vector<Edge, std::__1::allocator<Edge>>::emplace_back<int const&, int const&, int const&, int const&>(int const&, int const&, int const&, int const&)",
+      "old_name": "Edge& std::__1::vector<Edge, std::__1::allocator<Edge>>::emplace_back<int const&, int const&, int const&, int const&>(int const&, int const&, int const&, int const&)",
+      "reference_name": "Edge& std::__1::vector<Edge, std::__1::allocator<Edge>>::emplace_back<int const&, int const&, int const&, int const&>(int const&, int const&, int const&, int const&)",
+      "old_start": 11276,
+      "reference_start": 11276,
+      "instructions": 86,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::__wrap_iter<int*> std::__1::vector<int, std::__1::allocator<int>>::__insert_with_size[abi:ue170006]<std::__1::__wrap_iter<int*>, std::__1::__wrap_iter<int*>>(std::__1::__wrap_iter<int const*>, std::__1::__wrap_iter<int*>, std::__1::__wrap_iter<int*>, long)",
+      "old_name": "std::__1::__wrap_iter<int*> std::__1::vector<int, std::__1::allocator<int>>::__insert_with_size[abi:ue170006]<std::__1::__wrap_iter<int*>, std::__1::__wrap_iter<int*>>(std::__1::__wrap_iter<int const*>, std::__1::__wrap_iter<int*>, std::__1::__wrap_iter<int*>, long)",
+      "reference_name": "std::__1::__wrap_iter<int*> std::__1::vector<int, std::__1::allocator<int>>::__insert_with_size[abi:ue170006]<std::__1::__wrap_iter<int*>, std::__1::__wrap_iter<int*>>(std::__1::__wrap_iter<int const*>, std::__1::__wrap_iter<int*>, std::__1::__wrap_iter<int*>, long)",
+      "old_start": 11620,
+      "reference_start": 11620,
+      "instructions": 237,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::vector<int, std::__1::allocator<int>>::__throw_length_error[abi:ue170006]() const",
+      "old_name": "std::__1::vector<int, std::__1::allocator<int>>::__throw_length_error[abi:ue170006]() const",
+      "reference_name": "std::__1::vector<int, std::__1::allocator<int>>::__throw_length_error[abi:ue170006]() const",
+      "old_start": 12568,
+      "reference_start": 12568,
+      "instructions": 5,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>>::__throw_length_error[abi:ue170006]() const",
+      "old_name": "std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>>::__throw_length_error[abi:ue170006]() const",
+      "reference_name": "std::__1::vector<std::__1::tuple<int, int, int, int>, std::__1::allocator<std::__1::tuple<int, int, int, int>>>::__throw_length_error[abi:ue170006]() const",
+      "old_start": 12588,
+      "reference_start": 12588,
+      "instructions": 5,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "void std::__1::__hash_table<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::__do_rehash<true>(unsigned long)",
+      "old_name": "void std::__1::__hash_table<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::__do_rehash<true>(unsigned long)",
+      "reference_name": "void std::__1::__hash_table<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::__do_rehash<true>(unsigned long)",
+      "old_start": 12608,
+      "reference_start": 12608,
+      "instructions": 107,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    },
+    {
+      "function": "std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<int, void*>*>, bool> std::__1::__hash_table<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::__emplace_unique_key_args<int, int const&>(int const&, int const&)",
+      "old_name": "std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<int, void*>*>, bool> std::__1::__hash_table<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::__emplace_unique_key_args<int, int const&>(int const&, int const&)",
+      "reference_name": "std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<int, void*>*>, bool> std::__1::__hash_table<int, std::__1::hash<int>, std::__1::equal_to<int>, std::__1::allocator<int>>::__emplace_unique_key_args<int, int const&>(int const&, int const&)",
+      "old_start": 13036,
+      "reference_start": 13036,
+      "instructions": 196,
+      "word_differences": [],
+      "normalized_relocation_differences": []
+    }
+  ],
+  "bound_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/codegen01/objects.json": "b7b65b0b6c3cb325de81856a152d192478a236f2538b3f73badf69b754623a5e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/codegen_control01/compare_existing.py": "7090de4eff83a31a241f6eddbc59e806c41141db9d9dcd7bd267a1638fb41434",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/kkt.o": "c7a682264e5b049734c6e26c9f4440d51859a8b90e8e5471ad3b41461517dd70",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/codegen01/old_depth.stdout": "85bc88716364afcb000710edb8b628b710fca2fef297377fa3a75a83d35404f9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/codegen01/old_depth.json": "304912a6132fc46d6319419a2bf5205139c427680c64996341df107c59080dd9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/kkt.o": "0d6ea9fa18b20ec5e1710d7481a21b65241713ca0815084d21be734bc855ede4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/codegen01/reference.stdout": "0a3401572944b236614ed6f88f6b93a556b858922fdf185af7f7aa85969914f9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/codegen01/reference.json": "f32badf57a3f5216304bf98d3d90e7a6ec62cc2ed8466915c25ec61be1aa212f"
+  }
+}

@@ -1,0 +1,1749 @@
+{
+  "schema": "kkt_packed_capture_v1",
+  "validation": "pass",
+  "mode": "work",
+  "build_record": "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/build.json",
+  "build_record_sha256": "f3b69c618be6a24ee25777a9b86786cabee3dfbb65ed3d377570d4f5b2b8fa7f",
+  "gates": [],
+  "declaration": {
+    "mode": "work",
+    "cases": [
+      {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      }
+    ],
+    "policies": [
+      "old_depth",
+      "reference",
+      "packed"
+    ],
+    "instrumentation": "work",
+    "repetitions": 1,
+    "warmups": 1,
+    "input_boundary": "unchanged tuple conversion + solver + temporary input destruction",
+    "global_limit_seconds": 7200,
+    "child_limit_seconds": 300,
+    "rss_limit_bytes": 12884901888,
+    "order": "G1 sizes ascending; G2 descending; two-policy alternation or three-policy rotation by case",
+    "uncertainty": "graph seed and size order confounded; one sampling seed; paired labels are separate processes"
+  },
+  "captures": [
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "000-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "000-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "000-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "001-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "001-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "001-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "002-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "002-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "002-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "003-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "003-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "003-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "004-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "004-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "004-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "005-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "005-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "005-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "006-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "006-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "006-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "007-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "007-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "007-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "008-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "008-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "008-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "009-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "009-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "009-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "010-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "010-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "010-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "011-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "011-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000013,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "011-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "012-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "012-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "012-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "013-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "013-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "013-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "014-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "014-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1048576,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "014-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "015-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "015-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "015-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "016-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "016-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "016-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "017-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "017-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 262144,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "017-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "018-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "018-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "018-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "019-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "019-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "019-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "020-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "020-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 16384,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "020-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "021-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "021-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_hierarchy4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "021-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "022-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-reference.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "022-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-packed.json"
+    },
+    {
+      "case": {
+        "family": "leaf_shuffled4",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "022-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "packed",
+      "variant": "packed-work",
+      "label": "023-packed",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-packed.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-packed.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "old_depth",
+      "variant": "old_depth-work",
+      "label": "023-old_depth",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-old_depth.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-old_depth.json"
+    },
+    {
+      "case": {
+        "family": "gnm_random",
+        "n": 1024,
+        "graph_seed": 19000043,
+        "sampling_seed": 3001
+      },
+      "policy": "reference",
+      "variant": "reference-work",
+      "label": "023-reference",
+      "rows": 2,
+      "stdout": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-reference.stdout",
+      "receipt": "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-reference.json"
+    }
+  ],
+  "duration_s": 675.722861666,
+  "bound_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/build.json": "f3b69c618be6a24ee25777a9b86786cabee3dfbb65ed3d377570d4f5b2b8fa7f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/analyze_continuation.py": "7a0afa5fe802516cb5ec27a7d567a0875c66807aa4a04ce0ff752f0bc31b9168",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/analyze_mst_search.py": "91d3fcad871444e9325c1465782365b5c3ed08fb2344aeeb62fbfc18254f5ba6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/common_graph_fixtures.hpp": "a3454f6a6900983f71a65239fa636d3747172e33638151251490dfbe1e7afead",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/component_moments.hpp": "11103da83a398746fe30755c477afb7c6fabdf3ada33ca600ec176770fc8cea6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/crossover_clocks.py": "725d469933eaf5ead32a38bf52b9f32e46a7ee3d4e386777c257c1ab3929fc0b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/extended_graph_fixtures.hpp": "58cd0239523a3e926cf6eb456592a00603ab36f2d1451b3bf7b698baf83f2aab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/graph_fixtures.hpp": "6d94c080b66b6f2538cbaa1758e82d87de4af25ca1d496ec8b8fed50c41dc98d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/mst_certificate.hpp": "5e9c37e73c6a1bb78f1bfe5dca361abe9a4ddc4ea2e155a323989b6b34838495",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/recover_mst_search.py": "73f02f494f29b2f9183c9fc889dcda73444fe2ca4a240469a7d57dfec226058b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/retention_boruvka.hpp": "7a063ee9fffd172e090de18905d98e1da720b247e911591410fa2c48f59dad12",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/run_crossover.py": "1669d3b761e0d4c09c432382c3a2e8738c0031c1c9e6dc69cfcb7734809a052f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/run_crossover_baselines.py": "2291db9114448516fc5ffb6c4b0fd119d23741bcfa2275ad7f25996c3b73921e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/run_mst_search.py": "843d65154d232bc12a946ad7d8793ab26840f7785507286a6e4d8ed09dfcad80",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/scaling_investigation/diagnostic.cpp": "bda8d363bfd127db4c3557dfdbc55fc9be378e6f67de469f66d6e90c825ab3ab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/scaling_investigation/run.py": "a4b721a522f5a6f21673abfcc4d06f3c688742d45fec5aad5c80c670a3a87be7",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/search_fixtures.hpp": "186cfe198c1acee8b3355b7f2c6063896003b17396cb781ce9c09b01989fd24e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/work_metrics.hpp": "fc3e8b9e2afba1e12c1e2c47b9c79a7ef4772c3a0185d36ca80f85f25085d9ef",
+    "/Users/random_person/Desktop/kkt-packed-minimum/boruvka/boruvka.cpp": "0c22c1ce04861597d6bb039f6827c5d622da02260e6134911b03de943e32fa3d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/boruvka/boruvka.hpp": "d74a79372e99cc1a2e7b1f54a24be1858a271643c29715951da65a37602a9780",
+    "/Users/random_person/Desktop/kkt-packed-minimum/common/edge.hpp": "83b38d4622875bb311c967c771c13a888922c45b5e58d7ded61692692008b2ce",
+    "/Users/random_person/Desktop/kkt-packed-minimum/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/docs/scaling-investigation/PROTOCOL.md": "7bf3213e90efe41c7b73bc2adb9ad1fd290e7f75644b5622736abd0a52a95504",
+    "/Users/random_person/Desktop/kkt-packed-minimum/graph_utils/graph_utils.cpp": "f271adc1dc8ce3fb7bf4763a7e8b42aecd8ae1084d57a5815163bbd4c56c3a07",
+    "/Users/random_person/Desktop/kkt-packed-minimum/graph_utils/graph_utils.hpp": "160512be1b844c89cd6e621bbef40052305b8d0fe8e2679053577fd92c4b7584",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kkt/experimental_eighth_sampling.hpp": "dc58872c0f6c8542ce67d8c9f3a1c5c5c4fd9f2b1e5ae9c1bb65b5e6c70293bd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kkt/experimental_multigraph_contraction.hpp": "67848070e9732aeedea6a437c3a8023897245432db06b9d1032c4766a41911bb",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kkt/kkt.cpp": "5ee519e26876ba11cf07d13d114854a884f191a801e9d34329d4008f15b57a85",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kkt/random_sampling.hpp": "96aef2e4c275d711ce77ee503ae7f88ba8a8baf07adcc547e19302001a96000e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kruskal/kruskal.cpp": "fbb245d0a2f9b2f69c59c996bd966f1f76a8cd95c560ae26622f165f6c392d8c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/kruskal/kruskal.hpp": "b0561fc0787b78546cc883c9c7805e71bbd7d91ce31ddb88b17eefbf6ecce8dd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/lca/lca.cpp": "efe728911067b86b7e9129793049866b6ef6ad4aef6268fadc9175764671dc7a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/lca/lca.hpp": "69aac6fadf9f8310c7b8914de2d044cd2466b17464787a699919b987c1ee88f2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/prim/prim.cpp": "c4b8c2c6bc1c2f02a1b5101ad9f364fd14b943db9b74b04e50a22359f1a2e2ba",
+    "/Users/random_person/Desktop/kkt-packed-minimum/prim/prim.hpp": "4dc0e43e0d4e37169cf0b0a33dbcf03947c330535f98942ae1aa6c1897934fab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/union_find/union_find.cpp": "5ad5a4b4cb57cd66fa1a3a8003d33a95e84c2814f772eba27e0bcb771e317b37",
+    "/Users/random_person/Desktop/kkt-packed-minimum/union_find/union_find.hpp": "77e646bc7cdece9ac3713ff5a62e19cb5305f69ba08d0c8bb77994de37b7ccee",
+    "/Users/random_person/Desktop/kkt-packed-minimum/verifier/experimental_compressed_queries.hpp": "6de4b8e32e98883e95ab8deaee3daf83803a993ff96268680edaea241ca3812f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "/Users/random_person/Desktop/kkt-packed-minimum/verifier/median_table.hpp": "9aeb79481afe0e949347eb29045ad9f5dc6017d114fa7ce813e348adadfb382a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/verifier/verifier.hpp": "f6d7778152bea28a94fcf306e31b9d075d17995011b4c963845dfb7be3af2e8f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/verifier/verifier_v2.cpp": "368e57ad31d34599aed621c4e08e8cf3a6d95449eb438dffdf488d08df6f8be4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/verifier/verifier_v2.hpp": "c01b7dea8a634d5325927d6a470467264e220da34369e794d03e4ab23c94d460",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/scaling_investigation/candidates/run_candidate.py": "afd30b4ddb81d15990316d3414d30ea1bc2f1449c24ca8cdfdf034e9ee8936cf",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/run.py": "f34d9d041764c3dca4c280d5066169b056d24cb90b628f8d691384ee204f6297",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/PROTOCOL.md": "38cbb9650d2eb52c8ee4aaff7c5d612b3b67875f999b142980df71bbd1dacd0d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/test_run.py": "9b870ca17493aeec260b19e49a2d9899f9a6299a4c6b9dade92a3978cb0b1dd4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/packed_minimum_test.cpp": "58f16db42cd26ce2aae15b57dac3cf57dce0ac0d720c5cc5731572239f7840b0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/common_graph_fixtures.hpp": "a3454f6a6900983f71a65239fa636d3747172e33638151251490dfbe1e7afead",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/component_moments.hpp": "11103da83a398746fe30755c477afb7c6fabdf3ada33ca600ec176770fc8cea6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/extended_graph_fixtures.hpp": "58cd0239523a3e926cf6eb456592a00603ab36f2d1451b3bf7b698baf83f2aab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/graph_fixtures.hpp": "6d94c080b66b6f2538cbaa1758e82d87de4af25ca1d496ec8b8fed50c41dc98d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/mst_certificate.hpp": "5e9c37e73c6a1bb78f1bfe5dca361abe9a4ddc4ea2e155a323989b6b34838495",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/retention_boruvka.hpp": "7a063ee9fffd172e090de18905d98e1da720b247e911591410fa2c48f59dad12",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/search_fixtures.hpp": "186cfe198c1acee8b3355b7f2c6063896003b17396cb781ce9c09b01989fd24e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/benchmark/work_metrics.hpp": "fc3e8b9e2afba1e12c1e2c47b9c79a7ef4772c3a0185d36ca80f85f25085d9ef",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/boruvka/boruvka.cpp": "0c22c1ce04861597d6bb039f6827c5d622da02260e6134911b03de943e32fa3d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/boruvka/boruvka.hpp": "d74a79372e99cc1a2e7b1f54a24be1858a271643c29715951da65a37602a9780",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/common/edge.hpp": "83b38d4622875bb311c967c771c13a888922c45b5e58d7ded61692692008b2ce",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/graph_utils/graph_utils.cpp": "f271adc1dc8ce3fb7bf4763a7e8b42aecd8ae1084d57a5815163bbd4c56c3a07",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/graph_utils/graph_utils.hpp": "160512be1b844c89cd6e621bbef40052305b8d0fe8e2679053577fd92c4b7584",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kkt/experimental_eighth_sampling.hpp": "dc58872c0f6c8542ce67d8c9f3a1c5c5c4fd9f2b1e5ae9c1bb65b5e6c70293bd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kkt/experimental_multigraph_contraction.hpp": "2ccec9a8c64ecc2272e7ba05d3aad0fe2741f1d7a7129520eced902b5f603d0f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kkt/kkt.cpp": "090fe210c83da14cc2a64d484cbd0d5f7caa756e6cfa54d026c43f758c20d628",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kkt/random_sampling.hpp": "96aef2e4c275d711ce77ee503ae7f88ba8a8baf07adcc547e19302001a96000e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kruskal/kruskal.cpp": "fbb245d0a2f9b2f69c59c996bd966f1f76a8cd95c560ae26622f165f6c392d8c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/kruskal/kruskal.hpp": "b0561fc0787b78546cc883c9c7805e71bbd7d91ce31ddb88b17eefbf6ecce8dd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/lca/lca.cpp": "efe728911067b86b7e9129793049866b6ef6ad4aef6268fadc9175764671dc7a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/lca/lca.hpp": "69aac6fadf9f8310c7b8914de2d044cd2466b17464787a699919b987c1ee88f2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/prim/prim.cpp": "c4b8c2c6bc1c2f02a1b5101ad9f364fd14b943db9b74b04e50a22359f1a2e2ba",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/prim/prim.hpp": "4dc0e43e0d4e37169cf0b0a33dbcf03947c330535f98942ae1aa6c1897934fab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/union_find/union_find.cpp": "5ad5a4b4cb57cd66fa1a3a8003d33a95e84c2814f772eba27e0bcb771e317b37",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/union_find/union_find.hpp": "77e646bc7cdece9ac3713ff5a62e19cb5305f69ba08d0c8bb77994de37b7ccee",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/verifier/experimental_compressed_queries.hpp": "6de4b8e32e98883e95ab8deaee3daf83803a993ff96268680edaea241ca3812f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/verifier/median_table.hpp": "9aeb79481afe0e949347eb29045ad9f5dc6017d114fa7ce813e348adadfb382a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/verifier/verifier.hpp": "f6d7778152bea28a94fcf306e31b9d075d17995011b4c963845dfb7be3af2e8f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/verifier/verifier_v2.cpp": "368e57ad31d34599aed621c4e08e8cf3a6d95449eb438dffdf488d08df6f8be4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/parent-source/verifier/verifier_v2.hpp": "c01b7dea8a634d5325927d6a470467264e220da34369e794d03e4ab23c94d460",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/diagnostic": "1059b87b341e1d4d667d3a5fa1e723b326955bf4f9d5df6f0abf131d83b515bc",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/lca.o": "c7d6f8f4c332846ccfe17ccd1435fbfb2780de00f477a060655fb3af309b406c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/verifier_v2.o": "e46b51d80c39d6aa5eff5ba63f9f164398f64c08faec3392f3409c5443f71f83",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/kkt.o": "0d6ea9fa18b20ec5e1710d7481a21b65241713ca0815084d21be734bc855ede4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/diagnostic.o": "822514f158f4180812eed956a4012d61fa94f599210b6e8e9179a0cf0819205d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/diagnostic": "8981cdca60d2a507e128ed41dbea5696d77037337e82fa172e0a611479b7019d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/lca.o": "c7d6f8f4c332846ccfe17ccd1435fbfb2780de00f477a060655fb3af309b406c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/verifier_v2.o": "e46b51d80c39d6aa5eff5ba63f9f164398f64c08faec3392f3409c5443f71f83",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/kkt.o": "a82409060a963bfd64709b3ea9b1ef526b2174b4a9c988fff133898ad1cd134c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/diagnostic.o": "822514f158f4180812eed956a4012d61fa94f599210b6e8e9179a0cf0819205d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/diagnostic": "210b72779fdab62f81cd9805cc4a94c7638ebaa9fd998692d2fee8812a15810a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/lca.o": "a1eb3a9d6f33aa34886ebf9fd66efa6914aa3410b4689e20319e358cd55ea5c4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/verifier_v2.o": "4051ca2583031abbd1981c3c579cd89f2293548bfc1b1eda124e0b91c9528612",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/kkt.o": "523978dbddd7e26a049c8e4fff6a2ef59e5df6c2a750a7bd4d82748460d2c335",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/diagnostic.o": "345b37f5bc4475d573307f5d8b1e08014c0fa2f51458f797a64612be9f001cb9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/diagnostic": "7a39d5de4e093d91568feda76ed46792204c5591b774f947ca33edff31aa7289",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/lca.o": "a1eb3a9d6f33aa34886ebf9fd66efa6914aa3410b4689e20319e358cd55ea5c4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/verifier_v2.o": "4051ca2583031abbd1981c3c579cd89f2293548bfc1b1eda124e0b91c9528612",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/kkt.o": "b16f8ff9bb7a6aeae3efca891d8fb6f0f2d6a1175716953b337ed6cd054ba27e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/diagnostic.o": "345b37f5bc4475d573307f5d8b1e08014c0fa2f51458f797a64612be9f001cb9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/diagnostic": "fd9be7e1d1fc6dc64414cce37bda12b8519fe76a6844f39c112d92685abe7d5b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/lca.o": "24d461dce64f8608b3d48a25d722c631a3dca15c9cd476dbca482a9c8c46501e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/verifier_v2.o": "c8fec65e2525ddacd82129e6de71f9fedacd561ec7be8be32b512c9a8875c91b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/kkt.o": "74f2967df28b4e9f5900500aa8f013ff11ecdd2c12a4802412a4a86c6f2eaca1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/diagnostic.o": "d186225d9902918f62ce2fd521404cdd5593f0401408e87445f0445dfaff090f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/diagnostic": "76c925365be69cc9689c11e7a5a4071284dadbabe9df8bcd46bdc83c31bf448e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/lca.o": "24d461dce64f8608b3d48a25d722c631a3dca15c9cd476dbca482a9c8c46501e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/verifier_v2.o": "c8fec65e2525ddacd82129e6de71f9fedacd561ec7be8be32b512c9a8875c91b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/kkt.o": "d4364ddfae39387778d2824ffda95352f41b2d5a655f63628615d3740c3f0eb0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/diagnostic.o": "d186225d9902918f62ce2fd521404cdd5593f0401408e87445f0445dfaff090f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/diagnostic": "d40e5c50050ca204a3368a7f06901fe7c40d73a3f54e455673a9c7500c5edfa9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/kkt.o": "c7a682264e5b049734c6e26c9f4440d51859a8b90e8e5471ad3b41461517dd70",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/diagnostic": "c9cb75c5de9d31f219887ac5f6dd9e795f2b42e8caf4773224b1deadb2ac9ff5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/kkt.o": "e35377c5e7715d65afc5304e68c0f19b8cfd98f62c43822b51656fcddb95ecb1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-0.json": "3526f47142ad3245e979ca6b6455e5ac76faebfba82b1917094e63ca24fe880e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-1.json": "680ab3986f42de048c023ffa98fb46b392a9612f02858db72e99dd2f6c815eec",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-2.json": "18cafafd4e3c3c952a6f3faafee698625139f8fb093dc1667f139d617da0eaa2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-3.json": "c85f6bf6fd11e32529a887bec808c715ee62dc9326a60fec2dfae69039d20ac6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-4.json": "f516cade2b4b5fde545e94484dde30ace9bf23ba6f59c0cf131e1c7208ebae36",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-5.json": "a4a49d4300a3384df362b00f4fec0cdeeb7612087d78d1d50e9cff7293556afc",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-6.json": "225c20d768909cadf1cff9fd4756c128744540e4fa02cfd098d0a9059b048735",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-6.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-7.json": "a6f539ef2f95d685a207cad557ee9ae30e99209228b4b4d500e3c7d3715be4c9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-8.json": "d3b2f595f8f1572be86630d929ba549125e1ff3c4ea28591503f2665dec18065",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/compile-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/link.json": "65eebd5f4855f37ea161a6564a45dfb5ae67829693429eded31350a219c6a556",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-reference/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-0.json": "6639dcd50fa2654523fbeff5284daa97917ea44d7ed632325674caf67ab1a9c0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-1.json": "9fb00ffc98da6e78a3dbe8d7c8e5a1bea89b519ce1ba44b39b1b90f02d976425",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-2.json": "5639249a093446462517dfc37da6ae455de6f09afd8e2a1e224a960cc8163f67",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-3.json": "c6d37756dbc104ef4c8351499f22b2469ba2fd1d3ba9a8074ba42af147e2dec2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-4.json": "25f8aad80a0af0c4c8141e2501e1d60671d2d3fdfb8409091917a59693713dbe",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-5.json": "20558ae0958657106efd92272e66f7cde3980dfb86700fb9332054c48da77b41",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-6.json": "396962298ffc7014e9d0ada28c357761ae64f75503e65876ee1b3a3af4bab206",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-6.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-7.json": "b3a47a504ac4e6ba5d43659400ffaa2b78f9f8d6958e1a53f549e0670ef15e38",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-8.json": "5efc12f2641b5cee82a7e69393a91e30405f6e626d83f5a8c1e481b319c4618a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/compile-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/link.json": "1f138360dad59fa0567736fe1fd511dea2ae8c27729f63c8d8a79543bed343b2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-reference/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-0.json": "79dde351df65023ac37cfcf968774900c64c38cb20725d8ba1ea4771926bea2c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-1.json": "52be966cd1923ad915ec8829037971d17403c0fdd8968dfe9bf1fec3f2d7f2df",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-2.json": "40e453f444b9de76b4494902734a33768f14eb12f2d734c9eb60820c2bac0d94",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-3.json": "1818800d7cc1aeb85d6a3373e63e8ef2e397b68be9e9d3e72b5af097bc2ab7b0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-4.json": "ca2c8c1bfcf110ca8c99bfb9f3576db36859362946da8fe216d1020974697f35",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-5.json": "65ffaa73e726323ad62cc9d8d0fd3e6540bc25880b541eb6476043ec9fc03764",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-6.json": "2cf885a7e2ea02af2c2f414f02e099a74bc37b7b977c2f7fe6a5792df7677ab1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-6.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-7.json": "60dcda3ab7208a8810b1cb4ecf31949dc96e38e8829b36412590c3d7df91c1e0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-8.json": "d466dfbd4c2bda66e413f63783f538da401cfd55ab1618e75efa55b4fe74875c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/compile-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/link.json": "12d977b2fa60fe2e72ad6aecdd561c5d7029eb7e663d7bc5e27f547e1c40f905",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-work/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-0.json": "7a8891f743e15e242a45510dd8ffb7b7c2ee5356f0179d1fc9c6596930c8532c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-1.json": "620ad903b2d50d1c9e95e32bbe0e9108b1464745b41185f315e498a21b16b442",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-2.json": "3d842b56bf8a06541b516a8d8c6ac3de82d0da5e3df32c6bd11337c800cf7a03",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-3.json": "69de66af838427b599abd8dd99e0a35cdf6a554166b6b3d6e5ca3ee1b8c99088",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-4.json": "6853cfc399b0c1f5a8b32be379d729e9c4cd91b56543a28c2dafd6adab83bf00",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-5.json": "6906ab0f0c8d976dd40bab324e94e6a5c87bcef63e0c0117145bf63e67c9ca5f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-6.json": "cd120267e0cd5914de8b737522bf5c65b08b9e5423cc09333506b67d8d009da6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-6.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-7.json": "875a91a4df35513ac99ca1815ac61cede0740e550449b7927b2b028151f45833",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-8.json": "ef230b7453721bb86c8e8a4b220b4fbe4d9ad7199ae1325d64942e1bd27a06d3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/compile-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/link.json": "457cbd90de394fb779c88c3f932eef43bb2b10d80d0f44e55feccf7dc2f861dc",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-work/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-0.json": "57996bb5e22ae34c7fc94376518db7c68604f483e5c6962c232cf3f19cc42175",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-1.json": "306626bf74380300f29c7f1ac1d4919f61887a76e04532903fb14bf9e513de2f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-2.json": "ea85b00d1adfc450be057bfe5864d99c48ae7a58f473732698d608b7ffeb1364",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-3.json": "729cf9f64f8263eda1a85801d493f56aec589bff1a1729b6841a8eaf0442f68b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-4.json": "bf8d26b36389ba66e65be78c6aea2ffabdc1ec2f4a36f4308bc2cfb30d34701b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-5.json": "af9f1dbac7c59b5a729e8de04b1ae932887ea2fbd75be40394de7898feccf62d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-6.json": "79653a940868653dd1d926ae20d55747e38283973f3b807d7bc66da12cbd166a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-6.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-7.json": "0acab063801c0e77229466a104c63c1b685f8d88409045a7c8bafab3cd819ec3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-8.json": "5f209a42b98a9473b83dc7e0f3c1d92b4d6bf0b481738e9d18ff76d6e2b004e1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/compile-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/link.json": "ec3dc46b3dcf4496b1ba306cafbd37ec06ae3776c0e60562db9ce9d91b8ff1ef",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/reference-phase/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-0.json": "d497d46296d9626b793ef50e617da3016862168cf3e696c54b2100bd62b5b6f3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-1.json": "f4d09be1b05ec20e7752aa5756ae198426004455aa4dd345486ce25e7b03e5de",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-2.json": "843125770d7604558a29ba118a6be8ca342df2f4a9490a7c9f2ebdd7a5f755ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-3.json": "e8384ba40f18d10800702a5c7e159fa40b75c1391b5bf9fffbebe7b52040b76e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-4.json": "4365a9d0307787ddbcb2a35b37360c271665e6793c8ea8e0ade7b31cb96a94f9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-5.json": "0a1f04103ea5c2033f64824d07686fcdfac2bbb3162a2fb372f520ff89f01463",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-6.json": "663dd3fa849bfc9d5fc1144b8c1b323605a2ae6a31a9721ce50f800c38c4b077",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-6.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-7.json": "a65fc904f0abf10f7f95def2c352ef55f30e8548db54fc11a8e5f7ec1c12d3ad",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-8.json": "9932589d3490fc0de213940741bdf0d624b7fbc90d4c01f2cecaab480e6ac882",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/compile-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/link.json": "d2eb687899d2a2a7a39912a74c3953ac0400afbc1174cf7f9af8d8b1ae427b60",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/packed-phase/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/compile-7.json": "8b4ed1cf084f8ff6cb74cfe3440e017645387401fb424f947950b212f924dae5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/link.json": "10f2caf239d5815dd29cb3916f06ef18ce098d98ec9b4f45b7f96b3b8a26cf55",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-reference/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/compile-7.json": "dfd10d05071176dc830689165ebf5ba6623d0e5e02309da3c95f5f50fce1c747",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/compile-7.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/compile-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/link.json": "8693d59500d82f50e116c26a61819d5e7b49ca5e68fc115a0ccef07b2e7cf2ae",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/link.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/old_depth-work/link.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/current-complexity-2026-10-15/capture-attempt01/capture.json": "2d2d95769fe6c7cd6e7608450ba891fcbf5dacd97938fe700ff8058577db6206",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/declaration.json": "846ae4567561f756296b6fe9e301c542302820255732189a7300011fbedb9b79",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-old_depth.json": "c4860a5a26844dc7fbe86dfc9d097d182fc3f91b563744e43c68cb0db81b13e8",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-old_depth.stdout": "5c7ed5795d9fdef73d75e4cd67320f38b40a224cd22d0ef7760b7eb3e0027e7e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-reference.json": "d15064522d9f7f03d950b09d196be2a664c81bce506ad2e9dd470b3e43bc2e89",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-reference.stdout": "c25644110474ca26c31e32f7f992777fe2ec840613a879333205d996c7e4c35a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-packed.json": "38c098a09c383bb210a5cb78c2c348ca2a2fcd8b4f9ffdf84b3ad8af16a055b2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-packed.stdout": "66786208753658548716d2e4e97ec86b876f1fad3df50427132bd959adbfd442",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/000-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-reference.json": "17335e41ca312f475be8cf9b059fae37198f46c9d6fd4c301b9045a34915f2ca",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-reference.stdout": "3547eaa028597eef13318924f8d9609ecf25958d0b5e699f7090ede66f09a7fd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-packed.json": "6b0c3233e4cfa7a7ac3b8c0fcd7a921c41bea1078bd49d1149c05fec3c34b0da",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-packed.stdout": "33d41da78a2cbaaa8df966a261a7bfae608bfb3441a237dcb793c32d1cb7159a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-old_depth.json": "c705d30b06b1d24474009562e1422ba411a06a5490aad6d25435a77387465759",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-old_depth.stdout": "ac9d615639353dd22880b7e08d69fc71033e74e1321b293d1ffb84f401b5d4ac",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/001-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-packed.json": "32185ea9f763da78ab7f820e77e85a1ac79e72b33a55e62193dafba9baa4b70b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-packed.stdout": "664f5bb8f5daffc40b5ac6cb1f8023b0d902b0c694ed00bffd89fe38d8a08a27",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-old_depth.json": "b7858c6ff21d97a98ee39f611baf3813ffec7a209eead27dc0bd254ce3a51e34",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-old_depth.stdout": "42ee38aebbfd78354c82d77b2c411385876f2588afbc4be01d76583416d8a1b4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-reference.json": "b052d80d060f0d098dcc71927803de3eab262cc6c6b75c5614897dcd56d926d6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-reference.stdout": "8612734c695376a28c6b80c2afe2df104aa8513a858f0125c6bba1689b9fedc6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/002-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-old_depth.json": "acca950caa6584ddee00931f8efed0d460bc33e280bd8dc0ca328b33aa5251cc",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-old_depth.stdout": "d95d638ad97335f3048c3892b297e91838669a5d6c035ec2ecec12d34fb59ee3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-reference.json": "0c44d95fb5bfa9e0bffe81092c3d76f59282c96c5ad762345ed20ce7a1f0ed1b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-reference.stdout": "05f7d17e5c7777416aedd17d69b7350d6fbd214114105598edcdd4665cbf6d2a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-packed.json": "3493959be341b6bb2c864de4ffe9770bf5368a77b6a07be4af55c45b3b400864",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-packed.stdout": "2f640590aaafa9f8c289071b639cc7ec94834c0ad9a3e118fb5d79e47ab5db2c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/003-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-reference.json": "fc7177bb071ec053799d1e12ee1f643dee16d2fe8c2064a061913ca0a6efefac",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-reference.stdout": "5d42d863696ef0e29181ea9565a27106bdb376c75bb37b354293622b1b65e26a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-packed.json": "0c84c728c8ce5146e0906373a7b61eabdf7472b2f9e6dbce70c575164bcfe6a5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-packed.stdout": "2b7f57a4d4b481c389b9d8b031e74e10cf714ec99c49e41a670e3b0cc993cb75",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-old_depth.json": "4bce9d9e2f1cdb01e3283a85401dd6753c906f7f4b6dcc15c0a7d8b3593a3ac4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-old_depth.stdout": "aba2f1888fc6890d32fd1ca4ad7bcc684290c687f40cc748704462f25e95aec9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/004-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-packed.json": "f1ef1515bb27ff551d2bf848fba01afa108fbf1f7daa5c9ecd606ec8b24afbe9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-packed.stdout": "3a3a49b4d0f8448555fb9be7012959ea27e4eff5625dc2a6a161f5efedf7d8ed",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-old_depth.json": "eebe0dff48829bac9075b6ad3ad5d5b405573c77ac451dee15926161b29f77c5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-old_depth.stdout": "238e84d4b105b67deb7da2e5cc82529a6443a05d04616de58ae33e411e631c38",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-reference.json": "80722ea8c6a1ffa61bfb7a13d6fb8d68608059ec26048aa23d8add127fe1f2f1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-reference.stdout": "98b519456ba5e1885378586f5c940335cc07bafc98b75131a322f7140c99de58",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/005-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-old_depth.json": "68bb57f4de98b95d4034a00a1474c3625448f630ad7c3601c7b46b265748069c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-old_depth.stdout": "236ce4663c9ca91a3fd1bb2cb2410ee3168aa8b6cfc35ee213d76cd5f41c81ab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-reference.json": "19d21e532c7d251e59c61c0c46a44f2d5718ee88a9052ca0d8bf257e7da076cc",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-reference.stdout": "fe51b142175888a7a08f0dda8084f7fa8e9208d020244bbe96b4542f75b947a4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-packed.json": "40f314d564db9e48ae3f9043f54d6a99055526389f8551fc1e2583e3cbcd5bf2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-packed.stdout": "7b7f2cdd3343cf595f5ecfa1bda60b232168e397938f330d5573c9467f1e58a7",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/006-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-reference.json": "6b2a8b61242890f9da9a2b738ac49422fca9cfe662a6f031a774fd019d93bcc1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-reference.stdout": "8cfe3ef28238b29f6397667c1b688556ffb7f68795205538e49e5659c71c1821",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-packed.json": "28a78b7659d6dc994db1e0d22a1a4f488788579a251a0c58e475046e19a0205f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-packed.stdout": "038a77ee20820cd9f4701bc84dd3f129e24dd43c37b2bfacf4d91269cc5e2ba4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-old_depth.json": "0589324a141ae608b469f8bc6d60f969d8180ca44e11dd28e33bbd2229882e95",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-old_depth.stdout": "025cbc1c7710b4d2c586a7412215e68cc35963295ab3c0e2e784a3b18890a479",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/007-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-packed.json": "bd33ea3f2c2ca3db39e5ad45f0959bb14af798d7d89ed158e998a0ecb1911b0b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-packed.stdout": "df9f7e76f693af143488e9e84ea871653cb30a988b4cf9c28688a7227d2513d5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-old_depth.json": "d1a668503377d7d1251c20a5ac83c4ab66542860747f6d1b95a931b669b62343",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-old_depth.stdout": "c2f2440442b99ea00f21d733cb6da14ccb71b66aa77bdffdfd214b9da9936112",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-reference.json": "cb6f14f9fd648e23be34130a534f9dc7d68e80f5da80849e737f840bec5aef11",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-reference.stdout": "a61f08e81a4d7b7bf74f9a8d1847d224442664e179c40c3f09ee21a5556d521a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/008-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-old_depth.json": "8932afb0f21100d209dce58571ba0500f2ad58379a5b7a13edc76bacdfee439f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-old_depth.stdout": "b9980e8fd8221d42d407bef6200c15751742dfb3c4e48e55c11d9dd45c97bae6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-reference.json": "b4e62f1dede46a6ca49545eb64bbb2bab4c10c17dcbccb9143aa9cbe58e13432",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-reference.stdout": "76849d12ec4906da5c90fd4b6bb9a6661328c2d1b2ce696bb8935be0a22a99d8",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-packed.json": "822e3cf82bc750093059d1deb9bed4c746eb2528a93f695e4c3d059ec252c692",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-packed.stdout": "8a65f341e23e049c3477ece0e02c2428838141d44f0f0e4e2b88788cc9ef70a8",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/009-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-reference.json": "99e116afc373b29c647badda5cbbec20cf12b9b0a380633f64875abe7427650f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-reference.stdout": "8336fd2a9fe70f67a98fce83651f1a32fa55bd00fd232f98fdb8294339a90a7b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-packed.json": "05af144b2912d7df85e22e074a215cd313c9ebd88ed53cda88d7929bacd6f81e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-packed.stdout": "aea96ab7a6d7afd42bb605b85ae3a8829d21f4383ace09238e4bb3d5d313deda",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-old_depth.json": "d604a2c917e728f267de2ef505a89105c9f6b97244d59198c455dead35a00772",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-old_depth.stdout": "d8097d115bce75842e92b3911476c46100fc7bdd49694707658a10030f1abd16",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/010-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-packed.json": "511ae24d962dacf5fba06357672eb42d602f197d327ad7d0f8d945277ecd8284",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-packed.stdout": "2d3d99c387524d3631fef3b6bdc798fde50c634655d9322854a25d089343addd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-old_depth.json": "b2c31e1995f874229779793d46de9194d486ca930c040141e0ca4845a8ce8a93",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-old_depth.stdout": "73cdf35120236b88d257377f0dc7bef313fd595480099039510e35bde60cc31a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-reference.json": "68af5ee15190e4eed9ccd64cab9d466ae5aecfbfddfb33dd19a1a5c97253632a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-reference.stdout": "85463426df866bd994d9fe582882726113cef719717c851fbaff6f260786f037",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/011-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-old_depth.json": "e220787f49a5b743ed0476883e84b9b5967f678db980c33d3a39695074fa2724",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-old_depth.stdout": "a68e73a88dbbe56feba110e13afdda4480abe78a56ba1fbeab6ca3916c564994",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-reference.json": "56f3f37acd4d49dbcda1623adf3cf4ec608bbc45a84deaca59dcdb8ce4c9705c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-reference.stdout": "14519bdbe5913649228ba968a81d699c2e3b615abc903fa8d4185da2193773e4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-packed.json": "767487035ac76d4d6fbb4d0e0a6c38995b6cd77c721f9d87ea53a3043eefe342",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-packed.stdout": "e35416bf1bc4888e4ca09e2d384978979a63fbafb768a4dac549db1055d2ea74",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/012-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-reference.json": "8eb9797306fce1c17da7ce219fdda46bf540f415cc1eb6300608bae2be0beea4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-reference.stdout": "77f77cfc13faad6b0df027eb635ac99fcd8b962d3d62d3deed3633b0d2bfcf67",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-packed.json": "34a831f7e6a1f479ba39d49b7131b35aa39e5455a83645d903a12dbd865309ce",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-packed.stdout": "d904502a92235c233f0ef49493ab08a0759816dd158d244c7338988685093009",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-old_depth.json": "9b80bbadd6b427387e28239c6a00f511f129b06fe7b4d427a5f33eea83b776db",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-old_depth.stdout": "4e8b406bdaec5d7265c979ccc66988f6c659d57f5015b02c24b57f52376235fb",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/013-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-packed.json": "a36a2a03efdd676d4da211ed38e5e1797c7d512baff1e105100213bf3cbd0893",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-packed.stdout": "9055395fb033e215effc68a32ccabd5a78ddca7e24845a870c5729def1ae0217",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-old_depth.json": "dcd984605fb24547868ed8bd0cc5474afcda59a20677fa11313301c87066b0c7",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-old_depth.stdout": "8ed858a072121dbf2be7691eb6a52e6912f46917e2dca5389babb1ebca808ee0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-reference.json": "104f4a814a81f69b1a85186a0a23e9fd2e51e8868ddcb7e4a09b2b866204d7c3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-reference.stdout": "ab80f8be1eabd01585ea472bcb3747cc7a8da4cff8bef32e5afc6923dd1de71e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/014-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-old_depth.json": "5f786f3db063cc53e72b690406a05ad1b8daaf10dd93e95cbe23495cf4c49f0f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-old_depth.stdout": "406e62503e608ab09bf14920da5ced7452bc2efc9429e4a4e09c184bea9e0985",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-reference.json": "710c856d48bdf4c0d2c4acbfce850358f7a8f2f427e4542a13068192c875bad7",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-reference.stdout": "73db9b15c74b2ff3e066d07860ec3b0c4452ee848b29f57e811dd183ec219cd4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-packed.json": "570d0fd3357c6d871c1e2d94e6404fd5398887e5f37003b35bd1045ad0d0d4b3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-packed.stdout": "3e47feac433e97f557f9e8ff63965a2330c00e00a06bb6965af3e120e0d49b20",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/015-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-reference.json": "1b464dba8c801366bc5009a9d7b8e2e4ab62424f9d6dd2ebbae14e67805f31d4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-reference.stdout": "4c2288960b401a9042f8614ba06b674a78adfad085dc993bfaf3b1b91a36bf40",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-packed.json": "df2d2c5744dc73968b99fcdb3dc4c1a43c8d74f2cd00cf183b5e400b0240ae5e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-packed.stdout": "0f1bcc4ba9f73ec5448f7c81da7ab708b02f89c2430e592053fb6fb61f827b2a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-old_depth.json": "f7949e8f4bec1a998b7c1e08de3fe186b7b2cbd7899e204642095437d12b2954",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-old_depth.stdout": "9f57126f406f21a02af8862f34ada2b6cf305c8c5f64b5e897dbf72d8f51257e",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/016-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-packed.json": "b9d4ea9104e6d2d7619dd5b2e0da69175c24b6627a5332b271d2d76d7719eca6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-packed.stdout": "453d9c0ad00f2658e7033634bf79b023dc0b6efeeb5b0ef0f964560165439149",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-old_depth.json": "171a8feb92bc8cf4448a73002a2652a0887b6619935aec701b48d625e1c909ed",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-old_depth.stdout": "b853ec8751fc13ad734424145b266a7997b7f20bb258fdcf8457fb19087438ba",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-reference.json": "f257658e7ff30ab036b2e301c02095de7826f7308c3ac421f702c5b0ef4fda10",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-reference.stdout": "527e164c37ccac5e203a650199676f955e9fd948166f71918b24344ba40e29bd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/017-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-old_depth.json": "c67f31f79392307d5f913f4c922afc041b87e61d155b529e107ecc1ecc91d2f8",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-old_depth.stdout": "ffc3345d9c7785f826f47b2e0ab025e135922adc7af78f775f1a9c6fcc0aba49",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-reference.json": "07ae9b2e091ef93add3b2a1f5d09de193e31f21f37520c69864058b883365d73",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-reference.stdout": "ff48af5ddf24721342798e0514537740038d50d4e4717bc9fa011ef12eb5ec53",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-packed.json": "31f96eb71974b23ba10981b08a5bbd555c03c998ddf00fd7d9efb44a32f400fe",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-packed.stdout": "dbc04d147940ff3bac8ca8d86ae9ac972dc4f24376435130aede33047d492e89",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/018-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-reference.json": "3b8196d1b83898ae2028299e76a7917bfd0d9a6cd0c01a087d7aa3589dd224bd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-reference.stdout": "b81d983e47392df7aa6b8bb8167f5618dd5e94c7c1172845d89cf4230abfacab",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-packed.json": "1390d68fffc2e490a79cbc1d2ff35b8d6ddb5caf18f39a39941166f8515d385d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-packed.stdout": "48276f8d5bf430932e748f307a2c40988b4b06e7524829a193505fd18f277978",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-old_depth.json": "ad0789258ed8b0c029ca33c8645f2d43ab4c99650d0a2abb191b8f56dc59d87c",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-old_depth.stdout": "46f89c33dba1bcd1533799a81d8fed51fb55ab4d0a9e750ff4583dab52b71cef",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/019-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-packed.json": "4c57ae7144280caae26a77a32e99bf2016401855911e1a45f0fb512d9e8632f2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-packed.stdout": "21142b1db3e2693bac6b32069989c25ee75eb0c96732e97b4f1dfaa9f3fade17",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-old_depth.json": "9f592d0abd397b3ea098304a19848c0eee9f0193de57ff87baacb79a4341a3a9",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-old_depth.stdout": "8a005936fec863474bb07ee2e96580a5c1fc5fe47f0e6c38b367df67cc2a4d7d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-reference.json": "bdd2863836165bb725660acad0bdf3ec7968f8bf95bc30f4462851363d0426b0",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-reference.stdout": "a04043af2fd5fd702011bb703ae55d055383c7409fa8e5a274c5aa39e6f8c1e6",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/020-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-old_depth.json": "212eb820c923f891d7eb57daeca025676f022e6927691edf8abb9daab684d9bf",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-old_depth.stdout": "e7011b4697a9e561a87a22c2594847f46db59b54c62e39fe4fe080dff29cbb93",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-reference.json": "0881ff798d81a24fae7316aba96ef62dca63b532f551b6e06aaf63d978df039d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-reference.stdout": "ec9cb66aceae77a7d401972609dd80e11294ec1a760325480db730b997066da3",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-packed.json": "f75816ff995d8b0b4d6b6ea37c68c45ffd7ebf14dcb01634173846fd66ad6365",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-packed.stdout": "251d5e2ead925782b753237265d8be87d415a51b5b7bcc52179fd8c6c2453792",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/021-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-reference.json": "ab87d45cd905928faeb228330b5598219dc318128c07aa0c6d852916f607eed1",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-reference.stdout": "a8d2ce471a4feb786da7f6705462149ad5241989a750682ef044080032b71abb",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-packed.json": "860a09c307bc66267252049c3d395e728fd50019b78de70fe31483954eeb7af5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-packed.stdout": "265d54709c945e6729ace4cc5f4efdeeab9a94a7830b34c504f9c70255e89bbd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-old_depth.json": "04eb61306c6a32fad94c4626ea1000cff2d2ac966c001c3506b817154e38b43a",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-old_depth.stdout": "d48d65fc2fb05760d6bf4bb38fb9df1228655e8dba7ae46c7bff62a72db8df84",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/022-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-packed.json": "7a5ac78edae2bfd492ffde38d811ce296c70320019308f369218d9fe1d9298c5",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-packed.stdout": "13d4291359b78863dbcd780536f7dd9f6c54b9c24465af22a005f112f95a5abd",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-packed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-old_depth.json": "e74338d603c9f59daff6f6d969b7384ac917cd9e59787156eb631b86b3159703",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-old_depth.stdout": "38fd1be6f8a962fcae46df6acac5ab58dc8921c362c3e8b285358ffd13e4756f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-old_depth.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-reference.json": "646aadc20d995fcdd86829db30cedff28855c6dc1126cc63f669f0aa099a5f9b",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-reference.stdout": "d0fe2f4d2346fd4648ccdb1432cda1595061b8a5fb62d5fc594f8b65648fa5de",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/023-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native_process_may_still_be_running": false
+}

@@ -1,0 +1,14 @@
+{
+  "validation": "failed",
+  "test_groups": 5,
+  "error_groups": [
+    "test_full_capture_reload_and_missing_bound_identity",
+    "test_declaration_and_order_cannot_be_self_consistently_changed"
+  ],
+  "reported_python_exit_code": 1,
+  "reported_wall_time_s": 0.476,
+  "native_solver_launches": 0,
+  "test_source_sha256": "064bafb143151a5f3f58180a59fa74bb9610c591b142ac9f9dacfecacf58c2b6",
+  "cause": "Synthetic fixture used macOS /var temporary paths, while load canonicalizes to /private/var. Stored stdout/receipt paths therefore correctly failed exact identity comparison. CLI already resolves all arguments before capture.",
+  "repair": "Canonicalize synthetic fixture roots, matching CLI behavior. Keep strict identity validation unchanged."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "kkt_packed_phase_growth_decomposition_v1",
+  "validation": "pass",
+  "native_execution": false,
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/decompose_phase_growth.py": "b8c1f837f4e92bd9e2418168d102526756007b3e4b95a5416903abbc76bdc4a7",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/phase-analysis01/analysis.json": "46d2f956e68ac9fcaf51b480166f0b26446b44f1f8578b3ccb443040bc6f7114",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/phase-analysis01/all_raw_rows.json": "2b2cf8e74090990cd528170a0aad2d9074ce1bab758b173efdaaf754f6f8cbaa",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/phase-analysis01/phase_times.csv": "9002d55e11d885a25576d8cb1cdcd538819c674bb6887971ca7e30843613ca01",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work-analysis01/analysis.json": "c71bc0de3730a024b9e8bc7dc63f803896d6576688f89a3d7ccabb25db514c77",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work-analysis01/work.csv": "b6fce8cd7d6072bb98cfe4acea0c32a9328755dc03bf36249db642de057d3fe4"
+  },
+  "tables": {
+    "points": 1056,
+    "decomposition": 96,
+    "remaining": 408,
+    "totals": 24
+  },
+  "output_sha256": {
+    "points.csv": "826637035f727c4c44a0e9ff369106778ad2bc21ac734252c57e1a2fd4fb663c",
+    "decomposition.csv": "eb08ed824c1426e626727f885d8516d62a4130c643bfffe741b5e9fe36572d92",
+    "remaining.csv": "721023c66c91f63296c4df9881eeaadce4a3998d6cfed5208470b0fd5f909cac",
+    "totals.csv": "dfb57b8dda4b0a18288ca7b58941b5e17ca2194a8b98c2599f29012fb4fad023"
+  },
+  "arithmetic": "Exact rational mean times from original integer phase sums; decimal CSV summaries cross-checked.",
+  "interpretation": "Symmetric descriptive identity, not causal attribution. Event-rate changes include operation mix, memory behavior and all uncounted work in each phase. Contraction denominator is only a scale variable. All four sizes, both policies, six family/seed curves, 1K and 16K starting points, and every remaining phase including outside_collector are retained. Signed shares may be negative or exceed one; zero-total-change shares are undefined. No native CPU or uninstrumented timing decomposition is claimed."
+}

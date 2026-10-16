@@ -1,0 +1,24 @@
+{
+  "schema": "kkt_packed_google_root_release_v1",
+  "release": true,
+  "reason": "Packed improves large-input timing against both fresh reference and unchanged-parent control, with exact logical work and independent native/sanitizer correctness. Six-order repeat shows reference difference changes sign; a fixed 5.5 percent reference penalty did not consistently reproduce. Keep both control campaigns separate and preserve variability.",
+  "limitations": [
+    "No timing equivalence proof for reference versus unchanged parent.",
+    "No uniquely identified hardware cause.",
+    "No requirement for an N model selection.",
+    "One fixed input in six-order replication; broader original control and screen remain separate."
+  ],
+  "replication_process_units_per_policy": 6,
+  "replication_timed_calls_per_process": 3,
+  "packed_over_old_cpu_ratio_of_separate_process_medians": 0.8079004119039349,
+  "old_over_reference_cpu_ratio_of_separate_process_medians": 0.9958366580789689,
+  "bound_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/.build/packed-minimum/build01/build.json": "f3b69c618be6a24ee25777a9b86786cabee3dfbb65ed3d377570d4f5b2b8fa7f",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/correctness01/gate.json": "ea937ed726062655a179d92837f355967f17056029e3396c65b95a823ff48e14",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work01/capture.json": "8540b7b8b111eac68fc625ab51156e795072dd4d81ed9484e6063b61013e455d",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/phase01/capture.json": "86546e1299e4c28f5125c34f829d7b661c9cc1774d5b1b6640acd5ecf0b85969",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/control01/capture.json": "bad7e4d8abc2df5505effbee58a4ffd85f8bee9791de0d009198f61999d65ddb",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/control-replication01/capture.json": "fa43a4bc8ae7964c84767e0d77eaba060b34ce1835437581bb9b6efe76cecc31",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/control-replication-analysis01/summary.csv": "b2cdc5f3c4826a84c0bc723e783319465c2b414a8d84f8c57a98a56d76f92302"
+  }
+}

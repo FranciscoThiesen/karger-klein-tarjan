@@ -11,33 +11,78 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cstdint>
+#include <limits>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 namespace kkt_experiment {
 
-inline std::pair<std::vector<int>, problem> retain_parallel_step(const problem& P)
+namespace retained_detail {
+
+// Valid positions are [0, INT_MAX). Signed-cost order followed by position
+// order preserves the first edge of every equal-cost tie. Widen before shift.
+inline constexpr std::uint64_t minimum_key(int cost, int position) noexcept
+{
+    static_assert(std::numeric_limits<int>::digits == 31,
+                  "packed minimum requires signed 32-bit int");
+    return (std::uint64_t(std::uint32_t(cost) ^ UINT32_C(0x80000000)) << 32)
+        | std::uint32_t(position);
+}
+
+inline constexpr int minimum_index(std::uint64_t key) noexcept
+{
+    return key == UINT64_MAX ? -1 : static_cast<int>(std::uint32_t(key));
+}
+
+}  // namespace retained_detail
+
+// Every translation unit sees both policies and the same definitions. Only
+// the KKT caller opts into Packed; the existing shared wrapper stays false.
+template <bool Packed>
+inline std::pair<std::vector<int>, problem> retain_parallel_step_policy(const problem& P)
 {
     KKT_PHASE(contraction);
     const int n = P.num_vertices;
+    if constexpr (Packed) {
+        assert(P.graph_edges.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    }
     const int total_edges = static_cast<int>(P.graph_edges.size());
-    std::vector<int> smallest_incident_edge(n, -1);
+    using Minimum = std::conditional_t<Packed, std::uint64_t, int>;
+    constexpr Minimum absent = []() constexpr -> Minimum {
+        if constexpr (Packed) return UINT64_MAX;
+        else return -1;
+    }();
+    std::vector<Minimum> minimum(n, absent);
+    const auto edge_index = [&](int vertex) {
+        if constexpr (Packed) return retained_detail::minimum_index(minimum[vertex]);
+        else return minimum[vertex];
+    };
     KKT_WORK_ADD(contraction_calls, 1);
     KKT_WORK_ADD(contraction_vertices, n);
     KKT_WORK_ADD(contraction_edges, total_edges);
+    // n logical slots in both policies; packed minimum state occupies 8n
+    // bytes instead of 4n on the supported ABI. This is not byte accounting.
     KKT_WORK_ADD(initialized_slots, n);
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
     {
     KKT_PHASE(minimum_scan);
     for (int i = 0; i < total_edges; ++i) {
         const Edge& edge = P.graph_edges[i];
-        if (smallest_incident_edge[edge.from] == -1 ||
-            edge.cost < P.graph_edges[smallest_incident_edge[edge.from]].cost) {
-            smallest_incident_edge[edge.from] = i;
-        }
-        if (smallest_incident_edge[edge.to] == -1 ||
-            edge.cost < P.graph_edges[smallest_incident_edge[edge.to]].cost) {
-            smallest_incident_edge[edge.to] = i;
+        if constexpr (Packed) {
+            const std::uint64_t key = retained_detail::minimum_key(edge.cost, i);
+            if (key < minimum[edge.from]) minimum[edge.from] = key;
+            if (key < minimum[edge.to]) minimum[edge.to] = key;
+        } else {
+            if (minimum[edge.from] == -1 ||
+                edge.cost < P.graph_edges[minimum[edge.from]].cost) {
+                minimum[edge.from] = i;
+            }
+            if (minimum[edge.to] == -1 ||
+                edge.cost < P.graph_edges[minimum[edge.to]].cost) {
+                minimum[edge.to] = i;
+            }
         }
     }
     }
@@ -46,11 +91,11 @@ inline std::pair<std::vector<int>, problem> retain_parallel_step(const problem& 
     selected_edges.reserve(std::min(n, total_edges));
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int vertex = 0; vertex < n; ++vertex) {
-        const int edge_index = smallest_incident_edge[vertex];
-        if (edge_index == -1) continue;
-        const Edge& edge = P.graph_edges[edge_index];
+        const int selected_index = edge_index(vertex);
+        if (selected_index == -1) continue;
+        const Edge& edge = P.graph_edges[selected_index];
         const int other = edge.from == vertex ? edge.to : edge.from;
-        if (vertex <= other || smallest_incident_edge[other] != edge_index) {
+        if (vertex <= other || edge_index(other) != selected_index) {
             selected_edges.push_back(edge.id);
         }
     }
@@ -61,14 +106,14 @@ inline std::pair<std::vector<int>, problem> retain_parallel_step(const problem& 
     std::vector<int> super_node_id(n, unassigned);
     KKT_WORK_ADD(initialized_slots, n);
     const auto successor = [&](int vertex) {
-        const Edge& edge = P.graph_edges[smallest_incident_edge[vertex]];
+        const Edge& edge = P.graph_edges[edge_index(vertex)];
         return edge.from == vertex ? edge.to : edge.from;
     };
     int next_component_id = 0;
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int start = 0; start < n; ++start) {
         if (super_node_id[start] != unassigned) continue;
-        if (smallest_incident_edge[start] == -1) {
+        if (edge_index(start) == -1) {
             super_node_id[start] = next_component_id++;
             continue;
         }
@@ -138,6 +183,11 @@ inline std::pair<std::vector<int>, problem> retain_parallel_step(const problem& 
     KKT_WORK_ADD(contraction_output_edges, remaining_edges.size());
     return {std::move(selected_edges),
             problem(next_non_isolated_id, std::move(remaining_edges), P.max_edge_id)};
+}
+
+inline std::pair<std::vector<int>, problem> retain_parallel_step(const problem& P)
+{
+    return retain_parallel_step_policy<false>(P);
 }
 
 }  // namespace kkt_experiment

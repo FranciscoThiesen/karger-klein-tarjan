@@ -1,0 +1,19 @@
+{
+  "schema": "kkt_packed_phase_rates_v1",
+  "validation": "pass",
+  "native_execution": false,
+  "points": 192,
+  "growth_rows": 96,
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/packed_minimum/phase_rates.py": "559a91c089349a88de90513e3a3e81638ca0222525c8f144ff1ecd6f2ea0cfc2",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work-analysis01/work.csv": "b6fce8cd7d6072bb98cfe4acea0c32a9328755dc03bf36249db642de057d3fe4",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/work-analysis01/analysis.json": "c71bc0de3730a024b9e8bc7dc63f803896d6576688f89a3d7ccabb25db514c77",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/phase-analysis01/phase_times.csv": "9002d55e11d885a25576d8cb1cdcd538819c674bb6887971ca7e30843613ca01",
+    "/Users/random_person/Desktop/kkt-packed-minimum/benchmark/results/packed-minimum-2026-10-16/phase-analysis01/analysis.json": "46d2f956e68ac9fcaf51b480166f0b26446b44f1f8578b3ccb443040bc6f7114"
+  },
+  "output_sha256": {
+    "points.csv": "ae5ae5edfc1eb1ef2ade2f3de30b563b77036a0a45a964d0e15745ea2ba43614",
+    "growth.csv": "e5e020f321d8bbe0ea12e2899018a1f3885c9bf3404b97e57e407939fb38734b"
+  },
+  "interpretation": "Diagnostic exclusive elapsed phases, not uninstrumented CPU. Contraction uses all input edges as a scale denominator, not an exact count of operations in that mixed phase. Gather/scatter normalize by verifier query edges; they do not isolate LCA, request registration or individual lookups. All four sizes retained; both 1K and 16K starting endpoints exported. No asymptotic fit or hardware attribution is inferred."
+}

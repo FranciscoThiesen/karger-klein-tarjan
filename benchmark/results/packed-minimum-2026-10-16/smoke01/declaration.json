@@ -1,0 +1,37 @@
+{
+  "mode": "smoke",
+  "cases": [
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1024,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1024,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001
+    },
+    {
+      "family": "gnm_random",
+      "n": 1024,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001
+    }
+  ],
+  "policies": [
+    "old_depth",
+    "reference",
+    "packed"
+  ],
+  "instrumentation": "work",
+  "repetitions": 1,
+  "warmups": 1,
+  "input_boundary": "unchanged tuple conversion + solver + temporary input destruction",
+  "global_limit_seconds": 7200,
+  "child_limit_seconds": 300,
+  "rss_limit_bytes": 12884901888,
+  "order": "G1 sizes ascending; G2 descending; two-policy alternation or three-policy rotation by case",
+  "uncertainty": "graph seed and size order confounded; one sampling seed; paired labels are separate processes"
+}
