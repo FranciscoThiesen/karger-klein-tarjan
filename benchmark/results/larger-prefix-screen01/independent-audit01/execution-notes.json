@@ -1,0 +1,29 @@
+{
+  "schema": "kkt_independent_arithmetic_execution_notes_v1",
+  "attempts": [
+    {
+      "tool_chunk": "7ee322",
+      "exit_code": 1,
+      "output_argument": "/tmp/kkt-larger-prefix-independent-audit01",
+      "exception": "ValueError: canonical absolute path required",
+      "stage": "preflight before capture reads/output creation"
+    },
+    {
+      "tool_chunk": "b5e24b",
+      "exit_code": 0,
+      "output_argument": "/private/tmp/kkt-larger-prefix-independent-audit01",
+      "source_unchanged": true,
+      "raw_rows": 216,
+      "checked_csv_cells": 14490
+    },
+    {
+      "tool_chunk": "1ab8f9",
+      "exit_code": 0,
+      "script": "summarize.py",
+      "work_growth_rows": 1188,
+      "order_comparison_rows": 36
+    }
+  ],
+  "audit_source_sha256": "ab2ee555c725ce761ac383659797f867a9c413bede75d00f14e0387d53f42b16",
+  "summary_source_sha256": "1ab6a2db40666969acad11b3879919364ca80055a703379ec1d8e9942f03add7"
+}

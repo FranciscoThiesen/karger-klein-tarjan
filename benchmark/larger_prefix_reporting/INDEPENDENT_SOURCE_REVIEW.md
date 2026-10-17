@@ -1,0 +1,11 @@
+# Independent larger-prefix reporting source review
+
+SOURCE PASS for the three files bound in INDEPENDENT_SOURCE_REVIEW.json. No imports, test execution, native process, current/partial measurement read or rendering occurred.
+
+Strict driver.load is called once before arithmetic and supplies the complete54-child/216-row proof. Plain groups retain both seeds and both size orders at every declared size. Exactly one warmup is excluded from each three-call median; work clocks never enter timing statistics. The exports contain144 plain raw calls,72 case/clock summaries,48 adjacent intervals,24 full1M-to4M intervals and18×65=1,170 work-counter rows. All216 rows remain in all_raw_rows.json. Work repeat equality and the literal65-field count are rechecked; typed/domain and exact schedule proofs are inherited from the strict loader, not duplicated by tables().
+
+For every curve, N=n+m uses the actual fixed-density row. Adjacent and endpoint time ratios use separate size medians; normalized growth multiplies the high median by low N and divides by low median times high N. Integer products precede floating conversion. It does not pair repeat indices across sizes, pool size orders, fit a model or infer independent process replications. The three prepared fixtures check exact linear/nonlinear factors, warmup exclusion, full table dimensions, missing rows and work instability; they remain unexecuted.
+
+The sole requested provenance correction is resolved: analyzer/test/README hashes are taken at entry, conflict-joined with a copy of the strict loader's full bound mapping, retained as input_sha256, and all rechecked before publishing PASS. Output creation is exclusive at directory level. A failure before final publication leaves partial files without a passing analysis record. No second expensive loader replay or new gate framework was added.
+
+A separate standard-library-only independent raw arithmetic companion is prepared at /tmp/kkt-larger-prefix-independent-audit-prep/audit.py. It must remain unexecuted until root hands off a complete passing larger capture and analysis. It will retain both clocks/orders/seeds and export exact Fraction interval values while independently checking every reported numeric cell.

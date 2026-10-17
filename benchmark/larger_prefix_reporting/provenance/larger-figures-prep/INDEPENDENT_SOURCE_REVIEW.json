@@ -1,0 +1,18 @@
+{
+  "validation": "independent_source_review_pass_unexecuted",
+  "source_sha256": {
+    "/tmp/kkt-larger-prefix-figures-prep/plot_larger.py": "6189f3dd11bef38282ea562b1b827dbb6d2f02cbdcdc51d9078c62fdfd6d0d0a",
+    "/tmp/kkt-larger-prefix-figures-prep/README.md": "94f5970556aedb710974348799e00a0868da851a199d294c2d9e66351e869dc2",
+    "/tmp/kkt-larger-prefix-reporting-prep/analyze.py": "af115bcf76f18497392d82351ce88137264c48cd2e367bd8638c25ce62552c2c"
+  },
+  "coverage": "72 case rows:3families*2seeds*2orders*2clocks*3sizes;1170work rows:18inputs*65fields; all72 timing points and48adjacent ratios retained.",
+  "arithmetic": "Time/N uses N=n+m. Adjacent/endpoint ratios divide normalized larger by normalized smaller. NlogN line is algebraic log(N_hi)/log(N_lo), not a fit.",
+  "resolved": "All five consumed/copied CSVs must be bound in output_sha256. Cross-clock/order dimensions and fingerprints agree; work dimensions join timing.",
+  "execution": {
+    "imports": false,
+    "tests": false,
+    "rendering": false,
+    "native": false
+  },
+  "limits": "Source review against frozen reporting schema; no actual data arithmetic replay or PNG visual QA."
+}

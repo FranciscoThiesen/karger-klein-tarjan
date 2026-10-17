@@ -1,0 +1,42 @@
+--- a/benchmark/larger_prefix_reporting/plot_larger.py
++++ b/benchmark/larger_prefix_reporting/plot_larger.py
+@@ -97,8 +97,8 @@
+                          'svg.fonttype': 'none', 'figure.facecolor': 'white'})
+     output.mkdir(parents=True, exist_ok=False)
+     record = dict(validation='running', native_execution=False, analysis=str(folder / 'analysis.json'),
+-                  input_sha256=bound, warmups_plotted=False, source='accepted prefix implementation',
+-                  note='Finite interval; no Google fit, competitor crossover, asymptotic proof or cache attribution.')
++                  input_sha256=bound, warmups_plotted=False, source='selected experimental prefix implementation',
++                  note='Host quietness was not verified. Finite interval; no Google fit, competitor crossover, asymptotic proof or cache attribution.')
+     def save(fig, name):
+         for suffix in ('png', 'svg', 'pdf'):
+             fig.savefig(output / (name + '.' + suffix), dpi=170, facecolor='white')
+@@ -118,8 +118,8 @@
+     legend = [Line2D([0], [0], color=COLORS[i], linestyle=('-' if o == 'ascending' else '--'),
+                      marker=('o' if o == 'ascending' else 's'), label=f'G{i+1} · {o}')
+               for i in range(2) for o in ORDERS]
+-    footer = ('N = vertices + edges. Same accepted implementation; three timed calls per process, one excluded warmup.\n'
+-              'Both orders for each seed; executions share serial machine history. Error bars show observed trial ranges, not confidence intervals.')
++    footer = ('N = vertices + edges. Same selected experimental implementation; three timed calls per process, one excluded warmup.\n'
++              'Both orders for each seed; executions share serial machine history. Error bars show observed trial ranges, not confidence intervals.\nHost quietness was not verified.')
+     try:
+         fig, axes = axes_grid('Does time per input item settle?',
+                               'One to four million vertices · fixed graph density · all seeds, orders and clocks')
+@@ -167,7 +167,7 @@
+                  Line2D([0], [0], color='#68717A', linestyle=':', label='Ideal N log N')]
+         fig.legend(handles=legend + extra, loc='upper left', bbox_to_anchor=(.07, .88), ncol=6, frameon=False, fontsize=9)
+         fig.text(.075, .045, 'Reference curves are algebraic ratios, not fitted models or predicted machine behavior.\n'
+-                 'All 24 clock/seed/order curves are retained across the two doubling intervals.', fontsize=9, linespacing=1.5)
++                 'All 24 clock/seed/order curves are retained across the two doubling intervals. Host quietness was not verified.', fontsize=9, linespacing=1.5)
+         save(fig, 'doubling-growth')
+ 
+         fig, axes = plt.subplots(2, 3, figsize=(14.8, 10))
+@@ -200,7 +200,7 @@
+                 ax.set_axisbelow(True)
+                 ax.ticklabel_format(axis='x', style='plain', useOffset=False)
+         fig.text(.075, .035, 'Six mechanism-related counters chosen before results; all 65 counters remain in the exported table.\n'
+-                 'Counters overlap and are not machine instructions, physical bytes or an asymptotic proof. Work-instrumented clocks are excluded.',
++                 'Counters overlap and are not machine instructions, physical bytes or an asymptotic proof. Work-instrumented clocks are excluded.\nHost quietness was not verified.',
+                  fontsize=9, linespacing=1.5)
+         save(fig, 'work-versus-time')
+         for name in ('cases.csv', 'plain_raw.csv', 'adjacent_growth.csv', 'endpoint_growth.csv', 'work_counters.csv'):

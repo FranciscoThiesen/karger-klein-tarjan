@@ -1,0 +1,69 @@
+{
+  "schema": "kkt_larger_prefix_independent_summary_v1",
+  "validation": "pass",
+  "input_sha256": {
+    "/private/tmp/kkt-larger-prefix-independent-audit01/summarize.py": "1ab6a2db40666969acad11b3879919364ca80055a703379ec1d8e9942f03add7",
+    "/private/tmp/kkt-larger-prefix-independent-audit01/audit.json": "3ef2e622464c504f0f495c2eb605a2d9c1ca1a72d6be11a367b62a4816987b9b",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/larger-prefix-screen01/analysis01/analysis.json": "9c2840dfef07bebc228806f8344d5e87813d4a41457f315d7780d056f6438b5c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/larger-prefix-screen01/analysis01/all_raw_rows.json": "58f26dd9e5fc23b35bb1ba229a2ba4102e7fcaf672c15e4b3bfa702d2c3ccb51",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/larger-prefix-screen01/analysis01/cases.csv": "f8c1269bfa78982d703dce118c2d7969bb15e1b8e5ad6bc73fb3ba34a892bd28",
+    "/private/tmp/kkt-larger-prefix-independent-audit01/endpoints-exact.csv": "45c3aea282f5c909948d00989334b5c714099da64540cb21da98c701c7a5359b",
+    "/private/tmp/kkt-larger-prefix-independent-audit01/adjacent-exact.csv": "20fd33646f2f394b6ed90f76565798b0d9e41ce61aac72053a25658c84c370fb"
+  },
+  "output_sha256": {
+    "work-growth-exact.csv": "e7348f3ae1560c5309b2d06aa034f366f50989b4ec9c22655c85f66a9fa502cc",
+    "order-comparison-exact.csv": "a7f79f897b5e1fa9f6441dcf29cb2d3c78914f3fd90aec2c76e90120c2394336",
+    "SUMMARY.md": "fe64102f8ff3f0157046bac095cd64e4246cd4438b2c681934a6bdcace2ef331"
+  },
+  "work_growth_rows": 1188,
+  "order_comparison_rows": 36,
+  "statistics": {
+    "endpoint": {
+      "wall_ns": {
+        "count": 12,
+        "below_one": 0,
+        "equal_one": 0,
+        "above_one": 12,
+        "minimum": "1240607/988834",
+        "maximum": "1021162375/510345014"
+      },
+      "cpu_ns": {
+        "count": 12,
+        "below_one": 0,
+        "equal_one": 0,
+        "above_one": 12,
+        "minimum": "852521/679611",
+        "maximum": "6091321/3047588"
+      },
+      "clock_direction_disagreements": 0,
+      "wall_growth_over_cpu_growth_range": [
+        "12851104293192352/12894856596038085",
+        "1070340830030997/1058197024175125"
+      ]
+    },
+    "adjacent": {
+      "wall_ns": {
+        "count": 24,
+        "below_one": 0,
+        "equal_one": 0,
+        "above_one": 24,
+        "minimum": "1445960979/1365161792",
+        "maximum": "6126974250/3288512333"
+      },
+      "cpu_ns": {
+        "count": 24,
+        "below_one": 0,
+        "equal_one": 0,
+        "above_one": 24,
+        "minimum": "2891299/2722516",
+        "maximum": "6091321/3255267"
+      },
+      "clock_direction_disagreements": 0,
+      "wall_growth_over_cpu_growth_range": [
+        "868353410021625/878210879749294",
+        "16668819223537/16479209962875"
+      ]
+    }
+  },
+  "host_caveat_source": "Root handoff, not independently measured by this arithmetic script."
+}
