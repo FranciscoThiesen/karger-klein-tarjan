@@ -1,0 +1,39 @@
+{
+  "schema": "bounded_linear_cost_illustration_v1",
+  "scope": "synthetic arithmetic only; not an actual Google Benchmark run or KKT observation",
+  "formula": "N + 2*max(0,N-65536)",
+  "proof": "N <= T(N) <= 3N for every positive N",
+  "fitting_rule_source": "https://github.com/google/benchmark/blob/73d4d5e8d6d449fc8663765a42aa8aeeee844489/src/complexity.cc",
+  "script_sha256": "b80bfc4dd01abc3bc52abcd53dbf6f709f859a4aedb7979319ff9f9c4c3a72b5",
+  "model_choices": [
+    {
+      "maximum_N": 1048576,
+      "selected_model": "Nlog2N"
+    },
+    {
+      "maximum_N": 2097152,
+      "selected_model": "Nlog2N"
+    },
+    {
+      "maximum_N": 4194304,
+      "selected_model": "N"
+    },
+    {
+      "maximum_N": 8388608,
+      "selected_model": "N"
+    },
+    {
+      "maximum_N": 16777216,
+      "selected_model": "N"
+    }
+  ],
+  "files": {
+    "bounded-linear-cost.svg": "23aed1c47ffc4de0ef322eb9a2606edce7153cbace855f26071001e2f82fcff9",
+    "synthetic-points.csv": "3d82c7e3995a69b21ad1066684febd77e6ff6648b4ce637a847187657e76748d",
+    "bounded-linear-cost.png": "bfca576405ebe9c2f548522dfc91cbce5cc810eaa3f1b0f94e8c7db093b6b521",
+    "choices.csv": "aa6a0b18aedd3148d7810f29f657ed0980b063d9d9248f968001ddf3951b7907",
+    "all-six-model-scores.csv": "421e2484100a428a1c2d43af8d8f60a2bdb206469a2cb76722dd9e9a70d772da"
+  },
+  "rendered": true,
+  "visual_qa": "pending"
+}

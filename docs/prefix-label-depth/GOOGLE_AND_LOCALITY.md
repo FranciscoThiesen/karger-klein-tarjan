@@ -29,6 +29,8 @@ The table shows normalized RMS percentages across the four seed/order curves in 
 
 Prefix improves the linear fit's error in these ranges, but the remaining curvature still favors N log N. The fitting menu does not test a memory hierarchy model, a changing per-event cost, or an affine model with an intercept. A selected name cannot distinguish those explanations. [All 24 choices and coefficients](../../benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/actual-library-choices.csv) and [all 144 model scores](../../benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/independent-library-fit-checks.csv) retain the full comparison.
 
+A [separate mathematical illustration](bounded-cost-illustration/README.md) makes this limitation concrete: `T(N)=N+2 max(0,N−65,536)` is bounded between N and 3N for every positive N, yet the same fitting rule prefers N log N over its 1K–1M and 1K–2M samples. Expanding the synthetic range changes the winning fit to N. This is independently checked arithmetic, not a KKT measurement, an actual library run, or a prediction of a KKT crossover.
+
 ![Actual CPU model errors, ascending order; all four curves per family retained](../../benchmark/results/prefix-label-depth-2026-10-16/google-figures01/google-fit-menu-ascending.png)
 
 **The improvement is broad, with explicit losses.** Prefix wins 130/132 separate-median comparisons on each native clock. Medians of paired ratios also win 130/132 wall positions and 131/132 CPU positions. Across individual trials, it wins 766/792 wall pairs and 769/792 CPU pairs; the remaining 26 and 23 are losses, with no ties. Every largest-input trial wins.

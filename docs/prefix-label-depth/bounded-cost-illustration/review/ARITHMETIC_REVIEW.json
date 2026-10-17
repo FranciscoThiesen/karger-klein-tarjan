@@ -1,0 +1,291 @@
+{
+  "all_model_choices": [
+    {
+      "maximum_N": 1048576,
+      "selected_model": "Nlog2N"
+    },
+    {
+      "maximum_N": 2097152,
+      "selected_model": "Nlog2N"
+    },
+    {
+      "maximum_N": 4194304,
+      "selected_model": "N"
+    },
+    {
+      "maximum_N": 8388608,
+      "selected_model": "N"
+    },
+    {
+      "maximum_N": 16777216,
+      "selected_model": "N"
+    }
+  ],
+  "exact_rules": "c=sum(g*t)/sum(g*g); SSE=sum(t*t)-sum(g*t)^2/sum(g*g); RMS=sqrt(SSE/k)/mean(t)",
+  "fit_rows": 30,
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-benchmark-dependencies/google-benchmark-v1.5.2-attempt04/src/complexity.cc": "4ed74169a0db8eed8948448e9f70ce0d60cfa832db4f0afc7bdf6ed448d72b09",
+    "/Users/random_person/Desktop/kkt-linear-scaling/.build/scaling-investigation/depth-google-build01/build.json": "5150de527272e767a08c8dfadcd6539a81379ad8b2602f2abada392d12ed5fc7",
+    "/private/tmp/kkt-bounded-cost-demo-review/review_arithmetic.py": "489b0a5b425a0eca401bab608da4897c73ad750e4a01dc3c459a027037b68819",
+    "/private/tmp/kkt-bounded-cost-demo/PREPARATION.json": "41f23810fc404d690ecef4a61b8ff228db70a59db4e1fa8b488fe51a89ae8d75",
+    "/private/tmp/kkt-bounded-cost-demo/README.md": "f909ff7e9b9b42e6744ac447987208670fcb3d7b7a95b1289c8adfb7e2f3fe1a",
+    "/private/tmp/kkt-bounded-cost-demo/arithmetic01/all-six-model-scores.csv": "421e2484100a428a1c2d43af8d8f60a2bdb206469a2cb76722dd9e9a70d772da",
+    "/private/tmp/kkt-bounded-cost-demo/arithmetic01/choices.csv": "aa6a0b18aedd3148d7810f29f657ed0980b063d9d9248f968001ddf3951b7907",
+    "/private/tmp/kkt-bounded-cost-demo/arithmetic01/manifest.json": "efa70124cfd1cd2b46ac1f632b2769a1579701ad56955c4f3be49b98e8b2dc97",
+    "/private/tmp/kkt-bounded-cost-demo/arithmetic01/synthetic-points.csv": "3d82c7e3995a69b21ad1066684febd77e6ff6648b4ce637a847187657e76748d",
+    "/private/tmp/kkt-bounded-cost-demo/demo.py": "b80bfc4dd01abc3bc52abcd53dbf6f709f859a4aedb7979319ff9f9c4c3a72b5"
+  },
+  "maximum_floating_rule_rms_absolute_difference": 4.440892098500626e-16,
+  "model_rows": [
+    {
+      "coefficient": "5504000/11",
+      "floating_rule_rms": 1.7993837488452644,
+      "maximum_N": 1048576,
+      "model": "1",
+      "normalized_rms": 1.7993837488452642,
+      "sse": "98085415944192/11"
+    },
+    {
+      "coefficient": "105897984/2585",
+      "floating_rule_rms": 1.6317253388812842,
+      "maximum_N": 1048576,
+      "model": "log2N",
+      "normalized_rms": 1.6317253388812842,
+      "sse": "18954783491620864/2585"
+    },
+    {
+      "coefficient": "3937621/1398101",
+      "floating_rule_rms": 0.12380188328252664,
+      "maximum_N": 1048576,
+      "model": "N",
+      "normalized_rms": 0.12380188328252664,
+      "sse": "59014293756051456/1398101"
+    },
+    {
+      "coefficient": "38790939/270687940",
+      "floating_rule_rms": 0.06850298661400779,
+      "maximum_N": 1048576,
+      "model": "Nlog2N",
+      "normalized_rms": 0.06850298661400778,
+      "sse": "874565001737142272/67671985"
+    },
+    {
+      "coefficient": "3502543433/1200959900632064",
+      "floating_rule_rms": 0.505086607537805,
+      "maximum_N": 1048576,
+      "model": "N2",
+      "normalized_rms": 0.505086607537805,
+      "sse": "823994707028620427132928/1172812402961"
+    },
+    {
+      "coefficient": "3361366675729/1228115118338670907621376",
+      "floating_rule_rms": 0.7514778696985769,
+      "maximum_N": 1048576,
+      "model": "N3",
+      "normalized_rms": 0.751477869698577,
+      "sse": "1821527451813691104239661613056/1171221845949812801"
+    },
+    {
+      "coefficient": "972032",
+      "floating_rule_rms": 1.83751963676106,
+      "maximum_N": 2097152,
+      "model": "1",
+      "normalized_rms": 1.8375196367610598,
+      "sse": "38283033968640"
+    },
+    {
+      "coefficient": "117633024/1513",
+      "floating_rule_rms": 1.6622899306413919,
+      "maximum_N": 2097152,
+      "model": "log2N",
+      "normalized_rms": 1.6622899306413919,
+      "sse": "47401801494822912/1513"
+    },
+    {
+      "coefficient": "774209/266305",
+      "floating_rule_rms": 0.07172761245631944,
+      "maximum_N": 2097152,
+      "model": "N",
+      "normalized_rms": 0.07172761245631944,
+      "sse": "15534398493425664/266305"
+    },
+    {
+      "coefficient": "168159003/1195531972",
+      "floating_rule_rms": 0.039924015939171185,
+      "maximum_N": 2097152,
+      "model": "Nlog2N",
+      "normalized_rms": 0.03992401593917119,
+      "sse": "5401470581944614912/298882993"
+    },
+    {
+      "coefficient": "9578492099/6405119470038016",
+      "floating_rule_rms": 0.5540161027831121,
+      "maximum_N": 2097152,
+      "model": "N2",
+      "normalized_rms": 0.5540161027831121,
+      "sse": "21767794303302709568077824/6254999482459"
+    },
+    {
+      "coefficient": "495841560191/708102410573648090890240",
+      "floating_rule_rms": 0.7994204050679009,
+      "maximum_N": 2097152,
+      "model": "N3",
+      "normalized_rms": 0.7994204050679009,
+      "sse": "4893155181955359148251235221504/675299082349441615"
+    },
+    {
+      "coefficient": "24116224/13",
+      "floating_rule_rms": 1.8907302157858676,
+      "maximum_N": 4194304,
+      "model": "1",
+      "normalized_rms": 1.8907302157858676,
+      "sse": "2079111342194688/13"
+    },
+    {
+      "coefficient": "254603264/1755",
+      "floating_rule_rms": 1.709865040702354,
+      "maximum_N": 4194304,
+      "model": "log2N",
+      "normalized_rms": 1.7098650407023537,
+      "sse": "229549342219829248/1755"
+    },
+    {
+      "coefficient": "66065749/22369621",
+      "floating_rule_rms": 0.040938863029438846,
+      "maximum_N": 4194304,
+      "model": "N",
+      "normalized_rms": 0.040938863029438846,
+      "sse": "1677279527606157312/22369621"
+    },
+    {
+      "coefficient": "716039963/5255618244",
+      "floating_rule_rms": 0.04262649803813787,
+      "maximum_N": 4194304,
+      "model": "Nlog2N",
+      "normalized_rms": 0.042626498038137915,
+      "sse": "106806675126666919936/1313904561"
+    },
+    {
+      "coefficient": "232746422857/307445734561825792",
+      "floating_rule_rms": 0.5882277681485015,
+      "maximum_N": 4194304,
+      "model": "N2",
+      "normalized_rms": 0.5882277681485015,
+      "sse": "4647665093716608587975884800/300239975158033"
+    },
+    {
+      "coefficient": "890667250290961/5030359524715196037685313536",
+      "floating_rule_rms": 0.8361244436610081,
+      "maximum_N": 4194304,
+      "model": "N3",
+      "normalized_rms": 0.8361244436610081,
+      "sse": "150043165567915044780370518513549312/4797324681010433232961"
+    },
+    {
+      "coefficient": "3510784",
+      "floating_rule_rms": 1.95400242882472,
+      "maximum_N": 8388608,
+      "model": "1",
+      "normalized_rms": 1.95400242882472,
+      "sse": "658849855438848"
+    },
+    {
+      "coefficient": "155000832/577",
+      "floating_rule_rms": 1.7689066329309302,
+      "maximum_N": 8388608,
+      "model": "log2N",
+      "normalized_rms": 1.7689066329309302,
+      "sse": "311545792635600896/577"
+    },
+    {
+      "coefficient": "419439/140911",
+      "floating_rule_rms": 0.02307662817745186,
+      "maximum_N": 8388608,
+      "model": "N",
+      "normalized_rms": 0.023076628177451857,
+      "sse": "12948690742280192/140911"
+    },
+    {
+      "coefficient": "3019237147/23005912772",
+      "floating_rule_rms": 0.050449149804777244,
+      "maximum_N": 8388608,
+      "model": "Nlog2N",
+      "normalized_rms": 0.05044914980477723,
+      "sse": "2525942367700434550784/5751478193"
+    },
+    {
+      "coefficient": "14751369527/38733320889678848",
+      "floating_rule_rms": 0.6152156534371912,
+      "maximum_N": 8388608,
+      "model": "N2",
+      "normalized_rms": 0.6152156534371912,
+      "sse": "2470448403219811480325062656/37825508681327"
+    },
+    {
+      "coefficient": "3224093900613/72428123640443767471734784",
+      "floating_rule_rms": 0.8679201598246015,
+      "maximum_N": 8388608,
+      "model": "N3",
+      "normalized_rms": 0.8679201598246016,
+      "sse": "8978486415656726643079876242833408/69072841301387565109"
+    },
+    {
+      "coefficient": "33117184/5",
+      "floating_rule_rms": 2.023140439213728,
+      "maximum_N": 16777216,
+      "model": "1",
+      "normalized_rms": 2.0231404392137278,
+      "sse": "13467287103209472/5"
+    },
+    {
+      "coefficient": "2289819648/4615",
+      "floating_rule_rms": 1.834822206885753,
+      "maximum_N": 16777216,
+      "model": "log2N",
+      "normalized_rms": 1.8348222068857527,
+      "sse": "10223926844788310016/4615"
+    },
+    {
+      "coefficient": "152793283/51130563",
+      "floating_rule_rms": 0.01286654200571518,
+      "maximum_N": 16777216,
+      "model": "N",
+      "normalized_rms": 0.012866542005715182,
+      "sse": "5570091271696941056/51130563"
+    },
+    {
+      "coefficient": "12657747739/100315324100",
+      "floating_rule_rms": 0.05568798395857215,
+      "maximum_N": 16777216,
+      "model": "Nlog2N",
+      "normalized_rms": 0.05568798395857229,
+      "sse": "51178591928503778148352/25078831025"
+    },
+    {
+      "coefficient": "5011067908291/26235369349275806720",
+      "floating_rule_rms": 0.6385979622981847,
+      "maximum_N": 16777216,
+      "model": "N2",
+      "normalized_rms": 0.6385979622981847,
+      "sse": "6875437448984521383892035305472/25620477880152155"
+    },
+    {
+      "coefficient": "229940929548587281/20604352613233442970359112400896",
+      "floating_rule_rms": 0.8974889083969959,
+      "maximum_N": 16777216,
+      "model": "N3",
+      "normalized_rms": 0.8974889083969959,
+      "sse": "10415384155242243575228114377158617464832/19649841893418734522208321"
+    }
+  ],
+  "original_points": 15,
+  "readme_rounded_error_cells": 10,
+  "schema": "bounded_cost_demo_independent_arithmetic_v1",
+  "scope": "independent scalar arithmetic and primary source review; no experiment import/native/render",
+  "source_hash_difference_preserved": {
+    "arithmetic_manifest": "d652b87967fc246c7de328321292f8984509126c80da8279855f5eae1d41fbe2",
+    "current": "b80bfc4dd01abc3bc52abcd53dbf6f709f859a4aedb7979319ff9f9c4c3a72b5",
+    "limitation": "Older script bytes are not archived here. Current source and original outputs were independently recomputed; no exact prior-source equivalence is claimed."
+  },
+  "validation": "pass"
+}

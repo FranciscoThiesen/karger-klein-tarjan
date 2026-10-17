@@ -1,0 +1,16 @@
+# Root-only rendering and installation plan
+
+This is a plan, not executed work. The arithmetic/source review passed; PNG/SVG visual QA is pending. Rendering is not an MST experiment, but keep it outside native timing captures.
+
+1. Recheck PREPARATION's current demo.py/README hashes, the three arithmetic01 CSV hashes and its original manifest, plus this independent review's bindings. Keep the earlier arithmetic script hash intact. Use the existing validated Matplotlib environment that produced the investigation's figures; do not silently install/upgrade plotting dependencies or mistake an import failure for a rendered result.
+2. Run the current source once into an exclusive new output directory, with canonical absolute paths. In that validated plotting environment, the command is:
+
+   ```sh
+   python3 -B /tmp/kkt-bounded-cost-demo/demo.py --output /tmp/kkt-bounded-cost-demo/render01 --render
+   ```
+
+   Record the actual interpreter path, command, exit status and stdout/stderr separately. Do not overwrite arithmetic01 or an existing render attempt. A failed render is retained; correct only the actual issue and choose a new output directory.
+3. Check that render01 contains the three CSVs, `bounded-linear-cost.png`, `bounded-linear-cost.svg` and manifest.json. The CSV byte hashes must equal arithmetic01's already-reviewed CSV hashes (rendering does not change arithmetic). The new manifest must pin the current demo script hash, `rendered=true`, the same five choices, and both image hashes. Recheck source/input hashes after rendering. This is a small exact comparison, not a rerun of any native benchmark.
+4. Inspect the PNG at original resolution and useful crops. Check both panels, all axis labels/ticks, the 1K–1M shaded region, the y=3 upper bound, all five model-error points, the N/N log₂ N legend, and both footnotes. Check that no line/text is clipped or overlapped and the explicit synthetic disclaimer is readable. Record actual image hashes and the observations in a separate `ROOT_VISUAL_REVIEW.json`; keep the renderer's original pending QA manifest unchanged. SVG is the export companion; do not infer visual PASS from its existence.
+5. After QA, root may install a self-contained new directory at `docs/prefix-label-depth/bounded-cost-illustration/` in the prefix worktree. First require that destination to be absent and verify the intended branch/worktree; do not overwrite any tracked or pending artifact. Copy the current demo.py, README.md and PREPARATION.json unchanged; retain complete arithmetic01 and render01 plus this review directory under `review/`. A separate install record should bind all copied relative paths/hashes and actual source/destination; this avoids rewriting original source manifests. The current review uses only absolute source evidence paths, so keep those paths as provenance rather than changing their bytes.
+6. Link the illustration's README and PNG/SVG from the eventual article with the same explicit synthetic scope. No default-selection, fit-result or KKT-performance record changes are part of this install. Root owns any commit after checking the final artifact inventory; this plan authorizes no native launch or automatic publication.
