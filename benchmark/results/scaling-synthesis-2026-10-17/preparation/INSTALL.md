@@ -1,0 +1,7 @@
+# Portable synthesis archive
+
+Prepared only; root reviews this completed-result refresh before installing. Copy `sources/` and `figures/` byte-exact into `benchmark/results/scaling-synthesis-2026-10-17/` in the selected prefix worktree. Copy `NOTE.md` as `docs/prefix-label-depth/SCALING_SYNTHESIS.md`. Archive this preparation, the new review and `EVIDENCE_BINDINGS.json` alongside the sources.
+
+The primary report uses relative links to 20 text snapshots; each original report remains byte-exact in a `.txt` file so its embedded old Markdown paths are not presented as working navigation. `sources/index.json` preserves original local report paths, exact report commits and hashes. The fit PNG is copied byte-for-byte from its already-reviewed rendering; no figure was rendered or changed. Raw captures and previous worktrees stay untouched.
+
+The prior reviewed synthesis, which marked staged-scatter measurements pending, is preserved in `/private/tmp/kkt-complexity-synthesis-pending-batch01`; `PENDING_BATCH_ARCHIVE.json` binds every preserved file. `pending_batch_review/` contains only its historical reviews. The current refresh adds the completed, non-adopted batching result at `a2c84d16bc59a5ff01e7c4a198f478eb3cba6774`, including severe host-load caveats, and the selected-path source audit at `cb0feb2eee7c01359baaeb567087ce5393eb3b46`. `COMPLETED_BATCH_DELTA.patch` shows the report-only change. No query-layout diagnostic outcome is claimed.

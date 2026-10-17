@@ -1,0 +1,106 @@
+# Dense answers: a valid shortcut with mixed end-to-end results
+
+The dense answer cache is correct on the completed gates, but it does not earn adoption as the next KKT baseline. Across the 24-input plain-timing screen, it wins **12/24 cases by the ratio of separate medians and 11/24 by the median of paired ratios**, on both elapsed and process CPU clocks. At 1,048,576 vertices, elapsed separate-median effects range from **3.80% faster to 3.41% slower**. We retain the opt-in implementation and every measurement, while continuing from the prefix-label parent.
+
+This compares two implementations of KKT. It does not compare KKT with Borůvka, Kruskal or Prim, and it is not an actual Google Benchmark complexity sweep.
+
+The experiment changes how the verifier retrieves already-computed path maxima. The original compressed solver first computes its answers as before. For an entire helper with maximum height at most eight, the candidate then copies requested values into eight signed 32-bit slots per vertex. A depth lookup reads `answers[vertex][depth]`; taller helpers and the generic vertex-ID API retain the original path. The original compressed storage stays live, so the added payload is **32V bytes per eligible helper**, plus container/allocation overhead. Allocation, zeroing, copying and destruction all remain inside the full solver timing.
+
+That direct answer address is real in the emitted machine code. However, this assertions-enabled build still performs the original membership/rank/bounds checks, including their metadata reads. The change removes rank from the returned answer's address calculation; it does not remove the entire metadata-dependent instruction sequence. [The source and actual-code review](../../benchmark/results/dense-answer-2026-10-17/codegen01/INDEPENDENT_REVIEW.md) records both facts.
+
+The exact parent is `031062b944b6d060b7549f2d1a0925c8343e5d20`: prefix-label LCA, packed minima and composed quotient mapping. Native timings use AppleClang 15, arm64, `-O3`, assertions enabled consistently with `-UNDEBUG`, on the same M3 Max machine. Only `verifier_v2.o` differs within each reference/dense profile; KKT objects are identical. The fresh reference has an unconditional friend declaration needed by the wrapper. A separately built unchanged-parent verifier supplies the `old_prefix` control. Build-record SHA-256: `eb2e399084b22329eafe71b7c46509694bffc071277a5afa6b2e7eb7e0939260`.
+
+The fixed screen has hierarchy, shuffled hierarchy and random graphs; graph seeds G1=19000013 and G2=19000043; sampling seed 3001; and four sizes from 1,024 to 1,048,576 vertices. Hierarchy/shuffled have `m=32n`; random has `m=16n`. These are loop-free undirected graphs with distinct weights in the represented integer domain. Helper tests of ties, exceptional values and invalid requests do not broaden that full-solver workload contract. G1 sizes ascend and G2 descend, so graph seed and size order are confounded. Policy order alternates by input.
+
+Each policy/input uses one process with one warmup and three measured calls. The timed boundary includes tuple conversion, solver execution and temporary-input destruction. Graph generation and independent MSF certification stay outside it. Let **S** be the ratio of the two policy medians and **P** the median of three same-repetition-label ratios. Smaller than one favors dense; these definitions can disagree. Calls within one process are not three independent process samples, and the trial ranges below are not confidence intervals.
+
+![Complete native timing ratios](../../benchmark/results/dense-answer-2026-10-17/figures01/timing-ratios.png)
+
+Every screen case is retained:
+
+| Family | Seed | Vertices | Elapsed P | Elapsed S | CPU P | CPU S |
+|---|---|---:|---:|---:|---:|---:|
+| Hierarchy | G1 | 1,024 | 2.71186 | 2.63217 | 2.45270 | 2.45270 |
+| Hierarchy | G1 | 16,384 | 0.96395 | 0.97950 | 0.96334 | 0.97608 |
+| Hierarchy | G1 | 262,144 | 0.97114 | 0.96760 | 0.97163 | 0.96655 |
+| Hierarchy | G1 | 1,048,576 | 1.01154 | 1.00224 | 1.01243 | 0.99177 |
+| Hierarchy | G2 | 1,024 | 1.30440 | 1.26281 | 1.06613 | 1.09920 |
+| Hierarchy | G2 | 16,384 | 0.96229 | 0.96229 | 0.97865 | 1.00385 |
+| Hierarchy | G2 | 262,144 | 1.01822 | 1.04658 | 1.02436 | 1.03078 |
+| Hierarchy | G2 | 1,048,576 | 0.99502 | 0.99240 | 0.99480 | 0.99250 |
+| Shuffled | G1 | 1,024 | 0.93685 | 0.96028 | 0.93540 | 0.95866 |
+| Shuffled | G1 | 16,384 | 1.00879 | 1.00879 | 1.00973 | 1.00973 |
+| Shuffled | G1 | 262,144 | 1.00901 | 0.99147 | 1.00028 | 0.99451 |
+| Shuffled | G1 | 1,048,576 | 0.98552 | 0.98766 | 0.98989 | 0.99136 |
+| Shuffled | G2 | 1,024 | 0.98524 | 0.97709 | 0.98721 | 0.97733 |
+| Shuffled | G2 | 16,384 | 1.00537 | 1.01207 | 1.00500 | 1.01229 |
+| Shuffled | G2 | 262,144 | 0.98446 | 0.96171 | 0.98483 | 0.96282 |
+| Shuffled | G2 | 1,048,576 | 0.98586 | 0.98520 | 0.98617 | 0.98254 |
+| Random | G1 | 1,024 | 1.01890 | 1.01890 | 1.02041 | 1.02041 |
+| Random | G1 | 16,384 | 1.01203 | 1.01709 | 1.01295 | 1.01717 |
+| Random | G1 | 262,144 | 1.00430 | 1.01671 | 1.00468 | 1.01028 |
+| Random | G1 | 1,048,576 | 0.96038 | 0.96197 | 0.96109 | 0.96237 |
+| Random | G2 | 1,024 | 1.11244 | 1.13225 | 1.11111 | 1.11192 |
+| Random | G2 | 16,384 | 1.05139 | 1.06723 | 1.04661 | 1.06247 |
+| Random | G2 | 262,144 | 0.99122 | 0.97329 | 0.99564 | 0.97366 |
+| Random | G2 | 1,048,576 | 1.03301 | 1.03414 | 1.03225 | 1.03355 |
+
+There are 34 wins and 38 losses among the 72 elapsed trial pairs, and 35 wins and 37 losses for CPU; no ties. The first hierarchy G1/1K case is conspicuous: elapsed S=2.63217 and CPU S=2.45270. It remains in every table and figure. The separate control capture below shows why this cannot be treated as an isolated dense-cache penalty. [All exact case ratios and trial losses](../../benchmark/results/dense-answer-2026-10-17/timing-arithmetic01/README.md) are archived; the original [timing capture](../../benchmark/results/dense-answer-2026-10-17/timing01/capture.json) retains warmups too.
+
+![Native time per input element](../../benchmark/results/dense-answer-2026-10-17/figures01/native-time-per-N.png)
+
+For the six family/seed curves, dense median elapsed time per `N=n+m` grows by **1.4264–1.6254×** from 16K to 1M. Relative to the reference's normalized growth, elapsed ratios are 1.0232/1.0313 for hierarchy G1/G2, 0.9791/0.9735 for shuffled, and 0.9458/0.9690 for random. CPU ratios are 1.0161/0.9887, 0.9818/0.9706 and 0.9461/0.9728, respectively. Thus this screen does not flatten the curve, and hierarchy's elapsed growth worsens slightly. These are descriptive endpoint ratios, not asymptotic estimates. [The 16K](../../benchmark/results/dense-answer-2026-10-17/timing-arithmetic01/endpoint-16K-1M.csv) and [1K](../../benchmark/results/dense-answer-2026-10-17/timing-arithmetic01/endpoint-1K-1M.csv) endpoint summaries are retained; the extreme 1K anomaly makes that starting point especially sensitive.
+
+The unchanged-parent controls use G1 at 1K and 1M, with all three policies in rotated process order. Their measurements are a separate capture, never pooled into the screen. The code review finds matching original helper computation/lookup bodies, with assertion source-line immediates and outlining/layout differences in the old/fresh comparison. Complete object bytes differ. All 65 work counters match old/fresh on all 24 work inputs.
+
+![Unchanged-parent and fresh-reference controls](../../benchmark/results/dense-answer-2026-10-17/figures01/control-ratios.png)
+
+Here `O` means unchanged old prefix, `R` fresh reference and `D` dense. All 18 comparisons, including their losses:
+
+| Family | Vertices | Ratio | Elapsed P | Elapsed S | CPU P | CPU S |
+|---|---:|---|---:|---:|---:|---:|
+| Hierarchy | 1,024 | O/R | 2.50566 | 2.63201 | 2.42181 | 2.54809 |
+| Hierarchy | 1,024 | D/R | 1.01564 | 1.05685 | 1.01794 | 1.05678 |
+| Hierarchy | 1,024 | D/O | 0.40154 | 0.40154 | 0.41516 | 0.41473 |
+| Shuffled | 1,024 | O/R | 1.09978 | 1.09978 | 1.09950 | 1.09950 |
+| Shuffled | 1,024 | D/R | 0.92288 | 0.92288 | 0.92164 | 0.92164 |
+| Shuffled | 1,024 | D/O | 0.83915 | 0.83915 | 0.83824 | 0.83824 |
+| Random | 1,024 | O/R | 1.01482 | 1.01482 | 1.01547 | 1.01547 |
+| Random | 1,024 | D/R | 0.90585 | 0.90585 | 0.90716 | 0.90716 |
+| Random | 1,024 | D/O | 0.88407 | 0.89262 | 0.88683 | 0.89333 |
+| Hierarchy | 1,048,576 | O/R | 0.99746 | 0.99746 | 0.99228 | 0.99228 |
+| Hierarchy | 1,048,576 | D/R | 0.95115 | 0.95115 | 0.95368 | 0.95277 |
+| Hierarchy | 1,048,576 | D/O | 0.95358 | 0.95358 | 0.96019 | 0.96019 |
+| Shuffled | 1,048,576 | O/R | 1.00219 | 1.01388 | 1.00071 | 1.01085 |
+| Shuffled | 1,048,576 | D/R | 0.98340 | 0.99488 | 0.97976 | 0.98969 |
+| Shuffled | 1,048,576 | D/O | 0.98125 | 0.98125 | 0.97907 | 0.97907 |
+| Random | 1,048,576 | O/R | 0.99826 | 0.99580 | 0.99689 | 0.99504 |
+| Random | 1,048,576 | D/R | 0.96957 | 1.00687 | 0.96923 | 0.99908 |
+| Random | 1,048,576 | D/O | 1.01112 | 1.01112 | 1.00406 | 1.00406 |
+
+At 1M, old/fresh S varies from −0.42% to +1.39% elapsed and −0.77% to +1.09% CPU. Dense beats the old parent on hierarchy and shuffled, but loses random by 1.11% elapsed and 0.41% CPU. Random's dense/fresh elapsed P=0.96957 while S=1.00687: a concrete reason to keep both definitions. At 1K hierarchy, old/fresh S is 2.63201 elapsed, whereas dense/fresh is 1.05685. The large screen anomaly therefore does not reproduce as a comparably large dense/fresh penalty in this control. No outlier is removed, no result is “corrected,” and no cache/frequency/scheduling cause is inferred. [Independent reconstruction](../../benchmark/results/dense-answer-2026-10-17/control-arithmetic01/README.md) checks all 72 original control rows, 3,384 exported cells and the shared graph identities.
+
+Instrumented phase measurements ask a narrower question: where did the elapsed difference appear? All six largest cases are below; deltas are dense minus reference in **ns/N**, using means of all three measured calls. The other column includes every remaining exclusive phase plus the outside-collector residual. Rows add exactly before rounding.
+
+![Signed instrumented phase differences](../../benchmark/results/dense-answer-2026-10-17/figures01/phase-contributions.png)
+
+| Family | Seed | Scatter Δ | Path solve Δ | Gather Δ | Other + residual Δ | Total Δ | Total ratio |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Hierarchy | G1 | -0.598523 | +0.038346 | -0.166036 | +0.038593 | -0.687620 | 0.984028 |
+| Shuffled | G1 | -0.432188 | +0.011020 | -0.425262 | +0.031037 | -0.815394 | 0.979243 |
+| Random | G1 | -0.177006 | +0.024467 | -0.277263 | +0.543018 | +0.113216 | 1.002651 |
+| Hierarchy | G2 | -0.915353 | +0.030913 | -0.208565 | -0.082392 | -1.175397 | 0.972628 |
+| Shuffled | G2 | +0.075979 | +0.012954 | +0.193637 | +0.597378 | +0.879948 | 1.023186 |
+| Random | G2 | -0.224031 | +0.017148 | +0.084904 | +0.346613 | +0.224635 | 1.005394 |
+
+Scatter improves in five of six largest cases; shuffled G2 regresses by 1.07%. Across all 24 inputs, scatter splits 12 improvements and 12 regressions. Both largest random cases improve scatter while total instrumented time worsens. Untouched phases also vary, and those contributions remain visible.
+
+`path_solve` includes original exclusive solve overhead and the added cache fill. Nested `median_table` and `path_walk` are separate exclusive phases; destruction occurs later in `queries`. Dense opens two sequential solve scopes versus one reference scope. We preserve their summed durations, without dividing by entry count. At 1M, the net solve increment is 0.011020–0.038346 ns/N, or 0.0281–0.0891% of reference instrumented total; the candidate's entire exclusive solve phase is 0.1280–0.3344% of its total. The net increment is not a pure copy timer. These observations do not support a large directly timed copy cost hiding a strong whole-solver benefit, nor measure indirect effects of the extra live storage. [The independent phase audit](../../benchmark/results/dense-answer-2026-10-17/phase-arithmetic01/README.md) retains all 528 signed deltas and 1,920 call-count comparisons. Instrumented phases cannot replace the plain timings or establish hardware causality.
+
+Correctness and accounting passed before performance release. The native/ASan+UBSan gate completed **170 owned commands, 18 positive executions, 32 expected assertion deaths, two wrong-dispatch rejections and two prerequisite compiler rejections**. Focused checks cover 1,008 schedules per kernel across three kernels, 90 positional cases through both APIs, linked dispatch, height-eight eligibility and taller fallback. Valid-input throwing checks run with assertions on and off; the benchmark itself stays assertions-on. The full edge suite contains 1,344 independently certified KKT records per profile, with native/sanitizer outputs agreeing. Leak detection was explicitly disabled; these results are not a leak audit. [The gate](../../benchmark/results/dense-answer-2026-10-17/correctness01/gate.json) and [protocol](../../benchmark/dense_answer/PROTOCOL.md) retain the exact recipe and all expected failures.
+
+The 24-input work capture proves 62 counters unchanged and exact additions of `8V` initialized slots, `V` verifier vertex visits and `U` path-query visits, where `V=path_init_vertices` and `U=reference.path_query_visits−2×verifier_queries`. Each input’s recorded maximum helper height is 2–7, so the whole-helper bound holds. Summing one call per input gives V=1,020,328 and U=4,380,475: **8,162,624 / 1,020,328 / 4,380,475** extra logical events, respectively. These totals are not peak memory or machine instructions. The [work records](../../benchmark/results/dense-answer-2026-10-17/work01/capture.json), independent phase/work audit and exact certificates remain available.
+
+The outcome is a useful negative result: direct dense addressing works, but this additional representation does not deliver consistent total gains on the declared screen. It stays opt-in and is not the next baseline. An integrated representation or different assertion configuration would be a distinct experiment, with no gain promised by these measurements.
+
+The four PNG/SVG figures and exact plotted CSVs are bound by [figures.json](../../benchmark/results/dense-answer-2026-10-17/figures01/figures.json). All four passed [final visual QA](../../benchmark/results/dense-answer-2026-10-17/figures01/ROOT_VISUAL_QA02.json); its retained review trail explains the corrected preview-only axis concern.

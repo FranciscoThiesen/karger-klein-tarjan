@@ -1,0 +1,87 @@
+# Owned second contraction: paired counter diagnostic
+
+The owned second-contraction policy records fewer retired instructions and counted cycles in all 24 paired inputs. CPU and wall time are lower in 19 of 24; a large counter–clock disagreement remains. At 1M, instruction ratios are 0.936305–0.938387 and cycle ratios 0.931727–0.987233, but shuffled G2 takes 1.903979× wall and 1.927345× CPU time despite its 0.931727 cycle ratio. This supports an instruction/cycle-volume reduction in this diagnostic, not a certified runtime improvement or baseline adoption.
+
+Reference is **fresh core02 selected031 composed-contraction/prefix-LCA KKT** (`031062b944b6d060b7549f2d1a0925c8343e5d20`). Candidate consumes only the owned second-contraction input, using the reviewed capacity condition `q>0 && C−q<=q` for reuse and an ordered fresh-output path otherwise. The exact counter main and seven non-KKT objects are shared; only `kkt.o` changes. This is not the old default/deduplicating baseline or a comparison obtained by multiplying historical captures.
+
+The assertions-on ARM64 build ran 24 loop-free undirected, distinct-weight inputs in the represented integer domain: three families, 1K/16K/256K/1M vertices, two graph seeds, sampler 3001. Twelve AB and twelve BA pairs each used one warmup and two measured calls. All 144 calls remain, including 48 warmups; measured summaries use two-call totals. N=n+m. The exact coherent identity is C/N=(I/N)×(C/I); separately computed medians are retained but not multiplied into that identity. Two calls share a process, and G1/ascending versus G2/descending confounds seed with order.
+
+The [completed strict analysis](../../benchmark/results/inplace-rusage-2026-10-17/analysis01/analysis.json) passes. The [independent direct-raw audit](../../benchmark/results/inplace-rusage-2026-10-17/independent-audit01/AUDIT.json) reconstructs all 27,000 cells and all five CSV byte hashes: 144 calls, 48 policy cases, 24 pairs, 36 adjacent rows and 24 endpoints. No row, warmup, loss or outlier was removed. The [rendered figure](../../benchmark/results/inplace-rusage-2026-10-17/figures01/render.json) passed [root pixel QA](../../benchmark/results/inplace-rusage-2026-10-17/figures01/ROOT_VISUAL_REVIEW.json). It shows I/N, CPI and C/N only; both clocks and the substantial clock outlier remain in the tables below.
+
+![Paired I/N, CPI and C/N ratios; clocks remain in the tables](../../benchmark/results/inplace-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+All values below are candidate/reference ratios from coherent measured totals. Lower I/N and C/N describe fewer counted events; lower CPI alone is not a win. Both clocks retain their original narrower timing boundary.
+
+| Input | n | I/N | CPI | C/N | Wall | CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 0.946903 | 0.999932 | 0.946839 | 1.037010 | 1.038571 |
+| Hierarchy G1 | 16,384 | 0.939764 | 1.008869 | 0.948099 | 0.946407 | 0.946432 |
+| Hierarchy G1 | 262,144 | 0.937747 | 1.007727 | 0.944993 | 0.938495 | 0.938366 |
+| Hierarchy G1 | 1,048,576 | 0.937759 | 1.023466 | 0.959764 | 0.951244 | 0.951718 |
+| Hierarchy G2 | 1,024 | 0.944921 | 1.014241 | 0.958378 | 0.991494 | 0.991176 |
+| Hierarchy G2 | 16,384 | 0.940330 | 1.016144 | 0.955511 | 0.982824 | 0.983083 |
+| Hierarchy G2 | 262,144 | 0.937187 | 1.003625 | 0.940584 | 0.941775 | 0.943650 |
+| Hierarchy G2 | 1,048,576 | 0.937285 | 0.994391 | 0.932028 | 0.925015 | 0.927021 |
+| Shuffled weights G1 | 1,024 | 0.945164 | 1.021074 | 0.965082 | 0.962087 | 0.961678 |
+| Shuffled weights G1 | 16,384 | 0.939041 | 1.031858 | 0.968957 | 0.965443 | 0.964647 |
+| Shuffled weights G1 | 262,144 | 0.937292 | 1.064012 | 0.997291 | 1.419541 | 1.409345 |
+| Shuffled weights G1 | 1,048,576 | 0.936305 | 1.018690 | 0.953805 | 0.957833 | 0.958211 |
+| Shuffled weights G2 | 1,024 | 0.944971 | 1.018052 | 0.962030 | 0.959438 | 0.958517 |
+| Shuffled weights G2 | 16,384 | 0.937946 | 1.008273 | 0.945705 | 0.939022 | 0.939095 |
+| Shuffled weights G2 | 262,144 | 0.936801 | 1.043670 | 0.977710 | 0.985310 | 0.983781 |
+| Shuffled weights G2 | 1,048,576 | 0.936456 | 0.994950 | 0.931727 | 1.903979 | 1.927345 |
+| Random G1 | 1,024 | 0.952245 | 1.011371 | 0.963073 | 0.965150 | 0.964961 |
+| Random G1 | 16,384 | 0.941951 | 1.010593 | 0.951929 | 0.945191 | 0.943156 |
+| Random G1 | 262,144 | 0.938931 | 1.039041 | 0.975588 | 1.617385 | 1.612088 |
+| Random G1 | 1,048,576 | 0.938387 | 1.002241 | 0.940490 | 0.934117 | 0.938652 |
+| Random G2 | 1,024 | 0.952927 | 1.012191 | 0.964544 | 0.969688 | 0.969021 |
+| Random G2 | 16,384 | 0.942163 | 1.026721 | 0.967338 | 0.937337 | 0.936646 |
+| Random G2 | 262,144 | 0.938984 | 1.058720 | 0.994122 | 1.013122 | 1.012360 |
+| Random G2 | 1,048,576 | 0.938238 | 1.052220 | 0.987233 | 0.994758 | 0.988662 |
+
+I/N and C/N are lower in 24/24, CPI in 3/24, and each clock in 19/24, with no ties. The five clock losses are hierarchy G1/1K, shuffled G1/256K, shuffled G2/1M, random G1/256K and random G2/256K. At 1M both clocks are lower in five of six cases; the shuffled G2 loss is material and is not dismissed as noise. Full precision, P/kernel shares and repeat variation are retained in [pairs.csv](../../benchmark/results/inplace-rusage-2026-10-17/analysis01/pairs.csv) and [cases.csv](../../benchmark/results/inplace-rusage-2026-10-17/analysis01/cases.csv).
+
+The largest-input absolute values below are **reference → candidate**. CPU/wall are seconds per call, using the two-call arithmetic mean; event columns use coherent totals.
+
+| 1M input | I/N | CPI | C/N | Wall s | CPU s |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 538.456 → 504.941 | 0.290 → 0.296 | 155.973 → 149.698 | 1.509 → 1.435 | 1.506 → 1.434 |
+| Hierarchy G2 | 538.694 → 504.910 | 0.296 → 0.294 | 159.188 → 148.367 | 1.533 → 1.418 | 1.529 → 1.418 |
+| Shuffled weights G1 | 513.880 → 481.149 | 0.272 → 0.277 | 139.788 → 133.330 | 1.347 → 1.290 | 1.345 → 1.289 |
+| Shuffled weights G2 | 513.609 → 480.972 | 0.269 → 0.268 | 138.136 → 128.705 | 1.327 → 2.527 | 1.311 → 2.526 |
+| Random G1 | 502.461 → 471.503 | 0.314 → 0.314 | 157.553 → 148.177 | 0.787 → 0.735 | 0.782 → 0.734 |
+| Random G2 | 502.700 → 471.652 | 0.298 → 0.314 | 149.806 → 147.893 | 0.736 → 0.733 | 0.736 → 0.727 |
+
+Growth is high-size normalized cost divided by low-size normalized cost, not a fit. All six family/seed curves and both predeclared starts remain in [endpoints.csv](../../benchmark/results/inplace-rusage-2026-10-17/analysis01/endpoints.csv); the ranges below include every curve.
+
+| Start→1M | Policy | I/N growth | CPI growth | C/N growth | Wall/N growth | CPU/N growth |
+|---|---|---:|---:|---:|---:|---:|
+| 1K | reference | 1.009435–1.112272 | 0.940043–1.687512 | 0.965111–1.773626 | 0.643194–1.785653 | 0.644733–1.780789 |
+| 1K | inplace | 1.001278–1.095127 | 0.962167–1.657658 | 0.978286–1.815347 | 0.589999–3.237291 | 0.590816–3.235309 |
+| 16K | reference | 1.007695–1.021397 | 1.498233–1.616110 | 1.524012–1.636105 | 0.745025–1.670657 | 0.744097–1.666840 |
+| 16K | inplace | 1.004668–1.017143 | 1.492391–1.610574 | 1.501486–1.625000 | 0.739152–3.071061 | 0.739132–3.069386 |
+
+Relative C/N growth is lower in four of six curves and higher in two, for each start. For 16K→1M, candidate C/N still rises 1.501486–1.625000×, versus reference 1.524012–1.636105×. The exact ratio-of-ratios equals the high-end candidate/reference ratio divided by its low-end ratio; a flatter curve is not automatically a lower cost. The hierarchy G1 1K baseline is atypical: both policies report zero P instruction/cycle/time shares in warmup and both measured calls. Its reference full-range C/N growth is below one, and its time growth is about 0.64×. That endpoint cannot isolate size effects from execution context.
+
+The shuffled G2/1M disagreement persists across all three candidate calls, including warmup. In this BA pair candidate is launch 26 and reference launch 27. The table shows raw calls; warmups are not part of the preceding measured aggregates. “C/CPU ns” is counted cycles divided by the original process-CPU clock, **not an asserted GHz measurement**.
+
+| Policy | Call | CPU s | Wall s | Counted C/CPU ns | P-time % | Kernel-time % | Converted ticks−CPU µs |
+|---|---|---:|---:|---:|---:|---:|---:|
+| inplace | warmup | 2.676094 | 2.678734 | 1.741782 | 99.2665 | 2.4938 | 9.333 |
+| inplace | 1 | 2.526470 | 2.526814 | 1.759005 | 99.9395 | 0.0508 | 11.917 |
+| inplace | 2 | 2.525788 | 2.527571 | 1.767000 | 99.7109 | 0.0762 | 16.083 |
+| reference | warmup | 1.379129 | 1.379996 | 3.658300 | 99.8307 | 4.3345 | 8.542 |
+| reference | 1 | 1.294719 | 1.294807 | 3.670535 | 99.9991 | 0.0580 | 10.792 |
+| reference | 2 | 1.326637 | 1.359836 | 3.623832 | 97.7627 | 0.1025 | 8.167 |
+
+Candidate coherent counted C/CPU-ns is 1.763002 versus reference 3.646899. Measured candidate P-time shares are 99.94% and 99.71%; reference shares are approximately 100% and 97.76%. Thus a simple shift to non-P execution is not evident in these observations. Converted V6 user+kernel time agrees with the original CPU clock within 8.2–16.1 µs for the measured calls. Each pair of observer read brackets totals at most 19.9 µs; the outer counter envelope exceeds original wall time by at most 27.4 µs. Those recorded boundary differences are far below the roughly 1.2-second gap. Kernel-time shares are below 0.103% in all four measured calls.
+
+Nearby launch pairs 22–25 and 28–31 have coherent counted C/CPU-ns of 3.59–3.63; reference launch 27 is 3.65. Candidate launch 26 is distinct, but the measurements do not establish whether clock rate, scheduling, counter/time semantics or another factor caused it. The full [144-row clock diagnostic](../../benchmark/results/inplace-rusage-2026-10-17/independent-audit01/clock-diagnostic.csv) and ordered neighboring-case facts preserve this observation. It is neither removed nor converted into a quiet-host speed claim. Other anomalies remain: the maximum wall/CPU repeat max/min−1 is about 59.98%/59.29% at candidate random G1/256K; ten policy cases have at least one coherent P share below 99%, a descriptive threshold used only for indexing.
+
+Separately, in the original prefix counter capture, the 16K→1M counted-cycle/CPU-ns growth factors are 0.964260–1.014762 while its C/N grows about 52–60%. That original rise therefore coexists with a roughly stable counted-cycle/time ratio. This is context from a separately bound completed capture, not a fresh candidate/reference comparison or a mechanism proof.
+
+Provenance and limits: actual [core02](../../benchmark/results/inplace-rusage-2026-10-17/native-gates01/gate02/core.json) passed 49 commands and corrected [full03](../../benchmark/results/inplace-rusage-2026-10-17/native-gates01/full03/full.json) passed 73, covering native/sanitizer focused, certified full-solver and plain-retention paths. Focused work/phase comparisons preserve all 65 work fields and 20 phase entries; allocation behavior intentionally differs. The [four-listing manual review](../../benchmark/results/inplace-rusage-2026-10-17/native-gates01/gate02/codegen01/manual-review.json) confirms second-call-only dispatch, ordered selection/materialization, ownership and common cleanup. The owned helper also has a 304-byte frame versus the original 256-byte frame and additional branches; the measured effect is the full compiled change. No allocation/live-memory measurement is claimed here.
+
+Failed attempts remain preserved: [core01 link stderr](../../benchmark/results/inplace-rusage-2026-10-17/native-gates01/gate01/focused-native/link-helper.stderr) selected incompatible x86_64 libraries, fixed by explicit native SDK search precedence; [full02](../../benchmark/results/inplace-rusage-2026-10-17/native-gates01/gate02/full.json) reached the retention test’s deliberate no-WORK guard, fixed by separate plain production objects without removing the guard. Their successors passed; these were recipe failures, not accepted failed measurements.
+
+The completed capture records 464.236678417 monotonic seconds. Single host snapshots at 09:03:45 UTC and 09:44:02 UTC show load averages 11.8179/25.2847/52.0903 and 8.6865/13.0518/33.7329. They bracket observation times, not the exact capture interval or continuous quietness. V6 includes task user/kernel work and observer-boundary overhead; CPU/wall use their unchanged narrower boundary. No overhead subtraction, CI, independent-process replicate claim, cache/frequency attribution, fresh Google run or asymptotic conclusion is made. The instruction/cycle reductions merit follow-up, while runtime acceptance remains unresolved.

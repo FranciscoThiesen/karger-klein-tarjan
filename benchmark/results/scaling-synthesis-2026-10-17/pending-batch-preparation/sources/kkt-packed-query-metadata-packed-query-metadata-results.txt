@@ -1,0 +1,63 @@
+# Packed query metadata: mixed paired-counter results
+
+Packing query metadata into 16-byte records reduced observed cycles per N in **12 of 24 cases**, while instructions per N increased in **all 24**. Both original clocks were lower in **11 of 24** cases. At the largest size, five cases used fewer cycles and one used more. This is a completed diagnostic on an unverified host, not a quiet-host speed claim or evidence that metadata layout alone caused the differences. The reference is the selected **opt-in** prefix implementation at `031062b944b6d060b7549f2d1a0925c8343e5d20`, not the public default.
+
+The [candidate](../../verifier/experimental_packed_query_metadata.hpp) co-locates offset, requested mask and depth, retaining a scalar terminal offset and `16V+8` metadata bytes. Logical work and phase-entry counts are unchanged. Actual [code review](../../benchmark/results/packed-query-metadata-screen01/codegen01/INDEPENDENT_REVIEW.md) finds a confound: candidate `add_request_depth` is out of line while reference registration is inlined. The comparison includes calls, register allocation and layout, not isolated cache-line locality.
+
+**What ran.** The same successful [counter main](../../benchmark/metadata_rusage/provenance/counter-main/diagnostic.cpp) was linked with each policy's eight existing plain production objects. Only `verifier_v2.o` differs; other objects, public headers, toolchain and effective assertions agree. The [relink record](../../benchmark/results/metadata-rusage-2026-10-17/build-metadata01/build.json) contains two links and four inspections, no compilation. Native ARM64 AppleClang 15 uses `-O3 -march=native`, assertions on, no LTO or WORK/phase/allocation instrumentation.
+
+The matrix has hierarchy, shuffled weights on the same topology, and random graphs; n=1,024/16,384/262,144/1,048,576; G1=19000013, G2=19000043; sampler=3001. Hierarchy families have m=32n, random m=16n; **N=n+m**. G1 ascends and G2 descends, confounding seed with size order. Twelve inputs run reference then metadata (AB), twelve reverse that order. The [capture](../../benchmark/results/metadata-rusage-2026-10-17/capture01/capture.json) retains 48 processes, each with one warmup and two measured calls: 48 warmups and 96 measured calls. The two calls within each process are not independent process replicates.
+
+The [correctness gate](../../benchmark/results/packed-query-metadata-screen01/correctness01/gate.json) passed **142 commands: 76 native and 66 ASan+UBSan**, including 12 positive executions, 40 expected assertion deaths and two prerequisite rejections. Each profile compares all 65 work fields across 1,344 solver records, runs the focused 1,869,440-lookup oracle with all 20 phase-entry counts, and checks three valid plus 12 rejected independent MST certificates. Diagnostic calls retain certified-MST ID and input-immutability checks. The full-solver domain is loop-free undirected graphs with distinct weights in the represented integer domain.
+
+**All cases, including losses.** Ratios are metadata/reference; above one is worse. I/N and C/N use two measured calls' summed counts divided by 2N; clocks use their two-call means. Warmups are retained but excluded here; no row was adjusted or removed. The [independent raw audit](../../benchmark/results/metadata-rusage-2026-10-17/independent-audit01/NOTE.md) reconstructed all 27,000 exported cells exactly.
+
+| Input | n | I/N ratio | C/N ratio | Wall ratio | CPU ratio |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 1.0402 | 1.0842 | 1.1205 | 1.0832 |
+| Hierarchy G1 | 16,384 | 1.0519 | 1.1130 | 1.1253 | 1.1232 |
+| Hierarchy G1 | 262,144 | 1.0376 | 0.9664 | 0.9885 | 0.9879 |
+| Hierarchy G1 | 1,048,576 | 1.0377 | 1.0041 | 1.0037 | 1.0035 |
+| Hierarchy G2 | 1,024 | 1.0365 | 1.0346 | 1.0641 | 1.0646 |
+| Hierarchy G2 | 16,384 | 1.0547 | 1.1043 | 1.1332 | 1.1332 |
+| Hierarchy G2 | 262,144 | 1.0375 | 0.9671 | 0.9650 | 0.9661 |
+| Hierarchy G2 | 1,048,576 | 1.0374 | 0.9727 | 0.9570 | 0.9589 |
+| Shuffled weights G1 | 1,024 | 1.0365 | 1.0297 | 0.9914 | 0.9908 |
+| Shuffled weights G1 | 16,384 | 1.0155 | 0.9633 | 0.9707 | 0.9714 |
+| Shuffled weights G1 | 262,144 | 1.0380 | 0.9834 | 1.0090 | 1.0075 |
+| Shuffled weights G1 | 1,048,576 | 1.0381 | 0.9638 | 0.9203 | 0.9254 |
+| Shuffled weights G2 | 1,024 | 1.0266 | 0.9642 | 0.9165 | 0.9185 |
+| Shuffled weights G2 | 16,384 | 1.0367 | 1.0385 | 1.0582 | 1.0582 |
+| Shuffled weights G2 | 262,144 | 1.0380 | 0.9717 | 0.9732 | 0.9743 |
+| Shuffled weights G2 | 1,048,576 | 1.0383 | 0.9759 | 0.9785 | 0.9757 |
+| Random G1 | 1,024 | 1.0301 | 1.0324 | 1.0341 | 1.0361 |
+| Random G1 | 16,384 | 1.0338 | 1.0471 | 1.0547 | 1.0510 |
+| Random G1 | 262,144 | 1.0372 | 0.9869 | 1.0136 | 1.0117 |
+| Random G1 | 1,048,576 | 1.0365 | 0.9168 | 0.8932 | 0.9058 |
+| Random G2 | 1,024 | 1.0318 | 1.0255 | 1.0021 | 1.0036 |
+| Random G2 | 16,384 | 1.0368 | 1.0429 | 1.0750 | 1.0749 |
+| Random G2 | 262,144 | 1.0370 | 1.0077 | 1.0206 | 1.0178 |
+| Random G2 | 1,048,576 | 1.0369 | 0.9400 | 0.9146 | 0.9219 |
+
+Instructions/N increased 1.55–5.47%. Cycles/N has 12 reductions and 12 increases; wall and process-CPU each have 11 reductions and 13 increases, with no ties. [All paired statistics](../../benchmark/results/metadata-rusage-2026-10-17/analysis01/pairs.csv), [individual calls](../../benchmark/results/metadata-rusage-2026-10-17/analysis01/calls.csv) and repeat variation remain available.
+
+**Largest inputs in absolute units.** Each cell is reference → metadata. Clock values are seconds per measured call; counts are retired task instructions and cycles per N.
+
+| Input at n=1,048,576 | Instructions/N | Cycles/N | Wall seconds | CPU seconds |
+|---|---:|---:|---:|---:|
+| Hierarchy G1 | 538.34 → 558.62 | 153.61 → 154.24 | 1.4652 → 1.4706 | 1.4646 → 1.4697 |
+| Hierarchy G2 | 538.48 → 558.63 | 157.60 → 153.29 | 1.5278 → 1.4621 | 1.5225 → 1.4599 |
+| Shuffled weights G1 | 513.75 → 533.35 | 140.12 → 135.05 | 1.3542 → 1.2462 | 1.3467 → 1.2462 |
+| Shuffled weights G2 | 513.54 → 533.20 | 141.03 → 137.63 | 1.3510 → 1.3219 | 1.3486 → 1.3158 |
+| Random G1 | 502.59 → 520.92 | 161.31 → 147.90 | 0.8153 → 0.7282 | 0.8039 → 0.7281 |
+| Random G2 | 502.65 → 521.22 | 158.10 → 148.62 | 0.7974 → 0.7293 | 0.7885 → 0.7270 |
+
+At 1M, instructions/N rises 3.65–3.83% in every case. Cycles/N falls 2.41–8.32% in five cases, but hierarchy G1 rises 0.41%; both clocks also rise there. C/I falls in all six largest cases and 17/24 overall, but its larger instruction denominator matters. For hierarchy G1, the factors are approximately `1.037675 × 0.967635 = 1.004091`: lower C/I accompanies more total cycles/N. Coherent sums obey `C/N=(I/N)(C/I)` exactly; separately medianed C/I values are retained as different summaries.
+
+![All 24 metadata/reference instruction, cycle and CPI pairs](../../benchmark/results/metadata-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+**Growth and limits.** From 16K to 1M, reference C/N grows 1.452–1.620× and metadata C/N grows 1.391–1.453×. Five of six metadata cases already cost more cycles/N at 16K, so part of the flatter growth comes from a worse starting point. Hierarchy G1 moves from 1.113× reference at 16K to 1.004× at 1M: flatter, yet still more cycles at the largest endpoint. Shuffled G1's relative growth is slightly worse (1.000510×), despite both endpoint ratios being below one. All [1K and 16K endpoint comparisons](../../benchmark/results/metadata-rusage-2026-10-17/analysis01/endpoints.csv) and [intermediate intervals](../../benchmark/results/metadata-rusage-2026-10-17/analysis01/adjacent.csv) are retained; normalization does not turn slowdowns into wins.
+
+V6 snapshots bracket the unchanged original timer and include additional boundary work and counted task execution levels. No empty-envelope overhead was subtracted. P-core counter shares do not establish pinning or frequency. Single observations of the one-minute load average were **9.63 before** and **14.28 after**; [host context](../../benchmark/results/metadata-rusage-2026-10-17/host-context01/before.json) and its [post-capture observation](../../benchmark/results/metadata-rusage-2026-10-17/host-context01/after.json) provide no continuous quietness proof. AB/BA does not remove this uncertainty, and counter and clock ratios are not interchangeable.
+
+No Google Benchmark fit was run for this candidate. The latest completed selected-prefix sweep still chose **N log N on all 12 selected-policy curves** (and all 12 reference curves): provenance is commit `32dc57e5`, `docs/prefix-label-depth/GOOGLE_AND_LOCALITY.md` in the prefix worktree. These four-size diagnostic observations establish neither a new fit nor an asymptotic change. They also provide no fresh ranking against other MST algorithms.

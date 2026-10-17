@@ -1,0 +1,221 @@
+# Boundary minima: useful query savings, insufficient baseline evidence
+
+Keep this implementation as an **opt-in experiment; do not adopt it as the
+next baseline**. It wins all 24 median paired comparisons on both clocks in the
+primary screen, but the unchanged-parent control limits that result. At
+1,048,576 vertices, hierarchy is **1.24% slower in wall time** than the old
+parent. Shuffled hierarchy improves 8.22%; random improves 18.20%, but the old
+random control is itself 12.70% slower than the fresh reference. That large
+baseline discrepancy prevents treating the random ratio as a stable algorithmic
+gain. The next prefix-label experiment remains a separate sibling of composed
+commit `92ff6eb3e4cc33e1d082f0b05f1985465314aa23`.
+
+This is a completed, correct implementation experiment with qualified timing
+evidence. The four-size screen is **not Google Benchmark complexity output**.
+The [last actual Google campaign](../packed-minimum/RESULTS.md#what-does-google-benchmark-actually-select)
+selected N log N on all 24 curves for the earlier packed/reference comparison;
+this experiment neither updates that result nor proves a different asymptotic
+bound.
+
+## What changed
+
+The existing depth LCA answers a cross-block Euler-range query using a partial
+block lookup at each end and, when needed, a sparse-table lookup over the middle.
+Each partial lookup follows the block mask, a microtable and the Euler depths.
+The candidate precomputes the minimum depth of every prefix and suffix within
+each Euler block, then loads `suffix_min[left]` and `prefix_min[right]` directly.
+
+It retains the original DFS, Euler arrays, log table, block masks, microtables,
+sparse table and same-block query path. Middle-block lookups are unchanged.
+Two E-entry integer arrays and two Euler scans are added to every helper;
+construction and destruction remain timed. On this build the additional array
+element payload is 8E bytes per live helper, not a measured RSS or whole-solver
+peak-memory estimate. Partial final blocks reset at the actual Euler end.
+Graph ordering, chosen edge IDs, weights, RNG consumption and solver policy stay
+fixed.
+
+The [independent source and emitted-code review](../../benchmark/results/boundary-minima-2026-10-16/codegen01/INDEPENDENT_REVIEW.md)
+traces both verifier overloads to the new boundary loads and confirms the old
+paths remain. It also exposes an attribution limit: **candidate queries inline
+into the verifier; reference queries remain out of line**. The measured
+intervention includes that compiler decision. It does not isolate the direct
+loads from inlining, or establish cache-miss or divide-latency causes.
+
+All native timings use the exact composed/depth parent above, AppleClang 15 on
+ARM64, C++17, `-O3 -march=native`, assertions enabled, no LTO and a 512 MiB stack.
+Retained parallel edges, packed minima, composed quotient mapping, compressed
+depth queries, Edge view and one-eighth sampling remain enabled. The active-byte,
+prefix-label and first-visit-record candidates are absent. The timed and
+full-solver comparisons cover loop-free undirected graphs with distinct weights
+in their represented integer domain. Focused helper cases with ties, loops and
+extreme keys do not extend that full-solver contract.
+
+## All 24 primary inputs, including losses
+
+Each policy process runs one warmup and three measured calls. G1 is graph seed
+19000013 with ascending sizes; G2 is 19000043 with descending sizes. Sampling
+seed 3001 is fixed. The leaf families have `m=32n`; random has `m=16n`, and
+normalization uses `N=n+m`. Seed and size order are confounded. Matching trial
+labels across separate processes does not reproduce the same machine state.
+
+Every ratio below is boundary/reference; lower is faster. **P** is the median
+of the three paired trial ratios. **S** is the ratio of the two policies'
+separate medians. They need not agree, and both are retained. All 24 inputs and
+both clocks are shown; these point summaries have no confidence intervals.
+
+| Family | Seed | Vertices | Wall P | Wall S | CPU P | CPU S |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Hierarchy | G1 | 1,024 | 0.9059 | 1.0383 | 0.9203 | 0.9493 |
+| Hierarchy | G1 | 16,384 | 0.9680 | 0.9581 | 0.9692 | 0.9513 |
+| Hierarchy | G1 | 262,144 | 0.9029 | 0.9042 | 0.9064 | 0.9081 |
+| Hierarchy | G1 | 1,048,576 | 0.9857 | 0.9262 | 0.9801 | 0.9263 |
+| Hierarchy | G2 | 1,024 | 0.9447 | 0.9589 | 0.9454 | 0.9591 |
+| Hierarchy | G2 | 16,384 | 0.9519 | 0.9515 | 0.9515 | 0.9491 |
+| Hierarchy | G2 | 262,144 | 0.9159 | 0.9157 | 0.9199 | 0.9170 |
+| Hierarchy | G2 | 1,048,576 | 0.8970 | 0.8988 | 0.8979 | 0.8997 |
+| Shuffled hierarchy | G1 | 1,024 | 0.9406 | 0.9526 | 0.9429 | 0.9628 |
+| Shuffled hierarchy | G1 | 16,384 | 0.9768 | 1.0587 | 0.9781 | 1.0590 |
+| Shuffled hierarchy | G1 | 262,144 | 0.9074 | 0.8884 | 0.9077 | 0.8907 |
+| Shuffled hierarchy | G1 | 1,048,576 | 0.9639 | 0.9658 | 0.9568 | 0.9564 |
+| Shuffled hierarchy | G2 | 1,024 | 0.8219 | 0.8344 | 0.8258 | 0.8346 |
+| Shuffled hierarchy | G2 | 16,384 | 0.9151 | 0.8953 | 0.9158 | 0.8947 |
+| Shuffled hierarchy | G2 | 262,144 | 0.8918 | 0.8814 | 0.8956 | 0.8859 |
+| Shuffled hierarchy | G2 | 1,048,576 | 0.9692 | 0.9614 | 0.9690 | 0.9613 |
+| Random | G1 | 1,024 | 0.9435 | 0.9653 | 0.9435 | 0.9657 |
+| Random | G1 | 16,384 | 0.9081 | 0.9081 | 0.9075 | 0.9072 |
+| Random | G1 | 262,144 | 0.9319 | 0.9406 | 0.9320 | 0.9332 |
+| Random | G1 | 1,048,576 | 0.9536 | 0.9683 | 0.9404 | 0.9505 |
+| Random | G2 | 1,024 | 0.9547 | 1.0017 | 0.9556 | 1.0046 |
+| Random | G2 | 16,384 | 0.9734 | 0.9734 | 0.9736 | 0.9730 |
+| Random | G2 | 262,144 | 0.9337 | 0.9430 | 0.9352 | 0.9444 |
+| Random | G2 | 1,048,576 | 0.8978 | 0.8978 | 0.9107 | 0.9065 |
+
+P wins 24/24 on each clock. S wins 21/24 wall and 22/24 CPU. At the trial level,
+67/72 comparisons win on each clock: **five losses remain on each clock**,
+including losses within winning median cases. The separate-median exceptions
+are G1 hierarchy at 1K (wall +3.83%), G1 shuffled at 16K (wall +5.87%, CPU +5.90%),
+and G2 random at 1K (wall +0.17%, CPU +0.46%). Each still has P below 1; that is a
+difference between statistics, not a reason to remove the observations.
+
+All six million-vertex cases improve against the fresh reference in this
+screen, under both summaries and clocks. Their separate-median wall reductions
+range 3.17–10.22%. The subsequent control must be read alongside this result.
+
+![All 24 inputs, both clocks, both median definitions and trial ranges](../../benchmark/results/boundary-minima-2026-10-16/figures03/timing-ratios.png)
+
+![Native time per N for every input](../../benchmark/results/boundary-minima-2026-10-16/figures03/native-time-per-N.png)
+
+The complete [case comparisons](../../benchmark/results/boundary-minima-2026-10-16/arithmetic01/all-case-comparisons.csv),
+[case losses](../../benchmark/results/boundary-minima-2026-10-16/arithmetic01/all-case-losses.csv)
+and [trial losses](../../benchmark/results/boundary-minima-2026-10-16/arithmetic01/all-trial-losses.csv)
+retain both campaigns and all comparisons. Absolute times and ranges remain
+in [times.csv](../../benchmark/results/boundary-minima-2026-10-16/timing-analysis01/times.csv).
+
+## Why the unchanged-parent control prevents adoption
+
+`old_parent` freshly compiles the exact parent's verifier source and headers;
+`reference` uses the preserved old path in the candidate tree. Their other
+objects, including KKT, are identical. The separate G1 control rotates all
+three policies over the three families at 1K and 1M. Every cell below is a
+**wall / CPU ratio of separate medians**. The complete paired summaries and
+trial ranges remain in the linked case table above and the figure below.
+
+| Family | Vertices | boundary/reference | boundary/old_parent | old_parent/reference |
+| --- | ---: | ---: | ---: | ---: |
+| Hierarchy | 1,024 | 0.9379 / 0.9366 | 0.3425 / 0.3443 | 2.7380 / 2.7204 |
+| Shuffled hierarchy | 1,024 | 0.9664 / 0.9669 | 0.9700 / 0.9716 | 0.9963 / 0.9951 |
+| Random | 1,024 | 0.9585 / 0.9574 | 0.9448 / 0.9474 | 1.0144 / 1.0106 |
+| Hierarchy | 1,048,576 | 0.9887 / 0.9738 | 1.0124 / 0.9964 | 0.9766 / 0.9773 |
+| Shuffled hierarchy | 1,048,576 | 0.9321 / 0.9324 | 0.9178 / 0.9184 | 1.0156 / 1.0152 |
+| Random | 1,048,576 | 0.9219 / 0.9323 | 0.8180 / 0.8416 | 1.1270 / 1.1077 |
+
+Boundary beats the fresh reference in all six control medians on both clocks.
+Against the exact old parent it wins five wall and six CPU medians. Largest
+hierarchy loses 1.24% wall but improves 0.36% CPU, with the same classification
+under P. Largest shuffled improves 8.22% wall/8.16% CPU under S; largest random
+improves 18.20%/15.84%. However, old/reference random is 1.1270 wall and 1.1077 CPU,
+so the latter improvement is strongly affected by the baseline choice.
+
+The small hierarchy control is more variable still: old/reference is 2.7380
+wall and 2.7204 CPU. Its apparent 65.75% wall reduction against old_parent is
+not an isolated measurement of a stable boundary-query effect. No observation was
+discarded. Boundary/old_parent has 16/18 winning wall trials and 17/18 CPU trials;
+boundary/reference has 17/18 on each clock. The old/reference comparison alone
+has 12/18 losing trials on each clock. Process order, code layout and changing
+machine state are possible contributors; this experiment does not separate
+them or identify one as the cause.
+
+![All unchanged-parent control comparisons and ranges](../../benchmark/results/boundary-minima-2026-10-16/figures03/control-ratios.png)
+
+The query mechanism remains promising, but the hierarchy loss, control
+variation, added persistent storage and construction cost do not justify
+replacing the accepted composed/depth baseline from this screen. Keeping the
+opt-in implementation preserves the evidence and a useful follow-up target
+without implying a universal crossover or introducing a size heuristic.
+
+## Construction versus query work
+
+The separately instrumented phase run shows lower query-gather mean time in
+all six million-vertex cases, by 18.99–27.68% of that phase's reference time.
+The table gives **boundary minus reference, mean nanoseconds per N**. Negative
+means less elapsed time. Other is the exact residual after subtracting build
+and gather from total; it includes every remaining exclusive phase and time
+outside the collector. Exact rational components sum before rounding.
+
+| Family | Seed | LCA build | Query gather | Other | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Hierarchy | G1 | +0.010 | -5.458 | -5.158 | -10.606 |
+| Shuffled hierarchy | G1 | +0.014 | -2.576 | +1.192 | -1.371 |
+| Random | G1 | -0.022 | -3.727 | -1.425 | -5.174 |
+| Hierarchy | G2 | +0.030 | -4.980 | +1.193 | -3.758 |
+| Shuffled hierarchy | G2 | +0.017 | -3.431 | +0.092 | -3.323 |
+| Random | G2 | +0.011 | -3.576 | -0.456 | -4.021 |
+
+The extra logical construction work is exact even where a measured build time
+falls: G1 random's build delta is negative despite the added arrays/scans.
+Five of the six largest build means rise. These are instrumented, separately
+captured durations, not additive parts of the uninstrumented timing medians;
+they support a query/construction tradeoff without proving hardware causality.
+The complete 528 signed differences remain in the
+[phase export](../../benchmark/results/boundary-minima-2026-10-16/arithmetic01/all-phase-differences.csv).
+
+![Signed phase differences for all inputs](../../benchmark/results/boundary-minima-2026-10-16/figures03/phase-contributions.png)
+
+## Correctness and reproducibility
+
+Native AppleClang and Clang 22 ASan+UBSan gates passed 86 owned commands and 10
+positive executions. Each profile's independent parent-walk oracle checked
+324 trees and 4,116,516 ordered queries per policy, including same/adjacent/middle
+blocks, partial tails and deep trees. The unchanged positional/full-KKT suite
+checked 1,248 positional cases and 1,344 full-solver records. Existing retention
+and damaged-result rejection tests also passed. The source/codegen reviews,
+owned receipts, exact compiler recipes, certificates and hash bindings remain
+in the [correctness](../../benchmark/results/boundary-minima-2026-10-16/correctness01/gate.json)
+and [codegen](../../benchmark/results/boundary-minima-2026-10-16/codegen01/review.json) gates.
+
+Across all 24 work inputs, old_parent/reference agree on all 65 counters.
+Boundary/reference agree on 63; `initialized_slots` and `lca_block_scan_visits`
+each increase by exactly `2*reference.lca_euler_entries` for every invocation.
+The one-record-per-input aggregate adds 4,080,826 to each field. This confirms
+linear extra work with unchanged results; it is not a byte count or elapsed-time
+prediction. All 24 cases have positive deltas. The
+[work totals](../../benchmark/results/boundary-minima-2026-10-16/work-analysis01/boundary_totals.csv)
+and individual counter records remain available.
+
+Build, smoke, work, timing, phase and control captures passed strict reloads;
+all analyses passed. The [independent arithmetic audit](../../benchmark/results/boundary-minima-2026-10-16/arithmetic01/review.json)
+passed against original raw outputs, with no rows removed or adjusted. It
+reconstructs 84 case comparisons, 39 losing trial comparisons across the screen
+and three control pairings, 14 losses under either case summary, and 528 phase
+differences. These totals include control-baseline comparisons as well as the
+candidate's results; they are not extra candidate-loss counts.
+
+The four linked figures come from figures03 and passed
+[final root visual QA](../../benchmark/results/boundary-minima-2026-10-16/figures03/ROOT_VISUAL_REVIEW.json).
+The phase extrema are visible and labels no longer overlap the legend. Both
+earlier attempts are retained: figures01 failed because matplotlib was
+unavailable; figures02 rendered but
+[failed visual review](../../benchmark/results/boundary-minima-2026-10-16/figures02/ROOT_VISUAL_REVIEW.json)
+for clipped phase extrema and an axis-label/legend overlap. Their records are
+not overwritten. This report leaves the original protocol and failed attempts
+intact and makes no new Google fit, theoretical bound or hardware-cause claim.

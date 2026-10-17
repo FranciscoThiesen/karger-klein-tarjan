@@ -1,0 +1,16 @@
+# Account for the contiguous CSR contraction correctly
+
+The supplied CSR rewrite, `ea947dbb3f34177570926e059eef24440ba0c4f2`, replaces the linked bucket walk with contiguous storage. This branch preserves that implementation and repairs its logical-work accounting. It does not claim a newly measured speedup.
+
+Two charges were missing: the prefix scan over active quotient vertices and the construction of crossing-edge scratch records. Existing tests also retained the old four-edge-pass cap. A nonterminal CSR step makes four full edge passes plus one pass over crossing records, so its exact edge-visit count is **4m+x**, with x at most m. The repair checks that exact count and independently derived vertex, initialization and materialization counts on all 214 existing contraction fixtures. The aggregate complexity test uses the resulting 5m bound. No fixtures or semantic checks were removed.
+
+Validation passed with assertions and WORK enabled throughout:
+
+- All 214 independent contraction cases, including ties, loops and parallel-edge order.
+- All 15 full regression groups.
+- All 6 GoogleTest complexity tests, including independently certified random MSTs and recursive volume bounds.
+- The same three suites under native arm64 Clang 22 ASan+UBSan. Leak detection was disabled, matching the established sanitizer configuration; this is not a leak-check claim.
+
+[Exact commands and source bindings](validation02/plan.json), [completed receipts](validation02/SUMMARY.json), and [initial native Make results](validation01/contraction_runner.json) are retained. GoogleTest 1.14 came from the local cached source tree, explicitly differing from the older WORKSPACE pin; its source identities are recorded. Native correctness ran alongside a separate logical-work diagnostic; neither campaign supplies a performance comparison.
+
+The external −52% KKT and −69% compacting-Boruvka observations remain guarded by the busy host and require a separate repeat. The selected experimental prefix KKT uses composed retained-parallel contractions and therefore does not execute this bucket walk. CSR strengthens the default/deduplicating baseline; it must not be credited as another improvement to the selected bucket-free KKT.

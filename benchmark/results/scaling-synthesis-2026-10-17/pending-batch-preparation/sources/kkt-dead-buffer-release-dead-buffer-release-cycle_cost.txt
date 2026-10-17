@@ -1,0 +1,59 @@
+# Earlier buffer release: memory benefit, mixed cycle cost
+
+The earlier [memory result](RESULTS.md) remains: releasing four dead temporary buffers reduced allocator-observed peak live storage by **32.84–34.98%** across all 24 inputs and both allocation-profile calls, with identical logical work and allocation requests. The new plain-object counter diagnostic does **not show a broad reduction in cycles**. At 1M vertices, release uses more cycles/N in five of six cases (ratios **1.000955–1.030347**) and slightly fewer in one (**0.998842**). These are observed comparisons on an unverified host, not certified performance wins or losses.
+
+Both policies retain the selected opt-in prefix implementation `031062b944b6d060b7549f2d1a0925c8343e5d20`; the public default is unchanged. Release only shortens the lifetimes of `reduced1.graph_edges`, `H.graph_edges`, `H_MSF` and `G.graph_edges` after their last uses. No metadata-layout or other new candidate is bundled.
+
+**Evidence and measurement.** The exact successful counter main was reused with each policy's existing eight plain production objects; **only `kkt.o` differs**. Two links and four inspections made fresh binaries, with no compilation. Compiler, SDK, public headers and effective assertions agree. Production has no WORK, phase, allocation or sanitizer instrumentation and no LTO. The [build record](../../benchmark/results/lifetime-rusage-2026-10-17/build-metadata01/build.json) retains object/source hashes and recipe bindings. The prior [102-command native/sanitizer gate](../../benchmark/results/dead-buffer-release-screen01/correctness01/gate.json) passed 12 positive executions: each profile covered 1,368 focused cases/5,472 private and public invocations, exact 65 work fields and 20 phase-entry counts, plus full-solver independent MST certification.
+
+The [completed capture](../../benchmark/results/lifetime-rusage-2026-10-17/capture01/capture.json) uses the same 24 inputs: three families × four sizes × two graph seeds. G1=19000013 ascends, G2=19000043 descends; sampler=3001. Seed and size order remain confounded. Hierarchy and shuffled-weight hierarchy have m=32n; random has m=16n; **N=n+m**. Twelve pairs run reference then release (AB), twelve reverse that order. Forty-eight processes each retain one warmup and two measured calls: all **144 rows**, including **48 warmups and 96 measured calls**. Each call preserves the original certified-ID and input-immutability checks. The two measured calls within one process are not independent process replicates.
+
+**All 24 observed comparisons.** Ratios are release/reference. Below one means lower in this capture; above one means higher. Counts and clocks use two-call totals (I/N and C/N divide by 2N). Warmups are excluded from these summaries but retained in raw data. No observation was adjusted or removed.
+
+| Input | n | I/N ratio | C/N ratio | Wall ratio | CPU ratio |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 0.997854 | 0.990875 | 0.988203 | 0.990472 |
+| Hierarchy G1 | 16,384 | 1.000188 | 0.980725 | 0.973483 | 0.974703 |
+| Hierarchy G1 | 262,144 | 1.000467 | 1.028598 | 1.082212 | 1.067396 |
+| Hierarchy G1 | 1,048,576 | 1.000169 | 1.020176 | 1.035797 | 1.033691 |
+| Hierarchy G2 | 1,024 | 0.999519 | 0.999416 | 1.000073 | 0.999419 |
+| Hierarchy G2 | 16,384 | 1.000693 | 1.030333 | 1.018535 | 1.018492 |
+| Hierarchy G2 | 262,144 | 1.000515 | 0.985059 | 0.980627 | 0.981033 |
+| Hierarchy G2 | 1,048,576 | 0.999958 | 0.998842 | 0.991948 | 0.992772 |
+| Shuffled weights G1 | 1,024 | 0.999854 | 0.985920 | 1.006755 | 1.006752 |
+| Shuffled weights G1 | 16,384 | 0.981594 | 0.971417 | 1.013310 | 1.012772 |
+| Shuffled weights G1 | 262,144 | 1.000532 | 1.042925 | 1.107028 | 1.090519 |
+| Shuffled weights G1 | 1,048,576 | 1.000215 | 1.000955 | 0.995957 | 0.998834 |
+| Shuffled weights G2 | 1,024 | 0.999840 | 0.989432 | 0.991345 | 0.991985 |
+| Shuffled weights G2 | 16,384 | 0.999304 | 0.994581 | 0.960515 | 0.962971 |
+| Shuffled weights G2 | 262,144 | 0.999397 | 0.983420 | 0.980237 | 0.980167 |
+| Shuffled weights G2 | 1,048,576 | 1.000337 | 1.030347 | 1.083430 | 1.078824 |
+| Random G1 | 1,024 | 0.998091 | 0.987948 | 0.996794 | 0.996610 |
+| Random G1 | 16,384 | 0.998576 | 0.988939 | 0.976712 | 0.980565 |
+| Random G1 | 262,144 | 1.000379 | 1.069375 | 1.121036 | 1.108076 |
+| Random G1 | 1,048,576 | 1.000224 | 1.016140 | 1.025297 | 1.024625 |
+| Random G2 | 1,024 | 0.997962 | 1.002227 | 1.046082 | 1.044499 |
+| Random G2 | 16,384 | 1.000482 | 1.006050 | 1.023622 | 1.018789 |
+| Random G2 | 262,144 | 0.999955 | 0.968839 | 0.956534 | 0.955190 |
+| Random G2 | 1,048,576 | 1.000062 | 1.011308 | 1.009975 | 1.003933 |
+
+Across all cases, C/N is lower in **13/24**, process-CPU in **12/24**, and wall time in **11/24**, with no ties. Instructions/N is lower in 12/24 and higher in 12/24. The complete [paired table](../../benchmark/results/lifetime-rusage-2026-10-17/analysis01/pairs.csv), [individual calls](../../benchmark/results/lifetime-rusage-2026-10-17/analysis01/calls.csv) and [independent raw audit](../../benchmark/results/lifetime-rusage-2026-10-17/independent-audit01/NOTE.md) retain every case and repeat. The independent audit reconstructed all 27,000 exported cells exactly.
+
+**Largest inputs, absolute values.** Each cell is reference → release; clocks are seconds per measured call.
+
+| Input at n=1,048,576 | Instructions/N | Cycles/N | Wall seconds | CPU seconds |
+|---|---:|---:|---:|---:|
+| Hierarchy G1 | 538.37 → 538.46 | 154.88 → 158.00 | 1.4815 → 1.5346 | 1.4793 → 1.5291 |
+| Hierarchy G2 | 538.38 → 538.36 | 154.52 → 154.34 | 1.4735 → 1.4616 | 1.4720 → 1.4613 |
+| Shuffled weights G1 | 513.75 → 513.86 | 140.77 → 140.90 | 1.3681 → 1.3626 | 1.3627 → 1.3611 |
+| Shuffled weights G2 | 513.46 → 513.63 | 136.61 → 140.76 | 1.2617 → 1.3669 | 1.2617 → 1.3611 |
+| Random G1 | 502.30 → 502.41 | 150.14 → 152.57 | 0.7317 → 0.7502 | 0.7316 → 0.7497 |
+| Random G2 | 502.54 → 502.57 | 151.48 → 153.19 | 0.7481 → 0.7556 | 0.7479 → 0.7509 |
+
+Largest-input instructions/N is nearly flat: **−0.0042% to +0.0337%**. This does not hold identically at every size; shuffled G1/16K has ratio 0.981594 and is retained. Nearly equal instruction counts do not establish equal cost or a cause for cycle differences. Shuffled G1/1M illustrates clock disagreement: cycles/N rises 0.0955%, while both original clocks fall slightly.
+
+![All 24 release/reference instruction, cycle and CPI pairs](../../benchmark/results/lifetime-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+The coherent ratio `C/I=sum(C)/sum(I)` obeys `C/N=(I/N)(C/I)` exactly. Lower C/I alone is insufficient; compare total C/N alongside I/N. Separate per-call medians, repeat ranges, P/kernel shares, [adjacent intervals](../../benchmark/results/lifetime-rusage-2026-10-17/analysis01/adjacent.csv) and [both endpoint ranges](../../benchmark/results/lifetime-rusage-2026-10-17/analysis01/endpoints.csv) remain available.
+
+**Limits.** V6 snapshots enclose the unchanged original timer plus boundary work; no overhead was subtracted. Counters cover counted task execution levels, and P shares establish neither pinning nor frequency. Single observations of the one-minute load average were **10.08 before** and **16.76 after** ([before](../../benchmark/results/lifetime-rusage-2026-10-17/host-context01/before.json), [after](../../benchmark/results/lifetime-rusage-2026-10-17/host-context01/after.json)); they provide no continuous quiet-host proof. AB/BA does not remove host uncertainty. The allocator memory reduction and these cycle measurements come from separate profiles; neither establishes RSS reduction, cache causality or a certified runtime improvement. No new Google Benchmark fit, asymptotic claim or comparison against another MST algorithm follows from this diagnostic.

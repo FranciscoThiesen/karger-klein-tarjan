@@ -1,0 +1,92 @@
+# Less setup work did not flatten KKT's curve
+
+Skipping an unused LCA data structure is a real reduction in work. It did **not** produce a reliable improvement in the complete solve on this machine. The candidate passes the correctness and accounting checks, but the large-input results are mixed and time per input item still rises substantially. It remains an isolated experiment, not an adopted optimization.
+
+This result narrows the investigation: faster construction cannot explain away a curve dominated by repeated queries, graph scans and memory accesses.
+
+## What changed
+
+The prefix-label configuration computes an LCA **depth** from two fixed-width labels when those labels fit. Its constructor nevertheless built the older Euler-tour/RMQ representation as well. The candidate prepares the labels first and builds the reference representation only when the labels cannot represent the tree. The fallback and its queries remain available.
+
+This is a construction change. It does not change sampling, contraction, the graph families, the timed API boundary or the mathematical answer. All assertions remain enabled. Source, actual object/linked-code inspection, native tests and ASan/UBSan checks precede the measurements.
+
+The comparison starts from the selected experimental prefix baseline at revision `031062b944b6d060b7549f2d1a0925c8343e5d20`. That configuration is opt-in. The experiment ran on an Apple M3 Max, with the recorded arm64 AppleClang build. Results describe this implementation, machine and input matrix; they are not a theorem about every KKT implementation.
+
+The whole-solver benchmark scope is loop-free undirected graphs with distinct weights and IDs within the represented integer domain. Broader helper tests do not extend that whole-solver claim.
+
+## The reduction is real
+
+The fixed screen contains three families, four sizes from 1,024 to 1,048,576 vertices and two graph seeds. The hierarchy and shuffled hierarchy use 32 edges per vertex; the random family uses 16. Each policy comparison uses exactly the same graph and sampling seed. The [shuffled hierarchy](../../benchmark/core_attachment_fixtures.hpp) retains topology, vertex labels, edge order and the weight multiset, but reshuffles the core edge weights. Both families already use shuffled vertex labels. This pair tests weight organization, not a change in labeling locality.
+
+All 243 observed helper constructions across one invocation of each input fit in the labels; none used the fallback. The measured label widths were 1–29 bits. The largest individual helper's label payload was 2.643 MiB. That is an individual vector payload, not peak process memory or cache occupancy.
+
+The work audit checks both warmup and measured invocations, including separate ordinary and observer builds. Of 65 counters, 57 are unchanged. The other eight decrease by exactly the independently predicted amount. For example, summed once over the 24 inputs, the candidate removes 5,292,189 logical initialized slots, 4,340,441 block-scan visits and 3,679,476 sparse-table cells. These overlapping accounting categories are not instruction or byte totals.
+
+The complete [work audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/work-independent-audit01/NOTE.md) retains every input, helper, prediction and observed counter.
+
+## Why this did not repair the curve
+
+In the separate instrumented campaign, LCA construction at the largest six inputs becomes approximately **59–67% faster**. But the saved time is only **0.15–0.41% of the reference's total instrumented solve**. A large percentage improvement in a small component has little room to improve the complete algorithm.
+
+Other phases move in both directions. Mark scattering is slower in all six largest phase measurements, while gathering and total time have mixed results. The data does not establish that skipping construction caused those changes through caches or allocator placement. These are separate instrumented executions, not a decomposition of the plain timing trials.
+
+The [phase audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/phase-independent-audit01/NOTE.md) reconstructs every mean and signed contribution. All 20 collected phases plus time outside the collector sum to the measured total; phase-entry counts reflect the deliberately omitted constructor calls.
+
+The reference's repeated loops tell a more revealing story. Between 16K and 1M vertices, their event density barely changes, but elapsed cost per event rises:
+
+| Reference phase | Growth in events / N | Growth in nanoseconds / event |
+|---|---:|---:|
+| Minimum-edge scan | 0.17–0.86% | 30.7–66.2% |
+| Query gather | 1.04–3.23% | 53.3–70.9% |
+| Mark scatter | 1.04–3.23% | 63.6–80.7% |
+
+These ranges retain all six family/seed pairs. The [per-event audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/phase-cost-per-query-audit01/NOTE.md) verifies the exact identity between multiplicative growth factors: `phase time/N ratio = events/N ratio × phase time/event ratio`, for both policies and both endpoint ranges. Most growth in these measured phases comes from greater elapsed cost per counted event. Gather includes request registration and assertions; scatter is normalized per queried edge, normally with two path lookups. These are not isolated instruction latencies or proof of a cache cause.
+
+Where does the increase in total time per input item accumulate? An [independent additive audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/phase-curvature-attribution01/review/NOTE.md) subtracts each phase's 16K cost per `N` from its 1M cost per `N`. Contraction outside the separately timed minimum scan is the largest contributor on every curve. Together, that contraction work, minimum scanning, query gathering and mark scattering account for **84.8–95.7% of the reference's increase** across the six inputs. All phases, negative contributions, both policies and the 1K endpoint remain in the tables. This locates the curvature in measured phases; it does not identify its hardware cause.
+
+## Whole-solver timing
+
+Ratios below divide the candidate's median by the reference's median. Lower is faster. Each process has one warmup and three measured solves; wall and CPU time are retained separately.
+
+| Family at 1,048,576 vertices | Graph seed | Wall ratio | CPU ratio |
+|---|---:|---:|---:|
+| Hierarchy | 19000013 | 1.0136 | 1.0148 |
+| Hierarchy | 19000043 | 0.9927 | 0.9926 |
+| Shuffled hierarchy | 19000013 | 1.0233 | 1.0223 |
+| Shuffled hierarchy | 19000043 | 1.0060 | 0.9999 |
+| Random | 19000013 | 0.9939 | 0.9784 |
+| Random | 19000043 | 1.0389 | 1.0394 |
+
+Across all 24 inputs, the candidate wins 15 wall-time comparisons and 17 CPU-time comparisons under this definition. At the largest size, those counts fall to two of six and three of six. A median of matched-repetition ratios is also reported separately; it is not interchangeable with a ratio of process medians. The full [timing audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/timing-independent-audit01/NOTE.md) retains all 72 matched trials, both definitions and every loss.
+
+Let `N = vertices + edges`. From 16,384 to 1,048,576 vertices, candidate wall time per `N` grows by **1.55–1.65×**, versus **1.48–1.64×** for the reference. Some relative slopes improve and others worsen. This is not consistent flattening. The smaller 1,024-vertex endpoint is retained too, rather than silently dropped to improve the story.
+
+This four-size screen is **not an actual Google Benchmark complexity run**. Its auxiliary two-model arithmetic does not replace the accepted implementation's independently recorded Google Benchmark result. No new Google complexity classification is claimed for this candidate.
+
+## Controls and limitations
+
+A separate control campaign uses graph seed 19000013 (G1) to compare the fresh reference, candidate and freshly compiled unchanged parent. At the largest size, the candidate/old-parent wall ratios are 1.056 for hierarchy, 0.950 for shuffled hierarchy and 1.125 for random. All three matched trials agree in direction in each comparison. Only shuffled hierarchy wins there. These control measurements are not pooled with the main screen.
+
+The 1,024-vertex hierarchy also exhibits an unexplained old-parent/reference ratio near 2.61, retained in the [control audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/control-independent-audit01/NOTE.md). A [complete emitted-code comparison](../../benchmark/results/lazy-prefix-reference-2026-10-17/control-emission-audit01/NOTE.md) finds matching instruction counts and preferred addresses, with only six changed assertion line-number immediates: four change 131→149 and two change 555→565. Two of those `MOV` instructions execute on valid word-query paths, but only their diagnostic constants differ; the other four prepare failure paths. This identifies no extra successful-path algorithmic work or timing cause. The comparison is not whole-binary identity, and the anomaly is not credited as an optimization or evidence of a scheduling or cache effect. The [runtime audit](../../benchmark/results/lazy-prefix-reference-2026-10-17/control-runtime-audit01/ADDENDUM.md) finds matching command arguments (only executable paths differ), input fingerprints, sampling seed and non-clock rows, with no policy-label dispatch mismatch; complete host-state equality remains unestablished.
+
+The screen uses increasing sizes for the first graph seed and decreasing sizes for the second, so seed and size order are confounded. Repeated solves within a process are not independent machines or independent experimental sessions. No hardware-counter trace establishes a cache-miss cause. A separate larger accepted-prefix study tests both size orders for each seed.
+
+The useful conclusion is specific: avoiding this unused construction reduces work, but its small share of total time and mixed controls make it an insufficient answer to the observed scaling curve. The next candidates target dependent edge/metadata loads and unnecessary buffer lifetimes instead.
+
+## Reproduction and evidence
+
+The [protocol](../../benchmark/lazy_prefix_reference/PROTOCOL.md), [completed serial queue](../../benchmark/results/lazy-prefix-reference-2026-10-17/native-queue02/queue.json), [correctness gate](../../benchmark/results/lazy-prefix-reference-2026-10-17/correctness01/gate.json) and the linked independent audits preserve source/build identities, actual exits, raw repetitions and certification. The initial orchestration failure is retained separately: a relative gate path failed receipt validation before any smoke child; the second queue used canonical absolute paths without changing the algorithm or validators.
+
+The six rendered figures retain the complete native timing and control screens, and show the six largest phase cases separately:
+
+- [Time per input item](figures01/native-time-per-N.png) ([SVG](figures01/native-time-per-N.svg), [exact plot data](figures01/timing-plot_times.csv)) shows all four sizes, both graph seeds and both native clocks, normalized by `N=n+m`.
+- [Candidate/reference ratios](figures01/timing-ratios.png) ([SVG](figures01/timing-ratios.svg), [exact plot data](figures01/timing-plot_ratios.csv)) retains all 24 inputs, both median definitions and the ranges of the three paired trials. Those ranges are not confidence intervals.
+- [Largest-input phase contributions](figures01/phase-contributions.png) ([SVG](figures01/phase-contributions.svg), [exact plot data](figures01/phase-plotted-largest.csv)) separates LCA construction, query gathering, mark scattering, other collected phases and time outside the collector. Signed changes and total changes are preserved; these are instrumented executions, not the plain timing trials.
+- [Fresh-reference and unchanged-parent controls](figures01/control-ratios.png) ([SVG](figures01/control-ratios.svg), [exact plot data](figures01/control-plot_ratios.csv)) retains all six G1 inputs, all three policy comparisons, both clocks and the small-case anomaly.
+
+- [Event density and elapsed cost per event](phase-cost-figures03/phase-cost-per-event.png) ([SVG](phase-cost-figures03/phase-cost-per-event.svg), [exact data](phase-cost-figures03/reference-16K-to-1M.csv)) compares the reference minimum scan, query gather and mark scatter across all six family/seed pairs from 16K to 1M. The paired factors distinguish counted event growth from measured elapsed cost per event; they do not isolate a hardware mechanism.
+- [Contributions to the increase in time per input item](phase-curvature-figures01/phase-curvature.png) ([SVG](phase-curvature-figures01/phase-curvature.svg), [exact plotted data](phase-curvature-figures01/figure-data.csv)) shows the reference 16K-to-1M increase for every family/seed pair. Contraction outside minimum scanning is separate from that scan, and the net contribution of all other phases is retained with its sign.
+
+The [figure manifest](figures01/figures.json) binds every output and the completed analyses. Its [complete raw-clock table](figures01/all-raw-clocks.csv) keeps warmups marked separately; warmups do not enter the plotted timing summaries. The main screen still confounds graph seed with size order. No losses are removed, no phase duration is divided by its number of scope entries, and these figures add no Google Benchmark fit or hardware-cause claim.
+
+The added phase figures retain their [per-event rendering record](phase-cost-figures03/render.json) and [curvature rendering record](phase-curvature-figures01/render.json). Their source tables remain the independently audited phase measurements described above.

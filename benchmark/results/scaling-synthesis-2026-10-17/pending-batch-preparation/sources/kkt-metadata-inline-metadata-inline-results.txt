@@ -1,0 +1,74 @@
+# Inlining metadata registration: fewer instructions, mixed cycle and time gains
+
+Inlining the two registration calls lowers instructions/N in **all 24 cases**, including **3.3428–3.4943% at 1M vertices**. Cycles/N falls in 20 cases and five of the six largest inputs. The largest reductions reach 3.1997%, while random G2 rises 0.0395%. Wall time improves in only three of six largest cases. This supports an instruction reduction for the compiled change, with mixed performance observations on a busy host; it does not establish a reproducible speedup or change the selected baseline.
+
+**Reference means original packed metadata**, parent `93ee5bc52064383e395cc0f9c1ff7caad2ed8e48`. The [source change](../../benchmark/metadata_inline/inline_registration.patch) adds a verifier-only opt-in guard and two Clang statement attributes. Header bytes, 16-byte metadata layout, APIs, assertions, request order and scalar scatter remain unchanged. Prefix is historical correctness/main provenance, not this paired baseline. Results from separate captures must not be multiplied into a fresh inline-versus-prefix comparison.
+
+The [actual emission review](../../benchmark/results/metadata-inline-rusage-2026-10-17/native-gates01/codegen/INDEPENDENT_REVIEW.md) confirms inlining in both tuple and Edge APIs, while preserving guards and ordered mask updates. Plain caller frames remain 688/768 bytes, but code grows 2,448→2,864 and 6,328→6,520 bytes. Registration calls disappear; two scatter lookup calls remain, and lookup/compute bodies match original metadata. Changes in register allocation and surrounding instructions mean this is not an isolated measurement of call overhead.
+
+**Validation.** The completed [native stages](../../benchmark/results/metadata-inline-rusage-2026-10-17/native-gates01/correctness/stage.json) contain 43 build/profile/rejection commands, ten actual disassemblies and 14 fresh native/sanitizer positive processes. Full-solver comparisons preserve 1,344 records per policy/profile, IDs, fingerprints and all 65 work fields. The unchanged focused oracle checks both APIs and all 20 phase-entry counts. Forty prior helper assertion deaths remain historical evidence, not new executions. No separate WORK sweep is claimed here. The [counter build](../../benchmark/results/metadata-inline-rusage-2026-10-17/build-metadata01/build.json) uses six link/inspection commands and the exact existing counter main; only the verifier object differs among the eight production objects. Binaries are native arm64, assertions enabled, without WORK/phase/allocation/LTO instrumentation.
+
+The [capture](../../benchmark/results/metadata-inline-rusage-2026-10-17/capture01/capture.json) retains **48 processes / 144 calls**: one warmup and two measured calls per process. There are three families, four sizes and two graph seeds, sampler 3001, with 12 AB and 12 BA policy pairs. G1=19000013 ascends; G2=19000043 descends, confounding graph seed with size order. Hierarchy and shuffled-weight hierarchy use m=32n; random uses m=16n; **N=n+m**. Graphs are loop-free, undirected and distinct-weight. Original certificates and input-immutability checks pass. Two calls in one process are not independent process replicates.
+
+**All 24 paired comparisons.** Inline/original-metadata ratios use coherent two-call totals. Below one means lower in this capture. No rows or overhead were removed.
+
+| Input | n | I/N | C/N | Wall | CPU |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 0.968897 | 0.977839 | 1.098163 | 0.968113 |
+| Hierarchy G1 | 16,384 | 0.949129 | 0.935414 | 0.949683 | 0.949902 |
+| Hierarchy G1 | 262,144 | 0.965833 | 0.965279 | 0.946976 | 0.950345 |
+| Hierarchy G1 | 1,048,576 | 0.966001 | 0.985186 | 0.982346 | 0.983110 |
+| Hierarchy G2 | 1,024 | 0.966148 | 0.966837 | 0.952770 | 0.952991 |
+| Hierarchy G2 | 16,384 | 0.947272 | 0.930912 | 0.919370 | 0.929447 |
+| Hierarchy G2 | 262,144 | 0.966575 | 0.972368 | 0.994363 | 0.979443 |
+| Hierarchy G2 | 1,048,576 | 0.966290 | 0.978240 | 0.970603 | 0.972596 |
+| Shuffled weights G1 | 1,024 | 0.967620 | 0.919151 | 0.896855 | 0.900178 |
+| Shuffled weights G1 | 16,384 | 0.946968 | 0.923580 | 0.928629 | 0.927747 |
+| Shuffled weights G1 | 262,144 | 0.965244 | 0.964947 | 0.964199 | 0.963389 |
+| Shuffled weights G1 | 1,048,576 | 0.965449 | 0.998786 | 1.017295 | 1.012705 |
+| Shuffled weights G2 | 1,024 | 0.967090 | 0.971146 | 0.984362 | 0.984366 |
+| Shuffled weights G2 | 16,384 | 0.966575 | 1.003959 | 1.071269 | 1.036900 |
+| Shuffled weights G2 | 262,144 | 0.965095 | 0.972862 | 0.956049 | 0.958971 |
+| Shuffled weights G2 | 1,048,576 | 0.965057 | 0.968003 | 0.938644 | 0.962249 |
+| Random G1 | 1,024 | 0.968681 | 0.981237 | 0.970779 | 0.970339 |
+| Random G1 | 16,384 | 0.966346 | 1.004844 | 1.050611 | 1.048683 |
+| Random G1 | 262,144 | 0.965676 | 0.973512 | 0.972055 | 0.970658 |
+| Random G1 | 1,048,576 | 0.966572 | 0.992157 | 1.008028 | 0.996092 |
+| Random G2 | 1,024 | 0.991797 | 1.149618 | 1.142725 | 1.132859 |
+| Random G2 | 16,384 | 0.966355 | 0.969071 | 0.950425 | 0.952233 |
+| Random G2 | 262,144 | 0.966279 | 0.979689 | 1.012166 | 0.986535 |
+| Random G2 | 1,048,576 | 0.966561 | 1.000395 | 1.010717 | 1.007288 |
+
+Wall is lower in **16/24**, process CPU in **19/24**, and CPI in **6/24**, with no ties. The four C/N losses are shuffled G2/16K, random G1/16K, and random G2 at 1K and 1M. All ratios, differences and calls remain in [pairs.csv](../../benchmark/results/metadata-inline-rusage-2026-10-17/analysis01/pairs.csv) and [calls.csv](../../benchmark/results/metadata-inline-rusage-2026-10-17/analysis01/calls.csv). The [independent direct-raw audit](../../benchmark/results/metadata-inline-rusage-2026-10-17/independent-audit01/NOTE.md) reconstructs **27,000 cells and all five CSV byte hashes** exactly.
+
+**Largest inputs.** Original metadata → inline; clocks are seconds per measured call.
+
+| Input at n=1,048,576 | Instructions/N | Cycles/N | Wall seconds | CPU seconds |
+|---|---:|---:|---:|---:|
+| Hierarchy G1 | 558.72 → 539.73 | 159.36 → 157.00 | 1.5526 → 1.5252 | 1.5437 → 1.5176 |
+| Hierarchy G2 | 558.67 → 539.84 | 160.02 → 156.54 | 1.5499 → 1.5044 | 1.5434 → 1.5011 |
+| Shuffled weights G1 | 533.47 → 515.04 | 142.63 → 142.45 | 1.3838 → 1.4077 | 1.3771 → 1.3946 |
+| Shuffled weights G2 | 533.34 → 514.70 | 142.20 → 137.65 | 1.4180 → 1.3310 | 1.3763 → 1.3244 |
+| Random G1 | 521.10 → 503.68 | 158.13 → 156.89 | 0.7869 → 0.7932 | 0.7845 → 0.7814 |
+| Random G2 | 521.39 → 503.96 | 161.27 → 161.34 | 0.8229 → 0.8317 | 0.8053 → 0.8111 |
+
+At 1M, CPI rises **0.3053–3.5005% in every case** despite fewer instructions. C/N ratios are 0.968003–1.000395, CPU 0.962249–1.012705, and wall 0.938644–1.017295. CPU improves in four cases; wall improves in three. This illustrates why lower instructions or CPI alone is insufficient: `C/N=(I/N)(C/I)` for coherent totals. Separately medianed ratios are not multiplied.
+
+![All 24 inline/original-metadata comparisons](../../benchmark/results/metadata-inline-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+**Growth remains.** Ranges below span all six curves per policy.
+
+| Start→1M | Policy | I/N growth | CPI growth | C/N growth |
+|---|---|---:|---:|---:|
+| 1K | Original metadata | 1.005907–1.100971× | 0.932847–1.629664× | 0.957203–1.794214× |
+| 1K | Inline | 1.006055–1.089920× | 0.942673–1.626913× | 0.964395–1.767347× |
+| 16K | Original metadata | 0.986968–1.020360× | 1.400111–1.514277× | 1.387283–1.545108× |
+| 16K | Inline | 0.985418–1.020578× | 1.357392–1.562891× | 1.337599–1.595052× |
+
+Only two of six relative C/N curves flatten for either start. From 16K→1M, inline wall/N still grows 1.241146–1.693276× and CPU/N 1.294071–1.651312×. Every [endpoint](../../benchmark/results/metadata-inline-rusage-2026-10-17/analysis01/endpoints.csv) and [adjacent interval](../../benchmark/results/metadata-inline-rusage-2026-10-17/analysis01/adjacent.csv) remains available. Relative flattening is the high candidate/reference ratio divided by its low ratio; it may reflect a worse small case and is not a separate win.
+
+**Retained anomalies.** Hierarchy G1/1K has zero P-core instructions/cycles/time in both reference measured calls; inline coherent shares are only **2.47% / 3.21% / 2.25%**. These weaken full-range comparisons. At random G1/16K, P-time share is 88.49% reference versus 73.94% inline; inline shuffled G2/16K has 93.61%. At 1M, rounded minimum coherent shares across both policies are 98.74% instructions, 97.27% cycles and 96.12% time. These are counter observations, not affinity or frequency evidence.
+
+Maximum repeat spreads (max/min−1) are 4.3322% instructions and 15.8484% cycles at inline shuffled G2/16K, and 50.4486% wall and 36.6144% CPU at inline random G1/16K. The largest coherent kernel tick share is 7.0149%, inline random G2/1K. All anomalies remain; small differences are not significance claims.
+
+V6 totals include task execution levels and use an envelope wider than the unchanged timing boundary; API times are Mach ticks converted with the recorded timebase. Single load snapshots were **40.590 before and 91.892 after** ([before](../../benchmark/results/metadata-inline-rusage-2026-10-17/host-context01/before.json), [after](../../benchmark/results/metadata-inline-rusage-2026-10-17/host-context01/after.json)), without continuous quiet-host coverage. The snapshot’s x86_64 field describes the translated Python process, not the separately verified arm64 benchmark binaries ([interpretation](../../benchmark/results/metadata-inline-rusage-2026-10-17/host-context01/INTERPRETATION.md)). AB/BA does not remove interference. No cache/frequency explanation, new Google fit, asymptotic result or competitor claim follows. Reproduction uses the [native protocol](../../benchmark/metadata_inline/README.md) and [counter adapter](../../benchmark/metadata_inline_rusage/preparation/README.md).

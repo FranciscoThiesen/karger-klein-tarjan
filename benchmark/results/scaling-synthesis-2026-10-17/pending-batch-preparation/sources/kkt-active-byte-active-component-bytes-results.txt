@@ -1,0 +1,197 @@
+# Store component activity, not component degree
+
+The byte flags are worth preserving as an **opt-in experiment**, but they do
+not become the next baseline. They win 21 of 24 separate-median comparisons
+on both clocks, yet lose on both million-vertex hierarchy inputs: **0.56% and
+4.91% in wall time** (0.56% and 4.75% in CPU time). The other four largest
+inputs improve by 0.55–2.99% in wall time. Those gains are small enough that
+the unchanged-parent control matters. Subsequent isolated experiments retain
+the accepted composed-map baseline, commit
+`92ff6eb3e4cc33e1d082f0b05f1985465314aa23`. The default stays unchanged.
+
+## The representation change
+
+Contraction only asks whether a component has a crossing edge. The candidate
+replaces per-component `int` degree counts with `uint8_t` activity flags:
+
+```cpp
+// Reference: count crossing incidences.
+++degree[component_u];
+++degree[component_v];
+// Candidate: record that an incidence exists.
+active[component_u] = 1;
+active[component_v] = 1;
+```
+
+The separate crossing-edge count, exact output reserve, component order,
+quotient-map composition, packed minimum scan, edge order and RNG consumption
+stay unchanged. The activity array's payload falls from four bytes per
+component to one on this platform. That does not measure a reduction in total
+resident memory or cache misses. Literal one stores are essential: incrementing
+a byte counter would wrap to zero at degree 256.
+
+The [independent source and emitted-code review](../../benchmark/results/active-byte-2026-10-16/codegen01/INDEPENDENT_REVIEW.md)
+confirms both selected KKT calls, the byte stores and reads, unchanged
+crossing-count/reserve logic, and all 26 instruction words of the packed
+minimum loop. The helper's stack frame grows from `0x100` to `0x110`, and
+register allocation/layout also changes. This is not whole-function assembly
+identity or evidence for a particular hardware explanation.
+
+The [build record](../../benchmark/results/active-byte-2026-10-16/build-metadata01/files/build.json)
+records AppleClang 15.0.0 on ARM64 macOS, C++17, `-O3 -march=native`, assertions
+enabled, no LTO and a 512 MiB stack. Retained parallel edges, packed minima,
+composed quotient maps, depth queries, compressed queries, Edge-view input and
+one-eighth sampling stay fixed. Only `kkt.o` differs between the fresh paired
+policies. Archived metadata retains the original build identity; its references
+to ignored local objects do not make it a replacement for full build verification.
+
+## All 24 screen inputs
+
+Each policy process performs one warmup and three timed calls. G1 is graph
+seed 19000013 with ascending sizes; G2 is 19000043 with descending sizes.
+Sampling seed is 3001. Graph seed and size order are confounded. Matching
+repetition labels across separate processes does not ensure the same machine
+state. The leaf families have `m=32n`; random graphs have `m=16n`. Normalization
+uses `N=n+m`.
+
+These solver timings cover loop-free undirected graphs with distinct weights
+within the represented integer domain. The helper's tie and extreme-cost tests
+do not broaden that full-solver contract.
+
+Each cell is **active median / fresh composed-reference median**; lower is
+faster. All inputs and both native clocks are retained.
+
+| Family | Vertices | G1 wall | G1 CPU | G2 wall | G2 CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hierarchy | 1,024 | 0.9723 | 0.9659 | 0.9503 | 0.9510 |
+| Hierarchy | 16,384 | 0.9687 | 0.9687 | 0.9618 | 0.9618 |
+| Hierarchy | 262,144 | 0.9460 | 0.9460 | 0.9624 | 0.9624 |
+| Hierarchy | 1,048,576 | 1.0056 | 1.0056 | 1.0491 | 1.0475 |
+| Shuffled hierarchy | 1,024 | 0.9909 | 0.9911 | 0.9403 | 0.9417 |
+| Shuffled hierarchy | 16,384 | 0.9743 | 0.9744 | 0.9784 | 0.9784 |
+| Shuffled hierarchy | 262,144 | 0.9803 | 0.9803 | 0.9752 | 0.9752 |
+| Shuffled hierarchy | 1,048,576 | 0.9832 | 0.9832 | 0.9902 | 0.9903 |
+| Random | 1,024 | 0.9859 | 0.9825 | 1.0181 | 1.0194 |
+| Random | 16,384 | 0.9772 | 0.9772 | 0.9506 | 0.9507 |
+| Random | 262,144 | 0.9703 | 0.9703 | 0.9792 | 0.9792 |
+| Random | 1,048,576 | 0.9701 | 0.9701 | 0.9945 | 0.9945 |
+
+![All screen ratios, both median definitions and trial ranges](../../benchmark/results/active-byte-2026-10-16/figures01/timing-ratios.png)
+
+On each clock, separate medians give **21 wins, 3 losses and no ties**. The
+median of paired ratios gives **22 wins and 2 losses**: G2 random at 1K changes
+classification. There are **61 winning and 11 losing trial ratios out of 72**
+per clock, with no ties. The [complete case-loss table](../../benchmark/results/active-byte-2026-10-16/independent-arithmetic01/all-case-losses.csv)
+preserves losses under either definition; [trial losses](../../benchmark/results/active-byte-2026-10-16/independent-arithmetic01/all-trial-losses.csv)
+include losing calls inside otherwise winning cases.
+
+All six 262K inputs improve, while the largest hierarchy inputs regress. That
+pattern does not establish a size crossover or justify a runtime size rule.
+
+![Absolute native time per input item](../../benchmark/results/active-byte-2026-10-16/figures01/native-time-per-N.png)
+
+[Absolute times and ranges](../../benchmark/results/active-byte-2026-10-16/timing-analysis01/times.csv)
+remain available for every policy/input/clock. The figure displays time per
+`n+m`; the finite curves are not an asymptotic proof.
+
+## The unchanged-parent control
+
+`old_composed` freshly compiles the accepted parent's exact KKT source/header;
+`reference` selects the preserved composed path in current source. This is a
+separate G1 campaign at both endpoints, not additional repetitions pooled into
+the screen. Each cell is a **wall / CPU** ratio of separate medians. All 18
+comparisons are shown.
+
+| Family | Vertices | active/reference | active/old_composed | old_composed/reference |
+| --- | ---: | ---: | ---: | ---: |
+| Hierarchy | 1,024 | 1.0381 / 1.0414 | 0.3553 / 0.3589 | 2.9218 / 2.9015 |
+| Shuffled hierarchy | 1,024 | 1.0179 / 1.0170 | 0.9705 / 0.9665 | 1.0488 / 1.0523 |
+| Random | 1,024 | 1.0812 / 1.0783 | 1.0082 / 1.0105 | 1.0724 / 1.0671 |
+| Hierarchy | 1,048,576 | 0.9984 / 0.9984 | 0.9846 / 0.9854 | 1.0140 / 1.0132 |
+| Shuffled hierarchy | 1,048,576 | 0.9763 / 0.9767 | 0.9983 / 0.9981 | 0.9779 / 0.9785 |
+| Random | 1,048,576 | 0.9753 / 0.9764 | 0.9888 / 0.9880 | 0.9863 / 0.9882 |
+
+![Every unchanged-parent control comparison](../../benchmark/results/active-byte-2026-10-16/figures01/control-ratios.png)
+
+At the largest size, old/reference wall ratios differ by **+1.40%, −2.21% and
+−1.37%**. These differences are comparable to several candidate gains. For
+shuffled hierarchy, active/old is 0.9983 by separate medians but **1.0014 by
+the median of paired ratios** (CPU: 0.9981 versus 1.0026). Its three wall ratios
+span 0.9567–1.0133. The evidence does not support calling that a clear win.
+
+The 1K hierarchy old/reference anomaly, **2.9218 wall and 2.9015 CPU**, is
+retained. The current reference and candidate take about 0.89 and 0.93 ms in
+wall medians, while the old control takes about 2.61 ms. The apparent large
+candidate gain against that old control is not a reliable estimate of the
+byte representation's benefit. The emitted control instruction maps differ
+only in two assertion-line immediates; this does not resolve the observed
+timing anomaly. No cause is assigned to process order, cache state or layout.
+
+Across all six control inputs, separate medians give active/reference 3 wins
+and 3 losses, active/old 5 wins and 1 loss, and old/reference 2 wins and 4
+losses on each clock. Active/old paired medians give 4 wins and 2 losses.
+The [complete control pairs and ranges](../../benchmark/results/active-byte-2026-10-16/control-analysis01/pairs.csv)
+and the shared loss tables retain every result.
+
+## Where instrumented time moved
+
+The phase build runs separately. At one million vertices, its exclusive
+contraction phase decreases in all six inputs. The table gives signed
+differences of means in **ns per `N=n+m`**, active minus reference; negative
+means less time. Contraction excludes minimum scan. “Other” includes every
+remaining phase and the outside-collector residual. Exact rational parts sum
+to total before rounding.
+
+| Family | Seed | Contraction | Minimum scan | Other | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Hierarchy | G1 | −0.303 | +0.037 | +0.013 | −0.253 |
+| Shuffled hierarchy | G1 | −0.738 | −0.039 | +0.421 | −0.356 |
+| Random | G1 | −1.284 | −0.212 | −0.962 | −2.459 |
+| Hierarchy | G2 | −0.313 | +0.001 | +0.181 | −0.131 |
+| Shuffled hierarchy | G2 | −0.597 | −0.057 | +0.101 | −0.553 |
+| Random | G2 | −1.351 | −0.077 | +0.978 | −0.450 |
+
+![Signed phase contributions for all screen inputs](../../benchmark/results/active-byte-2026-10-16/figures01/phase-contributions.png)
+
+Other phases offset part of the contraction reduction in five of these six
+inputs. All six instrumented totals decrease, including hierarchy cases that
+lose in uninstrumented timing. The phase measurements describe these
+instrumented calls; they neither override the native results nor establish
+their hardware cause. [All 24 inputs and every signed phase](../../benchmark/results/active-byte-2026-10-16/phase-analysis01/phase_deltas.csv)
+remain available.
+
+## Correctness and the evidence boundary
+
+The [native and ASan/UBSan gate](../../benchmark/results/active-byte-2026-10-16/correctness01/gate.json)
+passes. Each profile checks the focused eight-kernel oracle on **13,017 graph
+fixtures and 128,176 kernel calls**, including degree-256/512 cases. Both
+policies pass the edge-view and retention suites; the full-solver comparison
+checks **1,344 records per profile**, exact edge IDs/fingerprints and all 65
+counters. Native uses AppleClang 15; the sanitizer rebuild uses Clang 22.1.8,
+`-O1`, ASan+UBSan and no recovery, with leak detection disabled. Three builds
+with one required macro removed fail with the expected diagnostic; their
+original failed receipts are preserved. The gate comprises 89 owned commands,
+10 positive executions and those three expected rejections.
+
+The screen retains the independent Kruskal reference, MSF certificate and
+exact result-edge checks. [Work01](../../benchmark/results/active-byte-2026-10-16/work01/capture.json)
+passes all 72 children: **all 65 counters agree exactly among old_composed,
+reference and active on all 24 inputs**, including warmups. Logical event
+equality does not prove byte width or dispatch; the separate code review
+establishes those properties.
+
+All 37 harness tests and eight arithmetic/plot tests pass. The
+[independent arithmetic audit](../../benchmark/results/active-byte-2026-10-16/independent-arithmetic01/review.json)
+reconstructs 84 case comparisons, 82 trial-loss rows, 528 signed phase
+differences and the 1,560-row work table directly from original stdout,
+without importing the runner or analyzer. No observations were removed or
+adjusted. It does not independently audit custom fit/residual/endpoint or
+minimum-scan-per-edge tables. All four figures passed
+[root's visual review](../../benchmark/results/active-byte-2026-10-16/figures01/ROOT_VISUAL_REVIEW.json).
+
+This fixed screen supplies custom through-origin `N`/`N log2 N` fits over four
+sizes, with two sizes for the control. It does **not** update the actual Google
+Benchmark fit, prove an asymptotic bound, or compare KKT anew against Borůvka,
+Kruskal or Prim. The mixed largest-input results and control variation support
+preserving `KKT_EXPERIMENT_ACTIVE_COMPONENT_BYTES` for investigation while
+keeping the composed implementation as the next experimental baseline.

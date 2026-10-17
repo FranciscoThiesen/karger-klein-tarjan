@@ -1,0 +1,195 @@
+# Assertions were part of the cost
+
+Compiling the same composed/depth KKT solver with `-DNDEBUG` lowered elapsed
+time on all 24 case summaries in this screen. At 1,048,576 vertices, the ratio
+of separate medians was **0.7758–0.8673**, or **13.27–22.42% less elapsed time**.
+The improvement also appears on the CPU clock and under the other median
+definition. Assertions were a material implementation cost.
+
+They do not explain away the rising cost per input element. From 16,384 to
+1,048,576 vertices, elapsed time per `N=n+m` still grew **1.6265–1.7016×**
+with assertions disabled. The configuration is faster, but this finite screen
+has not flattened the curve.
+
+Native validation, independent arithmetic and numeric review are complete.
+All four figures passed visual review. This report does not change the public
+default or supply a new Google Benchmark fit.
+
+## What changed, and what stayed checked
+
+Every production source matches composed/depth parent
+`92ff6eb3e4cc33e1d082f0b05f1985465314aa23`. Both configurations use retained
+parallel edges, packed minima, composed quotient maps, compressed depth queries
+and the same sampling policy. The sole intervention is `-UNDEBUG` versus
+`-DNDEBUG` on **every translation unit**, including the diagnostic main.
+Each plain, work and phase binary was rebuilt independently: 54 compiles and
+six links. Native builds use AppleClang 15, ARM64, `-O3 -march=native`;
+sanitizer checks use Clang 22.1.8 with ASan+UBSan.
+
+The [correctness gate](../../benchmark/results/assertion-ablation-2026-10-16/correctness01/gate.json) passed 212 owned commands:
+28 positive executions, four intended assertion deaths and two wrong-dispatch
+rejections. In each toolchain, 1,344 full-KKT records matched across assertion
+states, including all 65 work counters. Positive helper oracles throw on failure
+and remain active under NDEBUG; the independent certificate tests also retain
+their invalid-result rejection cases.
+
+The unchanged benchmark driver certifies its Kruskal reference before timing
+and checks exact returned edge IDs after every call, including warmups.
+Those checks use exceptions, so NDEBUG does not remove them. On the complete
+24-input [work capture](../../benchmark/results/assertion-ablation-2026-10-16/work01/capture.json), all 65 counters matched,
+including warmups. This establishes the same counted algorithmic work;
+these counters do not count every supporting load or emitted instruction.
+
+The [linked-code review](../../benchmark/results/assertion-ablation-2026-10-16/codegen01/INDEPENDENT_REVIEW.md) identifies a concrete
+difference in both verifier overloads. With assertions enabled, request and
+lookup checks load endpoint depths and the next offset solely to validate
+bounds. NDEBUG removes that supporting dataflow and inlines the depth-LCA and
+compressed lookup computations into gather/scatter. Necessary first-visit,
+RMQ, requested-mask, rank, base-offset and answer loads remain. The depth
+precomputation body retains the same 631 instruction words.
+
+This measures the entire build-configuration effect, including inlining,
+register allocation, hoisting and layout. It does not isolate the price of one
+load. This parent also predates prefix labels; **these gains cannot be added
+to or multiplied by the prefix-label gains**. The mechanisms overlap, and the
+combined configuration needs its own comparison.
+
+## The complete timing screen
+
+Inputs are the declared hierarchy, shuffled and random families, two graph
+seeds (G1=19000013, G2=19000043), sample seed 3001 and four sizes. The hierarchy
+families have `m=32n`; random has `m=16n`. The timed/full-solver scope is
+loop-free undirected graphs with distinct weights in the represented integer
+domain. Broader helper tests do not widen that contract.
+
+Each configuration/input ran in a separate process with one warmup and three
+timed calls. Policy order alternated. G1 sizes ascended and G2 descended, so
+graph seed and size order are confounded. The three calls share a process;
+matched trial labels do not recreate the same machine state.
+
+All ratios below are NDEBUG/assertions-on; smaller is faster. **P** is the
+median of the three paired trial ratios; **S** is the ratio of the two
+separate medians. Both definitions win **24/24 cases on each clock**.
+Each clock has **71/72 winning trial pairs**, no ties. The sole losing pair
+is hierarchy G1, n=1,024, trial 3: elapsed ratio 1.0801 and CPU ratio 1.0682.
+It remains in the [complete loss table](../../benchmark/results/assertion-ablation-2026-10-16/arithmetic01/all-trial-losses.csv).
+
+| Family | Seed | n | Elapsed P / S | CPU P / S |
+|---|---|---:|---:|---:|
+| Hierarchy | G1 | 1,024 | 0.8641 / 0.8801 | 0.8646 / 0.8790 |
+| Shuffled | G1 | 1,024 | 0.8246 / 0.8143 | 0.8232 / 0.8224 |
+| Random | G1 | 1,024 | 0.7629 / 0.7629 | 0.7630 / 0.7630 |
+| Hierarchy | G1 | 16,384 | 0.8666 / 0.8458 | 0.8659 / 0.8457 |
+| Shuffled | G1 | 16,384 | 0.8278 / 0.8310 | 0.8316 / 0.8350 |
+| Random | G1 | 16,384 | 0.8684 / 0.8684 | 0.8703 / 0.8703 |
+| Hierarchy | G1 | 262,144 | 0.8393 / 0.8393 | 0.8391 / 0.8378 |
+| Shuffled | G1 | 262,144 | 0.8030 / 0.8014 | 0.8031 / 0.8029 |
+| Random | G1 | 262,144 | 0.8201 / 0.8056 | 0.8201 / 0.8057 |
+| Hierarchy | G1 | 1,048,576 | 0.8232 / 0.8315 | 0.8226 / 0.8309 |
+| Shuffled | G1 | 1,048,576 | 0.8250 / 0.8233 | 0.8250 / 0.8233 |
+| Random | G1 | 1,048,576 | 0.8673 / 0.8673 | 0.8636 / 0.8636 |
+| Hierarchy | G2 | 1,048,576 | 0.7917 / 0.7824 | 0.7920 / 0.7834 |
+| Shuffled | G2 | 1,048,576 | 0.7758 / 0.7758 | 0.7816 / 0.7816 |
+| Random | G2 | 1,048,576 | 0.8272 / 0.8272 | 0.8269 / 0.8269 |
+| Hierarchy | G2 | 262,144 | 0.8113 / 0.8121 | 0.8118 / 0.8129 |
+| Shuffled | G2 | 262,144 | 0.8106 / 0.8109 | 0.8100 / 0.8110 |
+| Random | G2 | 262,144 | 0.7952 / 0.8045 | 0.7962 / 0.8055 |
+| Hierarchy | G2 | 16,384 | 0.8271 / 0.8523 | 0.8265 / 0.8521 |
+| Shuffled | G2 | 16,384 | 0.8509 / 0.8509 | 0.8523 / 0.8523 |
+| Random | G2 | 16,384 | 0.8873 / 0.9033 | 0.8873 / 0.9031 |
+| Hierarchy | G2 | 1,024 | 0.9084 / 0.8915 | 0.9086 / 0.8906 |
+| Shuffled | G2 | 1,024 | 0.8444 / 0.8444 | 0.8445 / 0.8445 |
+| Random | G2 | 1,024 | 0.8968 / 0.8968 | 0.8975 / 0.8975 |
+
+[All case arithmetic](../../benchmark/results/assertion-ablation-2026-10-16/arithmetic01/all-case-comparisons.csv) retains the
+unrounded values and trial ranges. The figure retains both clocks,
+both summaries and every range; the ranges are not confidence intervals.
+
+![All timing ratios and trial ranges](../../benchmark/results/assertion-ablation-2026-10-16/figures01/timing-ratios.png)
+
+## Faster does not yet mean flat
+
+Define normalized growth over two endpoints as
+`G=(median time(high)/N_high)/(median time(low)/N_low)`.
+A constant measured time per input element would give G=1. Both endpoint ranges
+were declared before timing. In this table, A/D denotes assertions-on/NDEBUG;
+the final column is G_D/G_A for the full/16K ranges.
+
+| Input | 1K→1M growth A / D | 16K→1M growth A / D | Relative growth, full / 16K |
+|---|---:|---:|---:|
+| Random G1 | 1.6652 / 1.8931 | 1.6659 / 1.6637 | 1.1369 / 0.9987 |
+| Random G2 | 2.0474 / 1.8884 | 1.7761 / 1.6265 | 0.9223 / 0.9158 |
+| Hierarchy G1 | 1.9411 / 1.8339 | 1.7310 / 1.7016 | 0.9448 / 0.9830 |
+| Hierarchy G2 | 2.0057 / 1.7602 | 1.8285 / 1.6785 | 0.8776 / 0.9180 |
+| Shuffled G1 | 1.9374 / 1.9586 | 1.6726 / 1.6570 | 1.0110 / 0.9907 |
+| Shuffled G2 | 2.0122 / 1.8487 | 1.8148 / 1.6546 | 0.9188 / 0.9117 |
+
+NDEBUG elapsed growth remains **1.7602–1.9586×** over the full range and
+**1.6265–1.7016×** over 16K→1M. CPU growth similarly remains
+**1.7530–1.9550×** and **1.6240–1.6987×**. Full-range normalized growth actually
+worsens for random G1 and shuffled G1, despite faster absolute times.
+Removing assertions improves the 16K→1M growth ratio in all six elapsed curves,
+but leaves substantial growth.
+
+The exact [endpoint table](../../benchmark/results/assertion-ablation-2026-10-16/arithmetic01/normalized-endpoints.csv) retains
+both clocks, both ranges and rational arithmetic. It verifies
+`G_D/G_A=r(high)/r(low)`, where r is the ratio of separate medians.
+These are finite observations, not an asymptotic test. No Google Benchmark
+sweep was run for this assertion ablation; the inherited four-point custom
+fits do not supply a new Google result.
+
+![Time per input element](../../benchmark/results/assertion-ablation-2026-10-16/figures01/native-time-per-N.png)
+
+![Both declared endpoint ranges](../../benchmark/results/assertion-ablation-2026-10-16/figures01/normalized-endpoint-growth.png)
+
+## Where the separate phase capture changed
+
+At the largest size, query-gather mean time falls to **0.6446–0.6846×** its
+assertions-on value, and mark-scatter to **0.4950–0.5204×**. These two phases
+account for most of the observed reduction in the instrumented run, consistent
+with the code changes described above.
+
+The table uses NDEBUG/assertions-on ratios and signed NDEBUG-minus-assertions-on
+mean nanoseconds per N. Its total is the instrumented total, not the plain
+timing median.
+
+| Input at 1M | Gather ratio | Scatter ratio | Gather Δ ns/N | Scatter Δ ns/N | Total Δ ns/N |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 0.6543 | 0.5105 | -5.887 | -4.478 | -10.957 |
+| Shuffled G1 | 0.6446 | 0.4950 | -5.349 | -3.922 | -9.457 |
+| Random G1 | 0.6749 | 0.5160 | -4.046 | -3.386 | -8.216 |
+| Hierarchy G2 | 0.6617 | 0.5204 | -5.850 | -4.380 | -9.870 |
+| Shuffled G2 | 0.6846 | 0.5171 | -4.415 | -3.602 | -8.261 |
+| Random G2 | 0.6723 | 0.5132 | -4.267 | -3.498 | -7.713 |
+
+Other changes remain visible. Hierarchy G2 contraction rises by 0.2885 ns/N
+(ratio 1.0217); several minimum-scan means also rise. Path-walk differences at
+1M are small and include a positive shuffled G2 difference. There is no
+all-phases-win claim and no attribution of the improvement to a particular
+cache or hardware event.
+
+The [full signed phase table](../../benchmark/results/assertion-ablation-2026-10-16/phase-analysis01/phase_deltas.csv) preserves
+all 20 instrumented phases, the outside-collector residual and the total.
+Only the first 21 entries are additive components; the total is not another
+exclusive phase. All phase entry counts matched. Exact fractional sums were
+checked before presentation; means from these instrumented binaries are not
+components of the uninstrumented median ratios.
+
+![Signed phase differences](../../benchmark/results/assertion-ablation-2026-10-16/figures01/phase-contributions.png)
+
+The [independent arithmetic review](../../benchmark/results/assertion-ablation-2026-10-16/arithmetic01/review.json) passed:
+24 shared input identities, 48 case comparisons, all losses, 528 signed phase
+differences and 24 endpoint comparisons. It checks arithmetic independently
+of the experiment modules; strict native provenance checks remain separate.
+The result establishes a useful release-configuration gain on this parent and
+these inputs, while preserving the unresolved growth in cost per N.
+
+Reproduction and evidence: [protocol](../../benchmark/assertion_ablation/PROTOCOL.md),
+[runner](../../benchmark/assertion_ablation/run.py),
+[correctness runner](../../benchmark/assertion_ablation/correctness.py),
+[independent arithmetic](../../benchmark/assertion_ablation/verify_arithmetic.py),
+[build and parent snapshot](../../benchmark/results/assertion-ablation-2026-10-16/build-metadata01/build.json),
+[plain timing capture](../../benchmark/results/assertion-ablation-2026-10-16/timing01/capture.json), and
+[phase capture](../../benchmark/results/assertion-ablation-2026-10-16/phase01/capture.json). The exact build-record SHA-256 is
+`2f2f5e8ccaa88ec516d0e8d1c0447af74869421531df77f1faa68c1c62136a36`.
+
