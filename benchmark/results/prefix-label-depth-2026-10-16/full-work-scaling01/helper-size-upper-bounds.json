@@ -1,0 +1,89 @@
+{
+  "schema": "kkt_prefix_largest_helper_payload_upper_bound_v1",
+  "validation": "pass",
+  "scope": "Selected raw-counter arithmetic only; complete work capture was already strictly validated. Sum over all constructed helpers is an upper bound on any individual label payload, not measured largest helper, simultaneous allocation, touched footprint or RSS.",
+  "formula": "16 * cumulative lca_vertices, from one prefix_label_depth record per vertex",
+  "bound_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/capture.json": "df061991446cfc7c0b204656a2d3b7396079a2349d7a15ec2b0be759728ec308",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/030-prefix.stdout": "cd4379b6d20933fda9e6ff414dde5ae8750d6f236d7ed4dc09a85e402ddb2bef",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/031-prefix.stdout": "33e55d18b8bdd222dc8466cf78bddc3803ef2552144ee2209a90beed50f85886",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/032-prefix.stdout": "88f66957f25cc829e6a1f6834c8c5c92ebb4349675e31bfbc6c5804d84a5c18c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/033-prefix.stdout": "8d878f1c25d71647f045778eec8182991e410c9c5f39034a3bf3b2d9ddf1b4e8",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/034-prefix.stdout": "5b0b3ce9cf1ea5221731245d05806122471fabf0be089723c51739bbbf6d7c33",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work01/035-prefix.stdout": "90bcceca920f1cd54cb57d941a66dbd3c5947510c1071ad339adc42d58ab04ea"
+  },
+  "rows": [
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "sum_lca_vertices": 243134,
+      "lca_calls": 32,
+      "label_payload_sum_bytes": 3890144,
+      "upper_bound_any_one_label_payload_bytes": 3890144,
+      "root_after_two_vertices": 131072,
+      "path_max_height": 7
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "sum_lca_vertices": 89407,
+      "lca_calls": 13,
+      "label_payload_sum_bytes": 1430512,
+      "upper_bound_any_one_label_payload_bytes": 1430512,
+      "root_after_two_vertices": 65568,
+      "path_max_height": 7
+    },
+    {
+      "family": "gnm_random",
+      "n": 1048576,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "sum_lca_vertices": 70168,
+      "lca_calls": 10,
+      "label_payload_sum_bytes": 1122688,
+      "upper_bound_any_one_label_payload_bytes": 1122688,
+      "root_after_two_vertices": 53696,
+      "path_max_height": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "sum_lca_vertices": 243165,
+      "lca_calls": 31,
+      "label_payload_sum_bytes": 3890640,
+      "upper_bound_any_one_label_payload_bytes": 3890640,
+      "root_after_two_vertices": 131072,
+      "path_max_height": 7
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "sum_lca_vertices": 89447,
+      "lca_calls": 12,
+      "label_payload_sum_bytes": 1431152,
+      "upper_bound_any_one_label_payload_bytes": 1431152,
+      "root_after_two_vertices": 65634,
+      "path_max_height": 7
+    },
+    {
+      "family": "gnm_random",
+      "n": 1048576,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "sum_lca_vertices": 70229,
+      "lca_calls": 10,
+      "label_payload_sum_bytes": 1123664,
+      "upper_bound_any_one_label_payload_bytes": 1123664,
+      "root_after_two_vertices": 53676,
+      "path_max_height": 6
+    }
+  ]
+}

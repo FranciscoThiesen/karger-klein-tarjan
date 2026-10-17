@@ -1,0 +1,105 @@
+{
+  "command": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/usr/bin/clang++",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-march=native",
+    "-DKKT_EXPERIMENT_RETAIN_PARALLEL",
+    "-DKKT_EXPERIMENT_EDGE_VIEW",
+    "-I/Users/random_person/Desktop/kkt-prefix-label-depth",
+    "-I/Users/random_person/Desktop/kkt-benchmark-dependencies/google-benchmark-v1.5.2-attempt04/include",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/boruvka.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/kruskal.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/prim.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/lca.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/union_find.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/graph_utils.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/verifier_v2.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/reference-reference/kkt.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/google-build01/current_complexity.o",
+    "/Users/random_person/Desktop/kkt-eighth-sampling/bin/current-complexity/library-build-attempt04/src/libbenchmark.a",
+    "-lpthread",
+    "-L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib",
+    "-Wl,-stack_size,0x20000000",
+    "-o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/google-build01/reference"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-prefix-label-depth",
+  "pgid": 86750,
+  "exit_code": 0,
+  "validation": "pass",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "start_utc_ns": 1792191560881036000,
+  "started_monotonic_ns": 3724046555391416,
+  "exit_monotonic_ns": 3724046651361041,
+  "deadline_seconds": 180,
+  "rss_limit_bytes": 12884901888,
+  "observations": [
+    {
+      "utc": "2026-10-16T22:59:20.976256+00:00",
+      "monotonic_ns": 3724046650572333,
+      "process_group": 86750,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 0,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "cleanup": {
+    "started_monotonic_ns": 3724046651394250,
+    "process_group": 86750,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 0,
+    "group_verification": {
+      "utc": "2026-10-16T22:59:20.977053+00:00",
+      "monotonic_ns": 3724046651406458,
+      "process_group": 86750,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 3724046651635041,
+    "native_process_may_still_be_running": false
+  },
+  "finished_monotonic_ns": 3724046651685541,
+  "end_utc_ns": 1792191560977330000,
+  "duration_s": 0.096294125,
+  "rss_samples": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

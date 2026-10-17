@@ -1,0 +1,43 @@
+{
+  "schema": "kkt_reporting_path_fixture_fix_v1",
+  "status": "source_prepared_review_pending",
+  "executed": false,
+  "sections": [
+    {
+      "name": "work_vs_time",
+      "installed_path": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_work_vs_time.py",
+      "before_sha256": "d99230049fcfad4e3ebd7bf12c818ed568cf830199b71b8c3c90d0133e9cdfa0",
+      "after_sha256": "3d6a333284588167173e8bc7bd11bf78cae8fc53354b448c1f5a12b467b07763",
+      "replacements": 1,
+      "old": "HERE/'README.md'",
+      "new": "HERE/'WORK_VS_TIME_PLOT.md'"
+    },
+    {
+      "name": "working_set_test",
+      "installed_path": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/test_analyze.py",
+      "before_sha256": "ddf8ad4f5f95c04442abab4f9e28ac92355fc1e299dfe9d0d1cdfbadbb564028",
+      "after_sha256": "bf812537ebb04828b16a234d58ee1996526a375f1042f801a407d0f5196911f9",
+      "replacements": 2,
+      "old": "return_value=(summary,tables,bound.copy())",
+      "new": "side_effect=lambda *args: (summary,tables,bound.copy())"
+    }
+  ],
+  "preserved_evidence_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/work-vs-time01/figure.json": "ff234ddf5542d8ef055e9b80229197e7773c938dbbda725df6b81a50b0a85a7c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/reporting-queue01/queue.json": "77cc0b2d2ee3d5019fbf28a63c4e749991338668f57169722e9c376a24604c46",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/reporting-queue01/work-vs-time-figure.stderr": "3fbf754a579845f335cd21e9a309509d9cdf20349eb263ed09ae23885a44f052",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/reporting-queue02/queue.json": "5b7018c3e9626da65bf923054851075160210abd434e8bb0ceb10bbf45b766f2",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/reporting-queue02/working-set-arithmetic-tests.stderr": "949f0d66ba91d79739c57424f513138ca80ccd00b3c26a44d2e5f177f72a8fd2",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/WORK_VS_TIME_PLOT.md": "2276caebf12dedcb9d742d9badbe4af68613971399619521573e5e4acc4a2897",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/analyze.py": "d50a8370335b45e30364d903ed322fe7e0ac67636c7badb76733dfe84680fd66"
+  },
+  "package_sha256": {
+    "README.md": "ae08e1cba65cb2a10f6fe2da739c19e10abc383310dffcf530a12f61d5409291",
+    "work_vs_time/after.py": "3d6a333284588167173e8bc7bd11bf78cae8fc53354b448c1f5a12b467b07763",
+    "work_vs_time/before.py": "d99230049fcfad4e3ebd7bf12c818ed568cf830199b71b8c3c90d0133e9cdfa0",
+    "work_vs_time/change.patch": "5e31d5d3a3b7bc23426b97b7f2503c3d1905ee653dbd4f780c1fb735a9b6f169",
+    "working_set_test/after.py": "bf812537ebb04828b16a234d58ee1996526a375f1042f801a407d0f5196911f9",
+    "working_set_test/before.py": "ddf8ad4f5f95c04442abab4f9e28ac92355fc1e299dfe9d0d1cdfbadbb564028",
+    "working_set_test/change.patch": "d3c4021ae8ab1c2b55d471af40a4fc6d92b783fa919388b08d7feb5927c7d940"
+  }
+}

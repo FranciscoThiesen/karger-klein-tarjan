@@ -1,0 +1,100 @@
+{
+  "schema": "kkt_root_reporting_queue_v1",
+  "validation": "pass",
+  "started_utc": "2026-10-17T00:49:43.787116+00:00",
+  "cwd": "/Users/random_person/Desktop/kkt-prefix-label-depth",
+  "steps": [
+    {
+      "name": "working-set-arithmetic-tests",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark/prefix_working_set",
+        "-p",
+        "test_analyze.py",
+        "-v"
+      ],
+      "started_utc": "2026-10-17T00:49:43.789154+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.7910728747956455,
+      "finished_utc": "2026-10-17T00:49:44.580422+00:00",
+      "logs_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "b7a1406373d0e032b256794f09fe1bf38f9bf19dae925b5c7a2ced48c7fd4b04"
+      }
+    },
+    {
+      "name": "working-set-plot-tests",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark/prefix_working_set",
+        "-p",
+        "test_plot_results.py",
+        "-v"
+      ],
+      "started_utc": "2026-10-17T00:49:44.583218+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.5161914168857038,
+      "finished_utc": "2026-10-17T00:49:45.099564+00:00",
+      "logs_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "fb54c35ddb82e498bb4684bf62aa8a7a165c4d72282cda1305b98ccc2ad4112b"
+      }
+    },
+    {
+      "name": "working-set-analysis",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/analyze.py",
+        "--capture",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/capture01/capture.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/analysis01"
+      ],
+      "started_utc": "2026-10-17T00:49:45.100348+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 7.739442832767963,
+      "finished_utc": "2026-10-17T00:49:52.839966+00:00",
+      "logs_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "working-set-figures",
+      "argv": [
+        "/Users/random_person/.venvs/py314/bin/python",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/plot_results.py",
+        "--analysis",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/analysis01/analysis.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/figures01"
+      ],
+      "started_utc": "2026-10-17T00:49:52.840776+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 10.103725959081203,
+      "finished_utc": "2026-10-17T00:50:02.944678+00:00",
+      "logs_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "visual_qa": "pending",
+  "finished_utc": "2026-10-17T00:50:02.945467+00:00"
+}

@@ -23,8 +23,17 @@ control analysis attempt supplied an unsupported --work option and failed; it
 is preserved, with successful analysis in control-analysis02. Prefix is selected
 as the next experimental baseline: all three largest controls beat both fresh
 reference and old parent. Tiny anomalies and all trial losses remain retained.
-The full Google expansion remains pending; no new actual fit is claimed.
+The full Google expansion is now complete; its separate report is docs/prefix-label-depth/GOOGLE_AND_LOCALITY.md.
 
 Boundary, first-visit, flat and byte-activity candidates are absent. The frozen
 protocol remains unchanged as prospective provenance. Build metadata is archived;
 the original ignored objects remain necessary for strict validation.
+
+The native implementation/screen is committed as031062b944b6d060b7549f2d1a0925c8343e5d20.
+Google expansion: all25 pure groups passed after a synthetic full-work fixture
+correction; original failing attempt is retained. Full-work01 passed all66 graphs
+(132 children,264 rows), with exact63/+3V/+2V work and all66 sufficient bounds
+<=34. Duration639.604s. Google-build01 passed its three compile/link commands,
+using the unchanged main/library and consistent assertions-enabled profiles.
+Google01 completed all 24 fresh process curves and all 2,376 native records. Strict reload, 24 actual library fits, independent arithmetic and all nine Google figures passed. Both policies select N log N in all twelve curves each. Prefix wins all 72 largest-input trial pairs per clock; largest wall medians improve 13.05–23.41%. All losses remain archived. Work-vs-time and branch/source audits are complete. Root visual QA passed all thirteen Google/locality figures.
+A command-scoped DNS workaround reached GitHub, but the configured helpers supplied no credential to this execution context; push remains blocked, with local commits retained.

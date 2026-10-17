@@ -1,0 +1,9 @@
+# Independent source review: two reporting corrections
+
+SOURCE PASS. Reviewer: `packed_review`. Bound PREPARATION.json SHA `f9d373c690286d98118b80292aef37c962c4bc07b29ae1792509758901eea4bd`; all seven declared package hashes and seven preserved evidence/source hashes were independently checked. At final read, both installed files already match the exact prepared after-hashes; this reviewer did not install them. No source module was imported, no test executed, no figure rendered and no native work launched by this reviewer.
+
+The work-versus-time correction is exactly one literal path replacement, `HERE/'README.md'` to `HERE/'WORK_VS_TIME_PLOT.md'`. The latter is the existing installed document, whose hash is bound in the package. It repairs input provenance lookup before plotting; no data selection, arithmetic, validator or rendering instruction changes.
+
+The working-set test correction is exactly two mock declarations: a reused `return_value` tuple becomes a `side_effect` returning a fresh `bound.copy()` for each `inspect_capture` call. Actual `inspect_capture` creates a new proof dictionary; `load_analysis` subsequently adds output CSV/analysis bindings to that returned dictionary. The old shared mock therefore polluted the next invocation and made the intended CSV corruption rejection fail prematurely at the proof equality check. The archived failure shows exactly that earlier error. Fresh proof dictionaries model the production call lifecycle. The corruption, expected `CSV cells` rejection, capture-drift check and production validator remain unchanged.
+
+Both after-files independently reproduce from their before-files using only the declared replacements (one and two occurrences). The failed attempts and original preparation remain bound. This source review does not claim that the required test/render reruns have passed.

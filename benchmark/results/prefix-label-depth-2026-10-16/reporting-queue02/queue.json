@@ -1,0 +1,35 @@
+{
+  "schema": "kkt_root_reporting_queue_v1",
+  "validation": "failed",
+  "started_utc": "2026-10-17T00:47:40.983198+00:00",
+  "cwd": "/Users/random_person/Desktop/kkt-prefix-label-depth",
+  "steps": [
+    {
+      "name": "working-set-arithmetic-tests",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark/prefix_working_set",
+        "-p",
+        "test_analyze.py",
+        "-v"
+      ],
+      "started_utc": "2026-10-17T00:47:40.985120+00:00",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 0.6547617921605706,
+      "finished_utc": "2026-10-17T00:47:41.640118+00:00",
+      "logs_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "949f0d66ba91d79739c57424f513138ca80ccd00b3c26a44d2e5f177f72a8fd2"
+      }
+    }
+  ],
+  "visual_qa": "pending",
+  "error": "RuntimeError('working-set-arithmetic-tests failed; retained output is in /Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/reporting-queue02')",
+  "finished_utc": "2026-10-17T00:47:41.642941+00:00"
+}

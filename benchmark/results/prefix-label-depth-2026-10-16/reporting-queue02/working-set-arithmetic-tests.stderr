@@ -1,0 +1,26 @@
+test_actual_payload_kept_separate_from_addressable_and_granules (test_analyze.ArithmeticTests.test_actual_payload_kept_separate_from_addressable_and_granules) ... ok
+test_analysis_reload_recomputes_instead_of_trusting_export (test_analyze.ArithmeticTests.test_analysis_reload_recomputes_instead_of_trusting_export) ... FAIL
+test_anchor_chronology_and_endpoint_identity (test_analyze.ArithmeticTests.test_anchor_chronology_and_endpoint_identity) ... ok
+test_complete_counts_clocks_warmups_and_raw_preservation (test_analyze.ArithmeticTests.test_complete_counts_clocks_warmups_and_raw_preservation) ... ok
+test_csv_headers_cells_and_exact_fraction_corruption (test_analyze.ArithmeticTests.test_csv_headers_cells_and_exact_fraction_corruption) ... ok
+test_duplicate_json_and_changed_input_rejected (test_analyze.ArithmeticTests.test_duplicate_json_and_changed_input_rejected) ... ok
+test_matrix_typed_identity_and_stream_corruption (test_analyze.ArithmeticTests.test_matrix_typed_identity_and_stream_corruption) ... ok
+test_median_definitions_are_different_and_exact (test_analyze.ArithmeticTests.test_median_definitions_are_different_and_exact) ... ok
+
+======================================================================
+FAIL: test_analysis_reload_recomputes_instead_of_trusting_export (test_analyze.ArithmeticTests.test_analysis_reload_recomputes_instead_of_trusting_export)
+----------------------------------------------------------------------
+ValueError: analysis proof/summary/matrix differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/test_analyze.py", line 130, in test_analysis_reload_recomputes_instead_of_trusting_export
+    with self.assertRaisesRegex(ValueError,'CSV cells'): a.load_analysis(out/'analysis.json')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "CSV cells" does not match "analysis proof/summary/matrix differs"
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.313s
+
+FAILED (failures=1)

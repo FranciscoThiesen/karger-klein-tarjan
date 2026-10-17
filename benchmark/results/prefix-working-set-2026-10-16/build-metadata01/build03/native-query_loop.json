@@ -1,0 +1,94 @@
+{
+  "command": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/usr/bin/clang++",
+    "-std=c++17",
+    "-O3",
+    "-march=native",
+    "-Wall",
+    "-Wextra",
+    "-UNDEBUG",
+    "-fno-lto",
+    "-I/Users/random_person/Desktop/kkt-prefix-label-depth",
+    "-I/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/query_loop.cpp",
+    "-o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-working-set/build03/native-query_loop.o"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-prefix-label-depth",
+  "pgid": 90742,
+  "exit_code": 0,
+  "validation": "pass",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "start_utc_ns": 1792193725870698000,
+  "started_monotonic_ns": 3726211571922458,
+  "exit_monotonic_ns": 3726211888691708,
+  "deadline_seconds": 300,
+  "rss_limit_bytes": 12884901888,
+  "observations": [
+    {
+      "utc": "2026-10-16T23:35:26.186902+00:00",
+      "monotonic_ns": 3726211888105708,
+      "process_group": 90742,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 0,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "cleanup": {
+    "started_monotonic_ns": 3726211888712666,
+    "process_group": 90742,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 0,
+    "group_verification": {
+      "utc": "2026-10-16T23:35:26.187497+00:00",
+      "monotonic_ns": 3726211888719250,
+      "process_group": 90742,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 3726211888886750,
+    "native_process_may_still_be_running": false
+  },
+  "finished_monotonic_ns": 3726211888916875,
+  "end_utc_ns": 1792193726187694000,
+  "duration_s": 0.316994417,
+  "rss_samples": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

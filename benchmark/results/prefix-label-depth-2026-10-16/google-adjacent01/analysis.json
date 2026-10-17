@@ -1,0 +1,22 @@
+{
+  "schema": "kkt_adjacent_growth_v1",
+  "validation": "pass",
+  "native_execution": false,
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json": "4a4035c4305dbe63c8bfa605fcbc79a21dcb0af5bfc97db98fbf6b68401613e3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/native-times.csv": "58a9781ca68abcfc5e0aa7de0393981776aa23c4d20bbbb7c59162d9aa46a048",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/adjacent_growth.py": "88854566d9fc9dabf1a4c3709817b36516689edb5e4fefdba4b29ae41365315b"
+  },
+  "input_rows": 528,
+  "adjacent_rows": 480,
+  "rows_removed": 0,
+  "rows_adjusted": 0,
+  "normalization": "N=n+m",
+  "exponent": "alpha=log2(median_time_at_2N/median_time_at_N)",
+  "basis": "linear: N; NlogN: N*log2(N)",
+  "limitation": "Six timed calls per policy/size/clock are nested within three callbacks in one process curve. Ascending and descending orders reuse the same graphs and carry different machine histories. Adjacent ratios of separate size medians are descriptive, not paired trial ratios or independent replicates. No confidence intervals, causal attribution, asymptotic proof, subset selection or Google model relabeling. Exact fractions refer to exported median decimal strings; logarithmic exponents and NlogN references are floating point.",
+  "validation_scope": "Passed upstream analysis plus hashed native-times CSV; no full native-artifact recheck.",
+  "output_sha256": {
+    "adjacent-growth.csv": "b53aef6c6ae03b7c14e56fcdc28798bc5f5ea5ad47b201aacce59ae13a0415dd"
+  }
+}

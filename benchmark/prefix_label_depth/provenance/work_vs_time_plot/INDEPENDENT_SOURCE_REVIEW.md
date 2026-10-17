@@ -1,0 +1,17 @@
+# Independent work-versus-time figure source review
+
+Reviewer: `/root/packed_review`. **SOURCE PASS, unexecuted.** No experiment module was imported, test run, current Google result read, native command executed, or image rendered. This review reads source and hashes only; future archive validation and visual QA remain root-owned.
+
+Preparation manifest SHA `557a8cbceb16f395830ff932321e9171ebf8e14f392e910d578ffdeaa07cf3a4` binds two source/document files and four dependencies, all verified. The installed `plot_google.load` returns the expected summary/tables/proof/checker tuple, requires the complete 24-curve archive and 2,376 native records, and independently reconstructs all 528 timing points. The new caller preserves strict capture, analysis and adjacent-record inputs. It does not consume a partial campaign or add a fit.
+
+Work validation pins the completed selected-count manifest, checks its input/output hashes, reconstructs all 1,452 counter points and 66 graph identities, and validates count/(n+m) fractions and raw-source bindings. The existing Google proof must bind the same full-work capture and native build. Every timing point joins work by family, seed, size, edge count, N, sampling seed and both fingerprints. All eleven sizes and both process orders remain distinct. The selected work audit is not presented as a replacement correctness/ownership gate.
+
+Timing uses exact median_ns/N and work uses count/N; each line divides by its own rate at n=16,384. Six timed calls are nested in three callbacks, not independent processes. The work warmup/timed counters agree, and repeating the work series across clock panels does not create independent observations. The proxy overlaps event types and is neither instructions nor bytes. No pooling, band, new model, hardware-cause inference or asymptotic claim is introduced.
+
+The plot exports 264 prefix timing points plus 132 work points repeated across clocks: 396 rows. Its input still validates all 528 timing points. A metadata ambiguity was corrected: unrestricted rows_removed=0 was replaced by explicit 528 source timing rows, 264 selected prefix rows, 264 reference rows not plotted, and zero removals within selected prefix scope. This is an intentionally prefix-only figure, not a policy speedup comparison.
+
+Every panel contains four timing lines and two neutral work lines, each with eleven x values. Each family's two clocks share a zero-based y scale extending eight percent above every plotted value across both clocks. The x range retains both endpoints. Seed colors/order styles, separately labeled work styles and exact CSV export support interpretation. Source review cannot establish visual quality: root must inspect PNG cropping, extrema, legend and footer, with QA explicitly pending.
+
+Matplotlib is deferred until runtime. Exclusive outputs, bound dependency joins, final hash recheck, retained failure status and PNG/SVG hashes preserve evidence. No source blocker remains. Native campaign completion, strict future analysis, rendering and original-pixel inspection remain necessary.
+
+Review bookkeeping: the first tiny hash-check script stopped on an overly literal one-line substring assertion because the already-correct metadata spans source lines. No artifact had been written and no source was changed. Separate token checks above resolved that reviewer-script issue; the repeated hash join passed. No package test outcome is claimed.

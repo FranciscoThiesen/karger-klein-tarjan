@@ -1,0 +1,538 @@
+--- packed/google.py
++++ prefix/google.py
+@@ -25,14 +25,15 @@
+         sys.path[:] = previous
+ 
+ 
+-candidate = module(HERE/'run.py', 'packed_google_candidate')
++full_work = module(HERE/'full_work.py', 'prefix_google_full_work')
++candidate = full_work.candidate
+ base = candidate.base
+ require, sha, write, read, add = base.require, base.sha, base.write, candidate.read, candidate.add
+ OLD_PACKAGE = ROOT/'benchmark/current_complexity'
+ trace = module(OLD_PACKAGE/'collect.py', 'depth_google_trace')
+ analyzer = module(OLD_PACKAGE/'analyze_complexity.py', 'depth_google_schema')
+ FAMILIES = ('leaf_hierarchy4', 'leaf_shuffled4', 'gnm_random')
+-POLICIES = ('reference', 'packed')
++POLICIES = ('reference', 'prefix')
+ GRAPHS, SAMPLER = (19000013, 19000043), 3001
+ CHILD_SECONDS, CAMPAIGN_SECONDS, RSS = 600, 14400, 12*1024**3
+ COMMIT = '73d4d5e8d6d449fc8663765a42aa8aeeee844489'
+@@ -51,6 +52,7 @@
+ 
+ def inventory():
+     return {str(p):sha(p) for p in (Path(__file__).resolve(),HERE/'GOOGLE_PROTOCOL.md',HERE/'test_google.py',
++            HERE/'full_work.py',HERE/'test_full_work.py',HERE/'FULL_WORK_PROTOCOL.md',
+             ROOT/'benchmark/retention_control.cpp',OLD_PACKAGE/'current_complexity.cpp',
+             OLD_PACKAGE/'collect.py',OLD_PACKAGE/'analyze_complexity.py')}
+ 
+@@ -108,7 +110,7 @@
+ 
+ 
+ def directed_sizes(spec):
+-    require(any(candidate.exact(spec,s) for _,s in schedule()),'undeclared packed Google curve')
++    require(any(candidate.exact(spec,s) for _,s in schedule()),'undeclared prefix Google curve')
+     return trace.SIZES if spec['size_order']=='ascending' else trace.SIZES[::-1]
+ 
+ 
+@@ -178,6 +180,10 @@
+     flags = old_compile[:old_compile.index('-c')]
+     flags = ['-I'+str(ROOT) if arg == '-I'+old['working_directory'] else arg for arg in flags]
+     require(record['compiler'] == old['compiler'] and record['sdk'] == old['sdk'], 'main/library toolchain mismatch')
++    require(not any('NDEBUG' in arg for arg in flags+record['base_flags']),
++            'prefix Google requires the unchanged assertion-enabled configuration')
++    require(all(not any('NDEBUG' in arg for arg in candidate.defines(policy,'reference',source))
++                for policy in POLICIES for source in base.SOURCES), 'mixed production assertion state')
+     main = out/'current_complexity.o'
+     result = [('compile-main', flags+['-c',str(OLD_PACKAGE/'current_complexity.cpp'),'-o',str(main)])]
+     for policy in POLICIES:
+@@ -187,15 +193,17 @@
+     return result
+ 
+ 
+-def build(out, build_path):
++def build(out, build_path, release):
+     out.mkdir(parents=True, exist_ok=False)
+     record, bound = candidate.check_build(build_path)
++    full_work.check_release(release,build_path,record,bound)
+     old, _, prior = historical()
+     for p,h in prior.items(): add(bound,p,h)
+     sources = inventory()
+     for p,h in sources.items(): add(bound,p,h)
+-    result = dict(schema='kkt_packed_google_build_v1', validation='running',
++    result = dict(schema='kkt_prefix_google_build_v1', validation='running',
+                   candidate_build=str(build_path), candidate_build_sha256=sha(build_path),
++                  release_record=str(release),release_sha256=sha(release),
+                   source_sha256=sources, commands=[], variants={})
+     try:
+         require(base.bounded_output(['/usr/bin/arch','-arm64','/usr/bin/clang++','--version']) == record['compiler'], 'compiler drift')
+@@ -214,7 +222,7 @@
+             add(bound,binary)
+             result['variants'][policy] = dict(binary=str(binary),sha256=sha(binary),profile=profile,
+                                               objects={str(p):sha(p) for p in objects(build_path,record,policy)})
+-        require(result['variants']['reference']['sha256'] != result['variants']['packed']['sha256'], 'identical policy binaries')
++        require(result['variants']['reference']['sha256'] != result['variants']['prefix']['sha256'], 'identical policy binaries')
+         base.recheck(bound); result['validation']='pass'
+     except BaseException as error:
+         result.update(validation='failed',error=repr(error)); raise
+@@ -224,10 +232,12 @@
+ 
+ def check_build(path):
+     value, digest = read(path)
+-    require(value['schema']=='kkt_packed_google_build_v1' and value['validation']=='pass', 'incomplete Google build')
++    require(value['schema']=='kkt_prefix_google_build_v1' and value['validation']=='pass' and 'error' not in value, 'incomplete Google build')
+     parent_path = Path(value['candidate_build'])
+     record,bound = candidate.check_build(parent_path)
+     require(sha(parent_path)==value['candidate_build_sha256'], 'candidate build changed')
++    require(sha(value['release_record'])==value['release_sha256'],'Google release changed')
++    full_work.check_release(Path(value['release_record']),parent_path,record,bound)
+     old,expected,prior = historical()
+     for p,h in prior.items(): add(bound,p,h)
+     require(value['source_sha256']==inventory(), 'Google recipe/source drift')
+@@ -246,7 +256,7 @@
+         require(variant['binary']==str(binary) and variant['objects']=={str(p):sha(p) for p in objects(parent_path,record,policy)}, 'linked object substitution')
+         require(variant['profile']['description']=='Mach-O 64-bit executable arm64' and variant['profile']['stack_bytes']==536870912, 'binary profile drift')
+         add(bound,binary,variant['sha256'])
+-    require(value['variants']['reference']['sha256'] != value['variants']['packed']['sha256'], 'identical policies')
++    require(value['variants']['reference']['sha256'] != value['variants']['prefix']['sha256'], 'identical policies')
+     required.update(bound)
+     require(required<=set(value['bound_sha256']), 'build omitted mandatory proof')
+     for p,h in value['bound_sha256'].items(): add(bound,p,h)
+@@ -274,6 +284,10 @@
+     require(type(value['deadline_seconds']) in (int,float) and 0<value['deadline_seconds']<=CHILD_SECONDS
+             and exited-start<=value['deadline_seconds']*1e9, 'Google curve deadline')
+     require(type(value['rss_limit_bytes']) is int and value['rss_limit_bytes']==RSS, 'RSS ceiling changed')
++    env=value.get('environment_policy',{}).get('required_empty')
++    require(type(env) is dict and set(base.EMPTY_ENVIRONMENT)<=set(env)
++            and all(k in base.EMPTY_ENVIRONMENT or k.startswith('DYLD_') for k in env)
++            and all(v in ('',None) for v in env.values()),'incomplete or dirty Google environment proof')
+     cleanup=value['cleanup']; final=cleanup['group_verification']
+     require(cleanup['native_exit_known'] is True and cleanup['group_exit_known'] is True
+             and cleanup['native_process_may_still_be_running'] is False
+@@ -313,27 +327,26 @@
+                 diagnostics=diagnostics,library_big_o=checked['reports'][-2],library_rms=checked['reports'][-1]),rows,child
+ 
+ 
+-def prerequisites(paths,build_path,parent,bound):
+-    modes=[]
+-    for path in paths:
+-        value,_=read(path)
+-        if value.get('schema')=='kkt_packed_capture_v1': modes.append(value.get('mode'))
+-        else:
+-            require(value.get('schema')=='kkt_packed_correctness_v1'
+-                    and value.get('build_record')==str(build_path.resolve())
+-                    and value.get('build_record_sha256')==sha(build_path)
+-                    and value.get('native_process_may_still_be_running') is False,
+-                    'correctness gate not tied to this exact native build/empty lifecycle')
+-    candidate.prerequisites(paths,build_path,parent,bound,'full-timing' if 'full-work' in modes else 'timing')
++def prerequisites(paths,build_path,parent,bound,release,expected):
++    require(len(paths)==1,'exactly one complete full-work gate is required')
++    info,rows,proof=full_work.load(paths[0])
++    require(info['build_record']==str(build_path.resolve()) and info['build_record_sha256']==sha(build_path)
++            and info['release_record']==str(Path(release).resolve()) and info['release_sha256']==sha(release),
++            'full-work gate names another native build/release')
++    matched=full_work.identities(rows)
++    require(all(expected.get(key)==value for key,value in matched.items()),'full-work/historical fixture mismatch')
++    for p,h in proof.items(): add(bound,p,h)
++    base.recheck(bound)
++    return matched
+ 
+ 
+ def capture(out,build_path,gates):
+     out.mkdir(parents=True,exist_ok=False)
+     build,parent,expected,bound=check_build(build_path)
+-    prerequisites(gates,Path(build['candidate_build']),parent,bound)
++    expected=prerequisites(gates,Path(build['candidate_build']),parent,bound,build['release_record'],expected)
+     write(out/'declaration.json',declaration()); add(bound,out/'declaration.json')
+-    start=time.monotonic_ns(); values=[]; children=[]
+-    info=dict(schema='kkt_packed_google_capture_v1',validation='running',build_record=str(build_path),
++    start=time.monotonic_ns(); values=[]; children=[]; previous=start
++    info=dict(schema='kkt_prefix_google_capture_v1',validation='running',build_record=str(build_path),
+               build_record_sha256=sha(build_path),gates=[str(p) for p in gates],declaration=declaration(),
+               started_monotonic_ns=start,captures=children)
+     try:
+@@ -342,7 +355,10 @@
+             require(remaining>0,'Google campaign deadline')
+             command=curve_command(build['variants'][policy]['binary'],spec,files(out,index))
+             base.run_owned(command,out,f'curve-{index:02d}',timeout=min(CHILD_SECONDS,remaining),rss_cap=RSS)
+-            item,rows,_=curve(out,index,policy,spec,build,expected,bound)
++            item,rows,child=curve(out,index,policy,spec,build,expected,bound)
++            require(previous<=child['started_monotonic_ns']<=child['finished_monotonic_ns']<=time.monotonic_ns(),
++                    'overlapping/outside curve groups during capture')
++            previous=child['finished_monotonic_ns']
+             children.append(item); values.extend(rows)
+             write(out/'progress.json',dict(validation='in_progress',completed=len(children),total=24))
+             print(f'Google curves: {len(children)}/24',flush=True)
+@@ -353,18 +369,21 @@
+     except BaseException as error:
+         info.update(validation='failed',error=repr(error)); raise
+     finally:
+-        info.update(finished_monotonic_ns=time.monotonic_ns(),bound_sha256=bound,
++        finished=time.monotonic_ns(); late=finished-start>CAMPAIGN_SECONDS*1e9
++        if late and info['validation']=='pass': info.update(validation='failed',error='Google campaign deadline')
++        info.update(finished_monotonic_ns=finished,bound_sha256=bound,
+                     native_process_may_still_be_running=base._launch_blocked)
+         write(out/'capture.json',info)
++        if late: raise RuntimeError('Google campaign deadline')
+ 
+ 
+ def load(path):
+     info,digest=read(path)
+-    require(info['schema']=='kkt_packed_google_capture_v1' and info['validation']=='pass'
++    require(info['schema']=='kkt_prefix_google_capture_v1' and info['validation']=='pass'
+             and info['native_process_may_still_be_running'] is False and 'error' not in info, 'failed Google capture')
+     build,parent,expected,bound=check_build(Path(info['build_record']))
+     require(sha(info['build_record'])==info['build_record_sha256'],'Google build drift')
+-    prerequisites(info['gates'],Path(build['candidate_build']),parent,bound)
++    expected=prerequisites(info['gates'],Path(build['candidate_build']),parent,bound,build['release_record'],expected)
+     actual,dh=read(path.parent/'declaration.json'); add(bound,path.parent/'declaration.json',dh)
+     require(candidate.exact(actual,declaration()) and candidate.exact(info['declaration'],actual), 'declaration drift')
+     start,end=info['started_monotonic_ns'],info['finished_monotonic_ns']
+@@ -387,7 +406,7 @@
+ def main():
+     parser=argparse.ArgumentParser(); sub=parser.add_subparsers(dest='operation',required=True)
+     build_parser=sub.add_parser('build'); build_parser.add_argument('output',type=Path)
+-    build_parser.add_argument('--candidate-build',type=Path,required=True); build_parser.add_argument('--released',action='store_true')
++    build_parser.add_argument('--candidate-build',type=Path,required=True); build_parser.add_argument('--release',type=Path,required=True); build_parser.add_argument('--released',action='store_true')
+     cap=sub.add_parser('capture'); cap.add_argument('output',type=Path); cap.add_argument('--build',type=Path,required=True)
+     cap.add_argument('--gate',type=Path,action='append',required=True); cap.add_argument('--released',action='store_true')
+     check=sub.add_parser('check'); check.add_argument('capture',type=Path)
+@@ -399,7 +418,7 @@
+             info,rows,_=load(args.capture.resolve()); print('PASS 24 curves / '+str(len(rows))+' native calls')
+         else:
+             require(args.released,'explicit root release required')
+-            if args.operation=='build': build(args.output.resolve(),args.candidate_build.resolve())
++            if args.operation=='build': build(args.output.resolve(),args.candidate_build.resolve(),args.release.resolve())
+             else: capture(args.output.resolve(),args.build.resolve(),[p.resolve() for p in args.gate])
+     finally: signal.signal(signal.SIGTERM,previous)
+ 
+--- packed/test_google.py
++++ prefix/test_google.py
+@@ -19,6 +19,7 @@
+                 group_empty=True,native_process_may_still_be_running=False,
+                 started_monotonic_ns=started,exit_monotonic_ns=finished,finished_monotonic_ns=finished,
+                 deadline_seconds=600,rss_limit_bytes=12*1024**3,observations=[],
++                environment_policy=dict(required_empty=dict.fromkeys(target.base.EMPTY_ENVIRONMENT,None)),
+                 cleanup=dict(native_exit_known=True,group_exit_known=True,native_process_may_still_be_running=False,
+                              returncode=0,process_group=12345,group_verification=dict(validation='pass',members=[])))
+ 
+@@ -27,14 +28,15 @@
+ def capture_fixture(root, mutation=None):
+     build_path=root/'build.json'; build_path.write_text('{}\n')
+     prerequisite=root/'required-gate-artifact'; prerequisite.write_text('required\n')
+-    build=dict(candidate_build=str(root/'candidate-build.json'),variants={
+-        policy:dict(binary='/synthetic/never-launched/'+policy) for policy in ('reference','packed')})
++    build=dict(candidate_build=str(root/'candidate-build.json'),release_record=str(root/'release.json'),variants={
++        policy:dict(binary='/synthetic/never-launched/'+policy) for policy in ('reference','prefix')})
+     expected={}
+     for _,spec in target.schedule():
+         for row in fixtures.make_native(spec)[0]:
+             expected[(row['family'],row['n'],row['graph_seed'],row['sampling_seed'])]=(row['m'],row['input_fingerprint'],row['topology_fingerprint'])
+     launched=[]
+-    def gate(paths,build,record,bound): target.add(bound,prerequisite)
++    def gate(paths,build,record,bound,release,expected):
++        target.add(bound,prerequisite);return expected
+     def launch(command,out,label,**kwargs):
+         launched.append(command)
+         started=time.monotonic_ns()
+@@ -73,7 +75,7 @@
+                  build_commands=[['/usr/bin/arch','-arm64','/usr/bin/clang++','-I/old',
+                                   '-DKKT_EXPERIMENT_EDGE_VIEW','-c','/old/main','-o','/old/main.o']])
+         with mock.patch.object(target,'objects',side_effect=lambda p,r,s:[Path('/'+s+str(i)+'.o') for i in range(8)]):
+-            recipe=target.commands(Path('/new'),Path('/candidate/build.json'),dict(sdk='/sdk',compiler='same'),old)
++            recipe=target.commands(Path('/new'),Path('/candidate/build.json'),dict(sdk='/sdk',compiler='same',base_flags=[]),old)
+         self.assertEqual(len(recipe),3)
+         self.assertEqual(recipe[0][1][-4:],['-c',str(target.OLD_PACKAGE/'current_complexity.cpp'),'-o','/new/current_complexity.o'])
+         for _,command in recipe[1:]:
+@@ -112,18 +114,44 @@
+                     self.assertTrue((root/'capture/00.csv').is_file())
+                     self.assertTrue((root/'capture/curve-00.json').is_file())
+ 
+-    def test_correctness_gate_requires_exact_build_and_known_exit(self):
++    def test_full_work_gate_requires_exact_build_release_and_all_inputs(self):
+         with tempfile.TemporaryDirectory() as folder:
+-            root=Path(folder);build=root/'build.json';build.write_text('{}')
+-            path=root/'gate.json';good=dict(schema='kkt_packed_correctness_v1',build_record=str(build.resolve()),
+-                build_record_sha256=target.sha(build),native_process_may_still_be_running=False)
+-            with mock.patch.object(target.candidate,'prerequisites') as inner:
+-                target.write(path,good);target.prerequisites([path],build,{},{});self.assertEqual(inner.call_count,1)
++            root=Path(folder).resolve();build=root/'build.json';build.write_text('{}')
++            release=root/'release.json';release.write_text('{}');path=root/'gate.json';path.write_text('{}')
++            good=dict(build_record=str(build),build_record_sha256=target.sha(build),
++                      release_record=str(release),release_sha256=target.sha(release))
++            expected={target.candidate.identity(c):(c['n']*(16 if c['family']=='gnm_random' else 32),i+1,i+2)
++                      for i,c in enumerate(target.full_work.cases())}
++            rows=[dict(**c,m=expected[target.candidate.identity(c)][0],
++                       input_fingerprint=expected[target.candidate.identity(c)][1],
++                       topology_fingerprint=expected[target.candidate.identity(c)][2]) for c in target.full_work.cases()]
++            with mock.patch.object(target.full_work,'load',return_value=(good,rows,{})) as inner:
++                self.assertEqual(target.prerequisites([path],build,{}, {},release,expected),expected)
++                self.assertEqual(inner.call_count,1)
++                for paths in ([],[path,path]):
++                    with self.assertRaisesRegex(RuntimeError,'exactly one'):target.prerequisites(paths,build,{}, {},release,expected)
+                 for key,value in (('build_record','/different/build.json'),('build_record_sha256','0'*64),
+-                                  ('native_process_may_still_be_running',True)):
+-                    bad=dict(good);bad[key]=value;target.write(path,bad)
+-                    with self.subTest(key=key),self.assertRaisesRegex(RuntimeError,'exact native build'):
+-                        target.prerequisites([path],build,{}, {})
++                                  ('release_sha256','0'*64)):
++                    bad=dict(good);bad[key]=value;inner.return_value=(bad,rows,{})
++                    with self.subTest(key=key),self.assertRaisesRegex(RuntimeError,'another native build/release'):
++                        target.prerequisites([path],build,{}, {},release,expected)
++                inner.return_value=(good,rows[:-1],{})
++                with self.assertRaisesRegex(RuntimeError,'66-graph'):target.prerequisites([path],build,{}, {},release,expected)
++                altered=copy.deepcopy(rows);altered[0]['input_fingerprint']+=1;inner.return_value=(good,altered,{})
++                with self.assertRaisesRegex(RuntimeError,'fixture mismatch'):target.prerequisites([path],build,{}, {},release,expected)
++
++    def test_assertion_configuration_must_remain_enabled_in_main_and_production(self):
++        old=dict(working_directory='/old',sdk='/sdk',compiler='same',library='/library.a',
++                 build_commands=[['/usr/bin/arch','-arm64','/usr/bin/clang++','-c','/old/main','-o','/old/main.o']])
++        record=dict(sdk='/sdk',compiler='same',base_flags=[])
++        for where in ('main','base','dispatch'):
++            a=copy.deepcopy(old);b=copy.deepcopy(record)
++            if where=='main':a['build_commands'][0].insert(3,'-DNDEBUG')
++            if where=='base':b['base_flags']=['-D','NDEBUG']
++            replacement=['-DNDEBUG'] if where=='dispatch' else []
++            with mock.patch.object(target.candidate,'defines',return_value=replacement), \
++                 self.subTest(where=where),self.assertRaisesRegex(RuntimeError,'assertion'):
++                target.commands(Path('/new'),Path('/candidate/build.json'),b,a)
+ 
+     def test_receipt_late_exit_unknown_group_and_rss(self):
+         command=['never','launched']
+@@ -132,6 +160,9 @@
+                    lambda v:v.update(native_process_may_still_be_running=True),
+                    lambda v:v['cleanup']['group_verification'].update(members=[{'pid':12345}]),
+                    lambda v:v.update(exit_code=False),
++                   lambda v:v.pop('environment_policy'),
++                   lambda v:v['environment_policy'].update(required_empty={}),
++                   lambda v:v['environment_policy']['required_empty'].update(CC='unexpected-compiler'),
+                    lambda v:v.update(observations=[dict(validation='unavailable')]*3),
+                    lambda v:v.update(observations=[dict(validation='pass',rss_kib=12*1024**2+1)]))
+         with tempfile.TemporaryDirectory() as folder:
+--- packed/analyze_google.py
++++ prefix/analyze_google.py
+@@ -15,7 +15,7 @@
+ FAMILIES=('leaf_hierarchy4','leaf_shuffled4','gnm_random')
+ GRAPHS=(19000013,19000043)
+ ORDERS=('ascending','descending')
+-POLICIES=('reference','packed')
++POLICIES=('reference','prefix')
+ SIZES=tuple(2**i for i in range(10,21))
+ MODELS=('(1)','lgN','N','NlgN','N^2','N^3')
+ CLOCKS=(('wall_ns','elapsed_ns'),('cpu_ns','process_cpu_elapsed_ns'))
+@@ -61,16 +61,16 @@
+                                 mean=Fraction(sum(ns),2);means.append(dict(common,policy=p,clock=clock,invocation=invocation,
+                                     mean_ns=float(mean),exact_numerator=mean.numerator,exact_denominator=mean.denominator))
+                             for iteration in (0,1):
+-                                a=indexed[(*ident,'packed',invocation,'timed',iteration)][field]
++                                a=indexed[(*ident,'prefix',invocation,'timed',iteration)][field]
+                                 b=indexed[(*ident,'reference',invocation,'timed',iteration)][field];q=Fraction(a,b)
+-                                ratios.append(q);absolute['packed'].append(a);absolute['reference'].append(b)
++                                ratios.append(q);absolute['prefix'].append(a);absolute['reference'].append(b)
+                                 pairs.append(dict(common,clock=clock,invocation=invocation,iteration=iteration,
+-                                    packed_ns=a,reference_ns=b,packed_over_reference=float(q),exact_numerator=q.numerator,exact_denominator=q.denominator))
+-                        med={p:statistics.median([Fraction(v) for v in ns]) for p,ns in absolute.items()};separate=med['packed']/med['reference'];paired=statistics.median(ratios)
++                                    prefix_ns=a,reference_ns=b,prefix_over_reference=float(q),exact_numerator=q.numerator,exact_denominator=q.denominator))
++                        med={p:statistics.median([Fraction(v) for v in ns]) for p,ns in absolute.items()};separate=med['prefix']/med['reference'];paired=statistics.median(ratios)
+                         cases.append(dict(common,clock=clock,observations=6,wins=sum(q<1 for q in ratios),ties=sum(q==1 for q in ratios),losses=sum(q>1 for q in ratios),
+                             minimum=float(min(ratios)),maximum=float(max(ratios)),median_paired_ratio=float(paired),
+                             paired_exact_numerator=paired.numerator,paired_exact_denominator=paired.denominator,
+-                            reference_median_ns=float(med['reference']),packed_median_ns=float(med['packed']),ratio_of_separate_medians=float(separate),
++                            reference_median_ns=float(med['reference']),prefix_median_ns=float(med['prefix']),ratio_of_separate_medians=float(separate),
+                             separate_exact_numerator=separate.numerator,separate_exact_denominator=separate.denominator))
+                         for p,ns in absolute.items():times.append(dict(common,policy=p,clock=clock,observations=6,minimum_ns=min(ns),median_ns=float(med[p]),maximum_ns=max(ns),median_ns_per_N=float(med[p]/common['N'])))
+     require(tuple(map(len,(pairs,cases,times,means)))==(1584,264,528,1584),'native table dimensions')
+@@ -136,12 +136,12 @@
+     for f in FAMILIES:
+         for g in GRAPHS:
+             for o in ORDERS:
+-                a=indexed[(f,g,3001,o,'packed')];b=indexed[(f,g,3001,o,'reference')];same=a['selected_model']==b['selected_model']
+-                comparisons.append(dict(family=f,graph_seed=g,sampling_seed=3001,size_order=o,packed_model=a['selected_model'],reference_model=b['selected_model'],
++                a=indexed[(f,g,3001,o,'prefix')];b=indexed[(f,g,3001,o,'reference')];same=a['selected_model']==b['selected_model']
++                comparisons.append(dict(family=f,graph_seed=g,sampling_seed=3001,size_order=o,prefix_model=a['selected_model'],reference_model=b['selected_model'],
+                     coefficient_comparison='same_model' if same else 'different_models_not_comparable',
+-                    cpu_coefficient_packed_over_reference=a['cpu_coefficient_ns']/b['cpu_coefficient_ns'] if same else None,
+-                    manual_coefficient_packed_over_reference=a['manual_coefficient_ns']/b['manual_coefficient_ns'] if same else None,
+-                    reference_cpu_rms=b['cpu_normalized_rms'],packed_cpu_rms=a['cpu_normalized_rms']))
++                    cpu_coefficient_prefix_over_reference=a['cpu_coefficient_ns']/b['cpu_coefficient_ns'] if same else None,
++                    manual_coefficient_prefix_over_reference=a['manual_coefficient_ns']/b['manual_coefficient_ns'] if same else None,
++                    reference_cpu_rms=b['cpu_normalized_rms'],prefix_cpu_rms=a['cpu_normalized_rms']))
+     require(tuple(map(len,(choices,comparisons,points,observations,fits)))==(24,12,528,792,144),'library table dimensions')
+     return {'actual-library-choices':choices,'library-coefficient-comparisons':comparisons,'library-points':points,'library-observations':observations,'independent-library-fit-checks':fits}
+ 
+@@ -190,12 +190,12 @@
+     def read(path):
+         path=Path(path).resolve();data=path.read_bytes();digest=hashlib.sha256(data).hexdigest()
+         require(str(path) not in bound or bound[str(path)]==digest,'input drift');bound[str(path)]=digest;return data.decode()
+-    result=dict(schema='kkt_packed_google_analysis_v1',validation='running',native_execution=False,input_sha256=bound,rows_removed=0,rows_adjusted=0,
++    result=dict(schema='kkt_prefix_google_analysis_v1',validation='running',native_execution=False,input_sha256=bound,rows_removed=0,rows_adjusted=0,
+         scope='66 unique family/size/graph identities, each observed in 2 size orders = 132 positions; 6 timed calls per policy/position clustered in 3 callbacks within 1 process curve.',
+         uncertainty='No bootstrap: calls are nested within callbacks and one process; size orders reuse the same graphs. Ranges and separate order/seed curves are descriptive, not population confidence intervals.')
+     try:
+         read(__file__);runner=HERE/'google.py';read(runner)
+-        spec=importlib.util.spec_from_file_location('packed_google_analysis_validator',runner);google=importlib.util.module_from_spec(spec);spec.loader.exec_module(google)
++        spec=importlib.util.spec_from_file_location('prefix_google_analysis_validator',runner);google=importlib.util.module_from_spec(spec);spec.loader.exec_module(google)
+         info,rows,proof=google.load(args.capture.resolve())
+         for p,h in proof.items():require(p not in bound or bound[p]==h,'proof disagreement');bound[p]=h
+         # Independently decode the original CSV, then join to every validated row.
+--- packed/test_analyze_google.py
++++ prefix/test_analyze_google.py
+@@ -15,7 +15,7 @@
+ previous=list(sys.path)
+ try:
+     sys.path.insert(0,str(OLD))
+-    spec=importlib.util.spec_from_file_location('packed_google_report_fixtures',OLD/'test_analyze_complexity.py')
++    spec=importlib.util.spec_from_file_location('prefix_google_report_fixtures',OLD/'test_analyze_complexity.py')
+     fixtures=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixtures)
+ finally:sys.path[:]=previous
+ 
+@@ -46,15 +46,15 @@
+         summary=report.summary(tables)
+         self.assertEqual(summary['native']['wall_ns']['input_order_positions'],132)
+         self.assertEqual(summary['native']['cpu_ns']['trial_pairs'],792)
+-        self.assertEqual(summary['actual_models'],{'reference':{'N^2':12},'packed':{'N^2':12}})
++        self.assertEqual(summary['actual_models'],{'reference':{'N^2':12},'prefix':{'N^2':12}})
+         row=tables['library-observations'][0]
+         self.assertAlmostEqual(row['library_manual_ns'],row['native_elapsed_mean_ns'],delta=1)
+         self.assertNotEqual(row['library_cpu_ns'],row['native_cpu_mean_ns'])
+ 
+     def test_exact_pairing_retains_losses_and_distinct_median_definitions(self):
+         rows,_,_=fixture();target=[r for r in rows if r['family']=='gnm_random' and r['n']==1024 and r['graph_seed']==19000013 and r['size_order']=='ascending' and r['phase']=='timed']
+-        ref=[1,4,10,20,50,100];packed=[2,3,7,25,45,120]
+-        for policy,values in (('reference',ref),('packed',packed)):
++        ref=[1,4,10,20,50,100];prefix=[2,3,7,25,45,120]
++        for policy,values in (('reference',ref),('prefix',prefix)):
+             chosen=sorted((r for r in target if r['policy']==policy),key=lambda r:(r['invocation'],r['iteration']))
+             for row,value in zip(chosen,values):row['elapsed_ns']=value
+         table=report.native_tables(rows)
+--- packed/adjacent_growth.py
++++ prefix/adjacent_growth.py
+@@ -16,7 +16,7 @@
+ FAMILIES = ('leaf_hierarchy4','leaf_shuffled4','gnm_random')
+ GRAPHS = (19000013,19000043)
+ ORDERS = ('ascending','descending')
+-POLICIES = ('reference','packed')
++POLICIES = ('reference','prefix')
+ CLOCKS = ('wall_ns','cpu_ns')
+ SIZES = tuple(1 << bit for bit in range(10,21))
+ INTEGER_FIELDS = tuple(('n m N graph_seed sampling_seed input_fingerprint '
+@@ -115,7 +115,7 @@
+ def load(analysis_path):
+     path = Path(analysis_path).resolve(); csv_path = path.parent/'native-times.csv'
+     manifest_bytes = path.read_bytes(); metadata = strict_json(manifest_bytes.decode())
+-    require(type(metadata) is dict and metadata.get('schema') == 'kkt_packed_google_analysis_v1' and
++    require(type(metadata) is dict and metadata.get('schema') == 'kkt_prefix_google_analysis_v1' and
+             metadata.get('validation') == 'pass' and 'error' not in metadata and
+             metadata.get('native_execution') is False,'incomplete upstream analysis')
+     for name,wanted in (('raw_rows',2376),('warmup_rows',792),('rows_removed',0),('rows_adjusted',0)):
+--- packed/test_adjacent_growth.py
++++ prefix/test_adjacent_growth.py
+@@ -31,7 +31,7 @@
+     stream=io.StringIO(newline=''); writer=csv.DictWriter(stream,fieldnames=list(values[0]))
+     writer.writeheader(); writer.writerows(values); data=stream.getvalue().encode()
+     (folder/'native-times.csv').write_bytes(data)
+-    metadata=dict(schema='kkt_packed_google_analysis_v1',validation='pass',native_execution=False,
++    metadata=dict(schema='kkt_prefix_google_analysis_v1',validation='pass',native_execution=False,
+         raw_rows=2376,warmup_rows=792,rows_removed=0,rows_adjusted=0,table_counts={'native-times':528},
+         output_sha256={'native-times.csv':subject.digest(data)})
+     path=folder/'analysis.json'; path.write_text(json.dumps(metadata)); return path
+--- packed/GOOGLE_PROTOCOL.md
++++ prefix/GOOGLE_PROTOCOL.md
+@@ -1,25 +1,83 @@
+-# Packed-minimum Google Benchmark comparison
++# Conditional prefix-label Google Benchmark comparison
+ 
+-This is a prospective, fresh 24-curve comparison, separate from the native screen. It reuses the exact `current_complexity.cpp` main and Google Benchmark v1.5.2 archive (commit `73d4d5e8d6d449fc8663765a42aa8aeeee844489`). No historical timing is pooled with a new observation. Root owns native launches.
++Prepared source only; policy acceptance and native release remain pending the
++complete prefix screen/control decision. Independent sibling comparison on
++composed/depth parent 92ff6eb3e4cc33e1d082f0b05f1985465314aa23, reference versus
++prefix labels, assertions enabled in both. No NDEBUG-combined policy or new
++algorithm is included. No production or frozen native-runner file is changed.
+ 
+-There are three fixed families (`leaf_hierarchy4`, `leaf_shuffled4`, `gnm_random`), graph seeds 19000013 and 19000043, sampling seed 3001, and both ascending and descending size orders **for each same graph seed**. Every curve contains the eleven powers of two from 1,024 through 1,048,576. The two leaf families have m=32n and random has m=16n; N=n+m. Policy pairs alternate reference/packed versus packed/reference by curve specification. All ascending curves precede all descending curves; crossing seed and order removes the earlier exact confounding but does not randomize machine history or certify a thermal state.
++The existing native build checker and root release record bind all source,
++per-TU flags, parent snapshots, correctness/codegen and complete native
++smoke/work/timing/phase/control evidence. The native `reference-reference` and
++`prefix-reference` objects differ only in verifier_v2.o. Compile one fresh
++common unchanged `current_complexity.cpp` main, then link its eight production
++objects per policy, excluding diagnostic.o: three owned compile/link commands.
++The historical main flags, compiler, SDK, native arm64 stack and exact Google
++Benchmark v1.5.2 archive/proof remain unchanged. Main and production assertion
++configuration must remain enabled; incompatible NDEBUG options reject.
+ 
+-Each curve executes three callbacks per size, each containing a checked warmup and two timed calls. In total: 24 curves, 2,376 native records (792 warmups, 1,584 timed), 792 reference certificates and 24 actual Google BigO/RMS pairs. Every loss, individual clock and diagnostic flag is retained. Policy pair labels refer to distinct processes, not the same instantaneous machine state.
++Retain the original library commit 73d4d5e8d6d449fc8663765a42aa8aeeee844489,
++`current_complexity.cpp`, `collect.py`, `analyze_complexity.py` and included
++`retention_control.cpp` bytes. Recheck the original historical build/library
++proof at its original recorded paths against the committed exact copy. Never
++redirect old globals or pool historical time observations into this campaign.
+ 
+-One fresh common main is compiled with the previous main's exact flags, relocating only its project include path. Each executable links its eight uninstrumented production objects from the new packed build; `kkt.o` is the only differing object. The diagnostic main is not linked. All policies keep depth-query/parallel-retention/Edge-view/compressed/eighth sampling. No production or frozen main edit is performed by this package.
++The timing schedule is exactly 24 fresh processes: three families
++(`leaf_hierarchy4`, `leaf_shuffled4`, `gnm_random`) × two graph seeds
++(19000013,19000043) ×both ascending/descending size orders × two policies.
++Each same graph seed gets both orders. Sampler 3001; eleven powers of two from
++1024 through 1048576 vertices. Policy order alternates by specification;
++ascending specifications precede descending ones, preserving the original
++machine-history limitation. Fit/normalize N=n+m (33n for leaf, 17n for random),
++and retain n,m,N explicitly.
+ 
+-The previous depth Google build is matched to its committed exact archive copy; the complete historical immutable proof, original library acquisition/build revision and archive hash, main/parser bytes, linked schema smoke, native build metadata and compile/link lifecycle receipts are rechecked at their original physical paths. New objects, binaries and commands have their own bound proof. Old collector globals are never changed. The old raw checker had the old graph-seed/order schedule hardcoded, so its native CSV parser is copied here with only the directed-size schedule check adapted to this declaration; its field, integer, identity, clock and fingerprint checks are retained. The unchanged pure certificate, fingerprint and actual-library-schema validators are reused directly. Actual library fits are independently reconstructed for validation but are never replaced by a desired fit label.
++Each size uses three library callbacks, each with one checked warmup and two
++timed solver calls. Retain 2376 original native rows (792 warmup, 1584 timed),
++792 certificates, 24 actual library BigO/RMS pairs and every diagnostic flag.
++The public tuple-input boundary and all fixture/oracle/certification code are
++unchanged. No cache is added. The separate 132-child full-work campaign proves
++the exact matched65-field contract over all 66 distinct input graphs; both
++Google orders join that same input identity. Full work is mandatory at capture
++and reload. See FULL_WORK_PROTOCOL.md for its exact63/+3V/+2V contract.
+ 
+-Build uses three owned commands (one compile, two links). Capture requires exact smoke/work and native/ASan/UBSan correctness gates; if a full-work capture exists for the declared expansion, supply it as an additional gate. The correctness gate must match the exact build record path and hash and affirm no live process. These checks add the explicit build join to the frozen native runner's source-inventory join.
++Keep native elapsed, native process CPU, library manual and library CPU clocks
++distinct. Library manual means reconcile to native elapsed; model selection
++uses all 33 library CPU callback observations. The v1.5.2 automatic candidates
++are 1, log2N, N, Nlog2N, N², N³, through-origin least squares. RMS divides residual
++root-mean-square duration by mean duration, not by each point. Manual
++coefficients use the CPU-selected model; exported RMS is CPU-only.
+ 
+-Each curve has a 600 s observed-native-exit deadline, a 12 GiB sampled owned-group RSS ceiling, and the whole campaign has a 14,400 s ceiling including validation. The per-curve ceiling is unchanged from the completed depth study; the total is declared before running the four-times-larger matrix. Unknown/nonempty cleanup, three consecutive unavailable resource samples, poisoned sampler, nonzero exit or invalid output stops the attempt. Exclusive directories retain every failure. These sampled ceilings make no claim about unsampled RSS peaks.
++Use the original serial owned controller with 600-second/12-GiB child ceilings
++and 14400-second campaign ceiling, including validation, remaining-time caps,
++complete raw/receipt bindings, the original clean-environment proof and confirmed cleanup. Reload requires nonoverlap
++and campaign containment; finalization rejects a late proposed pass. Every
++failure and loss remains. Root owns every native launch; `--released` and the
++bound manual release artifact represent that existing experimental decision.
++The inherited campaign interval starts after initial build/prerequisite replay;
++it covers every curve and per-curve/final validation. Preflight replay is outside
++that recorded 14400-second interval, rather than silently included in its budget.
+ 
+-The Google library selects its `oAuto` model using its process CPU observations across all sizes. It fits the manual-time coefficient using that same selected model; the exported RMS is CPU-only. Keep native CPU, native elapsed, library CPU and library manual time distinct. Report each family/seed/order curve. Do not divide coefficients from different model types or relabel a model selected by Google. Neither a preferred N fit nor a preferred N log N fit is an asymptotic proof.
++Report all 24 library choices/coefficient/RMS pairs, 132 paired native positions
++on both clocks, separate-median ratios separately from medians of paired call
++ratios, and all losses/ranges. Preserve all 11 sizes and both seeds/orders.
++The adjacent-growth companion is mechanically relabeled from the accepted
++arithmetic and preserves all 480 adjacent native intervals.
++Predeclared scaling summaries are normalized endpoint growth over 1K→1M and
++16K→1M plus candidate/reference ratios at every size. Neither model choice nor
++local slope proves asymptotic complexity; callbacks are not independent curve
++processes and are not bootstrap units.
++
++The prior packed Google campaign's 64.12-minute duration is a planning reference
++only. It is not a new measurement or a promise of prefix runtime. Original hard
++limits remain; slow cases may not be dropped or limits relaxed after results.
++
++Root-only future commands from the prefix worktree, with placeholders bound
++after the complete native decision and full-work proof:
+ 
+ ```sh
+-python3 benchmark/packed_minimum/google.py build .build/packed-minimum/google-build01 --candidate-build .build/packed-minimum/build01/build.json --released
+-python3 benchmark/packed_minimum/google.py capture benchmark/results/packed-minimum-2026-10-16/google01 --build .build/packed-minimum/google-build01/build.json --gate PATH_TO_SMOKE --gate PATH_TO_WORK --gate PATH_TO_CORRECTNESS --released
+-python3 benchmark/packed_minimum/google.py check benchmark/results/packed-minimum-2026-10-16/google01/capture.json
++python3 benchmark/prefix_label_depth/google.py build BUILD/google-build01 --candidate-build NATIVE/build.json --release RESULT/google-release01.json --released
++python3 benchmark/prefix_label_depth/google.py capture RESULT/google01 --build BUILD/google-build01/build.json --gate RESULT/full-work01/capture.json --released
++python3 benchmark/prefix_label_depth/google.py check RESULT/google01/capture.json
++python3 benchmark/prefix_label_depth/analyze_google.py --capture RESULT/google01/capture.json --output RESULT/google-analysis01
++python3 benchmark/prefix_label_depth/adjacent_growth.py --analysis RESULT/google-analysis01/analysis.json --output RESULT/google-adjacent01
+ ```
+-
+-Preparation still requires independent source review, focused synthetic checks, actual common-main build/profile checks, successful native curves and strict reload. This document does not assert those future measurements happened.

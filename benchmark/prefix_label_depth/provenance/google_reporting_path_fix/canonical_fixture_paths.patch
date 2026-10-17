@@ -1,0 +1,40 @@
+--- a/benchmark/prefix_label_depth/test_plot_google.py
++++ b/benchmark/prefix_label_depth/test_plot_google.py
+@@ -41,8 +41,9 @@
+ 
+     def test_hash_bindings_reject_drift_and_conflicts(self):
+         with tempfile.TemporaryDirectory() as folder:
+-            path=Path(folder)/'input';path.write_text('first')
++            path=Path(folder).resolve()/'input';path.write_text('first')
+             proof={};plot.bind(path,proof);plot.bind(path,proof)
++            self.assertEqual(set(proof),{str(path)})
+             copied={};plot.merge(copied,proof);self.assertEqual(copied,proof)
+             with self.assertRaises(ValueError): plot.merge(copied,{str(path):'0'*64})
+             path.write_text('second')
+@@ -50,7 +51,7 @@
+ 
+     def test_load_replays_strict_capture_and_independent_arithmetic(self):
+         with tempfile.TemporaryDirectory() as folder:
+-            here=Path(folder)
++            here=Path(folder).resolve()
+             for name in ('plot_google.py','review_google_arithmetic.py','google.py'): (here/name).write_text(name)
+             paths=[here/name for name in ('capture.json','analysis.json','adjacent.json')]
+             info=dict(schema='kkt_prefix_google_capture_v1',validation='pass')
+@@ -65,7 +66,7 @@
+                 self.assertIs(actual,summary);self.assertIs(exported,tables);self.assertIs(checker,review)
+                 google.load.assert_called_once_with(paths[0].resolve())
+                 review.verify.assert_called_once_with(*paths);review.recheck.assert_called_once_with(proof)
+-                self.assertEqual(len(proof),3)
++                self.assertEqual(set(proof),{str(here/name) for name in ('plot_google.py','review_google_arithmetic.py','google.py')})
+                 for mutation in ('status','raw_count','table_count','conflict','arithmetic'):
+                     broken_info=dict(info);broken_summary=dict(summary);broken_tables=dict(tables);strict={}
+                     raw=[{}]*2376
+@@ -76,7 +77,7 @@
+                     if mutation=='arithmetic': broken_summary['native_execution']=True
+                     google.load.return_value=(broken_info,raw,strict)
+                     review.verify.return_value=(broken_summary,broken_tables)
+-                    with self.assertRaises(ValueError): plot.load(*paths)
++                    with self.subTest(mutation=mutation),self.assertRaises(ValueError): plot.load(*paths)
+ 
+ 
+ if __name__=='__main__': unittest.main()

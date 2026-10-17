@@ -1,0 +1,14 @@
+--- a/benchmark/prefix_working_set/diagnostic.cpp
++++ b/benchmark/prefix_working_set/diagnostic.cpp
+@@ -135,7 +135,10 @@
+                     const auto sum=query_loop(lca,pairs.data(),pairs.size());
+                     const auto wall=ns(CLOCK_MONOTONIC)-wall_start;
+                     const auto cpu=ns(CLOCK_PROCESS_CPUTIME_ID)-cpu_start, utc_end=ns(CLOCK_REALTIME);
+-                    require(sum==q && wall>0 && cpu>0, "timed checksum/clock invariant");
++                    if (!(sum==q && wall>0 && cpu>0))
++                        throw std::runtime_error("timed checksum/clock invariant: checksum="+std::to_string(sum)
++                            +" expected="+std::to_string(q)+" wall_ns="+std::to_string(wall)
++                            +" cpu_ns="+std::to_string(cpu));
+                     std::cout<<"{\"schema\":\"kkt_prefix_working_set_row_v1\",\"height\":"<<height
+                       <<",\"n\":"<<n<<",\"q\":"<<q<<",\"seed\":"<<seed<<",\"order\":\""<<order
+                       <<"\",\"rotation\":"<<rotation<<",\"position\":"<<position<<",\"target_bits\":"<<target_bits

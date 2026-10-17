@@ -1,0 +1,41 @@
+{
+  "schema": "kkt_prefix_asymptotic_source_audit_v1",
+  "status": "source_argument_not_formal_verification",
+  "selected_revision": "031062b944b6d060b7549f2d1a0925c8343e5d20",
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/kkt/kkt.cpp": "116aecc3a5cf86b7d785fa6a7770c5bd002db882a86634b005d9bc85583d6194",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/kkt/experimental_multigraph_contraction.hpp": "68ad802cfdffbd45e1cac3f9aba919222be729405a9b0b266c454ed638d857f0",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/kkt/experimental_eighth_sampling.hpp": "dc58872c0f6c8542ce67d8c9f3a1c5c5c4fd9f2b1e5ae9c1bb65b5e6c70293bd",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/verifier_v2.cpp": "a0c400e450c440cc88e519640b1ab028f5dcdaff0502de938ce2ab77c68e9eb6",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/experimental_compressed_queries.hpp": "6de4b8e32e98883e95ab8deaee3daf83803a993ff96268680edaea241ca3812f",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/experimental_prefix_label_depth.hpp": "e7a8d6db14a513b7760263d972fa89e98c3dd3cc53217f6d1c8846860b5955ed",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/verifier/median_table.hpp": "9aeb79481afe0e949347eb29045ad9f5dc6017d114fa7ce813e348adadfb382a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/diagnostic.cpp": "bda8d363bfd127db4c3557dfdbc55fc9be378e6f67de469f66d6e90c825ab3ab",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/build.json": "45935beafe2dc26f0c29c6feff66caf6123ec7dcb1f20c4fcdc0f3f0d4a7ac26",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-reference-binary.stdout": "fb664be0baaf0c92a7ca8dca8282f3279340fa37d2a1eff885de75a825207db4",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__hash_table": "cc509762271fc24d2f17fdc8b412229ab70829e316c19623f04dabc63352c378",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/hash.h": "3ce52470314e0167722cdf14d94937e4ea3bcd8369e375622e581b1c78dee6a3",
+    "/tmp/kkt-prefix-asymptotic-source-audit.md": "16d4f7adc2b7349e89211bffa519b8c3478a9c159a4ce432b81d74b09daf53d2"
+  },
+  "linked_hash_evidence": {
+    "path": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/codegen01/prefix-reference-binary.stdout",
+    "identity_sign_extension": "0x100004360 ldrsw x23,[x1]",
+    "power_of_two": "0x100004384..388 sub/and",
+    "remainder": "0x1000043a0..3a4 udiv/msub",
+    "chain": "0x1000043d4..440 pointer walk and hash/key comparisons"
+  },
+  "primary_sources": {
+    "KKT": "https://people.csail.mit.edu/karger/Papers/mst.pdf",
+    "Hagerup": "https://doi.org/10.1007/978-3-642-11409-0_16"
+  },
+  "limitations": [
+    "Hagerup full proof not retrieved; full-branching amortization independently derived from caller/source",
+    "No native command, experiment-module import, rendering, or current Google result read",
+    "Actual result-set bucket counts not measured; deterministic upper bound uses reserve and dense IDs",
+    "Not an allocator or library prime-selection complexity audit"
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/benchmark/prefix_label_depth/plot_work_vs_time.py
++++ b/benchmark/prefix_label_depth/plot_work_vs_time.py
+@@ -239,7 +239,7 @@
+     proof = {}; status = dict(schema='kkt_prefix_work_vs_time_figure_v1', validation='running',
+         native_execution=False, new_time_fit_performed=False, visual_qa='pending', input_sha256=proof)
+     try:
+-        for path in (Path(__file__), HERE/'README.md'):
++        for path in (Path(__file__), HERE/'WORK_VS_TIME_PLOT.md'):
+             read(path, proof)
+         for name, digest in GOOGLE_SOURCES.items():
+             read(GOOGLE_PACKAGE/name, proof, digest)

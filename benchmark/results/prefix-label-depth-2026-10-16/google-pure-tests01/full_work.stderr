@@ -1,0 +1,98 @@
+test_deadline_after_final_recheck_cannot_write_a_pass (test_full_work.FullWorkTests.test_deadline_after_final_recheck_cannot_write_a_pass) ... FAIL
+test_full66_matrix_and_balanced_two_policy_order (test_full_work.FullWorkTests.test_full66_matrix_and_balanced_two_policy_order) ... ok
+test_full_capture_reload_and_missing_bound_identity (test_full_work.FullWorkTests.test_full_capture_reload_and_missing_bound_identity) ... ERROR
+test_receipt_overlap_outside_and_environment_reject_with_updated_hashes (test_full_work.FullWorkTests.test_receipt_overlap_outside_and_environment_reject_with_updated_hashes) ... ERROR
+test_release_exact_native_identity_all_six_gates_and_replayed_modes (test_full_work.FullWorkTests.test_release_exact_native_identity_all_six_gates_and_replayed_modes) ... ok
+test_schema_declaration_matrix_summary_and_error_cannot_be_relabeled (test_full_work.FullWorkTests.test_schema_declaration_matrix_summary_and_error_cannot_be_relabeled) ... ERROR
+test_summary_has_exact_deltas_and_sufficient_not_measured_word_bound (test_full_work.FullWorkTests.test_summary_has_exact_deltas_and_sufficient_not_measured_word_bound) ... ok
+test_wrong_delta_fingerprint_or_repetition_fails_and_retains_attempt (test_full_work.FullWorkTests.test_wrong_delta_fingerprint_or_repetition_fails_and_retains_attempt) ... ok
+
+======================================================================
+ERROR: test_full_capture_reload_and_missing_bound_identity (test_full_work.FullWorkTests.test_full_capture_reload_and_missing_bound_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/test_full_work.py", line 88, in test_full_capture_reload_and_missing_bound_identity
+    out=root/'capture';target.capture(out,build,release)
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/full_work.py", line 145, in capture
+    item,values,receipt=child(out,index,case,policy,record,expected,bound)
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/full_work.py", line 118, in child
+    raw=out/(label+'.stdout'); values=candidate.raw_rows(raw,case,'work',1,expected[candidate.identity(case)],bound)
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/candidates/run_candidate.py", line 123, in raw_rows
+    base.validate_rows(values, case, kind, repetitions, base.work_fields(), expected)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/run.py", line 287, in validate_rows
+    require(w['kkt_calls'] > 0 and w['hash_insert_items'] == row['n']-1 and w['hash_lookup_calls'] == 0, 'wrong linked KKT counters')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/run.py", line 44, in require
+    if not ok: raise RuntimeError(why)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: wrong linked KKT counters
+
+======================================================================
+ERROR: test_receipt_overlap_outside_and_environment_reject_with_updated_hashes (test_full_work.FullWorkTests.test_receipt_overlap_outside_and_environment_reject_with_updated_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/test_full_work.py", line 135, in test_receipt_overlap_outside_and_environment_reject_with_updated_hashes
+    out=root/'capture';target.capture(out,build,release);original,_=target.read(out/'capture.json')
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/full_work.py", line 145, in capture
+    item,values,receipt=child(out,index,case,policy,record,expected,bound)
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/full_work.py", line 118, in child
+    raw=out/(label+'.stdout'); values=candidate.raw_rows(raw,case,'work',1,expected[candidate.identity(case)],bound)
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/candidates/run_candidate.py", line 123, in raw_rows
+    base.validate_rows(values, case, kind, repetitions, base.work_fields(), expected)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/run.py", line 287, in validate_rows
+    require(w['kkt_calls'] > 0 and w['hash_insert_items'] == row['n']-1 and w['hash_lookup_calls'] == 0, 'wrong linked KKT counters')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/run.py", line 44, in require
+    if not ok: raise RuntimeError(why)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: wrong linked KKT counters
+
+======================================================================
+ERROR: test_schema_declaration_matrix_summary_and_error_cannot_be_relabeled (test_full_work.FullWorkTests.test_schema_declaration_matrix_summary_and_error_cannot_be_relabeled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/test_full_work.py", line 100, in test_schema_declaration_matrix_summary_and_error_cannot_be_relabeled
+    out=root/'capture';target.capture(out,build,release);original,_=target.read(out/'capture.json')
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/full_work.py", line 145, in capture
+    item,values,receipt=child(out,index,case,policy,record,expected,bound)
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/full_work.py", line 118, in child
+    raw=out/(label+'.stdout'); values=candidate.raw_rows(raw,case,'work',1,expected[candidate.identity(case)],bound)
+                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/candidates/run_candidate.py", line 123, in raw_rows
+    base.validate_rows(values, case, kind, repetitions, base.work_fields(), expected)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/run.py", line 287, in validate_rows
+    require(w['kkt_calls'] > 0 and w['hash_insert_items'] == row['n']-1 and w['hash_lookup_calls'] == 0, 'wrong linked KKT counters')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/scaling_investigation/run.py", line 44, in require
+    if not ok: raise RuntimeError(why)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: wrong linked KKT counters
+
+======================================================================
+FAIL: test_deadline_after_final_recheck_cannot_write_a_pass (test_full_work.FullWorkTests.test_deadline_after_final_recheck_cannot_write_a_pass)
+----------------------------------------------------------------------
+RuntimeError: wrong linked KKT counters
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/test_full_work.py", line 195, in test_deadline_after_final_recheck_cannot_write_a_pass
+    with self.assertRaisesRegex(RuntimeError,'campaign deadline'):target.capture(root/'capture',build,release)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "campaign deadline" does not match "wrong linked KKT counters"
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.108s
+
+FAILED (failures=1, errors=3)

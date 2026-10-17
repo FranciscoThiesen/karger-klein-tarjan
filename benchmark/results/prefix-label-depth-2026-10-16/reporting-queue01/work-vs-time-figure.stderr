@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_work_vs_time.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_work_vs_time.py", line 243, in main
+    read(path, proof)
+    ~~~~^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_work_vs_time.py", line 50, in read
+    data = path.read_bytes()
+  File "/usr/local/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/README.md'

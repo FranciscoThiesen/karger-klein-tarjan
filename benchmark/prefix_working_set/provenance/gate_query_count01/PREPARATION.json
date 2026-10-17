@@ -1,0 +1,38 @@
+{
+  "schema": "kkt_working_set_gate_query_count_preparation_v1",
+  "status": "source-prepared-review-pending",
+  "files_sha256": {
+    "after/PROTOCOL.md": "1320531844dbe876d323efd9fb10c05f88c2d9cf9101568310c777c542bb9122",
+    "after/parser.py": "fd203d63c7d5a8908fa297b0b7d461283ec950d0c4ff03dfb057b0abab977ed2",
+    "after/test_run.py": "803bd9239e11c60e299164d04c263a60164fbe2167916e7cebd78866492dec41",
+    "before/PROTOCOL.md": "4d122f60b834142da7377a179bab0f4f48cbd456c572c4d84d4a34aa47959756",
+    "before/parser.py": "c1f4b98d038f20627ae02539a8c50395c249bb1c271e25d5c1a96a01648f2ce0",
+    "before/test_run.py": "c53be12833a4dc73e5d89b907a0e55ab9deab1d9cb837c00cc5630523cb0b343",
+    "gate_query_count.patch": "616211934ae2ec018e84e4a9115bdd4629f101bf91b01ec0260f103e9247daa8",
+    "README.md": "5c2150e3d143c10056c407347dcfa103d04fee2e267f200abccca37639299cc6"
+  },
+  "installed_before_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/parser.py": "c1f4b98d038f20627ae02539a8c50395c249bb1c271e25d5c1a96a01648f2ce0",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/PROTOCOL.md": "4d122f60b834142da7377a179bab0f4f48cbd456c572c4d84d4a34aa47959756",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/test_run.py": "c53be12833a4dc73e5d89b907a0e55ab9deab1d9cb837c00cc5630523cb0b343"
+  },
+  "unchanged_sources_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/run.py": "ac192a8086a397e6fb80ba70bd0bb31e4092387217566feb998215554160e330",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/diagnostic.cpp": "575f2b43176f1ac2afb3de11814a3c1cd2c316b31f169fb6bec763803c11a91c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/query_loop.cpp": "5e4e28e2f18f99fd39230d6fcff048ff2951fa3cf63ed9021dd1b074c4ccc940",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/query_loop.hpp": "62c57fd638f1ade2c52391582e7e39aa4bdf94274e8b2aed5d2504b99e3227c4"
+  },
+  "preserved_failures_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate01/gate.json": "6d63f844324772f4b41156e85239cc34e51fae23c1bb0fd9aba60949a6db3ee8",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate01/native-0.json": "c74bb3c47b339e1ff08f110a6a0982eb116963fe0b8ca8e0f800ba31d44855d4",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate01/native-0.stdout": "4d8bce9fae12eba38630c0d4bcda86c04605dd0268d9dedd99596598747d1120",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate01/native-0.stderr": "8b757aad091aa4d433a45421b741541f5f34e85c130706cb8560e6a896aab035",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate02/gate.json": "f05e3b7e6057745d4092278ffc97f9de31a5c8c27cd2c33f3128993af95c0202",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate02/native-0.json": "fb122fb3b546bfdd9b698ea23fc8f1e730a5a4260befaa4704efd78e41c408f3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate02/native-0.stdout": "7346e1d036e9ebc5722b3f186885a2e668d3e2419421c4b9b41272caf8a426ae",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-working-set-2026-10-16/gate02/native-0.stderr": "5740a32f4ad6f40d91b8c0ed6f4cffad41e84746b6d4813a8c87221a71050266"
+  },
+  "observed_failure": "gate02/native-0: checksum=256 expected=256 wall_ns=0 cpu_ns=1000",
+  "scope": "Only H2 correctness fixture Q changes from 256 to 65536; H10 and full H22 timing schedule, successful-clock requirements, production and query loop unchanged.",
+  "execution": "No imports, tests, builds, native execution or installation during preparation."
+}

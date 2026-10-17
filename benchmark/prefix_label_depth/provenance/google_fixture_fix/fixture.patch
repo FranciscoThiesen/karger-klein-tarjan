@@ -1,0 +1,22 @@
+--- before/test_full_work.py
++++ after/test_full_work.py
+@@ -12,15 +12,16 @@
+ import full_work as target
+ 
+ 
+-def work():
++def work(n):
+     row=dict.fromkeys(target.contract.WORK_FIELDS,0)
+-    row.update(lca_calls=1,lca_vertices=4,lca_euler_entries=7,path_max_height=3,
++    row.update(kkt_calls=1,kkt_vertices=n,hash_insert_items=n-1,hash_lookup_calls=0,
++               lca_calls=1,lca_vertices=4,lca_euler_entries=7,path_max_height=3,
+                initialized_slots=100,lca_block_scan_visits=20)
+     return row
+ 
+ 
+ def raw_rows(case,policy,identity):
+-    w=work()
++    w=work(case['n'])
+     if policy=='prefix':
+         for key in target.contract.CHANGED_FIELDS:w[key]+=target.contract.expected_delta(key,w)
+     m,weighted,topology=identity; fields=target.base.work_fields()

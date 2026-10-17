@@ -1,0 +1,23 @@
+..........FF
+======================================================================
+FAIL: test_hash_bindings_reject_drift_and_conflicts (benchmark.prefix_label_depth.test_plot_google.PlotInputs.test_hash_bindings_reject_drift_and_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/test_plot_google.py", line 47, in test_hash_bindings_reject_drift_and_conflicts
+    with self.assertRaises(ValueError): plot.merge(copied,{str(path):'0'*64})
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_load_replays_strict_capture_and_independent_arithmetic (benchmark.prefix_label_depth.test_plot_google.PlotInputs.test_load_replays_strict_capture_and_independent_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/test_plot_google.py", line 79, in test_load_replays_strict_capture_and_independent_arithmetic
+    with self.assertRaises(ValueError): plot.load(*paths)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.030s
+
+FAILED (failures=2)

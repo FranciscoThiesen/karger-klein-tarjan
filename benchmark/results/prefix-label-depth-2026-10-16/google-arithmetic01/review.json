@@ -1,0 +1,852 @@
+{
+  "schema": "kkt_prefix_google_arithmetic_v1",
+  "validation": "pass",
+  "native_execution": false,
+  "scope": "Independent direct raw CSV/library JSON arithmetic; no native receipt/object revalidation.",
+  "native_rows": 2376,
+  "warmups": 792,
+  "native_points_checked": 528,
+  "paired_trials_checked": 1584,
+  "case_ratios_checked": 264,
+  "actual_library_curves_checked": 24,
+  "library_model_scores_checked": 144,
+  "adjacent_intervals_checked": 480,
+  "endpoint_comparisons_checked": 48,
+  "native": {
+    "wall_ns": {
+      "positions": 132,
+      "trial_pairs": 792,
+      "trial_wins": 766,
+      "trial_ties": 0,
+      "trial_losses": 26,
+      "separate_median_wins": 130,
+      "paired_median_wins": 130
+    },
+    "cpu_ns": {
+      "positions": 132,
+      "trial_pairs": 792,
+      "trial_wins": 769,
+      "trial_ties": 0,
+      "trial_losses": 23,
+      "separate_median_wins": 130,
+      "paired_median_wins": 131
+    }
+  },
+  "models": {
+    "reference": {
+      "NlgN": 12
+    },
+    "prefix": {
+      "NlgN": 12
+    }
+  },
+  "actual_choices": [
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.161067788603935,
+      "manual_coefficient_ns": 2.1613549460935237,
+      "cpu_rms": 0.045938913264080554
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.7668632333510907,
+      "manual_coefficient_ns": 1.769155490102676,
+      "cpu_rms": 0.06065331515685912
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.5565202130938958,
+      "manual_coefficient_ns": 1.557338589240507,
+      "cpu_rms": 0.06508423880218082
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.9315149099188142,
+      "manual_coefficient_ns": 1.9356776909429907,
+      "cpu_rms": 0.08055185507448769
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.1453273384657674,
+      "manual_coefficient_ns": 2.151671239515306,
+      "cpu_rms": 0.0744826475998343
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.7517001381948094,
+      "manual_coefficient_ns": 1.7534205365878706,
+      "cpu_rms": 0.03949376614776676
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.6868857187728117,
+      "manual_coefficient_ns": 1.6885521786609554,
+      "cpu_rms": 0.04768170782228451
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.1757900456376147,
+      "manual_coefficient_ns": 2.1787891810838405,
+      "cpu_rms": 0.05543531627972362
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.9562823996965897,
+      "manual_coefficient_ns": 1.9601809555948777,
+      "cpu_rms": 0.06887268260694872
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.5857738703366426,
+      "manual_coefficient_ns": 1.587470007371855,
+      "cpu_rms": 0.0265247621109341
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.864351598687693,
+      "manual_coefficient_ns": 1.866534965926514,
+      "cpu_rms": 0.05854638131682029
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.1944165759530496,
+      "manual_coefficient_ns": 2.2078322322412864,
+      "cpu_rms": 0.11562046735303233
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.2188354070015985,
+      "manual_coefficient_ns": 2.2239601706213015,
+      "cpu_rms": 0.09636492467692531
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.7445234272617407,
+      "manual_coefficient_ns": 1.745876348484745,
+      "cpu_rms": 0.019194790524503166
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.5808780280256662,
+      "manual_coefficient_ns": 1.582601801199723,
+      "cpu_rms": 0.026077262702129327
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.9195670491590957,
+      "manual_coefficient_ns": 1.9242141105178556,
+      "cpu_rms": 0.03812535373060342
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.1718313666317357,
+      "manual_coefficient_ns": 2.175778685562528,
+      "cpu_rms": 0.04072649378156709
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.8258042228112006,
+      "manual_coefficient_ns": 1.8289433918689164,
+      "cpu_rms": 0.035905889241972154
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.7696108274761224,
+      "manual_coefficient_ns": 1.7728303006150543,
+      "cpu_rms": 0.02650433344984434
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.200310480448614,
+      "manual_coefficient_ns": 2.2040740001667034,
+      "cpu_rms": 0.04451098308353647
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.922905137321939,
+      "manual_coefficient_ns": 1.9276238076131815,
+      "cpu_rms": 0.03197722663471544
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.5801182567521728,
+      "manual_coefficient_ns": 1.582127672341841,
+      "cpu_rms": 0.021131593874238016
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "policy": "prefix",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 1.8572753673527695,
+      "manual_coefficient_ns": 1.8651166075843557,
+      "cpu_rms": 0.06205834457137262
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "policy": "reference",
+      "model": "NlgN",
+      "cpu_coefficient_ns": 2.254405593318223,
+      "manual_coefficient_ns": 2.2781407347952487,
+      "cpu_rms": 0.06036726376275387
+    }
+  ],
+  "nonwinning_cases": [
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1024,
+      "ratio": 1.0246823985031015,
+      "paired_ratio": 1.0178115605679252,
+      "trial_wins": 2
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1024,
+      "ratio": 1.0174157303370785,
+      "paired_ratio": 0.996366326783126,
+      "trial_wins": 3
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 8192,
+      "ratio": 1.008102830526936,
+      "paired_ratio": 1.0059978593160417,
+      "trial_wins": 3
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 8192,
+      "ratio": 1.0091655916898636,
+      "paired_ratio": 1.0071115219020124,
+      "trial_wins": 3
+    }
+  ],
+  "largest_cases": [
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.7975962872637494,
+      "paired_ratio": 0.7915869403402624,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.7974323228808837,
+      "paired_ratio": 0.791549485752749,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.7851753440546737,
+      "paired_ratio": 0.7824732659869764,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.7852076065802281,
+      "paired_ratio": 0.782937299117824,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.7659108936884919,
+      "paired_ratio": 0.763909184517207,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.7663310608837822,
+      "paired_ratio": 0.7643354224996521,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.7943429311932924,
+      "paired_ratio": 0.8009215766591611,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.7949801008472769,
+      "paired_ratio": 0.801266335785681,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8162083092071145,
+      "paired_ratio": 0.8159678727830302,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.816196253175314,
+      "paired_ratio": 0.8159620299881295,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8249000646873447,
+      "paired_ratio": 0.821750181661149,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.8256339569861959,
+      "paired_ratio": 0.8225408557870106,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8225324126998041,
+      "paired_ratio": 0.8205950187094274,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.822237016316905,
+      "paired_ratio": 0.8202481904956057,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8279846778315678,
+      "paired_ratio": 0.823600165885831,
+      "trial_wins": 6
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.8284741914442129,
+      "paired_ratio": 0.8238021553360766,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.7947993470876075,
+      "paired_ratio": 0.7985353725003577,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.7975224164865501,
+      "paired_ratio": 0.8013064005158973,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8379565077142663,
+      "paired_ratio": 0.84120893001793,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.8383174928962438,
+      "paired_ratio": 0.8414583397175757,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8695107883549934,
+      "paired_ratio": 0.8695055836295159,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.8696832403610533,
+      "paired_ratio": 0.8696775587889989,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "n": 1048576,
+      "ratio": 0.8205278154731717,
+      "paired_ratio": 0.8082364655567358,
+      "trial_wins": 6
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "n": 1048576,
+      "ratio": 0.8275500086872115,
+      "paired_ratio": 0.8166499436197324,
+      "trial_wins": 6
+    }
+  ],
+  "last_prefix_intervals": [
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "time_ratio": 2.043037610434438,
+      "rate_ratio": 1.021518805217219,
+      "alpha": 1.0307157629981127
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.049869033562694,
+      "rate_ratio": 1.024934516781347,
+      "alpha": 1.0355317386744551
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "time_ratio": 2.115766882377392,
+      "rate_ratio": 1.057883441188696,
+      "alpha": 1.081180678413502
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.115822546466726,
+      "rate_ratio": 1.057911273233363,
+      "alpha": 1.0812186340360848
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "time_ratio": 2.096250416822405,
+      "rate_ratio": 1.0481252084112025,
+      "alpha": 1.0678110706578658
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.0962489993851294,
+      "rate_ratio": 1.0481244996925647,
+      "alpha": 1.0678100951396723
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "time_ratio": 2.1224741511924057,
+      "rate_ratio": 1.0612370755962028,
+      "alpha": 1.0857469838496399
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.1232351113337393,
+      "rate_ratio": 1.0616175556668697,
+      "alpha": 1.0862641334546124
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "time_ratio": 2.0768650347168167,
+      "rate_ratio": 1.0384325173584084,
+      "alpha": 1.0544074655463787
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.076892067600085,
+      "rate_ratio": 1.0384460338000425,
+      "alpha": 1.0544262438262213
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "time_ratio": 2.055985439136779,
+      "rate_ratio": 1.0279927195683896,
+      "alpha": 1.0398300471390154
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.0564856331150483,
+      "rate_ratio": 1.0282428165575241,
+      "alpha": 1.0401809930120982
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "time_ratio": 2.1009042434361236,
+      "rate_ratio": 1.0504521217180618,
+      "alpha": 1.0710104072903097
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.100919977370356,
+      "rate_ratio": 1.050459988685178,
+      "alpha": 1.0710212117731714
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "time_ratio": 2.1013305601149512,
+      "rate_ratio": 1.0506652800574756,
+      "alpha": 1.0713031300862768
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.0989206566158813,
+      "rate_ratio": 1.0494603283079407,
+      "alpha": 1.0696476309129004
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "time_ratio": 2.05660613164373,
+      "rate_ratio": 1.028303065821865,
+      "alpha": 1.0402655243767047
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.0568799440348706,
+      "rate_ratio": 1.0284399720174353,
+      "alpha": 1.0404575890985237
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "time_ratio": 2.0997207952669994,
+      "rate_ratio": 1.0498603976334997,
+      "alpha": 1.0701975021468197
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.1009982541263668,
+      "rate_ratio": 1.0504991270631834,
+      "alpha": 1.0710749631702738
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "wall_ns",
+      "time_ratio": 2.159232821653608,
+      "rate_ratio": 1.079616410826804,
+      "alpha": 1.1105188119271305
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "ascending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.159461365427668,
+      "rate_ratio": 1.079730682713834,
+      "alpha": 1.1106715057533136
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "wall_ns",
+      "time_ratio": 2.141484168062452,
+      "rate_ratio": 1.070742084031226,
+      "alpha": 1.0986110114609338
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "size_order": "descending",
+      "clock": "cpu_ns",
+      "time_ratio": 2.1361257247515235,
+      "rate_ratio": 1.0680628623757618,
+      "alpha": 1.0949965614157628
+    }
+  ],
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/review_google_arithmetic.py": "27b46116641b018e0f784e8ef865c2198d1a5565449a8fc3b1e9ee5f0b906696",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json": "d7aab476751db6f4da3e8ebe49955deba7845764ff9b87442eb65ba234a44380",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json": "4a4035c4305dbe63c8bfa605fcbc79a21dcb0af5bfc97db98fbf6b68401613e3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-adjacent01/analysis.json": "0806956edd0e2cee3a827f48ffb7c3f74b21b45b24d045538307c28767ff75cd",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/00.csv": "8ccac1be40bf75b940d28369895ee914d771692ecf19586ef89d9355339d7b5d",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/00.benchmark.json": "ecba972af359a730aac9a6ced50e463312ed962d2a71751cd6f5d5394eb20028",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/01.csv": "2d0cfe599d3d4473827ecd4e358e064e46510847b94c9ab45428f2bff786772a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/01.benchmark.json": "a792ff85f7ba2f871ca34e6ad050d2d4df1e150a4772fc0b24f85a5de40403b8",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/02.csv": "f0c9d2591188388a1fc29047a99d64e52f8017bbd9b821491285e776bf86a08d",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/02.benchmark.json": "08e9c4c6a5cf8d19d0407bfea7cdc8bbeae0518ab43ce8585950ceda286d14b4",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/03.csv": "9e3084342f5ab37efdd8b4ba0cc18690abd0dae06990a502ed70991a34737baa",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/03.benchmark.json": "9fdc126be5826f9349a35ee281a8ef25ca3a2c017926b817a680e5dfc679c3aa",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/04.csv": "fa768cf9b64c307ab43c6949625087e220bb0d1a5592ce9c876029d4e508ddf2",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/04.benchmark.json": "9765dbfe7ae9b92dfbe9d0407151be533444d020e007fa28535ce9d150cb163b",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/05.csv": "ca938948e3865edc942de06e00b36e4690a529249265fa14ce52af4e8501e379",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/05.benchmark.json": "716532719b9f50f2230a91bc2273d0da3c1d8bee68d19bd163fd1f04660140b2",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/06.csv": "d81ce0a0fd472757e1d5111424dfc0aeca5fe150653d023a4a3806127e6b1ed9",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/06.benchmark.json": "e9f404e51ba8aa37f6cfb8bdedb6bce5ac73c0ebc8821805b29d788ff190ecd2",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/07.csv": "2ea64de04979fedbba686184a864f94b8320f00dd9cdedc0f32b1e0e8419293a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/07.benchmark.json": "aed28459d0c4caf7a42d2e3723ac875eb43264961502a4eec5e91b88994cfd29",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/08.csv": "37fa203e62652f12848ac2c98e6aee21baede817b0fb5810c9874ee8c6005018",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/08.benchmark.json": "006e6caa1bf8a5d9040090d14420d5be8c46b1857f1de3376f23dda5b14e3235",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/09.csv": "37cda1cbae24bda7296e6b9ca24f0e858a630c3ac55e97429e22668da0b7da12",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/09.benchmark.json": "967b6b42d1cf8938436891e9c40ef609ea2881018b934ddfd3daadc0fac6c8c3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/10.csv": "3e29c135cd2cf453a63b77baf889f88e9ae4b44e614acca0729f2f1ab3b5d449",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/10.benchmark.json": "eeb6181e0c5f86a9fb18c68d7cf0f4fd5566b35bce342462cf8ce285c27d0103",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/11.csv": "be4a343c4c86a647a53a8ee88bb43f7d6da4e0e0a8961adbc1cf1771d5d305fe",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/11.benchmark.json": "d1bee33e25aa222e3bfeb8ef64de6ce1a18caf16850c94292793d3c9a62bf0ac",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/12.csv": "9e0788b1768dd0f05ac484835d5a4e651d9c4067bd7b277ebc6d0a0c0d9b8a94",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/12.benchmark.json": "7651bfc43d8ca90068fa250c02814fa30f32338eb82c809d059b729b6fa8fd13",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/13.csv": "a85459dd2c9c35bf8cef14d00bfb1229fdda96b9cff92b40d81587f7404b824a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/13.benchmark.json": "a4f7ba4d3839debeb74144267541c1045e749151a15f22bd46253f8fb6deaa60",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/14.csv": "50b017b85a658e2122661f3bbf86e47248b0b6e978df88e5a64de2956b71c964",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/14.benchmark.json": "99009c4021393510bf260e8918899b165f9d031c4c81b93620f0d0a9e8c0c84d",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/15.csv": "e64b2972af3d90b916c9d72b7e02ad1c78eac2c1a47e71018fd294e008132d40",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/15.benchmark.json": "11b89f9f28a98fbf21d94ac00d6e0982ea0d241367e42850b40787aa2e90d186",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/16.csv": "088d860261769bca6618399de509bf170d74adf3711e799a08709404d89195d8",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/16.benchmark.json": "29e51d8adbfd35aaae576cb918517a27ef70f8a1ed79d4ab7ae0fdcd8ecaace3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/17.csv": "3d7835aafe38701817f61250e5eb3fd4dbaf2ed29b5065681e9cf7e7f510a165",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/17.benchmark.json": "83bd1ec5c13abc1e51d35ca4ad09b625feec5fa4dace7cc1abb80572cc7e522f",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/18.csv": "5792947507eea01cb66e157bebc68ac8e441f001b40c0905e98db041e4749a65",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/18.benchmark.json": "218b6e404a21c979c48aef7d072b3f1ab51cb04a7e704670176a91ad92b33d26",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/19.csv": "1e27363ff4c2e7c38df6343c21942676bc814dc69810cc8a24662553addf6a3f",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/19.benchmark.json": "3705c57f4a68340a1d9b58c99b1e379a479a67de0d1f4da467286ed6ed1b6730",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/20.csv": "8d36b1cc458f67123440fe44a71b5af8cbd9e321c95f18763c4cd990b2090ea6",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/20.benchmark.json": "0e6adce9f7c3b9476d3e073bf14042ca975081720d435c474c6d9938ac820f77",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/21.csv": "bfbec81b35f64eb101976cc67086b052a6b5857c5ba864976ec7b23d9ff9ef8c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/21.benchmark.json": "067a750bbd0a09dcc01f477a8594416fceba2809af785002b56884301d58492d",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/22.csv": "6749dcb98db57d9037d58f411182689304a6eb7e9edb69a596c61f33ec7d7507",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/22.benchmark.json": "c2f3b9a7ae4961a3e14a89ecdd1bafdfbf3b80dfa5b98ad3bc5f0619f3bb119d",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/23.csv": "9874c5687bd6a40c55eefe3cef1087eeb9481e1585fd4d19efb8259975be0c08",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/23.benchmark.json": "a627d1538a18c09ac1a7b3767416a2e1573fc7da9cdc6826aab233f69c97a01f",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/all-raw-rows.json": "2bbea43b8dc75008370035e793814b02c769250e075937bf68476ff22eeb21a9",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/native-times.csv": "58a9781ca68abcfc5e0aa7de0393981776aa23c4d20bbbb7c59162d9aa46a048",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/native-cases.csv": "48f13d735ac0d8fa593cedd873a16330ad439004c8c7b985b44d6e2264721de7",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/native-pairs.csv": "69456acad10b85ef60c7524f92a892594d9bbf501884496fd451886c1c74c9b3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/actual-library-choices.csv": "7af9b54167c12e6f7e519ce69c39e1945cfb4376801a178b2e9526803df556a7",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/independent-library-fit-checks.csv": "8d80f681a144e6fda4500319f34c4b4160ce068409f7fdeb7fa764cc45142a32",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/library-coefficient-comparisons.csv": "9cdd0b46468415e3b111332124dda8eee6d265f70094cd3ad1d000b3fff841be",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-adjacent01/adjacent-growth.csv": "b53aef6c6ae03b7c14e56fcdc28798bc5f5ea5ad47b201aacce59ae13a0415dd"
+  },
+  "output_sha256": {
+    "normalized-endpoints.csv": "f1f6b8b4531ddaa5158169a1b4bb4430858dca7652bd1f62ed88c87bbc8b62ee"
+  }
+}

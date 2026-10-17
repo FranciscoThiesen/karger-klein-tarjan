@@ -1,0 +1,229 @@
+
+/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-working-set/build03/native-query_loop.o:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000000000 <ltmp0>:
+       0: a9bc5ff8     	stp	x24, x23, [sp, #-0x40]!
+       4: a90157f6     	stp	x22, x21, [sp, #0x10]
+       8: a9024ff4     	stp	x20, x19, [sp, #0x20]
+       c: a9037bfd     	stp	x29, x30, [sp, #0x30]
+      10: 9100c3fd     	add	x29, sp, #0x30
+      14: b40005a2     	cbz	x2, 0xc8 <ltmp0+0xc8>
+      18: aa0003f4     	mov	x20, x0
+      1c: 39430008     	ldrb	w8, [x0, #0xc0]
+      20: 34000628     	cbz	w8, 0xe4 <ltmp0+0xe4>
+      24: d2800013     	mov	x19, #0x0               ; =0
+      28: b9400288     	ldr	w8, [x20]
+      2c: f9405689     	ldr	x9, [x20, #0xa8]
+      30: 9100102a     	add	x10, x1, #0x4
+      34: 9280000b     	mov	x11, #-0x1              ; =-1
+      38: b85fc14c     	ldur	w12, [x10, #-0x4]
+      3c: 37f80b0c     	tbnz	w12, #0x1f, 0x19c <ltmp0+0x19c>
+      40: b940014d     	ldr	w13, [x10]
+      44: 6b0d011f     	cmp	w8, w13
+      48: 54000aad     	b.le	0x19c <ltmp0+0x19c>
+      4c: 37f80a8d     	tbnz	w13, #0x1f, 0x19c <ltmp0+0x19c>
+      50: 6b0c011f     	cmp	w8, w12
+      54: 54000a4d     	b.le	0x19c <ltmp0+0x19c>
+      58: 8b0c112c     	add	x12, x9, x12, lsl #4
+      5c: a940318e     	ldp	x14, x12, [x12]
+      60: 8b0d112d     	add	x13, x9, x13, lsl #4
+      64: a94035af     	ldp	x15, x13, [x13]
+      68: ca0e01ee     	eor	x14, x15, x14
+      6c: dac011cf     	clz	x15, x14
+      70: cb0f03f0     	neg	x16, x15
+      74: 9ad02170     	lsl	x16, x11, x16
+      78: f10001ff     	cmp	x15, #0x0
+      7c: 9a9003ef     	csel	x15, xzr, x16, eq
+      80: f10001df     	cmp	x14, #0x0
+      84: 9a8f016e     	csel	x14, x11, x15, eq
+      88: 8a0c01ac     	and	x12, x13, x12
+      8c: 8a0e018c     	and	x12, x12, x14
+      90: 9e670180     	fmov	d0, x12
+      94: 0e205800     	cnt.8b	v0, v0
+      98: 2e303800     	uaddlv.8b	h0, v0
+      9c: 1e26000c     	fmov	w12, s0
+      a0: 8b130193     	add	x19, x12, x19
+      a4: 9100214a     	add	x10, x10, #0x8
+      a8: f1000442     	subs	x2, x2, #0x1
+      ac: 54fffc61     	b.ne	0x38 <ltmp0+0x38>
+      b0: aa1303e0     	mov	x0, x19
+      b4: a9437bfd     	ldp	x29, x30, [sp, #0x30]
+      b8: a9424ff4     	ldp	x20, x19, [sp, #0x20]
+      bc: a94157f6     	ldp	x22, x21, [sp, #0x10]
+      c0: a8c45ff8     	ldp	x24, x23, [sp], #0x40
+      c4: d65f03c0     	ret
+      c8: d2800013     	mov	x19, #0x0               ; =0
+      cc: aa1303e0     	mov	x0, x19
+      d0: a9437bfd     	ldp	x29, x30, [sp, #0x30]
+      d4: a9424ff4     	ldp	x20, x19, [sp, #0x20]
+      d8: a94157f6     	ldp	x22, x21, [sp, #0x10]
+      dc: a8c45ff8     	ldp	x24, x23, [sp], #0x40
+      e0: d65f03c0     	ret
+      e4: d2800013     	mov	x19, #0x0               ; =0
+      e8: 91002295     	add	x21, x20, #0x8
+      ec: 91001036     	add	x22, x1, #0x4
+      f0: d1000457     	sub	x23, x2, #0x1
+      f4: 92800018     	mov	x24, #-0x1              ; =-1
+      f8: 297f8ac1     	ldp	w1, w2, [x22, #-0x4]
+      fc: 340003c8     	cbz	w8, 0x174 <ltmp0+0x174>
+     100: 37f804e1     	tbnz	w1, #0x1f, 0x19c <ltmp0+0x19c>
+     104: b9400288     	ldr	w8, [x20]
+     108: 6b02011f     	cmp	w8, w2
+     10c: 5400048d     	b.le	0x19c <ltmp0+0x19c>
+     110: 37f80462     	tbnz	w2, #0x1f, 0x19c <ltmp0+0x19c>
+     114: 6b01011f     	cmp	w8, w1
+     118: 5400042d     	b.le	0x19c <ltmp0+0x19c>
+     11c: f9405688     	ldr	x8, [x20, #0xa8]
+     120: 8b011109     	add	x9, x8, x1, lsl #4
+     124: a940252a     	ldp	x10, x9, [x9]
+     128: 8b021108     	add	x8, x8, x2, lsl #4
+     12c: a940210b     	ldp	x11, x8, [x8]
+     130: ca0a016a     	eor	x10, x11, x10
+     134: dac0114b     	clz	x11, x10
+     138: cb0b03ec     	neg	x12, x11
+     13c: 9acc230c     	lsl	x12, x24, x12
+     140: f100017f     	cmp	x11, #0x0
+     144: 9a8c03eb     	csel	x11, xzr, x12, eq
+     148: f100015f     	cmp	x10, #0x0
+     14c: 9a8b030a     	csel	x10, x24, x11, eq
+     150: 8a090108     	and	x8, x8, x9
+     154: 8a0a0108     	and	x8, x8, x10
+     158: 9e670100     	fmov	d0, x8
+     15c: 0e205800     	cnt.8b	v0, v0
+     160: 2e303800     	uaddlv.8b	h0, v0
+     164: 1e260000     	fmov	w0, s0
+     168: 8b20c273     	add	x19, x19, w0, sxtw
+     16c: b50000d7     	cbnz	x23, 0x184 <ltmp0+0x184>
+     170: 17ffffd0     	b	0xb0 <ltmp0+0xb0>
+     174: aa1503e0     	mov	x0, x21
+     178: 94000000     	bl	0x178 <ltmp0+0x178>
+		0000000000000178:  ARM64_RELOC_BRANCH26	__ZNK15verifier_detail9depth_lca11query_depthEii
+     17c: 8b20c273     	add	x19, x19, w0, sxtw
+     180: b4fff997     	cbz	x23, 0xb0 <ltmp0+0xb0>
+     184: 39430288     	ldrb	w8, [x20, #0xc0]
+     188: 910022d6     	add	x22, x22, #0x8
+     18c: d10006f7     	sub	x23, x23, #0x1
+     190: 297f8ac1     	ldp	w1, w2, [x22, #-0x4]
+     194: 35fffb68     	cbnz	w8, 0x100 <ltmp0+0x100>
+     198: 17fffff7     	b	0x174 <ltmp0+0x174>
+     19c: 90000000     	adrp	x0, 0x0 <ltmp0>
+		000000000000019c:  ARM64_RELOC_PAGE21	l___func__._ZNK15verifier_detail22prefix_label_depth_lca11query_depthEii
+     1a0: 91000000     	add	x0, x0, #0x0
+		00000000000001a0:  ARM64_RELOC_PAGEOFF12	l___func__._ZNK15verifier_detail22prefix_label_depth_lca11query_depthEii
+     1a4: 90000001     	adrp	x1, 0x0 <ltmp0>
+		00000000000001a4:  ARM64_RELOC_PAGE21	l_.str
+     1a8: 91000021     	add	x1, x1, #0x0
+		00000000000001a8:  ARM64_RELOC_PAGEOFF12	l_.str
+     1ac: 90000003     	adrp	x3, 0x0 <ltmp0>
+		00000000000001ac:  ARM64_RELOC_PAGE21	l_.str.1
+     1b0: 91000063     	add	x3, x3, #0x0
+		00000000000001b0:  ARM64_RELOC_PAGEOFF12	l_.str.1
+     1b4: 52801062     	mov	w2, #0x83               ; =131
+     1b8: 94000000     	bl	0x1b8 <ltmp0+0x1b8>
+		00000000000001b8:  ARM64_RELOC_BRANCH26	___assert_rtn
+
+00000000000001bc <verifier_detail::depth_lca::query_depth(int, int) const>:
+     1bc: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+     1c0: 910003fd     	mov	x29, sp
+     1c4: 37f809e1     	tbnz	w1, #0x1f, 0x300 <verifier_detail::depth_lca::query_depth(int, int) const+0x144>
+     1c8: b9400008     	ldr	w8, [x0]
+     1cc: 6b02011f     	cmp	w8, w2
+     1d0: 5400098d     	b.le	0x300 <verifier_detail::depth_lca::query_depth(int, int) const+0x144>
+     1d4: 37f80962     	tbnz	w2, #0x1f, 0x300 <verifier_detail::depth_lca::query_depth(int, int) const+0x144>
+     1d8: 6b01011f     	cmp	w8, w1
+     1dc: 5400092d     	b.le	0x300 <verifier_detail::depth_lca::query_depth(int, int) const+0x144>
+     1e0: f9400808     	ldr	x8, [x0, #0x10]
+     1e4: b8615909     	ldr	w9, [x8, w1, uxtw #2]
+     1e8: b8625908     	ldr	w8, [x8, w2, uxtw #2]
+     1ec: 6b08013f     	cmp	w9, w8
+     1f0: 1a88c12a     	csel	w10, w9, w8, gt
+     1f4: 1a88b12b     	csel	w11, w9, w8, lt
+     1f8: b9800408     	ldrsw	x8, [x0, #0x4]
+     1fc: 1ac80d6d     	sdiv	w13, w11, w8
+     200: 1ac80d49     	sdiv	w9, w10, w8
+     204: f940440e     	ldr	x14, [x0, #0x88]
+     208: b8add9cf     	ldrsw	x15, [x14, w13, sxtw #2]
+     20c: 1b08adab     	msub	w11, w13, w8, w11
+     210: f940380c     	ldr	x12, [x0, #0x70]
+     214: 52800310     	mov	w16, #0x18              ; =24
+     218: 9b307def     	smull	x15, w15, w16
+     21c: f86f698f     	ldr	x15, [x12, x15]
+     220: 9b307d6b     	smull	x11, w11, w16
+     224: f86b69f0     	ldr	x16, [x15, x11]
+     228: 1b087daf     	mul	w15, w13, w8
+     22c: f940140b     	ldr	x11, [x0, #0x28]
+     230: 6b0d013f     	cmp	w9, w13
+     234: 540000e1     	b.ne	0x250 <verifier_detail::depth_lca::query_depth(int, int) const+0x94>
+     238: 1ac80d49     	sdiv	w9, w10, w8
+     23c: 1b08a928     	msub	w8, w9, w8, w10
+     240: b868da08     	ldr	w8, [x16, w8, sxtw #2]
+     244: 0b0f0108     	add	w8, w8, w15
+     248: b868d968     	ldr	w8, [x11, w8, sxtw #2]
+     24c: 1400002a     	b	0x2f4 <verifier_detail::depth_lca::query_depth(int, int) const+0x138>
+     250: 8b080a10     	add	x16, x16, x8, lsl #2
+     254: b85fc210     	ldur	w16, [x16, #-0x4]
+     258: 0b0f020f     	add	w15, w16, w15
+     25c: b86fd96f     	ldr	w15, [x11, w15, sxtw #2]
+     260: 93407dad     	sxtw	x13, w13
+     264: 1b08a930     	msub	w16, w9, w8, w10
+     268: b8a9d9ce     	ldrsw	x14, [x14, w9, sxtw #2]
+     26c: 5280030a     	mov	w10, #0x18              ; =24
+     270: 9b2a7dce     	smull	x14, w14, w10
+     274: f86e698c     	ldr	x12, [x12, x14]
+     278: f940018c     	ldr	x12, [x12]
+     27c: b870d98c     	ldr	w12, [x12, w16, sxtw #2]
+     280: 1b083128     	madd	w8, w9, w8, w12
+     284: b868d968     	ldr	w8, [x11, w8, sxtw #2]
+     288: 6b0f011f     	cmp	w8, w15
+     28c: 1a8fb108     	csel	w8, w8, w15, lt
+     290: 110005ab     	add	w11, w13, #0x1
+     294: 6b09017f     	cmp	w11, w9
+     298: 540002ea     	b.ge	0x2f4 <verifier_detail::depth_lca::query_depth(int, int) const+0x138>
+     29c: 2a2d03eb     	mvn	w11, w13
+     2a0: 0b0b012b     	add	w11, w9, w11
+     2a4: f940200c     	ldr	x12, [x0, #0x40]
+     2a8: b86bd98b     	ldr	w11, [x12, w11, sxtw #2]
+     2ac: f9402c0c     	ldr	x12, [x0, #0x58]
+     2b0: 9b2a31ad     	smaddl	x13, w13, w10, x12
+     2b4: 93407d6e     	sxtw	x14, w11
+     2b8: f9400dad     	ldr	x13, [x13, #0x18]
+     2bc: d37ef5ce     	lsl	x14, x14, #2
+     2c0: 1280000f     	mov	w15, #-0x1              ; =-1
+     2c4: 1acb21eb     	lsl	w11, w15, w11
+     2c8: 0b090169     	add	w9, w11, w9
+     2cc: 9b2a7d29     	smull	x9, w9, w10
+     2d0: f8696989     	ldr	x9, [x12, x9]
+     2d4: b86e6929     	ldr	w9, [x9, x14]
+     2d8: b86e69aa     	ldr	w10, [x13, x14]
+     2dc: 6b0a013f     	cmp	w9, w10
+     2e0: 1a8ab129     	csel	w9, w9, w10, lt
+     2e4: 6b08013f     	cmp	w9, w8
+     2e8: 1a88b120     	csel	w0, w9, w8, lt
+     2ec: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+     2f0: d65f03c0     	ret
+     2f4: aa0803e0     	mov	x0, x8
+     2f8: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+     2fc: d65f03c0     	ret
+     300: 94000000     	bl	0x300 <verifier_detail::depth_lca::query_depth(int, int) const+0x144>
+		0000000000000300:  ARM64_RELOC_BRANCH26	__ZNK15verifier_detail9depth_lca11query_depthEii.cold.1
+
+0000000000000304 <verifier_detail::depth_lca::query_depth(int, int) const (.cold.1)>:
+     304: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+     308: 910003fd     	mov	x29, sp
+     30c: 90000000     	adrp	x0, 0x0 <ltmp0>
+		000000000000030c:  ARM64_RELOC_PAGE21	l___func__._ZNK15verifier_detail22prefix_label_depth_lca11query_depthEii
+     310: 91000000     	add	x0, x0, #0x0
+		0000000000000310:  ARM64_RELOC_PAGEOFF12	l___func__._ZNK15verifier_detail22prefix_label_depth_lca11query_depthEii
+     314: 90000001     	adrp	x1, 0x0 <ltmp0>
+		0000000000000314:  ARM64_RELOC_PAGE21	l_.str.2
+     318: 91000021     	add	x1, x1, #0x0
+		0000000000000318:  ARM64_RELOC_PAGEOFF12	l_.str.2
+     31c: 90000003     	adrp	x3, 0x0 <ltmp0>
+		000000000000031c:  ARM64_RELOC_PAGE21	l_.str.3
+     320: 91000063     	add	x3, x3, #0x0
+		0000000000000320:  ARM64_RELOC_PAGEOFF12	l_.str.3
+     324: 52800e82     	mov	w2, #0x74               ; =116
+     328: 94000000     	bl	0x328 <verifier_detail::depth_lca::query_depth(int, int) const (.cold.1)+0x24>
+		0000000000000328:  ARM64_RELOC_BRANCH26	___assert_rtn

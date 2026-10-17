@@ -1,0 +1,20 @@
+--- a/benchmark/prefix_working_set/test_analyze.py
++++ b/benchmark/prefix_working_set/test_analyze.py
+@@ -118,7 +118,7 @@
+         with tempfile.TemporaryDirectory() as folder:
+             root=Path(folder);capture=root/'capture.json';capture.write_text('{}\n');out=root/'analysis'
+             bound={str(capture.resolve()):a.sha(capture)}
+-            with patch.object(a,'inspect_capture',return_value=(summary,tables,bound.copy())) as checker:
++            with patch.object(a,'inspect_capture',side_effect=lambda *args: (summary,tables,bound.copy())) as checker:
+                 a.produce(capture,out); info,actual,proof=a.load_analysis(out/'analysis.json')
+                 self.assertEqual(checker.call_count,2);self.assertEqual(actual,tables)
+                 self.assertIn(str((out/'comparisons.csv').resolve()),proof)
+@@ -137,7 +137,7 @@
+         with tempfile.TemporaryDirectory() as folder:
+             root=Path(folder);capture=root/'capture.json';capture.write_text('{}\n');out=root/'analysis'
+             bound={str(capture.resolve()):a.sha(capture)}
+-            with patch.object(a,'inspect_capture',return_value=(summary,tables,bound.copy())):
++            with patch.object(a,'inspect_capture',side_effect=lambda *args: (summary,tables,bound.copy())):
+                 a.produce(capture,out);capture.write_text('{"changed":true}\n')
+                 with self.assertRaisesRegex(ValueError,'capture binding drift'): a.load_analysis(out/'analysis.json')
+ 

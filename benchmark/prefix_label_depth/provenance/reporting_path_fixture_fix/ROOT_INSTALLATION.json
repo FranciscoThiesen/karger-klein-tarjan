@@ -1,0 +1,27 @@
+{
+  "validation": "pass",
+  "reviewer": "/root",
+  "review": "Verified exactly one existing-document path substitution and two fresh per-call mock proof dictionaries. Strict analyzer and negative-error assertion remain unchanged. Prior failures preserved.",
+  "utc": "2026-10-17T00:49:43.500382+00:00",
+  "preparation_sha256": "f9d373c690286d98118b80292aef37c962c4bc07b29ae1792509758901eea4bd",
+  "sections": [
+    {
+      "name": "work_vs_time",
+      "installed_path": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_work_vs_time.py",
+      "before_sha256": "d99230049fcfad4e3ebd7bf12c818ed568cf830199b71b8c3c90d0133e9cdfa0",
+      "after_sha256": "3d6a333284588167173e8bc7bd11bf78cae8fc53354b448c1f5a12b467b07763",
+      "replacements": 1,
+      "old": "HERE/'README.md'",
+      "new": "HERE/'WORK_VS_TIME_PLOT.md'"
+    },
+    {
+      "name": "working_set_test",
+      "installed_path": "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_working_set/test_analyze.py",
+      "before_sha256": "ddf8ad4f5f95c04442abab4f9e28ac92355fc1e299dfe9d0d1cdfbadbb564028",
+      "after_sha256": "bf812537ebb04828b16a234d58ee1996526a375f1042f801a407d0f5196911f9",
+      "replacements": 2,
+      "old": "return_value=(summary,tables,bound.copy())",
+      "new": "side_effect=lambda *args: (summary,tables,bound.copy())"
+    }
+  ]
+}

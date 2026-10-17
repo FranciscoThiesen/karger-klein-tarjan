@@ -1,0 +1,149 @@
+{
+  "schema": "kkt_root_reporting_queue_v1",
+  "validation": "failed",
+  "started_utc": "2026-10-17T00:45:19.947355+00:00",
+  "cwd": "/Users/random_person/Desktop/kkt-prefix-label-depth",
+  "steps": [
+    {
+      "name": "google-check",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/google.py",
+        "check",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json"
+      ],
+      "started_utc": "2026-10-17T00:45:19.949380+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 25.839783292263746,
+      "finished_utc": "2026-10-17T00:45:45.789457+00:00",
+      "logs_sha256": {
+        "stdout": "3f2db680b80d8e51cf3c67a5e655a46b54cec7e1a4b61fdcdadac75e69e79ed9",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "google-analysis",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/analyze_google.py",
+        "--capture",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01"
+      ],
+      "started_utc": "2026-10-17T00:45:45.792109+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 25.644174249842763,
+      "finished_utc": "2026-10-17T00:46:11.436504+00:00",
+      "logs_sha256": {
+        "stdout": "803637e74a5784833a9664f96d431ccd29d746a6f5a061f6db5723c4aba03f41",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "google-adjacent",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/adjacent_growth.py",
+        "--analysis",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-adjacent01"
+      ],
+      "started_utc": "2026-10-17T00:46:11.437199+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.3354295832104981,
+      "finished_utc": "2026-10-17T00:46:11.772782+00:00",
+      "logs_sha256": {
+        "stdout": "a973f13dffafc0e2a64a2f21d9ddc3367e97f7fec22b134fb0c76429d8c029fd",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "google-arithmetic",
+      "argv": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/review_google_arithmetic.py",
+        "--capture",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json",
+        "--analysis",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json",
+        "--adjacent",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-adjacent01/analysis.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-arithmetic01"
+      ],
+      "started_utc": "2026-10-17T00:46:11.773500+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.5532649168744683,
+      "finished_utc": "2026-10-17T00:46:12.326922+00:00",
+      "logs_sha256": {
+        "stdout": "72bff939557f87d960a4b6c830ae9be0715f8bf1631f0543743f33db7922e218",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "google-figures",
+      "argv": [
+        "/Users/random_person/.venvs/py314/bin/python",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_google.py",
+        "--capture",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json",
+        "--analysis",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json",
+        "--adjacent",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-adjacent01/analysis.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-figures01"
+      ],
+      "started_utc": "2026-10-17T00:46:12.327608+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 32.15827662544325,
+      "finished_utc": "2026-10-17T00:46:44.486133+00:00",
+      "logs_sha256": {
+        "stdout": "b217993c8f3cc4686f91438737b1e699f5bf4e51abbb6f57045fac4ddaa6021b",
+        "stderr": "2d619f8c29bbf72fbcec1e6cc5bd1b687eda60b82a0ecacc4d56d58aeb52f5ad"
+      }
+    },
+    {
+      "name": "work-vs-time-figure",
+      "argv": [
+        "/Users/random_person/.venvs/py314/bin/python",
+        "-B",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/plot_work_vs_time.py",
+        "--google-capture",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json",
+        "--google-analysis",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json",
+        "--google-adjacent",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-adjacent01/analysis.json",
+        "--work-manifest",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/full-work-scaling01/manifest.json",
+        "--output",
+        "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/work-vs-time01"
+      ],
+      "started_utc": "2026-10-17T00:46:44.487768+00:00",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 0.34581200033426285,
+      "finished_utc": "2026-10-17T00:46:44.834095+00:00",
+      "logs_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "3fbf754a579845f335cd21e9a309509d9cdf20349eb263ed09ae23885a44f052"
+      }
+    }
+  ],
+  "visual_qa": "pending",
+  "error": "RuntimeError('work-vs-time-figure failed; retained output is in /Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/reporting-queue01')",
+  "finished_utc": "2026-10-17T00:46:44.835076+00:00"
+}

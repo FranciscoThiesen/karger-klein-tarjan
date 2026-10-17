@@ -1,0 +1,33 @@
+--- a/benchmark/prefix_working_set/parser.py
++++ b/benchmark/prefix_working_set/parser.py
+@@ -42,7 +42,7 @@
+ 
+ 
+ def smoke():
+-    return [dict(height=2,qbits=8,low=0,high=0,seed=SEEDS[0],order='ascending',rotation=0,reps=1),
++    return [dict(height=2,qbits=16,low=0,high=0,seed=SEEDS[0],order='ascending',rotation=0,reps=1),
+             dict(height=10,qbits=12,low=6,high=8,seed=SEEDS[1],order='descending',rotation=1,reps=1)]
+ 
+ 
+--- a/benchmark/prefix_working_set/PROTOCOL.md
++++ b/benchmark/prefix_working_set/PROTOCOL.md
+@@ -68,7 +68,7 @@
+ The build recipe has13 owned commands: two compiler versions, SDK query, and
+ two compiles/link/file/otool per profile. No production objects are relinked.
+ The native and ASan+UBSan gate has four owned executions: each profile runs H2,
+-Q256,W1 and H10,Q4096,W64..256. Both use one warmup and one measured/checksummed
++Q65536,W1 and H10,Q4096,W64..256. Both use one warmup and one measured/checksummed
+ call per condition:32 raw records total. These gate timings are not performance
+ results. Exact endpoint digests and geometry join across native/sanitizer
+ profiles; addresses and clocks are allowed to differ.
+--- a/benchmark/prefix_working_set/test_run.py
++++ b/benchmark/prefix_working_set/test_run.py
+@@ -45,6 +45,8 @@
+                          {(seed,order) for seed in p.SEEDS for order in ('ascending','descending')})
+ 
+     def test_small_geometry_and_fixed_anchor(self):
++        self.assertEqual([(s['height'],s['qbits']) for s in p.smoke()],[(2,16),(10,12)])
++        self.assertTrue(all(s['height']==22 and s['qbits']==20 for s in p.campaign()))
+         self.assertEqual([len(p.parse(output(fixture(s)),'',s)) for s in p.smoke()],[4,12])
+         rows=fixture(p.campaign()[0])
+         anchors=[r for r in rows if r['condition']=='anchor']

@@ -1,0 +1,244 @@
+{
+  "schema": "kkt_prefix_scaling_report_binding_v1",
+  "validation": "pass",
+  "native_execution": false,
+  "experiment_imports": false,
+  "report_sha256": "65315388eb50800c6e5319b9bec4c19aa3d4c344e113c7d187a1c570e43ebb2d",
+  "files_sha256": {
+    "/tmp/kkt-prefix-scaling-diagnosis.md": "65315388eb50800c6e5319b9bec4c19aa3d4c344e113c7d187a1c570e43ebb2d",
+    "/tmp/kkt-prefix-scaling-diagnosis.py": "97979a1ae656a67b7fe8f778c9517e8e85e98ff4ed8ae0445783fd1fa94b1db2",
+    "/tmp/kkt-prefix-full-solver-scaling.py": "a1a25b92c1f9ea99e372b4ebe1492f19f4b97ee2f7d15518dad64921934dd7d9",
+    "/tmp/kkt-prefix-scaling-diagnosis/all-endpoints.csv": "3d88021f2a6c6fe02654241c20c11b2577a51ab0561e71b270267b3cf30396f2",
+    "/tmp/kkt-prefix-scaling-diagnosis/all-phase-composition.csv": "d649817dcf8346fae4d04f44e555f7ce45ff965849a88f17ab43cba9473e30ef",
+    "/tmp/kkt-prefix-scaling-diagnosis/all-points.csv": "48615e750dc07b12f43d8d1eaf0a5f5b2858350527ef9d1b1e9911ea111c9d2b",
+    "/tmp/kkt-prefix-scaling-diagnosis/analysis.json": "3c684e3a833c96351fa2235eeea7cbfe1b0abd8a2348e199a1e981462be03829",
+    "/tmp/kkt-prefix-scaling-diagnosis/native-timing-analysis.json": "6db83038fa475eaa93638820c410aa169305a67ea82aaa72b028e96d5c7fb3da",
+    "/tmp/kkt-prefix-scaling-diagnosis/native-timing-endpoints.csv": "c3432db489e357d0314e790751c6966f64bf243b68bce1b3c0ec02db665a54f1",
+    "/tmp/kkt-prefix-scaling-diagnosis/native-timing-points.csv": "4f7742751c084ec93b2cf1eb8192eabd298db56d6673682e92867b5ce57e3cba"
+  },
+  "word_bound_inputs_sha256": {
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/work-analysis01/analysis.json": "57626a65289275cc90d0f80e479cc9819ef341493774e707b1b41a1fd9274cce",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/work-analysis01/all_raw_rows.json": "212dc77a6722cfe72ce055e21985d6dae13dd7af53f41da7b02c532da8718499",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/work-analysis01/word_path_bound.csv": "4284f859e9da02c359c200c2951a822f2491dc9c1ee7cc048c505ebb8639fb52"
+  },
+  "word_bound_status": "Independent exact work-derived sufficient bound for all24 inputs; not measured path lengths or fallback counts",
+  "word_bounds": [
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1024,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 6,
+      "path_max_height": 3,
+      "sufficient_bit_bound": 16
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1024,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 2,
+      "path_max_height": 2,
+      "sufficient_bit_bound": 14
+    },
+    {
+      "family": "gnm_random",
+      "n": 1024,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 3,
+      "path_max_height": 3,
+      "sufficient_bit_bound": 16
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 16384,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 12,
+      "path_max_height": 5,
+      "sufficient_bit_bound": 24
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 16384,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 5,
+      "path_max_height": 4,
+      "sufficient_bit_bound": 22
+    },
+    {
+      "family": "gnm_random",
+      "n": 16384,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 5,
+      "path_max_height": 5,
+      "sufficient_bit_bound": 24
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 262144,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 20,
+      "path_max_height": 6,
+      "sufficient_bit_bound": 30
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 262144,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 7,
+      "path_max_height": 6,
+      "sufficient_bit_bound": 30
+    },
+    {
+      "family": "gnm_random",
+      "n": 262144,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 7,
+      "path_max_height": 5,
+      "sufficient_bit_bound": 28
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 32,
+      "path_max_height": 7,
+      "sufficient_bit_bound": 34
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 13,
+      "path_max_height": 7,
+      "sufficient_bit_bound": 34
+    },
+    {
+      "family": "gnm_random",
+      "n": 1048576,
+      "graph_seed": 19000013,
+      "sampling_seed": 3001,
+      "lca_calls": 10,
+      "path_max_height": 6,
+      "sufficient_bit_bound": 32
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 31,
+      "path_max_height": 7,
+      "sufficient_bit_bound": 34
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 12,
+      "path_max_height": 7,
+      "sufficient_bit_bound": 34
+    },
+    {
+      "family": "gnm_random",
+      "n": 1048576,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 10,
+      "path_max_height": 6,
+      "sufficient_bit_bound": 32
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 262144,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 22,
+      "path_max_height": 7,
+      "sufficient_bit_bound": 32
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 262144,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 8,
+      "path_max_height": 6,
+      "sufficient_bit_bound": 30
+    },
+    {
+      "family": "gnm_random",
+      "n": 262144,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 7,
+      "path_max_height": 6,
+      "sufficient_bit_bound": 30
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 16384,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 12,
+      "path_max_height": 5,
+      "sufficient_bit_bound": 24
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 16384,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 6,
+      "path_max_height": 4,
+      "sufficient_bit_bound": 22
+    },
+    {
+      "family": "gnm_random",
+      "n": 16384,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 3,
+      "path_max_height": 4,
+      "sufficient_bit_bound": 22
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1024,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 6,
+      "path_max_height": 3,
+      "sufficient_bit_bound": 16
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1024,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 3,
+      "path_max_height": 3,
+      "sufficient_bit_bound": 16
+    },
+    {
+      "family": "gnm_random",
+      "n": 1024,
+      "graph_seed": 19000043,
+      "sampling_seed": 3001,
+      "lca_calls": 1,
+      "path_max_height": 2,
+      "sufficient_bit_bound": 14
+    }
+  ],
+  "display_review": "All24 displayed table rows checked against CSV rounding; phase and native clocks kept separate."
+}

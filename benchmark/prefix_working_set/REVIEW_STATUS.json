@@ -1,0 +1,17 @@
+{
+  "schema": "kkt_prefix_working_set_review_status_v1",
+  "status": "source-reviewed-prepared-unexecuted",
+  "manifest": "/tmp/kkt-prefix-working-set-prep/PREPARATION.json",
+  "manifest_sha256": "ec00c26255dd87671f63b8f47639a738a18886e1d06d1220fa9c1f0f1aae5b3c",
+  "independent_source_review": "/tmp/kkt-prefix-working-set-prep/INDEPENDENT_SOURCE_REVIEW.md",
+  "independent_source_review_sha256": "0b3359a299bcdf46b592147e071b37d3f4d7e7df2faa544b8f11157e1e9d9b11",
+  "execution": "No imports, tests, builds, native captures or rendering performed during preparation. Root owns future execution.",
+  "next_steps": [
+    "Root quiet-window pure tests",
+    "Owned standalone build",
+    "Four native/sanitizer gate children",
+    "Two actual disassemblies and root plus independent emitted-code review",
+    "Four serial native capture children and strict reload"
+  ],
+  "production_edits": 0
+}

@@ -1,0 +1,90 @@
+{
+  "command": [
+    "/usr/bin/env",
+    "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1:abort_on_error=1",
+    "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+    "/usr/bin/arch",
+    "-arm64",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-working-set/build03/sanitizer-diagnostic",
+    "10",
+    "12",
+    "6",
+    "8",
+    "19000043",
+    "descending",
+    "1",
+    "1"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-prefix-label-depth",
+  "pgid": 91915,
+  "exit_code": 0,
+  "validation": "pass",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "start_utc_ns": 1792193781101656000,
+  "started_monotonic_ns": 3726266802610708,
+  "exit_monotonic_ns": 3726266944687916,
+  "deadline_seconds": 300,
+  "rss_limit_bytes": 12884901888,
+  "observations": [
+    {
+      "utc": "2026-10-16T23:36:21.243126+00:00",
+      "monotonic_ns": 3726266944062708,
+      "process_group": 91915,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 0,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "cleanup": {
+    "started_monotonic_ns": 3726266944709625,
+    "process_group": 91915,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 0,
+    "group_verification": {
+      "utc": "2026-10-16T23:36:21.243762+00:00",
+      "monotonic_ns": 3726266944716166,
+      "process_group": 91915,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 3726266944815791,
+    "native_process_may_still_be_running": false
+  },
+  "finished_monotonic_ns": 3726266944951375,
+  "end_utc_ns": 1792193781243997000,
+  "duration_s": 0.142340667,
+  "rss_samples": 1,
+  "stdout_sha256": "d57ee2706e3760b9a802bfdeeb1f30fc0fbacc59a50765a75cf98aff4f953760",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

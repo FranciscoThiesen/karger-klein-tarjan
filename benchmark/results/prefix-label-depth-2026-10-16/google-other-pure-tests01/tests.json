@@ -1,0 +1,63 @@
+{
+  "validation": "pass",
+  "scope": "Remaining three modules only; full_work failure preserved separately",
+  "native_execution": false,
+  "executions": [
+    {
+      "command": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark/prefix_label_depth",
+        "-p",
+        "test_google.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_s": 2.164840542
+    },
+    {
+      "command": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark/prefix_label_depth",
+        "-p",
+        "test_analyze_google.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.777415084
+    },
+    {
+      "command": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark/prefix_label_depth",
+        "-p",
+        "test_adjacent_growth.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.368139709
+    }
+  ],
+  "output_sha256": {
+    "analyze_google.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adjacent_growth.stderr": "abc8d49cb64323627482ae853243a5763d7952d9c86537b4f00a9e6134f4736a",
+    "adjacent_growth.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "analyze_google.stderr": "608590d750f431d6eb6b2f60d446e8f34a78a2af850fa48ad4e03245e39f8c3d",
+    "google.stderr": "10a001068f1937a6ae8a02eaf9e5a1ab4939d177cf3e1f426262685ef0cc81e8",
+    "google.stdout": "8ffd1402f264906b44cc86073d996893386f00c7576f758c7e2e333bab19caf4"
+  }
+}
