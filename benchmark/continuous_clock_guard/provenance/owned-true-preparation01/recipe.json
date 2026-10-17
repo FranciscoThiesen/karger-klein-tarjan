@@ -1,0 +1,25 @@
+{
+  "schema": "kkt_continuous_recipe_v1",
+  "released": true,
+  "guard_sha256": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+  "entrypoint_sha256": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+  "owner_pins_sha256": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498",
+  "campaign_seconds": 30,
+  "native_inputs_sha256": {
+    "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0",
+    "/usr/bin/true": "875c7eea9c66c826091ede3cc44599311dc6818caf17f9e53d97c54c288842b2"
+  },
+  "commands": [
+    {
+      "label": "trivial_true",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/usr/bin/true"
+      ],
+      "timeout": 5,
+      "rss_cap": 134217728
+    }
+  ],
+  "release_note": "Root-reviewed one-command supervisor integration check only. No graph solver, performance capture, sleep request or power-policy changes. Existing correctness requirements for future benchmarks remain unchanged."
+}

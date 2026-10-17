@@ -1,6 +1,6 @@
 # Continuous elapsed deadlines and suspend rejection
 
-This is a new, opt-in owner adapter and launch entrypoint. Historical owners, recipes, receipts and raw results remain unchanged. Importing the module reads no clocks and starts no child. Independent source review and 16 fake-clock/process tests passed. Three immediate clock reads confirmed backend availability; no real-child or suspension integration run has been performed. See the [validation report](../../docs/continuous-clock-guard/RESULTS.md).
+This is a new, opt-in owner adapter and launch entrypoint. Historical owners, recipes, receipts and raw results remain unchanged. Importing the module reads no clocks and starts no child. Independent source review and 16 fake-clock/process tests passed. Three immediate clock reads confirmed backend availability. A single owned `/usr/bin/true` command also passed through the installed entrypoint, including verified group exit. No real-suspension or graph-performance run has been performed with this guard. See the [validation report](../../docs/continuous-clock-guard/RESULTS.md).
 
 The completed [clock-domain audit](../results/fused-boruvka-rusage-2026-10-17/clock-domain-audit01/NOTE.md) explains the concrete failure: a thermal sleep recorded by `pmset` lay inside a native warmup, while the old Python uptime watchdog excluded most of that interval. The new receipt distinguishes `validation` (owned lifecycle/guard result) from `timing_quality`. `timing_quality_rejected` never rewrites an older arithmetic or ownership PASS.
 

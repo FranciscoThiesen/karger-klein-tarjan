@@ -54,7 +54,7 @@ The supplied CSR rewrite addresses linked-list buckets in the default contractio
 
 ## Next decision
 
-Further runtime benchmarking is held after the observed sleep. The forward supervisor must use sleep-inclusive child and campaign deadlines, reject runs spanning detected suspend, and retain ownership cleanup and all failed evidence. A system cannot execute its watchdog while asleep; the enforceable guarantee is detection and rejection when execution resumes.
+Further runtime benchmarking is held after the observed sleep. A new opt-in [supervisor](../continuous-clock-guard/RESULTS.md) uses sleep-inclusive child and campaign deadlines, rejects detected suspend and uncertain readings, and retains ownership cleanup and failed evidence. Its fake-clock tests, clock availability checks and a trivial owned-process check passed. A system cannot execute its watchdog while asleep; the enforceable guarantee is detection and rejection when execution resumes. No graph benchmark has run under the new supervisor yet.
 
 The next algorithmic hypothesis is to omit contraction only at the root and retain ordinary KKT recursion below it. That can remove an expensive initial pass while preserving an expected linear recurrence under the stated sampling and linear-verifier assumptions. It can also enlarge the sample, verifier and light-edge set. It remains held theory/design, not a measured improvement.
 

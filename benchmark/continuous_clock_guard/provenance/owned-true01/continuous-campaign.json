@@ -1,0 +1,182 @@
+{
+  "schema": "kkt_continuous_clock_guard_v1",
+  "backend": "Darwin CLOCK_MONOTONIC_RAW=4 / CLOCK_UPTIME_RAW=8",
+  "campaign_budget_ns": 30000000000,
+  "suspend_tolerance_ns": 1000000,
+  "max_bracket_ns": 100000,
+  "timing_quality": "observations_accepted",
+  "campaign_aborted": false,
+  "reasons": [],
+  "samples": [
+    {
+      "index": 0,
+      "label": "campaign_start",
+      "raw": {
+        "uptime_before_ns": 3772069912758166,
+        "continuous_ns": 4522703652588332,
+        "uptime_after_ns": 3772069912777624,
+        "utc_ns": 1792252123826287000
+      },
+      "validation": "pass",
+      "bracket_ns": 19458,
+      "offset_lower_ns": 750633739810708,
+      "offset_upper_ns": 750633739830166,
+      "campaign_continuous_elapsed_ns": 0
+    },
+    {
+      "index": 1,
+      "label": "trivial_true:before_launch",
+      "raw": {
+        "uptime_before_ns": 3772069915353583,
+        "continuous_ns": 4522703655165332,
+        "uptime_after_ns": 3772069915354291,
+        "utc_ns": 1792252123828840000
+      },
+      "validation": "pass",
+      "bracket_ns": 708,
+      "offset_lower_ns": 750633739811041,
+      "offset_upper_ns": 750633739811749,
+      "suspend_offset_growth_lower_ns": -19125,
+      "suspend_offset_growth_upper_ns": 1041,
+      "campaign_continuous_elapsed_ns": 2577000
+    },
+    {
+      "index": 2,
+      "label": "trivial_true:before_wait",
+      "raw": {
+        "uptime_before_ns": 3772069922633708,
+        "continuous_ns": 4522703662446874,
+        "uptime_after_ns": 3772069922637249,
+        "utc_ns": 1792252123836123000
+      },
+      "validation": "pass",
+      "bracket_ns": 3541,
+      "offset_lower_ns": 750633739809625,
+      "offset_upper_ns": 750633739813166,
+      "suspend_offset_growth_lower_ns": -20541,
+      "suspend_offset_growth_upper_ns": 2458,
+      "campaign_continuous_elapsed_ns": 9858542,
+      "child_continuous_elapsed_ns": 7281542
+    },
+    {
+      "index": 3,
+      "label": "trivial_true:after_wait",
+      "raw": {
+        "uptime_before_ns": 3772069969832083,
+        "continuous_ns": 4522703709644124,
+        "uptime_after_ns": 3772069969833166,
+        "utc_ns": 1792252123883319000
+      },
+      "validation": "pass",
+      "bracket_ns": 1083,
+      "offset_lower_ns": 750633739810958,
+      "offset_upper_ns": 750633739812041,
+      "suspend_offset_growth_lower_ns": -19208,
+      "suspend_offset_growth_upper_ns": 1333,
+      "campaign_continuous_elapsed_ns": 57055792,
+      "child_continuous_elapsed_ns": 54478792
+    },
+    {
+      "index": 4,
+      "label": "trivial_true:after_resource_sample",
+      "raw": {
+        "uptime_before_ns": 3772069973146041,
+        "continuous_ns": 4522703712957499,
+        "uptime_after_ns": 3772069973146458,
+        "utc_ns": 1792252123886632000
+      },
+      "validation": "pass",
+      "bracket_ns": 417,
+      "offset_lower_ns": 750633739811041,
+      "offset_upper_ns": 750633739811458,
+      "suspend_offset_growth_lower_ns": -19125,
+      "suspend_offset_growth_upper_ns": 750,
+      "campaign_continuous_elapsed_ns": 60369167,
+      "child_continuous_elapsed_ns": 57792167
+    },
+    {
+      "index": 5,
+      "label": "trivial_true:observed_exit",
+      "raw": {
+        "uptime_before_ns": 3772069973159124,
+        "continuous_ns": 4522703712970499,
+        "uptime_after_ns": 3772069973159458,
+        "utc_ns": 1792252123886645000
+      },
+      "validation": "pass",
+      "bracket_ns": 334,
+      "offset_lower_ns": 750633739811041,
+      "offset_upper_ns": 750633739811375,
+      "suspend_offset_growth_lower_ns": -19125,
+      "suspend_offset_growth_upper_ns": 667,
+      "campaign_continuous_elapsed_ns": 60382167,
+      "child_continuous_elapsed_ns": 57805167
+    },
+    {
+      "index": 6,
+      "label": "trivial_true:before_publication",
+      "raw": {
+        "uptime_before_ns": 3772069973498874,
+        "continuous_ns": 4522703713310332,
+        "uptime_after_ns": 3772069973499291,
+        "utc_ns": 1792252123886985000
+      },
+      "validation": "pass",
+      "bracket_ns": 417,
+      "offset_lower_ns": 750633739811041,
+      "offset_upper_ns": 750633739811458,
+      "suspend_offset_growth_lower_ns": -19125,
+      "suspend_offset_growth_upper_ns": 750,
+      "campaign_continuous_elapsed_ns": 60722000,
+      "child_continuous_elapsed_ns": 58145000
+    },
+    {
+      "index": 7,
+      "label": "campaign_before_publication",
+      "raw": {
+        "uptime_before_ns": 3772069977221166,
+        "continuous_ns": 4522703717032582,
+        "uptime_after_ns": 3772069977221499,
+        "utc_ns": 1792252123890707000
+      },
+      "validation": "pass",
+      "bracket_ns": 333,
+      "offset_lower_ns": 750633739811083,
+      "offset_upper_ns": 750633739811416,
+      "suspend_offset_growth_lower_ns": -19083,
+      "suspend_offset_growth_upper_ns": 708,
+      "campaign_continuous_elapsed_ns": 64444250
+    }
+  ],
+  "validation": "pass",
+  "completed_children": 1,
+  "recipe_context": {
+    "recipe_path": "/private/tmp/kkt-continuous-owned-true-prep01/recipe.json",
+    "recipe_sha256": "7e1345acaed53aa7d6c2baf519252bd2ac808913adcee5002841168201d3403f",
+    "helper_sha256": {
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/continuous_guard.py": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/guarded_recipe.py": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/OWNER_PINS.json": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498"
+    },
+    "owner_sha256": {
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/analyze_continuation.py": "7a0afa5fe802516cb5ec27a7d567a0875c66807aa4a04ce0ff752f0bc31b9168",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/analyze_mst_search.py": "91d3fcad871444e9325c1465782365b5c3ed08fb2344aeeb62fbfc18254f5ba6",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/crossover_clocks.py": "725d469933eaf5ead32a38bf52b9f32e46a7ee3d4e386777c257c1ab3929fc0b",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/contract.py": "b2fb61337c0c28290ef5beb8eb7f1ae5dffa1a3a29c2363993bc20b49b236336",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/run.py": "2d1f93660e42f58c068555dfc3c03f145596b68ba219a1a189d4eaf3b20f9eb0",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/test_contract.py": "c606ceaf4fb007a5eff2333e670bb9f67a706c44a6d128779ac53f516739a658",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/test_run.py": "469d2c00f44c08a2817d2af1d394c9a2727ad57ace459409be0ab07f160b6694",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/recover_mst_search.py": "73f02f494f29b2f9183c9fc889dcda73444fe2ca4a240469a7d57dfec226058b",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/run_crossover.py": "1669d3b761e0d4c09c432382c3a2e8738c0031c1c9e6dc69cfcb7734809a052f",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/run_crossover_baselines.py": "2291db9114448516fc5ffb6c4b0fd119d23741bcfa2275ad7f25996c3b73921e",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/run_mst_search.py": "843d65154d232bc12a946ad7d8793ab26840f7785507286a6e4d8ed09dfcad80",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/scaling_investigation/candidates/run_candidate.py": "afd30b4ddb81d15990316d3414d30ea1bc2f1449c24ca8cdfdf034e9ee8936cf",
+      "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/scaling_investigation/run.py": "a4b721a522f5a6f21673abfcc4d06f3c688742d45fec5aad5c80c670a3a87be7"
+    },
+    "native_inputs_sha256": {
+      "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0",
+      "/usr/bin/true": "875c7eea9c66c826091ede3cc44599311dc6818caf17f9e53d97c54c288842b2"
+    },
+    "scope": "owned lifecycle and continuous-clock acceptance only; no solver-result validation"
+  }
+}
