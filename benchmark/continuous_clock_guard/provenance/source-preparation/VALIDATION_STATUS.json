@@ -1,0 +1,28 @@
+{
+  "schema": "kkt_continuous_guard_validation_v1",
+  "validation": "pass_for_declared_scope",
+  "source_preparation_sha256": "3c77f8a4914a0cd8a90eb8c8a5b944078a09e0f7a55edea14bd45215e123a8bf",
+  "independent_source_review_sha256": "8328bd45f0fd4cdfbdf23bc407a6fb382ab9b22ed03ea3c147c362c5985a952f",
+  "pure_tests": {
+    "record": "/private/tmp/kkt-continuous-clock-guard-tests01/TEST_RUN.json",
+    "sha256": "f6d7630ad8bbf5ce54b9f8e9efbf4241468c3c128643f9b3b35c4944fbd505df",
+    "groups": 16,
+    "core_and_tests_unchanged_since_execution": true,
+    "entrypoint_refinement": "source-reviewed helper/source recheck only; not a real-entrypoint integration execution"
+  },
+  "backend_availability": {
+    "record": "/private/tmp/kkt-continuous-clock-capability01/CAPABILITY.json",
+    "sha256": "26a9f6061c8a2644631924a5013108d75385864158ecb2828182d56ef42fb991",
+    "samples": 3,
+    "bracket_ns": [
+      18208,
+      625,
+      291
+    ],
+    "scope": "immediate clocks only; no real child, sampler, sleep, solver, benchmark or power change"
+  },
+  "real_child_integration_executed": false,
+  "suspend_integration_executed": false,
+  "performance_release": false,
+  "historical_controller_mutation": false
+}

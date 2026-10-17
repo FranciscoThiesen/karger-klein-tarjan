@@ -1,0 +1,30 @@
+--- before/guarded_recipe.py
++++ after/guarded_recipe.py
+@@ -50,6 +50,10 @@
+     require(recipe['guard_sha256'] == sha(HERE/'continuous_guard.py') and
+             recipe['entrypoint_sha256'] == sha(Path(__file__)) and
+             recipe['owner_pins_sha256'] == sha(HERE/'OWNER_PINS.json'), 'guard/owner binding')
++    helper_pins = {str(HERE/'continuous_guard.py'): recipe['guard_sha256'],
++                   str(Path(__file__).resolve()): recipe['entrypoint_sha256'],
++                   str(HERE/'OWNER_PINS.json'): recipe['owner_pins_sha256']}
++    recheck(helper_pins)
+     pins = read(HERE/'OWNER_PINS.json'); recheck(pins)
+     require(str(OWNER) in pins, 'owner source must be pinned')
+     inputs = recipe['native_inputs_sha256']; recheck(inputs)
+@@ -71,12 +75,13 @@
+     base = importlib.util.module_from_spec(spec); spec.loader.exec_module(base)
+     def checked_commands():
+         for item in commands:
+-            recheck(pins); recheck(inputs)
++            recheck(helper_pins); recheck(pins); recheck(inputs)
+             require(sha(args.recipe) == args.recipe_sha256, 'recipe drift before launch')
+             yield item
+-            recheck(pins); recheck(inputs)
++            recheck(helper_pins); recheck(pins); recheck(inputs)
++            require(sha(args.recipe) == args.recipe_sha256, 'recipe drift after child')
+     context = {'recipe_path': str(args.recipe), 'recipe_sha256': args.recipe_sha256,
+-               'owner_sha256': pins, 'native_inputs_sha256': inputs,
++               'helper_sha256': helper_pins, 'owner_sha256': pins, 'native_inputs_sha256': inputs,
+                'scope': 'owned lifecycle and continuous-clock acceptance only; no solver-result validation'}
+     run_sequence(base, checked_commands(), args.output, recipe['campaign_seconds'], context=context)
+ 

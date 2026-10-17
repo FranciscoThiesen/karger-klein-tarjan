@@ -1,0 +1,25 @@
+{
+  "validation": "pass",
+  "behavior": "Held recipe rejected before owner import or clock/native-child launch; output directory absent.",
+  "command": [
+    "/usr/local/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/guarded_recipe.py",
+    "--recipe",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/HELD_RECIPE.json",
+    "--recipe-sha256",
+    "d7b0699c0db13247c1156e11df19de1fb1f71f6ba0fd115c047b057d736783ff",
+    "--output",
+    "/private/tmp/kkt-continuous-held-must-not-launch01"
+  ],
+  "observed_exit_code": 1,
+  "source_sha256": {
+    "continuous_guard.py": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+    "guarded_recipe.py": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+    "HELD_RECIPE.json": "d7b0699c0db13247c1156e11df19de1fb1f71f6ba0fd115c047b057d736783ff"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "f9bb08a8144a0285e50cf27c1a50112cabc9ce6314ff661e47f8cab2fe7ff92f",
+  "recorded_utc": "2026-10-17T15:46:11.951260+00:00",
+  "native_execution": false
+}

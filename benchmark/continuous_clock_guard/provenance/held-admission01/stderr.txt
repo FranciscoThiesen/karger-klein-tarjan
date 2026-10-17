@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/guarded_recipe.py", line 90, in <module>
+    main()
+    ~~~~^^
+  File "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/guarded_recipe.py", line 49, in main
+    require(recipe['schema'] == 'kkt_continuous_recipe_v1' and recipe['released'] is True, 'recipe is held')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/guarded_recipe.py", line 17, in require
+    if not ok: raise RuntimeError(why)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: recipe is held

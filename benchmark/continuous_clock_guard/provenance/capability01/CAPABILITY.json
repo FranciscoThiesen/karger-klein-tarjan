@@ -1,0 +1,66 @@
+{
+  "schema": "kkt_continuous_clock_guard_v1",
+  "backend": "Darwin CLOCK_MONOTONIC_RAW=4 / CLOCK_UPTIME_RAW=8",
+  "campaign_budget_ns": 10000000000,
+  "suspend_tolerance_ns": 1000000,
+  "max_bracket_ns": 100000,
+  "timing_quality": "observations_accepted",
+  "campaign_aborted": false,
+  "reasons": [],
+  "samples": [
+    {
+      "index": 0,
+      "label": "immediate_read_0",
+      "raw": {
+        "uptime_before_ns": 3771643898904166,
+        "continuous_ns": 4522277638733249,
+        "uptime_after_ns": 3771643898922374,
+        "utc_ns": 1792251697809999000
+      },
+      "validation": "pass",
+      "bracket_ns": 18208,
+      "offset_lower_ns": 750633739810875,
+      "offset_upper_ns": 750633739829083,
+      "campaign_continuous_elapsed_ns": 0
+    },
+    {
+      "index": 1,
+      "label": "immediate_read_1",
+      "raw": {
+        "uptime_before_ns": 3771643898958499,
+        "continuous_ns": 4522277638770124,
+        "uptime_after_ns": 3771643898959124,
+        "utc_ns": 1792251697810016000
+      },
+      "validation": "pass",
+      "bracket_ns": 625,
+      "offset_lower_ns": 750633739811000,
+      "offset_upper_ns": 750633739811625,
+      "suspend_offset_growth_lower_ns": -18083,
+      "suspend_offset_growth_upper_ns": 750,
+      "campaign_continuous_elapsed_ns": 36875
+    },
+    {
+      "index": 2,
+      "label": "immediate_read_2",
+      "raw": {
+        "uptime_before_ns": 3771643898967458,
+        "continuous_ns": 4522277638778790,
+        "uptime_after_ns": 3771643898967749,
+        "utc_ns": 1792251697810024000
+      },
+      "validation": "pass",
+      "bracket_ns": 291,
+      "offset_lower_ns": 750633739811041,
+      "offset_upper_ns": 750633739811332,
+      "suspend_offset_growth_lower_ns": -18042,
+      "suspend_offset_growth_upper_ns": 457,
+      "campaign_continuous_elapsed_ns": 45541
+    }
+  ],
+  "source_path": "/private/tmp/kkt-continuous-clock-guard-prep/continuous_guard.py",
+  "source_sha256": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+  "scope": "Three immediate clock observations only. No child, resource sampler, sleep, benchmark, workload or power-policy change.",
+  "recorded_utc": "2026-10-17T15:41:37.810138+00:00",
+  "validation": "pass"
+}
