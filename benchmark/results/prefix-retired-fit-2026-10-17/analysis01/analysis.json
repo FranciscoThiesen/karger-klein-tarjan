@@ -1,0 +1,109 @@
+{
+  "schema": "kkt_prefix_retired_descriptive_fits_v1",
+  "validation": "pass",
+  "native_execution": false,
+  "experiment_imports": false,
+  "selected_experimental_revision": "031062b944b6d060b7549f2d1a0925c8343e5d20",
+  "formula_google_commit": "73d4d5e8d6d449fc8663765a42aa8aeeee844489",
+  "formula_source": "/Users/random_person/Desktop/kkt-benchmark-dependencies/google-benchmark-v1.5.2-attempt04/src/complexity.cc",
+  "original_library": "/Users/random_person/Desktop/kkt-eighth-sampling/bin/current-complexity/library-build-attempt04/src/libbenchmark.a",
+  "actual_google_execution": false,
+  "scope": "Six original prefix counter curves; both fixed intervals, all four metrics and six models; no new experiment.",
+  "metrics": [
+    "instructions",
+    "cycles",
+    "cpu_ns",
+    "wall_ns"
+  ],
+  "models_in_tie_order": [
+    "(1)",
+    "lgN",
+    "N",
+    "NlgN",
+    "N^2",
+    "N^3"
+  ],
+  "intervals": {
+    "1K_to_1M": [
+      1024,
+      16384,
+      262144,
+      1048576
+    ],
+    "16K_to_1M": [
+      16384,
+      262144,
+      1048576
+    ]
+  },
+  "aggregations": [
+    "measured_calls",
+    "size_mean"
+  ],
+  "raw_calls_checked": 72,
+  "warmups_retained_but_not_fitted": 24,
+  "measured_calls": 48,
+  "rows_removed": 0,
+  "weighting": "One unit weight per observation within each declared aggregation; no relative residual weighting.",
+  "polynomial_exact_fraction_checks": 384,
+  "aggregation_sse_decomposition_checks": 288,
+  "float_scope": "Python double/math log and pow implement the C++ formula; not bit-for-bit native libm certification.",
+  "input_sha256": {
+    "/private/tmp/kkt-prefix-retired-fit-prep/analyze.py": "1b78c8acdeceb92adc9c1a2341f6ae168f57b11ee2ef1cee80aa0be764aa5e2a",
+    "/private/tmp/kkt-prefix-retired-fit-prep/METHOD.md": "5546b572b0c77b6a874124e1ab8667ec2f9a3e79139d96f20a0dc0c3942c5e0a",
+    "/private/tmp/kkt-prefix-rusage-analysis01/analysis.json": "cefa0551a004e3e5da8b17b699db3b0026cbe23b359df091950aea74794f68b9",
+    "/private/tmp/kkt-prefix-rusage-capture01/capture.json": "99edb7d45cb6f83754d84386070e3c052785b3ba3b975708a13f59a6edd9f26a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google-analysis01/analysis.json": "4a4035c4305dbe63c8bfa605fcbc79a21dcb0af5bfc97db98fbf6b68401613e3",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-label-depth-2026-10-16/google01/capture.json": "d7aab476751db6f4da3e8ebe49955deba7845764ff9b87442eb65ba234a44380",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/google-build01/build.json": "9416f40603cfde2e8805e0fdd81b17084c15a005b2bf28a5ef79563abce077d6",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/docs/prefix-label-depth/RETIRED_INSTRUCTIONS.md": "b87868f7d1bb0998649db6aea1f1ab8b1a87d3bddbc3942f3744451969d50e3e",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/results/prefix-rusage-2026-10-17/independent-audit01/NOTE.md": "fcbdbe93cdf0328363e6bd3d9662b404270442428930f1f0111be2552fdaeae4",
+    "/Users/random_person/Desktop/kkt-benchmark-dependencies/google-benchmark-v1.5.2-attempt04/src/complexity.cc": "4ed74169a0db8eed8948448e9f70ce0d60cfa832db4f0afc7bdf6ed448d72b09",
+    "/Users/random_person/Desktop/kkt-eighth-sampling/benchmark/results/current-complexity-2026-10-15/validation/build-attempt04/inner/build-record.json": "0578cb1788a9757ee9b4fa6430509047c5e1cffa356a41abc79bb9674f4aac7d",
+    "/Users/random_person/Desktop/kkt-eighth-sampling/bin/current-complexity/library-build-attempt04/src/libbenchmark.a": "dc6b2bda7f4c9cdd383a6ffcce031577b27c922f925b34a3f70c0b8916c76cf2",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/google.py": "d66e445b9a0c009a2ff40bb9d4329221bbb0c24ffd70102289e617fce57c466c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/prefix_label_depth/analyze_google.py": "9a4ee66f0aea0bc596281d77679bf7cdfd5bd01f6c20ba863aef90d1fe298762",
+    "/private/tmp/kkt-prefix-rusage-analysis01/calls.csv": "ecd2858c14bfefb1eff961dbba477f604e628c1c9b07da174dc54453a36cdcab",
+    "/private/tmp/kkt-prefix-rusage-analysis01/cases.csv": "a3d1ac38547466ab1d027a4ecc32793567982668749c45733023d2e8cd6737a0",
+    "/private/tmp/kkt-prefix-rusage-capture01/000-rusage.stdout": "03fa4ba931ca78a3dd3bc745dba45202de2ccc960938e8e60a016d892df54956",
+    "/private/tmp/kkt-prefix-rusage-capture01/001-rusage.stdout": "306375a899bfac0dfc5d57b308195a8d24bbd08fcd514b37954305b17c332d06",
+    "/private/tmp/kkt-prefix-rusage-capture01/002-rusage.stdout": "60b06c4841aca1fdd154acf270ff62a81d5af341d63305fdc685b3ab4c1d8730",
+    "/private/tmp/kkt-prefix-rusage-capture01/003-rusage.stdout": "96beefac1cda1754ba05a71a816adc5cb06b72fef8c3205e97e20870e0db6183",
+    "/private/tmp/kkt-prefix-rusage-capture01/004-rusage.stdout": "6ec0d073e5023d818b979e74f7641b618824f2c02f2a9918dad820ebda12dc1d",
+    "/private/tmp/kkt-prefix-rusage-capture01/005-rusage.stdout": "6e47bf1547ce3aa67903df366b79125293899e434b66dd9a7ebc605c92d93eeb",
+    "/private/tmp/kkt-prefix-rusage-capture01/006-rusage.stdout": "aac3673226441e552fbe0882854f733d60563c276ff769175ae11dc822301a8d",
+    "/private/tmp/kkt-prefix-rusage-capture01/007-rusage.stdout": "ac684d5f813f81f58a531fd2e8830dd8c057c01abd4cbcd6a1c6d9fe27e45b58",
+    "/private/tmp/kkt-prefix-rusage-capture01/008-rusage.stdout": "2049b5ab39e4f8818442de5f08dfabbc33020fbc7ed9337933549261867d9f84",
+    "/private/tmp/kkt-prefix-rusage-capture01/009-rusage.stdout": "ad4f827b1584f830d84efb6e7401e802afda59061a05b208586a7cd2f9a6b123",
+    "/private/tmp/kkt-prefix-rusage-capture01/010-rusage.stdout": "0991f2c3c3035cd9628e85c17587e3ac1d18c9eb77dbb4cac1779add7086d340",
+    "/private/tmp/kkt-prefix-rusage-capture01/011-rusage.stdout": "dd42404b5a33a14f21cc7ef2aed8a17d5af124b8113c31b356b4b8b5845470b8",
+    "/private/tmp/kkt-prefix-rusage-capture01/012-rusage.stdout": "1a5c6d3cccefba1223a5a2331580295628a273dbe9bb3746df4e584371286705",
+    "/private/tmp/kkt-prefix-rusage-capture01/013-rusage.stdout": "8ac57a9cd76d2257f1f1aff46463c2315c95661038ee1da9e03f9edaf7f30c83",
+    "/private/tmp/kkt-prefix-rusage-capture01/014-rusage.stdout": "50bb1c668f4fcb2a8e070fd1358eacb9e0f3a74bb3b55a86149b77ef4fab3c97",
+    "/private/tmp/kkt-prefix-rusage-capture01/015-rusage.stdout": "476a7faed14ae1f013e2de83b74a22bfd294cbbde2d1be074908c96f380c8ac1",
+    "/private/tmp/kkt-prefix-rusage-capture01/016-rusage.stdout": "d9295784a68e82b5ef9107c9c28d7d4bfc3d5f34cfc9f0b12685fd71b772a305",
+    "/private/tmp/kkt-prefix-rusage-capture01/017-rusage.stdout": "0b93e9c89fa8d4a917ae1412b54f3b7032d3dee682a01f35017fea823724ca2a",
+    "/private/tmp/kkt-prefix-rusage-capture01/018-rusage.stdout": "f56816dce9ccd8dae485dd34ec33ee7117cdc4b36094034b2ad76aff990fc59a",
+    "/private/tmp/kkt-prefix-rusage-capture01/019-rusage.stdout": "8775edc250837283007b79f8fd3aeb73b36ba4931edaefc9e2c8d8c95ab19aa3",
+    "/private/tmp/kkt-prefix-rusage-capture01/020-rusage.stdout": "cbce87c4258a453a42fd9c6fb5e30bd71837dff4a21f1ef7005f00d950ba7368",
+    "/private/tmp/kkt-prefix-rusage-capture01/021-rusage.stdout": "51f18ba5583763fd1d768895aeceac065070297ceb990aa7e88b160180a69195",
+    "/private/tmp/kkt-prefix-rusage-capture01/022-rusage.stdout": "e9214977160afb97245608c883fe1b895e3c833aba15acfffdf8dc55a6d43a5e",
+    "/private/tmp/kkt-prefix-rusage-capture01/023-rusage.stdout": "c53b0c97fcd1df51465a10b8cdcc69eda7b334e0a43cc44139a5d5e058b97d3b"
+  },
+  "output_sha256": {
+    "points.csv": "71bfcfbbd467f98f65a287e77d11ff45eefdc822464c612fe037ec96986ee5bd",
+    "fits.csv": "1c9c2ab53db4dc474ffef42e9218f8323e0f71c6611ee42bb1cc076d60309756",
+    "choices.csv": "b29ebecce37bd33cb6a8ec70f7932755e817624b2c75a8789f6274a2beb755eb",
+    "residuals.csv": "a82504ea55b16c7bb92aa3b0c6247b1eabc36a00b5f908aaed2b4864b28ba19e",
+    "endpoints.csv": "90e11dbbcf72ee133981cc1e5127772ef1240b64beea397a33393331378a4915",
+    "prior_actual_google_choices.csv": "ede4088f5db1c43976f8ec3d82c4094432f0006cb105f76ad21f5df9480e0e57"
+  },
+  "table_rows": {
+    "points.csv": 288,
+    "fits.csv": 576,
+    "choices.csv": 96,
+    "residuals.csv": 3024,
+    "endpoints.csv": 12,
+    "prior_actual_google_choices.csv": 24
+  }
+}
