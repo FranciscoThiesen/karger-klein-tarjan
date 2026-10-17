@@ -1,0 +1,9 @@
+# Actual capability loop: independent instruction review
+
+PASS for the source/instruction claims below; no new capability or benchmark run. The root-authorized read-only disassembly command, exact binary/tool/source hashes, stdout and stderr are retained beside this note. `INSTRUCTION_PROOF.json` binds the completed root build/run and actual raw output.
+
+The actual build uses `/usr/bin/clang++ -O3` with the explicit Xcode SDK and no explicit `-lproc`; successful linking is recorded. It is a different recipe from the unused prospective LLVM/O2 command. Source is the held `1ed44771…` probe.
+
+The linked call at `0x100003038` reaches `work` at `0x10000374c`. The volatile seed is loaded at `0x100003754`, the multiplier is materialized outside the loop, and the checksum is stored at `0x100003788`. The interval `0x10000376c..0x100003784` (end excluded) has exactly six ARM64 instructions: three shifted XORs, multiply, decrement-and-set-flags, and conditional back branch. The back edge targets the first XOR. There is no call, memory load or store inside that loop. For each positive requested count, those six instructions execute once per iteration; the final branch is still an executed instruction even when not taken.
+
+Thus 1M and 2M iterations contain 6M and 12M loop-body instructions, respectively. The source and linked code preserve the runtime dependency and final checksum; this is not a compiler-eliminated loop. The public process-counter difference is wider: it also includes prologue/epilogue, caller and observer work, and accounted kernel execution. Any excess over 6×iterations must remain an unpartitioned residual; neither this disassembly nor the empty brackets identify an exact kernel instruction count. Root's completed raw results are a capability observation on this run, not a calibration theorem or a quiet-host claim.

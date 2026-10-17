@@ -1,0 +1,3 @@
+# Retired instructions and cycle cost
+
+Complete 72-call diagnostic of selected experimental prefix KKT revision 031062b9. See [the report](../../../docs/prefix-label-depth/RETIRED_INSTRUCTIONS.md). Sources, raw snapshots, all rows, independent arithmetic, generated-code review, capability results and both figure versions are retained. Native products are excluded; original paths and hashes are preserved in copy receipts. Canonical execution paths in frozen controllers describe this recorded local run, not a portable fresh-checkout build. The archived preparations describe their status before execution; the report and completed capture record establish what actually ran. This is a loaded-host diagnostic, not a fresh Google Benchmark fit or certified speed comparison.

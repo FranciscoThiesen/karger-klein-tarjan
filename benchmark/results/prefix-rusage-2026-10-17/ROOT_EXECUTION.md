@@ -1,0 +1,7 @@
+# Actual root execution
+
+The final observer parser/controller passed all eight pure test groups; the arithmetic companion passed all three groups. The main-only build completed six owned commands, then passed strict build replay. Actual object/link disassembly verified the observation boundary and all eight reused production objects. The fixed capture completed all 24 children/72 calls with known exits and empty owned groups. Root ran the frozen controller strict check successfully before the independent arithmetic, which passed with 72 calls, 24 cases, 18 adjacent and 12 endpoint rows. Independent direct-raw reconstruction agreed on 10,494 cells. No source or binary was changed during capture.
+
+The first figure rendering had a footer/axis-label overlap. Both versions are retained; layout 02 changes only height and bottom margin. Root viewed the final PNG at original resolution and verified all text, legends, axes and curves were legible.
+
+The campaign duration recorded by the controller was 204.73556525 seconds. This is whole-campaign duration, not solver time. Before/after load context does not establish quietness. No retired-counter overhead was subtracted and no Google Benchmark run was performed here. The source-preparation notes describe their pre-execution state; this note records actual root execution. Native binaries/objects are intentionally excluded from the repository archives, with hashes preserved.

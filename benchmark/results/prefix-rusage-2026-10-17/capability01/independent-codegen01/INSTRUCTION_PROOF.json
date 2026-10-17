@@ -1,0 +1,60 @@
+{
+  "schema": "kkt_rusage_capability_instruction_review_v1",
+  "status": "actual_source_and_instruction_review_pass",
+  "inputs_sha256": {
+    "/private/tmp/kkt-rusage-capability01/probe": "b1c5574286a8cacf0dbbde978c7493a62b2b89dfe06b54f512d75d6c92da0d67",
+    "/private/tmp/kkt-rusage-capability01/probe.cpp": "1ed447712172faf43797c8f79a3abd5ca15862dc3b0771fd408edd01089111f0",
+    "/private/tmp/kkt-rusage-capability01/build.json": "521c4fb656b4a81dbcfdb7f48a7cf12e11d8db2e1d2c6651c9c8148433c843a5",
+    "/private/tmp/kkt-rusage-capability01/run.json": "1fa3c52e574ac7b5729a8a05c7449faf6b80740d377e93fb64f54c5152ba64d7",
+    "/private/tmp/kkt-rusage-capability01/run.stdout": "69e79b0f2d7f226d100eed6cae9761e6d653692c8a7886910f971e809e90c99b",
+    "/private/tmp/kkt-rusage-capability01/run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-rusage-capability01/independent-codegen01/command.json": "d784dd241b42c026b432371767b81b5cbe89be498196829dbd6a6d0ce34e7024",
+    "/private/tmp/kkt-rusage-capability01/independent-codegen01/disassemble.stdout": "ff9c2bbe2011c86c86b2b911b9d21ff2e487656700bd648dda4e28bfffe9034b",
+    "/private/tmp/kkt-rusage-capability01/independent-codegen01/disassemble.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "loop": [
+    {
+      "address": "10000376c",
+      "word": "ca40300a",
+      "instruction": "eor\tx10, x0, x0, lsr #12"
+    },
+    {
+      "address": "100003770",
+      "word": "ca0a654a",
+      "instruction": "eor\tx10, x10, x10, lsl #25"
+    },
+    {
+      "address": "100003774",
+      "word": "ca4a6d4a",
+      "instruction": "eor\tx10, x10, x10, lsr #27"
+    },
+    {
+      "address": "100003778",
+      "word": "9b097d40",
+      "instruction": "mul\tx0, x10, x9"
+    },
+    {
+      "address": "10000377c",
+      "word": "f1000508",
+      "instruction": "subs\tx8, x8, #0x1"
+    },
+    {
+      "address": "100003780",
+      "word": "54ffff61",
+      "instruction": "b.ne\t0x10000376c <(anonymous namespace)::work(unsigned long long)+0x20>"
+    }
+  ],
+  "loop_begin": "0x10000376c",
+  "loop_end_exclusive": "0x100003784",
+  "loop_instructions_per_iteration": 6,
+  "work_call": "0x100003038",
+  "function_begin": "0x10000374c",
+  "seed_load": "0x100003754",
+  "sink_store": "0x100003788",
+  "limits": [
+    "The exact loop body is six instructions per executed iteration; the counter envelope also contains function, caller, API and kernel execution.",
+    "This is neither exact observer-overhead subtraction nor a kernel-only instruction census.",
+    "Actual compile is the recorded /usr/bin/clang++ -O3 command, not prospective LLVM/O2 argv.",
+    "No benchmark or probe was relaunched by this reviewer; root explicitly authorized the single read-only disassembly command."
+  ]
+}

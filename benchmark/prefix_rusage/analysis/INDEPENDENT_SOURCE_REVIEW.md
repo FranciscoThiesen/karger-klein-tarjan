@@ -1,0 +1,11 @@
+# Independent arithmetic source review
+
+SOURCE PASS for the held analyzer, three synthetic test groups and README. No analyzer/project imports, tests, native commands, probes, rendering or capture data reads were performed. The adjacent JSON binds all three sources, the preparation manifest and its five schema/review dependencies; no source changes were requested.
+
+The fixed input sequence is 3 families × 2 seeds × 4 sizes. Three raw rows per child preserve all 72 calls, including 24 warmups; only repetitions 1 and 2 enter the 24 case summaries. Raw receipt/output hashes and process/input identities are joined, while the preceding frozen controller check remains responsible for the complete native source/object/certificate/ownership/deadline proof. This is explicitly a bounded independent arithmetic check, not a replacement for that replay.
+
+All eight counter differences are computed from the original unsigned cumulative endpoints and checked for monotonicity and P-subset bounds. User/system and P times remain Mach ticks; exact Fraction conversion uses the recorded numerator/denominator. P and kernel deltas may be zero. Undefined ratios stay null/blank, including growth from a zero denominator. Positive total instructions/cycles and original positive clocks make the core ratios well-defined.
+
+Per-call C/N=(I/N)×(C/I) is exact. Two-call summaries use sum(I)/(2N), sum(C)/(2N) and sum(C)/sum(I), preserving that identity. The separately medianed call ratios are retained but never multiplied to claim it. The synthetic 10/10 and 30/90 instruction/cycle pair correctly distinguishes median CPI2 from coherent CPI5/2. Both repeated raw values, signed repeat differences and ranges remain visible.
+
+The six family/seed curves produce all 18 adjacent-size intervals and 12 predeclared endpoints (1K→1M and 16K→1M), with exact growth factorization only for coherent summaries. These are adjacent sampled sizes, not an 11/13-size doubling series. Both rises and falls survive. Seed/order confounding, two calls sharing one process, the wider counter envelope and loaded-host limitations are stated. Kernel/user ratios describe recorded time, not an instruction split; P shares do not establish core pinning or frequency. There is no overhead subtraction, cache cause, complexity fit, confidence interval or timing release claim.

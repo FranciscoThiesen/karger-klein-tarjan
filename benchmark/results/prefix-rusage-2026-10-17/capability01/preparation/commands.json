@@ -1,0 +1,27 @@
+{
+  "status": "prospective_unexecuted",
+  "compile_argv": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/opt/homebrew/opt/llvm/bin/clang++",
+    "-std=c++17",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-UNDEBUG",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-arch",
+    "arm64",
+    "/tmp/kkt-rusage-capability-prep/probe.cpp",
+    "-lproc",
+    "-o",
+    "/tmp/kkt-rusage-capability01/probe"
+  ],
+  "run_argv": [
+    "/tmp/kkt-rusage-capability01/probe"
+  ],
+  "output_directory_must_be_created_exclusively_by_root": "/tmp/kkt-rusage-capability01",
+  "native_owner": "root; existing bounded controller; no execution by source author"
+}
