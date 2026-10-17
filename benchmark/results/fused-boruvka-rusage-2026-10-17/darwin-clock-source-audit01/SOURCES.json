@@ -1,0 +1,65 @@
+{
+  "schema": "darwin_clock_primary_web_review_v1",
+  "review_date": "2026-10-17",
+  "sources": [
+    {
+      "title": "Apple Libc mapping",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/Libc/main/gen/clock_gettime.c",
+      "reviewed_lines": [
+        107,
+        115
+      ]
+    },
+    {
+      "title": "Apple Libc manual",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/Libc/main/gen/clock_gettime.3",
+      "reviewed_lines": [
+        61,
+        110
+      ]
+    },
+    {
+      "title": "Apple XNU declarations",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/osfmk/mach/mach_time.h",
+      "reviewed_lines": [
+        51,
+        70
+      ]
+    },
+    {
+      "title": "Apple XNU implementation",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/osfmk/kern/clock.c",
+      "reviewed_lines": [
+        1608,
+        1627
+      ]
+    },
+    {
+      "title": "CPython3.14",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Python/pytime.c",
+      "reviewed_lines": [
+        1068,
+        1080
+      ]
+    },
+    {
+      "title": "LLVM libc++",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/main/libcxx/src/chrono.cpp",
+      "reviewed_lines": [
+        154,
+        166
+      ]
+    },
+    {
+      "title": "LLVM change rationale",
+      "url": "https://reviews.llvm.org/D74341",
+      "reviewed_lines": null
+    }
+  ],
+  "source_version_limit": "main URLs are live upstream snapshots reviewed through web; not an attestation of installed kernel/libc++ bytes. CPython source is tagged3.14.0, actual interpreter backend independently saved by root.",
+  "local_download_attempt": {
+    "outcome": "DNS failure before source bytes downloaded",
+    "exception": "urllib.error.URLError: nodename nor servname provided, or not known",
+    "retries": 0
+  }
+}

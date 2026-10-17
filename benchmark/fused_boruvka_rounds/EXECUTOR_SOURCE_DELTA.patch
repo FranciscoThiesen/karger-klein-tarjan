@@ -1,0 +1,481 @@
+--- /Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_full03/execute.py
++++ /Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/execute.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Root-owned full-only retention-profile repair; reuse passed core02."""
++"""Finite root-owned fusion build, codegen and correctness; no capture campaign."""
+ import argparse
+ from contextlib import contextmanager
+ import hashlib
+@@ -11,87 +11,75 @@
+ import signal
+ import time
+ 
+-HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parents[1]
+-HELPER_LINE = 'PASS inplace_quotient helper_cases=833 policies=3 helper_calls=2499 work_fields=65 phase_fields=20 capacity_boundaries=3\n'
+-SOLVER_LINE = ('PASS inplace_quotient fixtures=57 orders=3 seeds=8 cases=1368 api_paths=2 '
+-               'work_fields=65 phase_fields=20 rng_state=exact input_immutable=true\n')
+-ERROR = 'in-place quotient requires composed packed retained contraction'
+-SAN_KEYS = ('ASAN_OPTIONS', 'UBSAN_OPTIONS')
+-COUNTS = {'full': 73}
+-
+-
+-def require(ok, why):
++HERE=Path(__file__).resolve().parent
++ROOT=HERE.parents[1]
++SAN_KEYS=('ASAN_OPTIONS','UBSAN_OPTIONS')
++STAGES=('build','codegen','correctness')
++LOCAL_FILES=('execute.py','commands.json','README.md','CODEGEN.md','REUSED_OBJECTS.json')
++CHANGED=('contraction_edge_visits','contraction_vertex_visits','initialized_slots','edge_materializations')
++CHECKS=('matched_selected_prefix_control_and_shared_objects','fused_dispatch_and_guard_closure',
++        'no_first_quotient_allocation_or_edge_population','original_position_ties_and_mapped_successors',
++        'selected_order_terminal_branches_and_root_fields','stable_final_remap_and_added_map_dependencies',
++        'unchanged_verifier_sampling_and_rng_continuation','honest_work_and_phase_scope_changes')
++
++def require(ok,why):
+     if not ok: raise RuntimeError(why)
+ 
+-
+ def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+-
+ 
+ def read(path):
+     def unique(pairs):
+-        value = {}
+-        for key, item in pairs:
+-            require(key not in value, 'duplicate JSON key'); value[key] = item
+-        return value
+-    before = sha(path)
+-    value = json.loads(Path(path).read_text(), object_pairs_hook=unique,
+-                       parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
+-    require(sha(path) == before, 'JSON changed while read')
+-    return value
+-
+-
+-def add(bound, path, expected=None):
+-    key = str(Path(path).resolve()); actual = sha(key)
+-    require(expected is None or actual == expected, 'hash mismatch: '+key)
+-    require(key not in bound or bound[key] == actual, 'artifact changed: '+key)
+-    bound[key] = actual
+-
++        out={}
++        for key,value in pairs:
++            require(key not in out,'duplicate JSON key');out[key]=value
++        return out
++    before=sha(path)
++    value=json.loads(Path(path).read_text(),object_pairs_hook=unique,
++        parse_constant=lambda x:(_ for _ in ()).throw(ValueError(x)))
++    require(sha(path)==before,'JSON changed during read');return value
++
++def add(bound,path,expected=None):
++    key=str(Path(path).resolve());actual=sha(key)
++    require(expected is None or actual==expected,'hash mismatch: '+key)
++    require(key not in bound or bound[key]==actual,'artifact changed: '+key);bound[key]=actual
+ 
+ def recheck(bound):
+-    for path, digest in bound.items(): require(sha(path) == digest, 'artifact drift: '+path)
+-
+-
+-def setup(suite):
+-    require(suite == 'full', 'this repair executes only the full suite')
+-    binding = read(HERE/'EXECUTION_BINDINGS.json'); bound = {}
+-    require(binding['schema'] == 'kkt_inplace_execution_bindings_v1' and binding['root'] == str(ROOT), 'controller location')
+-    for path, digest in binding['sha256'].items(): add(bound, path, digest)
+-    add(bound, HERE/'EXECUTION_BINDINGS.json'); add(bound, __file__)
+-    controller_manifest = read(HERE/'CONTROLLER_PREPARATION.json')
+-    require(controller_manifest['schema'] == 'kkt_inplace_controller_source_preparation_v1'
+-            and controller_manifest['original_candidate_preparation_sha256'] == sha(HERE/'PREPARATION.json'),
+-            'controller/candidate preparation join')
+-    for name, digest in controller_manifest['files'].items(): add(bound,HERE/name,digest)
+-    add(bound,HERE/'CONTROLLER_PREPARATION.json')
+-    recipe_path = HERE/'full_suite_commands.json'
+-    recipe = read(recipe_path)
+-    require(recipe['schema'] == 'kkt_inplace_quotient_source_recipe_v1' and recipe['root'] == str(ROOT)
+-            and recipe['parent_revision'] == '031062b944b6d060b7549f2d1a0925c8343e5d20'
+-            and recipe['serial'] is True and recipe['exclusive_output'] is True
+-            and recipe['campaign_seconds'] == 3600 and len(recipe['commands']) == COUNTS[suite], 'recipe identity')
+-    output = Path(recipe['output']); require(output.is_absolute() and output == output.resolve(), 'noncanonical output')
+-    labels = set()
+-    for item in recipe['commands']:
+-        folder = Path(item['receipt_directory'])
+-        require(folder == output/item['stage'] and item['cwd'] == str(ROOT), 'command path/cwd mismatch')
+-        require((item['stage'], item['label']) not in labels, 'duplicate command label')
+-        labels.add((item['stage'], item['label']))
+-        require(type(item['argv']) is list and all(type(x) is str for x in item['argv'])
+-                and Path(item['argv'][0]).is_absolute(), 'ordered argv required')
+-        require(type(item['timeout_seconds']) is int and 0 < item['timeout_seconds'] <= 300
+-                and type(item['rss_limit_bytes']) is int and 0 < item['rss_limit_bytes'] <= 12*1024**3
+-                and item['expected_exit'] in (0, 1), 'recipe limits')
+-        require(set(item['environment']) <= set(SAN_KEYS), 'unexpected environment overrides')
+-    # Import only the already-reviewed owner. Import and replay do not construct
+-    # its libproc provider; sampler() is reached only by actual run_owned calls.
+-    spec = importlib.util.spec_from_file_location('inplace_existing_owner', ROOT/'benchmark/scaling_investigation/run.py')
+-    base = importlib.util.module_from_spec(spec); spec.loader.exec_module(base)
+-    require(base.ROOT == ROOT, 'owner cwd mismatch')
+-    for path, digest in base.source_inventory().items(): add(bound, path, digest)
+-    recheck(bound)
+-    return recipe, base, bound
+-
++    for path,digest in bound.items():require(sha(path)==digest,'artifact drift: '+path)
++
++def stage_folder(m,stage):return Path(m['output'])/stage
++
++def setup():
++    m=read(HERE/'commands.json');bound={}
++    require(m['schema']=='kkt_fused_boruvka_commands_v1' and m['root']==str(ROOT)
++        and m['parent']=='883be8c0b7723fc9e0d5aefb51fb84c28c6fe5bf'
++        and tuple(m['stages'])==STAGES,'recipe/root/parent mismatch')
++    output=Path(m['output']);require(output.is_absolute() and output.resolve()==output,'noncanonical output')
++    for path,h in {**m['pins'],**m['source_bindings']}.items():add(bound,path,h)
++    for name in LOCAL_FILES:add(bound,HERE/name)
++    for profile in ('native','sanitizer'):
++        for key in ('stdout','stderr'):
++            path=m['historical_full'][profile][key];require(path in m['pins'],'unbound historical full stream');add(bound,path,m['pins'][path])
++    labels=set()
++    for item in m['commands']:
++        require(item['stage'] in STAGES and item['cwd']==str(ROOT)
++            and Path(item['receipt_directory'])==stage_folder(m,item['stage']),'recipe path mismatch')
++        key=(item['stage'],item['label']);require(key not in labels,'duplicate command');labels.add(key)
++        require(type(item['argv'])is list and all(type(x)is str for x in item['argv'])
++            and Path(item['argv'][0]).is_absolute(),'ordered absolute argv required')
++        require(type(item['timeout_seconds'])is int and 0<item['timeout_seconds']<=300
++            and type(item['rss_limit_bytes'])is int and 0<item['rss_limit_bytes']<=12*1024**3
++            and type(item['expected_exit'])is int and item['expected_exit'] in (0,1),'command limits')
++        require(set(item['environment'])<=set(SAN_KEYS),'unexpected environment')
++    for stage in STAGES:
++        require(sum(x['stage']==stage for x in m['commands'])==m['counts'][stage]
++            and type(m['stage_seconds'][stage])is int and 0<m['stage_seconds'][stage]<=7200,'stage matrix/limit')
++    source=ROOT/'benchmark/scaling_investigation/run.py'
++    spec=importlib.util.spec_from_file_location('fusion_existing_owner',source)
++    base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
++    require(base.ROOT==ROOT,'owner root mismatch')
++    for path,h in base.source_inventory().items():
++        require(m['source_bindings'].get(path)==h,'unbound owner/source inventory: '+path);add(bound,path,h)
++    recheck(bound);return m,base,bound
+ 
+ def receipt(base, item, bound):
+     path = Path(item['receipt_directory'])/(item['label']+'.json')
+@@ -137,96 +125,116 @@
+     return value, path.with_suffix('.stdout').read_text(), path.with_suffix('.stderr').read_text()
+ 
+ 
+-def output_check(base, item, stdout, stderr):
+-    label = item['label']
+-    if label == 'compiler-version':
+-        require(stderr == '' and 'Target: arm64-' in stdout, 'compiler architecture')
+-        if item['stage'].endswith('sanitizer'):
+-            require(re.search(r'\bclang version 22(?:\.|\s)', stdout) and 'Apple clang' not in stdout, 'sanitizer compiler')
+-        else:
+-            expected = read(HERE/'EXECUTION_BINDINGS.json')['native_compiler_version']
+-            require(stdout == expected, 'native compiler version drift')
+-    elif label == 'sdk':
+-        require(stdout == read(HERE/'EXECUTION_BINDINGS.json')['sdk']+'\n' and stderr == '', 'SDK mismatch')
+-    elif label.startswith('file-'):
+-        require(stdout == 'Mach-O 64-bit executable arm64\n' and stderr == '', 'binary architecture')
+-    elif label.startswith('loads-'):
+-        require(re.findall(r'\bcmd LC_MAIN\b(?:(?!Load command).)*?\bstacksize (\d+)', stdout, re.S) == ['536870912']
+-                and stderr == '', 'binary stack profile')
+-    elif item['expected_exit']:
+-        msg = re.escape(ERROR)
+-        require(stdout == '' and re.search(r'(?:^|\n)[^\n]*error: (?:"'+msg+r'"|'+msg+r')(?:\n|$)', stderr), 'wrong compiler rejection')
+-    elif label == 'run-helper': require(stdout == HELPER_LINE and stderr == '', 'incomplete helper oracle')
+-    elif label == 'run-solver': require(stdout == SOLVER_LINE and stderr == '', 'incomplete solver oracle')
+-    elif label.startswith('run-retention_control_test-'):
+-        require(stdout == 'PASS simple_cases=28 solver_outputs=819 raw_cases=35 exhaustive_cases=35 rejected_trees=140 rejected_options=10\n'
+-                and stderr == 'crossover_topology_attempts=1\ncrossover_topology_attempts=1\n', 'retention oracle')
+-    elif label.startswith('run-edge_verifier_view_test-'):
+-        require(stderr == 'PASS 1248 positional oracle cases; 1344 independently checked full KKT records\n'
+-                and stdout.endswith('\n'), 'full solver oracle marker')
+-        rows = [base.strict_json(line) for line in stdout.splitlines()]
+-        keys = [(f,o,s) for f in range(56) for o in range(3) for s in (0,1,2,17,401,809,65537,2**32-1)]
+-        fields = base.work_fields(); require(len(rows) == len(keys) == 1344 and len(fields) == 65, 'full solver matrix')
+-        for row, key in zip(rows, keys):
+-            require(set(row) == {'fixture','order','seed','fingerprint','ids','stats'}
+-                    and all(type(row[k]) is int for k in ('fixture','order','seed'))
+-                    and tuple(row[k] for k in ('fixture','order','seed')) == key
+-                    and base.uint(row['fingerprint']) and type(row['ids']) is list
+-                    and all(type(x) is int and -2**31 <= x < 2**31 for x in row['ids'])
+-                    and row['ids'] == sorted(set(row['ids'])) and set(row['stats']) == set(fields)
+-                    and all(base.uint(x) for x in row['stats'].values()), 'full solver record')
+-    elif label == 'run-certificate':
+-        require(stdout == 'PASS independent MST certificate positive and negative cases\n' and stderr == '', 'certificate gate')
+-    else: require(stdout == '' and stderr == '', 'unexpected compiler/linker diagnostics')
+-
+-
+-def replay(recipe, base, saved, bound, suite):
+-    require(saved['schema'] == 'kkt_inplace_execution_v1' and saved['suite'] == suite
+-            and saved['commands_completed'] == COUNTS[suite]
+-            and saved['native_process_may_still_be_running'] is False, 'incomplete execution')
+-    start, finish = saved['started_monotonic_ns'], saved['finished_monotonic_ns']
+-    require(base.uint(start) and base.uint(finish) and 0 <= finish-start <= recipe['campaign_seconds']*10**9, 'campaign interval')
+-    prior = start; generated = {}; positive = {}
+-    for item in recipe['commands']:
+-        value, stdout, stderr = receipt(base, item, bound)
+-        require(prior <= value['started_monotonic_ns'] <= value['finished_monotonic_ns'] <= finish, 'nonserial command interval')
+-        prior = value['finished_monotonic_ns']; output_check(base, item, stdout, stderr)
+-        if item['label'].startswith('run-'): positive[item['stage'],item['label']] = (stdout,stderr)
+-        if '-o' in item['argv'] and item['expected_exit'] == 0:
+-            artifact = item['argv'][item['argv'].index('-o')+1]
+-            require(artifact in saved['generated_sha256'], 'missing object/binary hash')
+-            add(bound, artifact, saved['generated_sha256'][artifact]); generated[artifact] = saved['generated_sha256'][artifact]
+-    require(saved['generated_sha256'] == generated, 'extra/missing generated products')
+-    for name in ('edge_verifier_view_test','retention_control_test'):
+-        all_outputs = [positive['full-'+profile,'run-'+name+'-'+policy]
+-                       for profile in ('native','sanitizer') for policy in ('reference','inplace')]
+-        require(all(value == all_outputs[0] for value in all_outputs), 'full policy/profile results or 65 counters differ')
+-    require(positive['full-native','run-certificate'] == positive['full-sanitizer','run-certificate'], 'certificate profile mismatch')
++def check_output(m,base,item,stdout,stderr):
++    c=item['check'];kind=c['type']
++    if kind=='exact':require(stdout==c['stdout'] and stderr==c['stderr'],'tool/SDK drift')
++    elif kind=='file':require(stdout=='Mach-O 64-bit executable arm64\n' and stderr=='','binary architecture')
++    elif kind=='loads':require(re.findall(r'\bcmd LC_MAIN\b(?:(?!Load command).)*?\bstacksize (\d+)',stdout,re.S)==['536870912'] and stderr=='','stack profile')
++    elif kind=='rejection':
++        msg=re.escape(c['message'])
++        require(stdout=='' and re.search(r'(?:^|\n)[^\n]*error: (?:"'+msg+r'"|'+msg+r')(?:\n|$)',stderr),'wrong compiler rejection')
++    elif kind=='disassembly':require(bool(stdout.strip()) and stderr=='','empty/diagnostic listing')
++    elif kind=='helper':require(stdout==m['helper_marker']+'\n' and stderr=='','helper oracle marker')
++    elif kind=='solver':
++        lines=stdout.splitlines();require(stderr=='' and len(lines)==5 and stdout.endswith('\n')
++            and lines[-1]==m['solver_marker'],'solver oracle marker')
++        names=(*CHANGED,'phase_contraction_calls','phase_minimum_scan_calls')
++        for line,(policy,api) in zip(lines[:4],(('reference','private'),('fused','private'),('reference','public'),('fused','public'))):
++            pattern='OBSERVED fused_boruvka_rounds policy='+policy+' path='+api+''.join(' '+key+r'=(0|[1-9][0-9]*)' for key in names)
++            match=re.fullmatch(pattern,line);require(match is not None and all(base.uint(int(v)) for v in match.groups()),'solver observation schema')
++    elif kind=='full':full_rows(base,stdout,stderr)
++    elif kind=='retention':require(stdout=='PASS simple_cases=28 solver_outputs=819 raw_cases=35 exhaustive_cases=35 rejected_trees=140 rejected_options=10\n'
++        and stderr=='crossover_topology_attempts=1\ncrossover_topology_attempts=1\n','retention oracle')
++    elif kind=='certificate':require(stdout=='PASS independent MST certificate positive and negative cases\n' and stderr=='','certificate oracle')
++    elif kind=='empty':require(stdout=='' and stderr=='','unexpected compiler/linker diagnostics')
++    else:raise RuntimeError('unknown output check')
++
++def full_rows(base,stdout,stderr):
++    require(stderr=='PASS 1248 positional oracle cases; 1344 independently checked full KKT records\n' and stdout.endswith('\n'),'full solver marker')
++    rows=[base.strict_json(line) for line in stdout.splitlines()]
++    keys=[(f,o,s) for f in range(56) for o in range(3) for s in (0,1,2,17,401,809,65537,2**32-1)]
++    fields=base.work_fields();require(len(rows)==len(keys)==1344 and len(fields)==65,'full solver matrix')
++    for row,key in zip(rows,keys):
++        require(set(row)=={'fixture','order','seed','fingerprint','ids','stats'}
++            and all(type(row[k])is int for k in ('fixture','order','seed'))
++            and tuple(row[k] for k in ('fixture','order','seed'))==key
++            and base.uint(row['fingerprint']) and type(row['ids'])is list
++            and all(type(x)is int and -2**31<=x<2**31 for x in row['ids'])
++            and row['ids']==sorted(set(row['ids'])) and set(row['stats'])==set(fields)
++            and all(base.uint(x) for x in row['stats'].values()),'full solver record')
++    return rows
++
++def compare_positives(m,base):
++    results={}
++    folder=stage_folder(m,'correctness')
++    for item in m['commands']:
++        if item['stage']!='correctness':continue
++        c=item['check'];key=(c['type'],c.get('profile'),c.get('policy'));require(key not in results,'duplicate positive key');results[key]=(folder/(item['label']+'.stdout')).read_text(),(folder/(item['label']+'.stderr')).read_text()
++    expected={(kind,profile,None) for kind in ('helper','solver','certificate') for profile in ('native','sanitizer')}|{(kind,profile,policy) for kind in ('full','retention') for profile in ('native','sanitizer') for policy in ('reference','fused')}
++    require(set(results)==expected,'positive execution matrix')
++    for kind in ('helper','solver','certificate'):
++        require(results[kind,'native',None]==results[kind,'sanitizer',None],kind+' native/sanitizer output differs')
++    retention=[results['retention',profile,policy] for profile in ('native','sanitizer') for policy in ('reference','fused')]
++    require(all(x==retention[0] for x in retention),'retention policy/profile output differs')
++    for policy in ('reference','fused'):
++        require(results['full','native',policy]==results['full','sanitizer',policy],'same-policy65-field native/sanitizer mismatch')
++    for profile in ('native','sanitizer'):
++        reference=full_rows(base,*results['full',profile,'reference']);candidate=full_rows(base,*results['full',profile,'fused'])
++        historical=m['historical_full'][profile]
++        require(results['full',profile,'reference']==(Path(historical['stdout']).read_text(),Path(historical['stderr']).read_text()),'fresh selected control changed')
++        for a,b in zip(reference,candidate):
++            require({k:v for k,v in a.items() if k!='stats'}=={k:v for k,v in b.items() if k!='stats'},'full identities/IDs differ')
++            require({k:v for k,v in a['stats'].items() if k not in CHANGED}=={k:v for k,v in b['stats'].items() if k not in CHANGED},'full61-field mismatch')
++
++def check_review(m,base,path,bound):
++    path=Path(path).resolve();r=read(path)
++    require(set(r)=={'schema','validation','commands_sha256','collection_sha256','checks','notes','independent_review'}
++        and r['schema']=='kkt_fused_boruvka_manual_review_v1' and r['validation']=='pass'
++        and r['commands_sha256']==sha(HERE/'commands.json')
++        and r['collection_sha256']==sha(stage_folder(m,'codegen')/'stage.json'),'actual codegen review missing')
++    require(set(r['checks'])==set(CHECKS) and all(type(v)is str and len(v.strip())>=40 for v in r['checks'].values()),'substantive observations required')
++    for key in ('notes','independent_review'):
++        v=r[key];require(set(v)=={'path','sha256','reviewer'} and type(v['reviewer'])is str and bool(v['reviewer']),'review note schema')
++        q=Path(v['path']);require(q.is_absolute() and q.resolve()==q and len(q.read_text())>=100,'review note path/content');add(bound,q,v['sha256'])
++    require(r['notes']['path']!=r['independent_review']['path'] and r['notes']['reviewer']!=r['independent_review']['reviewer'],'independent reviewers required')
++    add(bound,path);recheck(bound);return r
++
++def local_sources():return {name:sha(HERE/name) for name in LOCAL_FILES}
++
++def replay_stage(m,base,stage,bound,record=None):
++    folder=stage_folder(m,stage);path=folder/'stage.json';r=read(path) if record is None else record
++    require(r['schema']=='kkt_fused_boruvka_stage_v1' and r['stage']==stage and r['validation'] in (('pass',) if record is None else ('running',))
++        and 'error' not in r and r['native_process_may_still_be_running'] is False,'incomplete stage')
++    require(r['manifest_sha256']==sha(HERE/'commands.json') and r['local_source_sha256']==local_sources(),'stage/source drift')
++    expected_prior={s:sha(stage_folder(m,s)/'stage.json') for s in STAGES[:STAGES.index(stage)]}
++    require(r['prior_stage_sha256']==expected_prior,'prior-stage drift')
++    items=[x for x in m['commands'] if x['stage']==stage]
++    require(r['commands_completed']==len(items)==m['counts'][stage],'stage cardinality')
++    expected_receipts={str(folder/(x['label']+suffix)) for x in items for suffix in ('.json','.stdout','.stderr')}
++    require(set(r['receipt_sha256'])==expected_receipts,'receipt inventory')
++    for p,h in r['receipt_sha256'].items():add(bound,p,h)
++    start,finish=r['started_monotonic_ns'],r['finished_monotonic_ns']
++    require(base.uint(start) and base.uint(finish) and 0<=finish-start<=m['stage_seconds'][stage]*10**9,'stage interval')
++    prior=start;generated={}
++    for item in items:
++        value,stdout,stderr=receipt(base,item,bound)
++        require(prior<=value['started_monotonic_ns']<=value['finished_monotonic_ns']<=finish,'nonserial receipt');prior=value['finished_monotonic_ns']
++        check_output(m,base,item,stdout,stderr)
++        if '-o' in item['argv'] and item['expected_exit']==0:
++            artifact=item['argv'][item['argv'].index('-o')+1];require(artifact in r['generated_sha256'],'missing product');generated[artifact]=r['generated_sha256'][artifact];add(bound,artifact,generated[artifact])
++    require(r['generated_sha256']==generated,'product inventory')
++    if stage=='correctness':
++        review=r['manual_review'];require(type(review)is dict and set(review)=={'path','sha256'},'manual binding missing');add(bound,review['path'],review['sha256']);check_review(m,base,review['path'],bound);compare_positives(m,base)
++    else:require(r['manual_review'] is None,'unexpected manual binding')
++    for p,h in {**m['pins'],**m['source_bindings']}.items():require(r['bound_sha256'].get(p)==h,'stage omits frozen input')
+     recheck(bound)
+-
+-
+-def completed_core(bound):
+-    """Replay the immutable passed core02; never launch its 49 commands."""
+-    dependency = read(HERE/'EXECUTION_BINDINGS.json')['core_dependency']
+-    path = Path(dependency['controller']); record = Path(dependency['record'])
+-    add(bound,path,dependency['controller_sha256']); add(bound,record,dependency['record_sha256'])
+-    spec = importlib.util.spec_from_file_location('inplace_passed_core02',path)
+-    controller = importlib.util.module_from_spec(spec); spec.loader.exec_module(controller)
+-    core = controller.check('core')
+-    require(core['validation'] == 'pass' and core['commands_completed'] == 49, 'passed core02 required')
+-    for p,h in core['bound_sha256'].items(): add(bound,p,h)
+-    recheck(bound)
+-
+-
+-def check(suite):
+-    recipe, base, bound = setup(suite); completed_core(bound)
+-    path = Path(recipe['output'])/(suite+'.json'); saved = read(path)
+-    require(saved['validation'] == 'pass' and 'error' not in saved, 'failed execution record')
+-    for p,h in bound.items(): require(saved['bound_sha256'].get(p) == h, 'record omits source/recipe binding')
+-    for p,h in saved['bound_sha256'].items(): add(bound,p,h)
+-    replay(recipe,base,saved,bound,suite); add(bound,path)
+-    return saved
+-
++    if record is None:add(bound,path)
++    return r
++
++def check(stage):
++    m,base,bound=setup()
++    for s in STAGES[:STAGES.index(stage)+1]:r=replay_stage(m,base,s,bound)
++    return r
+ 
+ @contextmanager
+ def environment(item):
+@@ -242,70 +250,61 @@
+             else: os.environ[k] = v
+ 
+ 
+-def run(suite):
+-    recipe, base, bound = setup(suite)
+-    output = Path(recipe['output'])
+-    completed_core(bound)
+-    output.mkdir(parents=True,exist_ok=False)
+-    for stage in dict.fromkeys(x['stage'] for x in recipe['commands']): (output/stage).mkdir(exist_ok=False)
+-    path = output/(suite+'.json'); start = time.monotonic_ns()
+-    saved = dict(schema='kkt_inplace_execution_v1',suite=suite,validation='running',commands_completed=0,
+-        started_monotonic_ns=start,finished_monotonic_ns=None,generated_sha256={},bound_sha256=dict(bound),
+-        native_process_may_still_be_running=False)
++def run(stage,review_path):
++    m,base,bound=setup()
++    for prior in STAGES[:STAGES.index(stage)]:replay_stage(m,base,prior,bound)
++    manual=None
++    if stage=='correctness':
++        require(review_path is not None,'actual codegen review required');review_path=Path(review_path).resolve();check_review(m,base,review_path,bound);manual={'path':str(review_path),'sha256':sha(review_path)}
++    else:require(review_path is None,'manual review only belongs to correctness')
++    folder=stage_folder(m,stage);folder.mkdir(parents=True,exist_ok=False)
++    path=folder/'stage.json';start=time.monotonic_ns()
++    saved=dict(schema='kkt_fused_boruvka_stage_v1',stage=stage,validation='running',commands_completed=0,
++        manifest_sha256=sha(HERE/'commands.json'),local_source_sha256=local_sources(),
++        prior_stage_sha256={s:sha(stage_folder(m,s)/'stage.json') for s in STAGES[:STAGES.index(stage)]},
++        manual_review=manual,started_monotonic_ns=start,finished_monotonic_ns=None,
++        receipt_sha256={},generated_sha256={},bound_sha256=dict(bound),native_process_may_still_be_running=False)
+     base.write(path,saved)
+     try:
+-        for item in recipe['commands']:
+-            recheck(bound)
+-            require(time.monotonic_ns()+item['timeout_seconds']*10**9 <= start+recipe['campaign_seconds']*10**9, 'remaining campaign budget')
+-            folder = Path(item['receipt_directory'])
+-            saved['native_process_may_still_be_running'] = True
+-            base.write(path,saved)
++        for item in (x for x in m['commands'] if x['stage']==stage):
++            recheck(bound);require(time.monotonic_ns()+item['timeout_seconds']*10**9<=start+m['stage_seconds'][stage]*10**9,'remaining stage budget')
++            saved['native_process_may_still_be_running']=True;base.write(path,saved)
+             try:
+                 with environment(item):
+-                    try: base.run_owned(item['argv'],folder,item['label'],timeout=item['timeout_seconds'],rss_cap=item['rss_limit_bytes'])
++                    try:base.run_owned(item['argv'],folder,item['label'],timeout=item['timeout_seconds'],rss_cap=item['rss_limit_bytes'])
+                     except RuntimeError as error:
+-                        if not item['expected_exit'] or str(error) != 'nonzero native exit': raise
++                        if not item['expected_exit'] or str(error)!='nonzero native exit':raise
+             finally:
+                 for suffix in ('.json','.stdout','.stderr'):
+-                    attempt = folder/(item['label']+suffix)
+-                    if attempt.is_file(): add(bound,attempt)
++                    q=folder/(item['label']+suffix)
++                    if q.is_file():add(bound,q);saved['receipt_sha256'][str(q)]=sha(q)
+                 if '-o' in item['argv']:
+-                    product = Path(item['argv'][item['argv'].index('-o')+1])
+-                    if product.is_file(): add(bound,product)
+-            _,stdout,stderr = receipt(base,item,bound); output_check(base,item,stdout,stderr)
+-            if '-o' in item['argv'] and item['expected_exit'] == 0:
+-                artifact = item['argv'][item['argv'].index('-o')+1]; add(bound,artifact)
+-                saved['generated_sha256'][artifact] = sha(artifact)
+-            require(not base._launch_blocked and not base._sampler.poisoned, 'owner cannot safely continue')
+-            saved['native_process_may_still_be_running'] = False
+-            saved['commands_completed'] += 1; saved['bound_sha256'] = dict(bound); base.write(path,saved)
+-            print(suite,item['stage'],item['label'],flush=True)
+-        saved['finished_monotonic_ns'] = time.monotonic_ns()
+-        replay(recipe,base,saved,bound,suite)
+-        recheck(bound)
+-        saved['finished_monotonic_ns'] = time.monotonic_ns()
+-        require(saved['finished_monotonic_ns']-start <= recipe['campaign_seconds']*10**9, 'final replay exceeded ceiling')
+-        saved['validation'] = 'pass'
+-    except BaseException as error:
+-        saved.update(validation='failed',error=repr(error)); raise
++                    product=Path(item['argv'][item['argv'].index('-o')+1])
++                    if product.is_file():add(bound,product)
++            _,stdout,stderr=receipt(base,item,bound);check_output(m,base,item,stdout,stderr)
++            if '-o' in item['argv'] and item['expected_exit']==0:
++                artifact=item['argv'][item['argv'].index('-o')+1];add(bound,artifact);saved['generated_sha256'][artifact]=sha(artifact)
++            require(not base._launch_blocked and not base._sampler.poisoned,'owner cannot safely continue')
++            saved['native_process_may_still_be_running']=False;saved['commands_completed']+=1;saved['bound_sha256']=dict(bound);base.write(path,saved)
++            print(stage,item['label'],flush=True)
++        saved['finished_monotonic_ns']=time.monotonic_ns();saved['bound_sha256']=dict(bound)
++        replay_stage(m,base,stage,bound,saved);recheck(bound)
++        require(time.monotonic_ns()-start<=m['stage_seconds'][stage]*10**9,'final replay ceiling');saved['validation']='pass'
++    except BaseException as error:saved.update(validation='failed',error=repr(error));raise
+     finally:
+-        saved['finished_monotonic_ns'] = time.monotonic_ns()
+-        saved['bound_sha256'] = dict(bound)
+-        saved['native_process_may_still_be_running'] = bool(base._launch_blocked or (base._sampler is not None and base._sampler.poisoned))
+-        if saved['validation'] == 'pass' and (saved['native_process_may_still_be_running'] or saved['finished_monotonic_ns']-start > recipe['campaign_seconds']*10**9):
+-            saved.update(validation='failed',error='final ownership/deadline failure')
++        saved['finished_monotonic_ns']=time.monotonic_ns();saved['bound_sha256']=dict(bound)
++        saved['native_process_may_still_be_running']=bool(base._launch_blocked or (base._sampler is not None and base._sampler.poisoned))
++        if saved['validation']=='pass' and (saved['native_process_may_still_be_running'] or saved['finished_monotonic_ns']-start>m['stage_seconds'][stage]*10**9):saved.update(validation='failed',error='final ownership/deadline failure')
+         base.write(path,saved)
+-    require(saved['validation'] == 'pass','execution did not finalize successfully')
+-
+-
+-if __name__ == '__main__':
+-    parser = argparse.ArgumentParser(); parser.add_argument('action',choices=('run','check'))
+-    parser.add_argument('--suite',choices=('full',),default='full'); parser.add_argument('--released',action='store_true')
+-    args = parser.parse_args(); require(args.action == 'check' or args.released,'root release required')
+-    previous = signal.getsignal(signal.SIGTERM)
+-    def stop(signum,frame): raise KeyboardInterrupt('in-place execution stopped')
++    require(saved['validation']=='pass','stage did not finalize successfully')
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=('run','check'));parser.add_argument('--stage',choices=STAGES,required=True);parser.add_argument('--review',type=Path);parser.add_argument('--released',action='store_true');args=parser.parse_args()
++    require(args.action=='check' or args.released,'root release required')
++    previous=signal.getsignal(signal.SIGTERM)
++    def stop(signum,frame):raise KeyboardInterrupt('fusion execution stopped')
+     signal.signal(signal.SIGTERM,stop)
+     try:
+-        if args.action == 'run': run(args.suite)
+-        else: check(args.suite); print('PASS saved '+args.suite+' execution replay; no native commands launched')
+-    finally: signal.signal(signal.SIGTERM,previous)
++        if args.action=='run':run(args.stage,args.review)
++        else:check(args.stage);print('PASS saved '+args.stage+' replay; no native commands launched')
++    finally:signal.signal(signal.SIGTERM,previous)

@@ -1,0 +1,94 @@
+{
+  "command": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/usr/bin/clang++",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/boruvka.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/kruskal.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/prim.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/lca.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/union_find.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/graph_utils.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/verifier_v2.o",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-fused-kkt.o",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/diagnostic.o",
+    "-Wl,-stack_size,0x20000000",
+    "-o",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-fused-diagnostic"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds",
+  "pgid": 46772,
+  "exit_code": 0,
+  "validation": "pass",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "start_utc_ns": 1792247604876491000,
+  "started_monotonic_ns": 3768491145711583,
+  "exit_monotonic_ns": 3768491307300958,
+  "deadline_seconds": 180,
+  "rss_limit_bytes": 4294967296,
+  "observations": [
+    {
+      "utc": "2026-10-17T14:33:25.037195+00:00",
+      "monotonic_ns": 3768491306393666,
+      "process_group": 46772,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 0,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "cleanup": {
+    "started_monotonic_ns": 3768491307341958,
+    "process_group": 46772,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 0,
+    "group_verification": {
+      "utc": "2026-10-17T14:33:25.038128+00:00",
+      "monotonic_ns": 3768491307351541,
+      "process_group": 46772,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 3768491307579833,
+    "native_process_may_still_be_running": false
+  },
+  "finished_monotonic_ns": 3768491307625666,
+  "end_utc_ns": 1792247605038402000,
+  "duration_s": 0.161914083,
+  "rss_samples": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

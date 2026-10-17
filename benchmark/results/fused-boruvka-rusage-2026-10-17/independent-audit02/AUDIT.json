@@ -1,0 +1,1104 @@
+{
+  "validation": "pass",
+  "reference_policy": "fresh_composed_prefix031",
+  "candidate_policy": "fused",
+  "comparison_scope": "Fresh selected031 composed/prefix control versus fused two retained-parallel rounds. Full solver; four logical work fields and contraction/minimum-scan scope counts intentionally differ. Not an isolated instruction or locality replay.",
+  "scope": "Independent direct-raw stdlib arithmetic; no experiment imports or native execution/replay. Root analyzer owns completed native proof replay.",
+  "input_sha256": {
+    "/private/tmp/kkt-fused-boruvka-rusage-result-audit02/audit.py": "1e670b36be30462515e0eefba628d7e626c2a3d1c8652f418d5052aeb2349740",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis02/analysis.json": "91f948284bac47237a07a239a11a2a16b6da67b9f172ef6d70a2fd867eb5f997",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/capture.json": "1dc29dbc69886f467aeaf8acb8183e74c66b2efebed822247fadba48c4f93f55",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis-prep/analyze.py": "53bc5fab8a69b3c6c345394ba22a094e354a1997c6a8ee014df807745d96d701",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis-prep/test_analyze.py": "abec192675b61693f92136325f62c6df7d35e4e587e70666ab5ff37271d106a5",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis-prep/README.md": "59bdad0c9df676d36cdcbad3913d78c5f9f7a83c43284aae6cfee5707aa69152",
+    "/private/tmp/kkt-prefix-rusage-analysis-prep/analyze.py": "85e844084119074000792a703fca0afc796bc0450fc070d750b1f4fbee56d639",
+    "/private/tmp/kkt-fused-boruvka-rusage-prep/run.py": "a4d72884a869d1d40c5e611813216c7a3b287da71eb2003b1acd0f237fd024ce",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/declaration.json": "2fbefc2652cda0d3559282c85140e5188de0b0bac2c7e1e062c8683d3e3c3088",
+    "/private/tmp/kkt-fused-boruvka-rusage-build01/build.json": "fd3b6ecfce98515ad281cb81247202864e5b0267b4acef5e6c95a35b0fe98a72",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/000-reference.json": "a6be54c42c507fd45bda463b7f1f17637fef78ecb3c4172d46dfa37ffdd218a0",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/000-reference.stdout": "e8bc34a789ad865f0aba2cbe29df8077db8d02f7239fc6ea13fb8e263414b69a",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/000-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/001-fused.json": "fb7baf93e2e51bbb3ffd654dfc1e915aa5a66f011bf914f5b2aaa1e1d515d615",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/001-fused.stdout": "00d79419f91329dec19ac3d790484f0103d7fc566e5083cbf1ac16d9f9eb72f9",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/001-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/002-fused.json": "301d94fd13f41dae910eb09774433d61ccf2fb21d87629b4a8bc7c8de6e4fbd0",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/002-fused.stdout": "fb2ccf35c5c865d61472166189bbdeb46a5de76f77366c46e294d4d895151cf9",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/002-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/003-reference.json": "6afafa286a572e02a3c9b0ba09f63326538198c1fdb49c536dc25ecbc32cfe7b",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/003-reference.stdout": "b39e280de303461019afc9c9c4f5cb591caf7317e38a81e7a347903d4c6ac631",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/003-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/004-reference.json": "7bb7147caacc01dc1d05d6f31773a5410f9edb4b1d99c45156629ab8881e639e",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/004-reference.stdout": "be7fa7a80ce44f046389885aa410d919f125eaa42101c26111b6799cf381f8b1",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/004-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/005-fused.json": "db97856c64aec352bb5a037ea0055d3ea2ec3c6649198fe5cb6db3de070971e2",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/005-fused.stdout": "7be48015f43d90a53be81e9238151463e053ab6b1f58fd29963722d1ab5addfd",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/005-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/006-fused.json": "80ce315cdca455f98a342b27c83a89f32fd773f2e2fb8c53e9311e41beee47e3",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/006-fused.stdout": "27b6c38261ba577562ac5aea731cdc7634d6807e7d7cc046bf1d4f5e40898c83",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/006-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/007-reference.json": "289ab3a3b104dc79ae917090889618d2d2c43ff427248624e0f75c906a9bc600",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/007-reference.stdout": "b47be1d32f8b40191f19bbf9532799c26fc9f565df72e99b6f153428c21364b6",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/007-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/008-reference.json": "a3bcebc0404339fae1ae4ab9a2286170caece0ce54f2963efdc0407308919dfb",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/008-reference.stdout": "aa20adefd7cb6c12118b96de8c8718c94a003aad90c09ba42b03756e870b95c1",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/008-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/009-fused.json": "7bb59a74a69b274cac724042c7ac18455cf361b5f99bce32a9f2bd5e7b273f1d",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/009-fused.stdout": "f1dd60e184601941c9465825b80d0d9192a15b0a8d2189786f74926cf6dbe3e8",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/009-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/010-fused.json": "62fa39d93865bcbdf1f73d7c9105b1022ebed9868033952611e0b73edc7746a5",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/010-fused.stdout": "ae334cba513bb792e2823904efdb1869fe9a84f1c1a08fff6f747167a0ab8a48",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/010-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/011-reference.json": "b43461216f49157b4defa194e03e6b0fec5f4f5204108d5e6065ce46d178ae57",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/011-reference.stdout": "e7b8150ef862ce4b910f730a2a2cc7401a9c58725900ea4e2972e844e870e851",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/011-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/012-reference.json": "7f9e5d02d120e68a8536495ac24d35a0d4a88bbc23ff038fdb39bb5de90cbadd",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/012-reference.stdout": "97694564d06583c63d07d153fda94c704d50ef80072797a648bfb6f7ff82decb",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/012-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/013-fused.json": "2e95fe64c8126156d8c732f1a564e9b9ab14049eef974468d488c64adaa20c4d",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/013-fused.stdout": "7f5389fe1d044f5ecb7df8b0c2c7dc63927e43ee720a0d0f55d5b039da906a93",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/013-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/014-fused.json": "f78328d87246d2a4b6f310ba69133f39e8ffeb985cab5f6f5114f683e5d3d6e1",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/014-fused.stdout": "4e7d6fc99828194576a95237d48f4a2eac7e598faba1b6d82fef69fa6f532e55",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/014-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/015-reference.json": "ba8d2a7e3d76077de746f820851d4cbc45cda94e06b80876d21d8ecacafa8ade",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/015-reference.stdout": "8ebdf2efc434936d25354eb9b53c3032be3d632e32260f6b079b1a5b78e2c07f",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/015-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/016-reference.json": "d30df605ac3081bc0c6ce6b2c06ae92a4d6ccacd2fb40cc0021ca3e17a6070bd",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/016-reference.stdout": "dbbee0732df44c27297bd8716d865dd05b33f6dbe4fcfcf31b61a5b9eddb7b2c",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/016-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/017-fused.json": "d9d6af10c88844682d2d27aee30a7667aeb3cb58424ca29542e5075a7340ec8e",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/017-fused.stdout": "9ef3d601c49f42dab7bcf723fa0fc4a2caf3e52daa37ed32138a20da52c8bf20",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/017-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/018-fused.json": "fbea655aee89d95567c4945cbc755073ad169df0bd5a93f5c0ce588ab9853ac8",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/018-fused.stdout": "f75d329aece7134e65ea7cc4affd54673eff7a52404e46ffca6e5823a8cce171",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/018-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/019-reference.json": "0dbdba7dd217a4ecbfde1b1baca8e9dc579a028e2003cb5af15594d26da4e401",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/019-reference.stdout": "93714371251c1a2ac94bedaed5148cdc88b421c64db44f8ace65c13e3b3d7947",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/019-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/020-reference.json": "311c34cb693222514983b8c70d8d4aa9d62b66249fa0e7618fc11898141eaaa8",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/020-reference.stdout": "709b251f83d0dd21de0c3fed67b3ab90b8fbf5fc989511e334c310c400a7d5fe",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/020-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/021-fused.json": "fd4c0641d95571b4ad8d6e9171dec8ee5dbd5dccbc5860422ff0b87ecaf450da",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/021-fused.stdout": "09e64f41c60ac4d502ca2dd3a2e42a7256af7dd6a42b1e1596ee313fe3c312dd",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/021-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/022-fused.json": "b51d97927502e4b36a6049b1a872edb128ba22b748b475c2d6eba147b334ce16",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/022-fused.stdout": "df5b61ed93cc1acac276471407bdab46b47e86772b844922c413869751f0e9e2",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/022-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/023-reference.json": "27899a6a049e08d32c579282f1c83a3ed546756e2c09e593517a48f54f65a626",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/023-reference.stdout": "23e12f89cdf4d67755bbcb4040ed0c878b6dad51c316806e55515eac8d65ef9c",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/023-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/024-reference.json": "c3ea3b4938b133314f8c5c57d60bf7773b44c2e1dd553db5c0a25887db06d380",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/024-reference.stdout": "a3a7f4b4d269dc6cd48bd53459e655d1419f38f2a6c203905ab71500f539a16e",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/024-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/025-fused.json": "18339ee64d18ab6c410996a16578843fb6ade0453123440704c75a22210a4666",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/025-fused.stdout": "57eb8b3ce14032275704afefbe78f57cb846b2f30c28977cc618932be67eb192",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/025-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/026-fused.json": "f3d23a5571f9aeaac1dd42ea8d05c2320ebba66bd852d64a176285ee0d6ba070",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/026-fused.stdout": "5baedbe69d3d7757c9ad2ec244ceaf37ae0a62cc7a12ee49fc502f063306ee04",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/026-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/027-reference.json": "e891bab89fc92b4c65f5f60a323f21e16831ad3b4b407440fbddde6103753ce0",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/027-reference.stdout": "7f6b0ca149552d506dd7ee75f36b3040ed4b24bf11c44c5459ce51918c7fca63",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/027-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/028-reference.json": "584bd7911855fe647031fa7a2268e75864c2a20dadd0fd481d6d35115f76cd38",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/028-reference.stdout": "3bd521593f2e0d47a39e3ea6ab8cc3dd4f5d76e44ed0208882eec9d77bcc8b12",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/028-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/029-fused.json": "b0c4f4b65461ca4477e1453c2419a1ab01b664b2350d295ecda07ba971724842",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/029-fused.stdout": "4fcd90945e3af68cecf496036e14fa67497235b61a2944fff4d15b4ce8c71c34",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/029-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/030-fused.json": "40e1fd7db30ab648f09e8738549d55c4bb829aedbc0772b668115999afbcd8c2",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/030-fused.stdout": "efff6623b02fadefb361f765498f302f5dbf2928efe6ebe1a0eae888339ac6eb",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/030-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/031-reference.json": "cba056671dca6a45aeb2e65a139a79fe8229512f13c2d94214954f4f0b4c2900",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/031-reference.stdout": "1bb7ac575ba0574523fda193518094613f60895a4e276fb2757f9e249eb5f7d6",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/031-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/032-reference.json": "be9ab3157470c73a9f1f2fee8b80f19672b890f2bf5ece78cf810abb2603a951",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/032-reference.stdout": "0c54b559a313081f3774bffbfe3195f5bb084030d530fbf4155962dabc15f29e",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/032-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/033-fused.json": "2009f8450c43091c7d68c170b6a2eecd82080bac20a286784212cbf2477b70c7",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/033-fused.stdout": "a156ba4ddfe17b0f84cf3cac5d5b72a09d567cc9eef8c14783c529c31613f5a8",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/033-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/034-fused.json": "e0c71760ab963f6943be82abc5156768db3fe8035bae6352c91190eadfb3f27d",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/034-fused.stdout": "bcdca75bf691cde0f20143e7200eeb2ded142102af3517c9039b712eb99d50ef",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/034-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/035-reference.json": "5258d817afb346f44828448d149409c830af68caa4dc269235b4161885ac5a14",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/035-reference.stdout": "5f5e8344c27c1dd2f37dbf1ec9b3981b4a605058c2290b9d0c2bf02f628eea48",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/035-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/036-reference.json": "c354194915352c6555ebe8312ac98f65cb84aba9decb4ecfe39795a3e92988d0",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/036-reference.stdout": "d642180994e3277658426635e7d52dbaa43aa0c79b0c9fdea419d11d1dbbf180",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/036-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/037-fused.json": "cb41194d72657d93482b9d72a6a174aa565b70726357cb36d49f7a55210ddc8b",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/037-fused.stdout": "a28fd944a83c5e75d76ae6fa5f392f682abacaf730199ee223eca6b76022dded",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/037-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/038-fused.json": "e6bf71d1261e44e3241d2e991c471a6af83d5b29644e12016526e184efffb939",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/038-fused.stdout": "102da54adf39e96cdb7a47b18a9a2a3914674c4392a02e218874d314212d1b9d",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/038-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/039-reference.json": "e73325ca93cee82a7fe5ab02cb699f46953f36c2f163382babd7badef79429aa",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/039-reference.stdout": "dd2378e2ba98ba9c9d9e3f764871e9e279cb5fa52f06874e2e1ba4aacd960e2d",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/039-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/040-reference.json": "72d6ab78fdb5dd8be1c7a539fbc421869e2dbe703870aa23614dc22fe1ebf584",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/040-reference.stdout": "4db03091136eaf4bf584819ce381756d21445db343639d72e38f8311bde04012",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/040-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/041-fused.json": "a702daba4ac5f987f391226bef34ded727ae9d3993bf04c2a6e42b19f459e745",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/041-fused.stdout": "c26ec5d299deed8a8402c55e8333189735d42e5d5847269608404e7115c12365",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/041-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/042-fused.json": "e0b88712f20dfe3e253a1b226a3ee1b309da5f7260093bd69467e775abe55e3b",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/042-fused.stdout": "1722b091b075ee306b485b4cb7a8f219e27fbb60a3758e5f66af02ea5afde928",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/042-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/043-reference.json": "31b77c0a170333e7befceec93135a3d620f985eadf9380ce8dbff43823675f23",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/043-reference.stdout": "833ec0f13a29ab5bcfa0f04a6fdc20c25cf241fdbd810f4fcfb899e3be5a02ff",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/043-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/044-reference.json": "7f8cc6a7a0423dc14958b5111c173d7471a7cc46d1cb82fa6d137bfc3d569622",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/044-reference.stdout": "5e74727fa6118ffd36be3e146f1a262662239d3a6af66ca0d111df5557aa5c5f",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/044-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/045-fused.json": "6a7c1acad1d575aba5db1b4623da9e96302bf89b81be74bdefe1ce8b4d64808e",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/045-fused.stdout": "a712c3c36cfd577fc34edc91a6ae838d7628fe0dc6eced65a81744ddfedadf14",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/045-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/046-fused.json": "b7d031c0926b02c09d5f46f73492abb6d5603f5f9d795d2e884ad8fa58e9880c",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/046-fused.stdout": "68b7b400f6d0b99219c26d224ca6b8b531c5689cc74d9026736bc1df9d243d99",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/046-fused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/047-reference.json": "f0b77108c8a0ede415efe95bab03f395c5a462d4c98ef809c17db8bd3e68a271",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/047-reference.stdout": "179a2af87efde1df06a05a7bffcd8a97834a044843b1285675b392d42f8a7037",
+    "/private/tmp/kkt-fused-boruvka-rusage-capture02/047-reference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/kkt-fused-boruvka-rusage-host02/before.json": "271b5f7d8631fc4b478cd07ced7c0d4e1b7cf1483851ba360d63495154349e2f",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis02/calls.csv": "e1d41ac169bb442898aa302c6088378f83b044bb158aa889f1117faaf5d36b45",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis02/cases.csv": "c556c857485e1b762b4e8280b8a5807db8270695067348b4533c14e671471b07",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis02/pairs.csv": "fcbdc608dee76a9724bb3441f925390e2e1813e9cafc0e103f3bcdfd6c094831",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis02/adjacent.csv": "91a82c3edd17d78171667754c52ba7b0733e3510520a7455190db481e74349e9",
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis02/endpoints.csv": "3bf3110f05d6a70f35a1c6aabddb773f7e4339dc5b6e2716bd575872322c042d"
+  },
+  "tables": {
+    "calls": {
+      "rows": 144,
+      "columns": 67,
+      "cells": 9648,
+      "sha256": "e1d41ac169bb442898aa302c6088378f83b044bb158aa889f1117faaf5d36b45"
+    },
+    "cases": {
+      "rows": 48,
+      "columns": 116,
+      "cells": 5568,
+      "sha256": "c556c857485e1b762b4e8280b8a5807db8270695067348b4533c14e671471b07"
+    },
+    "pairs": {
+      "rows": 24,
+      "columns": 216,
+      "cells": 5184,
+      "sha256": "fcbdc608dee76a9724bb3441f925390e2e1813e9cafc0e103f3bcdfd6c094831"
+    },
+    "adjacent": {
+      "rows": 36,
+      "columns": 110,
+      "cells": 3960,
+      "sha256": "91a82c3edd17d78171667754c52ba7b0733e3510520a7455190db481e74349e9"
+    },
+    "endpoints": {
+      "rows": 24,
+      "columns": 110,
+      "cells": 2640,
+      "sha256": "3bf3110f05d6a70f35a1c6aabddb773f7e4339dc5b6e2716bd575872322c042d"
+    }
+  },
+  "cells_checked": 27000,
+  "calls_retained": 144,
+  "warmups_retained": 48,
+  "measured_calls": 96,
+  "all_24_pair_ratios": [
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n": 1024,
+      "order": "AB",
+      "instructions_per_N": "2136511/2367342",
+      "cycles_per_instruction": "3471077330028/3346902167297",
+      "cycles_per_N": "1466234/1566527",
+      "wall_ns_per_N": "1638749/1723875",
+      "cpu_ns_per_N": "410/431"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n": 16384,
+      "order": "BA",
+      "instructions_per_N": "526399874/577610713",
+      "cycles_per_instruction": "4850657512799261/4637830561080717",
+      "cycles_per_N": "16795594/17620941",
+      "wall_ns_per_N": "6665479/6991125",
+      "cpu_ns_per_N": "3809/3995"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n": 262144,
+      "order": "AB",
+      "instructions_per_N": "8471747097/9297020819",
+      "cycles_per_instruction": "7159838398468733381/6828159304645511283",
+      "cycles_per_N": "2310365397/2417975617",
+      "wall_ns_per_N": "611805125/647078417",
+      "cpu_ns_per_N": "611785/647081"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n": 1048576,
+      "order": "BA",
+      "instructions_per_N": "33931783464/37261814923",
+      "cycles_per_instruction": "377522322348450564007/358074090032753212752",
+      "cycles_per_N": "10131613909/10552763618",
+      "wall_ns_per_N": "1347087813/1407593125",
+      "cpu_ns_per_N": "2694158/2815189"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n": 1024,
+      "order": "BA",
+      "instructions_per_N": "32816924/36206893",
+      "cycles_per_instruction": "106174360274455/104232720205712",
+      "cycles_per_N": "2932435/3176188",
+      "wall_ns_per_N": "774146/838563",
+      "cpu_ns_per_N": "1547/1678"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n": 16384,
+      "order": "AB",
+      "instructions_per_N": "525211750/576610311",
+      "cycles_per_instruction": "28780499795013549/27628727606533375",
+      "cycles_per_N": "99826518/105209861",
+      "wall_ns_per_N": "26475584/27844667",
+      "cpu_ns_per_N": "26477/27844"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n": 262144,
+      "order": "BA",
+      "instructions_per_N": "1210239053/1329304333",
+      "cycles_per_instruction": "147120988353728942/138996914956619029",
+      "cycles_per_N": "110675174/114850793",
+      "wall_ns_per_N": "616963249/641809458",
+      "cpu_ns_per_N": "616966/641811"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n": 1048576,
+      "order": "AB",
+      "instructions_per_N": "33933785105/37276740507",
+      "cycles_per_instruction": "380359558473570025437/362366881834011200080",
+      "cycles_per_N": "10203669991/10678646096",
+      "wall_ns_per_N": "1331415708/2140409521",
+      "cpu_ns_per_N": "2662819/4212805"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n": 1024,
+      "order": "BA",
+      "instructions_per_N": "7098859/7966384",
+      "cycles_per_instruction": "6536963769304/6466854682089",
+      "cycles_per_N": "1641137/1821942",
+      "wall_ns_per_N": "78125/90151",
+      "cpu_ns_per_N": "1252/1443"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n": 16384,
+      "order": "AB",
+      "instructions_per_N": "99577449/111975038",
+      "cycles_per_instruction": "106989685358164/106200245555541",
+      "cycles_per_N": "955478/1066509",
+      "wall_ns_per_N": "6065177/6769802",
+      "cpu_ns_per_N": "24261/27080"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n": 262144,
+      "order": "BA",
+      "instructions_per_N": "8058429089/8872370742",
+      "cycles_per_instruction": "9341668586174755971/8928466741430057329",
+      "cycles_per_N": "2105788601/2215932322",
+      "wall_ns_per_N": "558177709/587464541",
+      "cpu_ns_per_N": "558179/587466"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n": 1048576,
+      "order": "AB",
+      "instructions_per_N": "32306822969/35556993803",
+      "cycles_per_instruction": "106638897195667751404/102438811391802881515",
+      "cycles_per_N": "2999097668/3170810435",
+      "wall_ns_per_N": "1191796563/1261494458",
+      "cpu_ns_per_N": "1191795/1261492"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n": 1024,
+      "order": "AB",
+      "instructions_per_N": "14972246/16646511",
+      "cycles_per_instruction": "12724438433655/12410165319988",
+      "cycles_per_N": "5350735/5802146",
+      "wall_ns_per_N": "1411625/1531333",
+      "cpu_ns_per_N": "1412/1531"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n": 16384,
+      "order": "BA",
+      "instructions_per_N": "502067662/563063011",
+      "cycles_per_instruction": "13215856323053993/12974244246030750",
+      "cycles_per_N": "23471363/25841625",
+      "wall_ns_per_N": "26266417/27343126",
+      "cpu_ns_per_N": "6567/6836"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n": 262144,
+      "order": "AB",
+      "instructions_per_N": "183386479/201857163",
+      "cycles_per_instruction": "424872166009434537/405678424827184102",
+      "cycles_per_N": "2104815899/2212150138",
+      "wall_ns_per_N": "2241046/2350781",
+      "cpu_ns_per_N": "560260/587697"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n": 1048576,
+      "order": "BA",
+      "instructions_per_N": "32291611670/35545045159",
+      "cycles_per_instruction": "107492855509114655931/102736165979501204980",
+      "cycles_per_N": "3024130509/3181512494",
+      "wall_ns_per_N": "1198875208/1263876833",
+      "cpu_ns_per_N": "2397723/2527742"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n": 1024,
+      "order": "AB",
+      "instructions_per_N": "15512323/17168256",
+      "cycles_per_instruction": "26020414812672/25353728519275",
+      "cycles_per_N": "1515612/1634425",
+      "wall_ns_per_N": "774208/805125",
+      "cpu_ns_per_N": "388/403"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n": 16384,
+      "order": "BA",
+      "instructions_per_N": "251763787/277726816",
+      "cycles_per_instruction": "14537676004775392/13935219518342551",
+      "cycles_per_N": "52345237/55350373",
+      "wall_ns_per_N": "13843166/14931625",
+      "cpu_ns_per_N": "13846/14933"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n": 262144,
+      "order": "AB",
+      "instructions_per_N": "4045431976/4466113219",
+      "cycles_per_instruction": "5185105778795169389/4860297837138192640",
+      "cycles_per_N": "1160988431/1201428640",
+      "wall_ns_per_N": "131471/133996",
+      "cpu_ns_per_N": "28386/28931"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n": 1048576,
+      "order": "BA",
+      "instructions_per_N": "16227755263/17915192829",
+      "cycles_per_instruction": "86457663721783438803/81838424201813924062",
+      "cycles_per_N": "4825941007/5043114274",
+      "wall_ns_per_N": "1330450209/1392008062",
+      "cpu_ns_per_N": "532181/556804"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n": 1024,
+      "order": "BA",
+      "instructions_per_N": "14295519/15933058",
+      "cycles_per_instruction": "14697114757882/14274576064665",
+      "cycles_per_N": "922429/998535",
+      "wall_ns_per_N": "728709/788917",
+      "cpu_ns_per_N": "243/263"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n": 16384,
+      "order": "AB",
+      "instructions_per_N": "248356176/274321909",
+      "cycles_per_instruction": "7073793951093139/6759552759454272",
+      "cycles_per_N": "25786471/27217172",
+      "wall_ns_per_N": "54601/57582",
+      "cpu_ns_per_N": "13652/14397"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n": 262144,
+      "order": "BA",
+      "instructions_per_N": "4049537276/4471143417",
+      "cycles_per_instruction": "1299135489368384421/1229893509605228041",
+      "cycles_per_N": "1162240052/1214848439",
+      "wall_ns_per_N": "76917125/80424406",
+      "cpu_ns_per_N": "76918/80425"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n": 1048576,
+      "order": "AB",
+      "instructions_per_N": "2705248929/2986635325",
+      "cycles_per_instruction": "5059040479425564200/4741160876560268963",
+      "cycles_per_N": "5081678808/5257735241",
+      "wall_ns_per_N": "1346535750/1392775583",
+      "cpu_ns_per_N": "1346539/1392777"
+    }
+  ],
+  "paired_counts": {
+    "instructions_per_N": {
+      "lower": 24,
+      "equal": 0,
+      "higher": 0
+    },
+    "cycles_per_instruction": {
+      "lower": 0,
+      "equal": 0,
+      "higher": 24
+    },
+    "cycles_per_N": {
+      "lower": 24,
+      "equal": 0,
+      "higher": 0
+    },
+    "wall_ns_per_N": {
+      "lower": 24,
+      "equal": 0,
+      "higher": 0
+    },
+    "cpu_ns_per_N": {
+      "lower": 24,
+      "equal": 0,
+      "higher": 0
+    }
+  },
+  "largest_ranges": {
+    "instructions_per_N": {
+      "min_exact": "2705248929/2986635325",
+      "max_exact": "33931783464/37261814923",
+      "min": 0.9057848162296145,
+      "max": 0.9106315281238616
+    },
+    "cycles_per_instruction": {
+      "min_exact": "106638897195667751404/102438811391802881515",
+      "max_exact": "5059040479425564200/4741160876560268963",
+      "min": 1.0410009228611663,
+      "max": 1.0670467868822706
+    },
+    "cycles_per_N": {
+      "min_exact": "2999097668/3170810435",
+      "max_exact": "5081678808/5257735241",
+      "min": 0.9458457796452913,
+      "max": 0.9665147777645581
+    },
+    "wall_ns_per_N": {
+      "min_exact": "1331415708/2140409521",
+      "max_exact": "1346535750/1392775583",
+      "min": 0.6220378366556518,
+      "max": 0.9668002271403978
+    },
+    "cpu_ns_per_N": {
+      "min_exact": "2662819/4212805",
+      "max_exact": "1346539/1392777",
+      "min": 0.6320774400903911,
+      "max": 0.9668015769933018
+    }
+  },
+  "six_largest_pair_ratios": [
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n": 1048576,
+      "order": "BA",
+      "instructions_per_N": "33931783464/37261814923",
+      "cycles_per_instruction": "377522322348450564007/358074090032753212752",
+      "cycles_per_N": "10131613909/10552763618",
+      "wall_ns_per_N": "1347087813/1407593125",
+      "cpu_ns_per_N": "2694158/2815189"
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n": 1048576,
+      "order": "AB",
+      "instructions_per_N": "33933785105/37276740507",
+      "cycles_per_instruction": "380359558473570025437/362366881834011200080",
+      "cycles_per_N": "10203669991/10678646096",
+      "wall_ns_per_N": "1331415708/2140409521",
+      "cpu_ns_per_N": "2662819/4212805"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n": 1048576,
+      "order": "AB",
+      "instructions_per_N": "32306822969/35556993803",
+      "cycles_per_instruction": "106638897195667751404/102438811391802881515",
+      "cycles_per_N": "2999097668/3170810435",
+      "wall_ns_per_N": "1191796563/1261494458",
+      "cpu_ns_per_N": "1191795/1261492"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n": 1048576,
+      "order": "BA",
+      "instructions_per_N": "32291611670/35545045159",
+      "cycles_per_instruction": "107492855509114655931/102736165979501204980",
+      "cycles_per_N": "3024130509/3181512494",
+      "wall_ns_per_N": "1198875208/1263876833",
+      "cpu_ns_per_N": "2397723/2527742"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n": 1048576,
+      "order": "BA",
+      "instructions_per_N": "16227755263/17915192829",
+      "cycles_per_instruction": "86457663721783438803/81838424201813924062",
+      "cycles_per_N": "4825941007/5043114274",
+      "wall_ns_per_N": "1330450209/1392008062",
+      "cpu_ns_per_N": "532181/556804"
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n": 1048576,
+      "order": "AB",
+      "instructions_per_N": "2705248929/2986635325",
+      "cycles_per_instruction": "5059040479425564200/4741160876560268963",
+      "cycles_per_N": "5081678808/5257735241",
+      "wall_ns_per_N": "1346535750/1392775583",
+      "cpu_ns_per_N": "1346539/1392777"
+    }
+  ],
+  "relative_normalized_growth": [
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n_lo": 1024,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "37261814923/36362373120",
+        "fused_growth": "1413824311/1367367040",
+        "relative_growth": "80328136129232688/79610277462953653",
+        "low_candidate_over_reference": "2136511/2367342",
+        "high_candidate_over_reference": "33931783464/37261814923"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "93682501983612585/58371639145882421",
+        "fused_growth": "108231522821657495/66335912794072768",
+        "relative_growth": "1263530278871025851504890320679079/1242902856383094708789051202117056",
+        "low_candidate_over_reference": "3471077330028/3346902167297",
+        "high_candidate_over_reference": "377522322348450564007/358074090032753212752"
+      },
+      "cycles_per_N": {
+        "reference_growth": "5276381809/3208247296",
+        "fused_growth": "10131613909/6005694464",
+        "relative_growth": "15871446742024043/15472820810674612",
+        "low_candidate_over_reference": "1466234/1566527",
+        "high_candidate_over_reference": "10131613909/10552763618"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "11260745/7060992",
+        "fused_growth": "1347087813/839039488",
+        "relative_growth": "18577688029083/18453534608005",
+        "low_candidate_over_reference": "1638749/1723875",
+        "high_candidate_over_reference": "1347087813/1407593125"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "2815189/1765376",
+        "fused_growth": "1347079/839680",
+        "relative_growth": "580591049/577113745",
+        "low_candidate_over_reference": "410/431",
+        "high_candidate_over_reference": "2694158/2815189"
+      }
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "n_lo": 16384,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "37261814923/36967085632",
+        "fused_growth": "4241472933/4211198992",
+        "relative_growth": "9799680820001324916/9807307340239259851",
+        "low_candidate_over_reference": "526399874/577610713",
+        "high_candidate_over_reference": "33931783464/37261814923"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "3047694658756719817/1969764726933307629",
+        "fused_growth": "2666640142557123733/1709713376271772848",
+        "relative_growth": "583628188025936595347450367367317673/578964924985377784250430452867125424",
+        "low_candidate_over_reference": "4850657512799261/4637830561080717",
+        "high_candidate_over_reference": "377522322348450564007/358074090032753212752"
+      },
+      "cycles_per_N": {
+        "reference_growth": "5276381809/3383220672",
+        "fused_growth": "10131613909/6449508096",
+        "relative_growth": "178528570925268369/177239933305899092",
+        "low_candidate_over_reference": "16795594/17620941",
+        "high_candidate_over_reference": "10131613909/10552763618"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "11260745/7158912",
+        "fused_growth": "1347087813/853181312",
+        "relative_growth": "75341274293277/75058259321855",
+        "low_candidate_over_reference": "6665479/6991125",
+        "high_candidate_over_reference": "1347087813/1407593125"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "2815189/1789760",
+        "fused_growth": "1347079/853216",
+        "relative_growth": "10763161210/10723054901",
+        "low_candidate_over_reference": "3809/3995",
+        "high_candidate_over_reference": "2694158/2815189"
+      }
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n_lo": 1024,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "37276740507/37075858432",
+        "fused_growth": "33933785105/33604530176",
+        "relative_growth": "1228636926381728765/1223307960185940468",
+        "low_candidate_over_reference": "32816924/36206893",
+        "high_candidate_over_reference": "33933785105/37276740507"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "48330074572842466/29599483969361829",
+        "fused_growth": "167426531307863842/99508619124380675",
+        "relative_growth": "2477869464746486084655170982043509/2404629491460947997192468294872275",
+        "low_candidate_over_reference": "106174360274455/104232720205712",
+        "high_candidate_over_reference": "380359558473570025437/362366881834011200080"
+      },
+      "cycles_per_N": {
+        "reference_growth": "667415381/406552064",
+        "fused_growth": "10203669991/6005626880",
+        "relative_growth": "8102193545343577/7828608891130940",
+        "low_candidate_over_reference": "2932435/3176188",
+        "high_candidate_over_reference": "10203669991/10678646096"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "2140409521/858688512",
+        "fused_growth": "332853927/198181376",
+        "relative_growth": "558237975173802/828494734522033",
+        "low_candidate_over_reference": "774146/838563",
+        "high_candidate_over_reference": "1331415708/2140409521"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "4212805/1718272",
+        "fused_growth": "2662819/1584128",
+        "relative_growth": "4468210282/6517209335",
+        "low_candidate_over_reference": "1547/1678",
+        "high_candidate_over_reference": "2662819/4212805"
+      }
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "n_lo": 16384,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "12425580169/12301019968",
+        "fused_growth": "6786757021/6722710400",
+        "relative_growth": "1304438025520081177/1305212141065157150",
+        "low_candidate_over_reference": "525211750/576610311",
+        "high_candidate_over_reference": "33933785105/37276740507"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "2052472482157831952/1307293562424846509",
+        "fused_growth": "535908737239559425/338749160959241439",
+        "relative_growth": "700590042240504644177746968409297325/695273331222897218454140866756658928",
+        "low_candidate_over_reference": "28780499795013549/27628727606533375",
+        "high_candidate_over_reference": "380359558473570025437/362366881834011200080"
+      },
+      "cycles_per_N": {
+        "reference_growth": "667415381/420839444",
+        "fused_growth": "10203669991/6388897152",
+        "relative_growth": "1073526701442981251/1066012056717973728",
+        "low_candidate_over_reference": "99826518/105209861",
+        "high_candidate_over_reference": "10203669991/10678646096"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "2140409521/891029344",
+        "fused_growth": "332853927/211804672",
+        "relative_growth": "9268206756957309/14167148016908816",
+        "low_candidate_over_reference": "26475584/27844667",
+        "high_candidate_over_reference": "1331415708/2140409521"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "4212805/1782016",
+        "fused_growth": "2662819/1694528",
+        "relative_growth": "74143532236/111542437985",
+        "low_candidate_over_reference": "26477/27844",
+        "high_candidate_over_reference": "2662819/4212805"
+      }
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n_lo": 1024,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "35556993803/32630308864",
+        "fused_growth": "32306822969/29076926464",
+        "relative_growth": "257368557591074096/252414085471370777",
+        "low_candidate_over_reference": "7098859/7966384",
+        "high_candidate_over_reference": "32306822969/35556993803"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "50519787032834080/32391390201712713",
+        "fused_growth": "85160685889443248/53019922526875753",
+        "relative_growth": "172404562905652882533445975850739/167409699659695324679115726503890",
+        "low_candidate_over_reference": "6536963769304/6466854682089",
+        "high_candidate_over_reference": "106638897195667751404/102438811391802881515"
+      },
+      "cycles_per_N": {
+        "reference_growth": "3170810435/1865668608",
+        "fused_growth": "749774417/420131072",
+        "relative_growth": "5464182003431256/5203734324864595",
+        "low_candidate_over_reference": "1641137/1821942",
+        "high_candidate_over_reference": "2999097668/3170810435"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "630747229/369258496",
+        "fused_growth": "1191796563/640000000",
+        "relative_growth": "107441651951013/98554254531250",
+        "low_candidate_over_reference": "78125/90151",
+        "high_candidate_over_reference": "1191796563/1261494458"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "315373/184704",
+        "fused_growth": "1191795/641024",
+        "relative_growth": "1719760185/1579387984",
+        "low_candidate_over_reference": "1252/1443",
+        "high_candidate_over_reference": "1191795/1261492"
+      }
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "n_lo": 16384,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "35556993803/35832012160",
+        "fused_growth": "32306822969/31864783680",
+        "relative_growth": "3617557729613047822/3540674737011548547",
+        "low_candidate_over_reference": "99577449/111975038",
+        "high_candidate_over_reference": "32306822969/35556993803"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "887629047374803825/606749662461499632",
+        "fused_growth": "373303118851611165/246947668774193456",
+        "relative_growth": "404467038141143133024369723668913/391424864259760582811280715354945",
+        "low_candidate_over_reference": "106989685358164/106200245555541",
+        "high_candidate_over_reference": "106638897195667751404/102438811391802881515"
+      },
+      "cycles_per_N": {
+        "reference_growth": "3170810435/2184210432",
+        "fused_growth": "749774417/489204736",
+        "relative_growth": "1599282327400506/1514819806406465",
+        "low_candidate_over_reference": "955478/1066509",
+        "high_candidate_over_reference": "2999097668/3170810435"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "630747229/433267328",
+        "fused_growth": "1191796563/776342656",
+        "relative_growth": "4034113377895263/3825593586144533",
+        "low_candidate_over_reference": "6065177/6769802",
+        "high_candidate_over_reference": "1191796563/1261494458"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "315373/216640",
+        "fused_growth": "397265/258784",
+        "relative_growth": "2689484050/2550421451",
+        "low_candidate_over_reference": "24261/27080",
+        "high_candidate_over_reference": "1191795/1261492"
+      }
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n_lo": 1024,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "35545045159/34092054528",
+        "fused_growth": "16145805835/15331579904",
+        "relative_growth": "268771334436191685/266094580100828557",
+        "low_candidate_over_reference": "14972246/16646511",
+        "high_candidate_over_reference": "32291611670/35545045159"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "22697606883432186/14731252970650801",
+        "fused_growth": "135834077750559642/86391928384538725",
+        "relative_growth": "8551308381959588029952045750313/8379871916127720586755745420525",
+        "low_candidate_over_reference": "12724438433655/12410165319988",
+        "high_candidate_over_reference": "107492855509114655931/102736165979501204980"
+      },
+      "cycles_per_N": {
+        "reference_growth": "4772268741/2970698752",
+        "fused_growth": "9072391527/5479152640",
+        "relative_growth": "8773223368136157/8511715127291545",
+        "low_candidate_over_reference": "5350735/5802146",
+        "high_candidate_over_reference": "3024130509/3181512494"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "1263876833/784042496",
+        "fused_growth": "149859401/90344000",
+        "relative_growth": "1835877168892264/1784120134383625",
+        "low_candidate_over_reference": "1411625/1531333",
+        "high_candidate_over_reference": "1198875208/1263876833"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "1263871/783872",
+        "fused_growth": "2397723/1445888",
+        "relative_growth": "3670913913/3569171704",
+        "low_candidate_over_reference": "1412/1531",
+        "high_candidate_over_reference": "2397723/2527742"
+      }
+    },
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "n_lo": 16384,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "35545045159/36036032704",
+        "fused_growth": "16145805835/16066165184",
+        "relative_growth": "9091106048476469185/8923008859331774129",
+        "low_candidate_over_reference": "502067662/563063011",
+        "high_candidate_over_reference": "32291611670/35545045159"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "895696002202879717/612361151737962250",
+        "fused_growth": "2277477201354749937/1515856278723212420",
+        "relative_growth": "139463856207854563057395179869587825/135774640876651552203078329710048514",
+        "low_candidate_over_reference": "13215856323053993/12974244246030750",
+        "high_candidate_over_reference": "107492855509114655931/102736165979501204980"
+      },
+      "cycles_per_N": {
+        "reference_growth": "1590756247/1102576000",
+        "fused_growth": "9072391527/6008668928",
+        "relative_growth": "78148446564637125/74674434635709322",
+        "low_candidate_over_reference": "23471363/25841625",
+        "high_candidate_over_reference": "3024130509/3181512494"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "1263876833/874980032",
+        "fused_growth": "149859401/105065668",
+        "relative_growth": "32780995870620208/33197515932217361",
+        "low_candidate_over_reference": "26266417/27343126",
+        "high_candidate_over_reference": "1198875208/1263876833"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "1263871/875008",
+        "fused_growth": "799241/560384",
+        "relative_growth": "2731805738/2766613619",
+        "low_candidate_over_reference": "6567/6836",
+        "high_candidate_over_reference": "2397723/2527742"
+      }
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n_lo": 1024,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "1990576981/1953366016",
+        "fused_growth": "16227755263/15884618752",
+        "relative_growth": "30955806295614592/30878473085636863",
+        "low_candidate_over_reference": "15512323/17168256",
+        "high_candidate_over_reference": "16227755263/17915192829"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "4810082049627008/3253448782170925",
+        "fused_growth": "74861555679529261/49189961219331912",
+        "relative_growth": "243558237156985367938333640936425/236607749482957080888258551479296",
+        "low_candidate_over_reference": "26020414812672/25353728519275",
+        "high_candidate_over_reference": "86457663721783438803/81838424201813924062"
+      },
+      "cycles_per_N": {
+        "reference_growth": "2521557137/1673651200",
+        "fused_growth": "4825941007/3103973376",
+        "relative_growth": "7887638630365975/7643404511045688",
+        "low_candidate_over_reference": "1515612/1634425",
+        "high_candidate_over_reference": "4825941007/5043114274"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "696004031/206112000",
+        "fused_growth": "1330450209/396394496",
+        "relative_growth": "1071178724521125/1077703777664896",
+        "low_candidate_over_reference": "774208/805125",
+        "high_candidate_over_reference": "1330450209/1392008062"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "696005/206336",
+        "fused_growth": "2660905/794624",
+        "relative_growth": "214468943/216039952",
+        "low_candidate_over_reference": "388/403",
+        "high_candidate_over_reference": "532181/556804"
+      }
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "n_lo": 16384,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "17915192829/17774516224",
+        "fused_growth": "16227755263/16112882368",
+        "relative_growth": "4506882800020232608/4510396791464283423",
+        "low_candidate_over_reference": "251763787/277726816",
+        "high_candidate_over_reference": "16227755263/17915192829"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "1400608070042171584/991612605452075217",
+        "fused_growth": "1214997183760913509/849445695219732331",
+        "relative_growth": "109527865727826659758389526881764223/108158226889758181502537137314025664",
+        "low_candidate_over_reference": "14537676004775392/13935219518342551",
+        "high_candidate_over_reference": "86457663721783438803/81838424201813924062"
+      },
+      "cycles_per_N": {
+        "reference_growth": "2521557137/1771211936",
+        "fused_growth": "4825941007/3350095168",
+        "relative_growth": "267117634813445611/263983011890612938",
+        "low_candidate_over_reference": "52345237/55350373",
+        "high_candidate_over_reference": "4825941007/5043114274"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "696004031/238906000",
+        "fused_growth": "1330450209/442981312",
+        "relative_growth": "19865783601959625/19269798675604292",
+        "low_candidate_over_reference": "13843166/14931625",
+        "high_candidate_over_reference": "1330450209/1392008062"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "696005/238928",
+        "fused_growth": "2660905/886144",
+        "relative_growth": "7947058873/7709508184",
+        "low_candidate_over_reference": "13846/14933",
+        "high_candidate_over_reference": "532181/556804"
+      }
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n_lo": 1024,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "8959905975/8157725696",
+        "fused_growth": "901749643/813256192",
+        "relative_growth": "14367629363398294/14231834011536225",
+        "low_candidate_over_reference": "14295519/15933058",
+        "high_candidate_over_reference": "2705248929/2986635325"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "41885900271748489/26840339138239875",
+        "fused_growth": "1345282147252988/831800021442847",
+        "relative_growth": "36107829068889752558916654496500/34840692744193344134561272108183",
+        "low_candidate_over_reference": "14697114757882/14274576064665",
+        "high_candidate_over_reference": "5059040479425564200/4741160876560268963"
+      },
+      "cycles_per_N": {
+        "reference_growth": "5257735241/3067499520",
+        "fused_growth": "211736617/118070912",
+        "relative_growth": "5074234148546280/4849887460620389",
+        "low_candidate_over_reference": "922429/998535",
+        "high_candidate_over_reference": "5081678808/5257735241"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "1392775583/807851008",
+        "fused_growth": "224422625/124366336",
+        "relative_growth": "354101648094250/338309367437449",
+        "low_candidate_over_reference": "728709/788917",
+        "high_candidate_over_reference": "1346535750/1392775583"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "464259/269312",
+        "fused_growth": "1346539/746496",
+        "relative_growth": "354139757/338444811",
+        "low_candidate_over_reference": "243/263",
+        "high_candidate_over_reference": "1346539/1392777"
+      }
+    },
+    {
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "n_lo": 16384,
+      "n_hi": 1048576,
+      "instructions_per_N": {
+        "reference_growth": "8959905975/8778301088",
+        "fused_growth": "2705248929/2649132544",
+        "relative_growth": "247369683507828487/247249776141172400",
+        "low_candidate_over_reference": "248356176/274321909",
+        "high_candidate_over_reference": "2705248929/2986635325"
+      },
+      "cycles_per_instruction": {
+        "reference_growth": "1442311968327695069/975453208101610800",
+        "fused_growth": "35057397678197728/23252941018479853",
+        "relative_growth": "34196851032891935659911237700262400/33537995129771475260284389703944857",
+        "low_candidate_over_reference": "7073793951093139/6759552759454272",
+        "high_candidate_over_reference": "5059040479425564200/4741160876560268963"
+      },
+      "cycles_per_N": {
+        "reference_growth": "5257735241/3483798016",
+        "fused_growth": "635209851/412583536",
+        "relative_growth": "138308926166090976/135578437317724511",
+        "low_candidate_over_reference": "25786471/27217172",
+        "high_candidate_over_reference": "5081678808/5257735241"
+      },
+      "wall_ns_per_N": {
+        "reference_growth": "1392775583/921312000",
+        "fused_growth": "5386143/3494464",
+        "relative_growth": "77536221556500/76046939607383",
+        "low_candidate_over_reference": "54601/57582",
+        "high_candidate_over_reference": "1346535750/1392775583"
+      },
+      "cpu_ns_per_N": {
+        "reference_growth": "464259/307136",
+        "fused_growth": "1346539/873728",
+        "relative_growth": "6462040661/6338063868",
+        "low_candidate_over_reference": "13652/14397",
+        "high_candidate_over_reference": "1346539/1392777"
+      }
+    }
+  ],
+  "minimum_case_P_shares": {
+    "reference": {
+      "p_instruction_share": "12414323469/12425580169",
+      "p_cycle_share": "10624252645/10678646096",
+      "p_time_share": "100582554/101108089"
+    },
+    "fused": {
+      "p_instruction_share": "1",
+      "p_cycle_share": "1",
+      "p_time_share": "1"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Independent reporting-source review
+
+PASS, source only. Reviewed the held generator and flat archiver, exact origins/deltas and both preserved refinement stages. The generator retains 24 paired five-metric ratios, six largest absolute comparisons, both endpoint intervals, coherent versus separate-median definitions, P/kernel shares, repeat maxima and clock/cycle disagreements. The additional chronological table is ordered by retained launch index; all six largest Hierarchy G2 calls include warmups. Counted cycles/CPU-nanosecond and task-time/CPU boundary differences use exact rational arithmetic with explicit units, without identifying a physical frequency. Endpoint rate growth is exactly C/N growth divided by CPU/N growth.
+
+The baseline is fresh selected031; the nonterminal 3m+3x1 versus 4m scan tradeoff and 16*x1 populated payload are correctly bounded. The four changed work fields and 61/18 equality scopes remain explicit. The root-omission note is held theory, prior stable-base results have a different baseline, and incomplete Google work is excluded. Capture02 remains separate; future replicate additions need their own reviewed delta.
+
+The archiver requires completed capture/build/analysis/audit/render/QA/native-gate/manual/report-review joins before writing; plans exclusive destinations and report links; copies exact evidence bytes with final source/destination rechecks; retains native exclusions by SHA/size. The added raw-auditor preparation map preserves source provenance. No old controller is imported or invoked. Null result/archive bindings currently block execution. This review does not substitute for a generated-report numerical/link review or actual visual QA.
+
+No experiment imports, tests, results arithmetic, rendering, native execution or archive mutation. Only small source/metadata/hash reads and AST checks.

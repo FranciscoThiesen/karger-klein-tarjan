@@ -1,0 +1,22 @@
+--- before-qa01-key/make_report.py
++++ make_report.py
+@@ -105,7 +105,7 @@
+     need(render['input_sha256'][binding['records']['analysis']['path']]==binding['records']['analysis']['sha256'] and qa['render_sha256']==binding['records']['render']['sha256'],'render/analysis/QA join')
+     figdir=Path(binding['records']['render']['path']).parent
+     for name,h in render['output_sha256'].items():raw(figdir/name,h)
+-    need(qa['png_sha256']==sha(figdir/'paired-counter-cost.png'),'PNG QA join')
++    need(qa['image_sha256']==sha(figdir/'paired-counter-cost.png'),'PNG QA join')
+     data=Path(binding['records']['analysis']['path']).parent
+     for name,h in info['output_sha256'].items():raw(data/name,h)
+     def rows(name):return list(csv.DictReader(io.StringIO(raw(data/(name+'.csv')).decode())))
+--- before-qa01-key/archive.py
++++ archive.py
+@@ -48,7 +48,7 @@
+     for n,v in audit['tables'].items():need(v['sha256']==analysis['output_sha256'][n+'.csv'],'independent CSV join')
+     fig=TMP/'kkt-fused-boruvka-rusage-figures01';render=check(fig/'render.json','rendered_pending_visual_review');qa=check(bindings['records']['visual_review']['path'])
+     need(render['cases']==24 and render['plotted_values']==72 and render['input_sha256'][str(analysis_path)]==sha(analysis_path),'figure/analysis matrix')
+-    need(qa['render_sha256']==sha(fig/'render.json') and qa['png_sha256']==sha(fig/'paired-counter-cost.png'),'root visual QA join')
++    need(qa['render_sha256']==sha(fig/'render.json') and qa['image_sha256']==sha(fig/'paired-counter-cost.png'),'root visual QA join')
+     for n,h in render['output_sha256'].items():need(sha(fig/n)==h,'figure output drift')
+     second=bindings['records02'];cap2=check(second['capture']['path']);info2=check(second['analysis']['path']);audit2=check(second['audit']['path']);render2=check(second['render']['path'],'rendered_pending_visual_review');qa2=check(second['visual_review']['path'])
+     need(cap2['build_record_sha256']==cap['build_record_sha256'] and cap2['declaration']==cap['declaration'] and len(cap2['captures'])==48 and cap2['owned_groups_empty'] is True and cap2['native_process_may_still_be_running'] is False,'identical full closed repeat')

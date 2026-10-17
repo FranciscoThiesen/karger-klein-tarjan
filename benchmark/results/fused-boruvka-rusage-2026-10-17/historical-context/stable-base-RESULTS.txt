@@ -1,0 +1,101 @@
+# Stable metadata base: fewer instructions, mixed execution costs
+
+**This was a busy-host diagnostic, not a certified speedup.** The one-minute load on this 16-logical-CPU machine was 161.39 before capture, then 36.49 and 19.43 at two sparse mid-run observations, and 8.09 after completion. These are not per-child observations or a measure of external load alone. Every observation remains in the [host records](../../benchmark/results/colocated-stable-base-2026-10-17/host-context01/before.json); [mid01](../../benchmark/results/colocated-stable-base-2026-10-17/host-context01/mid01.json), [mid02](../../benchmark/results/colocated-stable-base-2026-10-17/host-context01/mid02.json), [after](../../benchmark/results/colocated-stable-base-2026-10-17/host-context01/after.json).
+
+Caching the co-located array's base pointer reduced observed instructions/N in **24 of 24 cases**, by 0.35–2.64%. Cycles/N fell in 14, CPU/N in 8, and wall/N in 8. At 1M vertices, cycles improved in 4 of six cases, but both clocks improved in only 2. This removes a real instruction dependency; it does not establish a broad runtime improvement or tame the scaling curve.
+
+The baseline is the **current co-located vector-reference implementation**, parent `8dcc1201f9b81b95384e2e44e0d18748bdbfd21b`. This is not a direct comparison with scalar metadata or the selected prefix implementation. Only the verifier object differs between the paired executables; seven production objects and the original counter main are identical. Assertions remain enabled, and no public default changes.
+
+The source replaces a borrowed vector reference with its stable typed `Slot*` base. Actual disassembly confirms one fewer dependent base load in both hot add and lookup functions. Six object callers retain identical instruction words and relocation targets; linked calls and caller frames were checked. The constructor also changes: it grows from 584 to 592 bytes, and its reset loop reloads the stored base and size. That tradeoff is part of this experiment. Owner lifetime, allocation/alignment, sequential reset, guard ordering, query order and fallback remain unchanged. [Root code review](../../benchmark/results/colocated-stable-base-2026-10-17/native-gates01/codegen/ROOT_REVIEW.md), [independent review](../../benchmark/results/colocated-stable-base-2026-10-17/native-gates01/codegen/REVIEW.md).
+
+## Full retained comparison
+
+Ratios are stable base / current co-located; values below one are lower observations. N=n+m. I/N and C/N use coherent sums over the same two measured calls; C/I uses those sums, so C/N=(I/N)(C/I) exactly. CPU and wall clocks have narrower boundaries than the task user/kernel counter envelope.
+
+| Input | n | I/N | C/I | C/N | CPU/N | wall/N |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hierarchy G1 | 1,024 | 0.993630 | 1.703208 | 1.692358 | 1.241095 | 1.240439 |
+| Hierarchy G1 | 16,384 | 0.991835 | 0.994674 | 0.986553 | 1.254844 | 1.254694 |
+| Hierarchy G1 | 262,144 | 0.992588 | 1.065442 | 1.057545 | 0.986343 | 0.990332 |
+| Hierarchy G1 | 1,048,576 | 0.993409 | 1.025461 | 1.018703 | 1.130724 | 1.130536 |
+| Hierarchy G2 | 1,024 | 0.993009 | 0.983351 | 0.976476 | 1.560039 | 1.560036 |
+| Hierarchy G2 | 16,384 | 0.973949 | 0.968581 | 0.943348 | 1.148910 | 1.148913 |
+| Hierarchy G2 | 262,144 | 0.991612 | 0.986398 | 0.978124 | 0.915030 | 0.914205 |
+| Hierarchy G2 | 1,048,576 | 0.991009 | 1.113593 | 1.103581 | 1.077037 | 1.085303 |
+| Shuffled weights G1 | 1,024 | 0.992103 | 0.990533 | 0.982711 | 1.125380 | 1.125539 |
+| Shuffled weights G1 | 16,384 | 0.973603 | 0.973603 | 0.947903 | 0.947027 | 0.947066 |
+| Shuffled weights G1 | 262,144 | 0.991888 | 1.003050 | 0.994913 | 1.011726 | 1.011919 |
+| Shuffled weights G1 | 1,048,576 | 0.996517 | 0.960995 | 0.957647 | 0.960841 | 0.955341 |
+| Shuffled weights G2 | 1,024 | 0.994181 | 1.028326 | 1.022342 | 1.390830 | 1.389773 |
+| Shuffled weights G2 | 16,384 | 0.991692 | 0.987320 | 0.979118 | 1.604867 | 1.605058 |
+| Shuffled weights G2 | 262,144 | 0.992610 | 1.169724 | 1.161080 | 1.205242 | 1.261484 |
+| Shuffled weights G2 | 1,048,576 | 0.992529 | 0.821227 | 0.815092 | 0.924801 | 0.865249 |
+| Random G1 | 1,024 | 0.992496 | 0.991945 | 0.984501 | 0.986616 | 0.986474 |
+| Random G1 | 16,384 | 0.991386 | 0.978078 | 0.969653 | 0.836736 | 0.836769 |
+| Random G1 | 262,144 | 0.992445 | 1.008830 | 1.001209 | 1.032770 | 1.032801 |
+| Random G1 | 1,048,576 | 0.992166 | 0.954717 | 0.947238 | 1.040885 | 1.044431 |
+| Random G2 | 1,024 | 0.992487 | 1.017074 | 1.009433 | 1.192000 | 1.191582 |
+| Random G2 | 16,384 | 0.993736 | 1.365770 | 1.357216 | 0.922267 | 0.963269 |
+| Random G2 | 262,144 | 0.993631 | 1.270154 | 1.262065 | 1.062255 | 1.176732 |
+| Random G2 | 1,048,576 | 0.991676 | 0.951340 | 0.943421 | 1.013898 | 1.008421 |
+
+[All paired values](../../benchmark/results/colocated-stable-base-2026-10-17/analysis01/pairs.csv) and [all raw-call summaries](../../benchmark/results/colocated-stable-base-2026-10-17/analysis01/calls.csv) retain warmups, repeat variation, P subsets and clock disagreement. No overhead subtraction or confidence interval is applied.
+
+![All 24 paired counter comparisons](../../benchmark/results/colocated-stable-base-2026-10-17/figures01/paired-counter-cost.png)
+
+The protocol retains three families, four vertex counts (1K,16K,256K,1M), two graph seeds and sampler 3001. Hierarchy and shuffled inputs have m=32n; random has m=16n. Shuffling changes core weights while retaining physical topology, labels and edge order. G1=19000013 runs ascending sizes and G2=19000043 descending; seed and size order remain confounded. There are 48 serial children, 12 AB/12 BA pairs, one warmup and two measured calls per child: all 144 calls are retained, with only the 48 declared warmups excluded from summaries. Two calls in one process are dependent observations. [Capture declaration and receipts](../../benchmark/results/colocated-stable-base-2026-10-17/capture01/capture.json).
+
+## Absolute largest cases
+
+Reference → candidate. Times are two-call means in seconds; these values expose the denominators behind the ratios.
+
+| Input | I/N | C/I | C/N | CPU seconds | Wall seconds |
+| --- | --- | --- | --- | --- | --- |
+| Hierarchy G1 | 564.165 → 560.447 | 0.280 → 0.287 | 157.759 → 160.710 | 3.237900 → 3.661172 | 3.260109 → 3.685670 |
+| Hierarchy G2 | 563.926 → 558.856 | 0.266 → 0.296 | 150.099 → 165.646 | 3.420281 → 3.683768 | 3.423412 → 3.715439 |
+| Shuffled weights G1 | 537.897 → 536.024 | 0.271 → 0.260 | 145.714 → 139.542 | 3.243595 → 3.116579 | 3.269181 → 3.123181 |
+| Shuffled weights G2 | 539.396 → 535.367 | 0.302 → 0.248 | 162.678 → 132.598 | 3.238335 → 2.994814 | 3.462575 → 2.995990 |
+| Random G1 | 525.292 → 521.177 | 0.297 → 0.284 | 156.160 → 147.920 | 1.766827 → 1.839063 | 1.772886 → 1.851656 |
+| Random G2 | 525.628 → 521.253 | 0.285 → 0.271 | 149.841 → 141.363 | 1.616232 → 1.638694 | 1.625459 → 1.639147 |
+
+## Both growth ranges
+
+Each value is high/low per-N growth, reference → candidate. A slower low-size baseline can make growth look flatter; the full paired table above remains essential. These four-size diagnostics are not Google Benchmark fits.
+
+1,024 → 1,048,576 vertices:
+
+| Input | I/N | C/I | C/N | CPU/N | wall/N |
+| --- | --- | --- | --- | --- | --- |
+| Hierarchy G1 | 1.031 → 1.030 | 1.569 → 0.944 | 1.616 → 0.973 | 1.532 → 1.396 | 1.544 → 1.407 |
+| Hierarchy G2 | 1.008 → 1.006 | 1.510 → 1.710 | 1.522 → 1.720 | 2.174 → 1.501 | 2.177 → 1.515 |
+| Shuffled weights G1 | 1.094 → 1.099 | 1.583 → 1.536 | 1.732 → 1.688 | 2.407 → 2.055 | 2.427 → 2.060 |
+| Shuffled weights G2 | 1.050 → 1.048 | 1.754 → 1.401 | 1.842 → 1.468 | 2.302 → 1.530 | 2.461 → 1.532 |
+| Random G1 | 1.023 → 1.022 | 1.554 → 1.496 | 1.590 → 1.529 | 2.199 → 2.320 | 2.208 → 2.338 |
+| Random G2 | 1.104 → 1.103 | 1.536 → 1.437 | 1.696 → 1.585 | 1.943 → 1.652 | 1.953 → 1.653 |
+
+16,384 → 1,048,576 vertices:
+
+| Input | I/N | C/I | C/N | CPU/N | wall/N |
+| --- | --- | --- | --- | --- | --- |
+| Hierarchy G1 | 0.993 → 0.995 | 1.480 → 1.526 | 1.470 → 1.518 | 1.505 → 1.356 | 1.515 → 1.365 |
+| Hierarchy G2 | 0.993 → 1.010 | 1.403 → 1.613 | 1.392 → 1.629 | 1.557 → 1.459 | 1.558 → 1.472 |
+| Shuffled weights G1 | 0.994 → 1.017 | 1.471 → 1.452 | 1.462 → 1.477 | 1.275 → 1.293 | 1.285 → 1.296 |
+| Shuffled weights G2 | 1.009 → 1.010 | 1.662 → 1.382 | 1.678 → 1.397 | 2.523 → 1.454 | 2.698 → 1.454 |
+| Random G1 | 1.007 → 1.008 | 1.456 → 1.422 | 1.467 → 1.433 | 1.581 → 1.967 | 1.587 → 1.981 |
+| Random G2 | 1.020 → 1.018 | 1.404 → 0.978 | 1.432 → 0.996 | 1.156 → 1.271 | 1.159 → 1.214 |
+
+[All adjacent changes](../../benchmark/results/colocated-stable-base-2026-10-17/analysis01/adjacent.csv) and [both endpoint ranges](../../benchmark/results/colocated-stable-base-2026-10-17/analysis01/endpoints.csv) remain available.
+
+## Limits and validation
+
+Cycles and at least one clock disagree in direction in 10 cases: Hierarchy G1/16,384, Hierarchy G1/262,144, Hierarchy G2/1,024, Hierarchy G2/16,384, Shuffled weights G1/1,024, Shuffled weights G1/262,144, Shuffled weights G2/16,384, Random G1/1,048,576, Random G2/16,384, Random G2/1,048,576. Counts of cycles, elapsed CPU time and P-core subsets are different measurements. Their ratios do not establish core frequency, cache level, throttling or a causal explanation.
+
+Hierarchy G1/1K is a particularly clear execution-context mismatch: the reference has 100% P-subset instructions, cycles and task time, while the candidate has 0% in all three. Its 69.24% cycle increase and 24.04% wall-time increase cannot be treated as an isolated effect of the pointer change.
+
+The largest instructions max/min−1 spread between the two measured calls is 3.96% (stable_base, Hierarchy G1/16,384). The largest cycles max/min−1 spread between the two measured calls is 37.46% (reference, Shuffled weights G2/1,048,576). The largest cpu_ns max/min−1 spread between the two measured calls is 50.64% (reference, Shuffled weights G2/262,144). The largest wall_ns max/min−1 spread between the two measured calls is 52.06% (reference, Shuffled weights G2/262,144). 
+
+The completed prerequisite gate has 40 build/profile commands, four actual-code listings and 27 correctness commands. Native and ASan+UBSan full-suite output matches the old co-located control byte-for-byte: all 1,344 records and all 65 work fields are exact. Focused helper, plain retention and 21 expected assertion deaths pass. Existing unchanged prerequisite rejection checks are replayed evidence, not new executions. The stable-base patch itself adds no +3V adjustment; that belonged to the earlier scalar/co-location comparison. [Correctness record](../../benchmark/results/colocated-stable-base-2026-10-17/native-gates01/correctness/stage.json), [root full-output join](../../benchmark/results/colocated-stable-base-2026-10-17/native-gates01/correctness/ROOT_FULL_OUTPUT_JOIN.json).
+
+The strict analysis replayed its completed prerequisites and all 48 child receipts. Root independently reconstructed all 120 paired metric ratios directly from the raw rows and matched the exports. Independent reconstruction of all five CSVs is recorded separately in the [raw arithmetic audit](../../benchmark/results/colocated-stable-base-2026-10-17/independent-audit01/NOTE.md); [root ratio review](../../benchmark/results/colocated-stable-base-2026-10-17/root-audit01/ROOT_RATIO_REVIEW.json); [strict analysis](../../benchmark/results/colocated-stable-base-2026-10-17/analysis01/analysis.json). No native activity is implied by arithmetic review.
+
+No new Google Benchmark fit was run, and this comparison does not change the earlier distinction: selected-prefix instructions grew approximately linearly while execution cost per instruction rose. The stable-base result remains a mixed diagnostic, with every loss and both clocks retained. It is not adopted as a general performance improvement.

@@ -1,0 +1,9 @@
+# Independent finite-executor source review
+
+PASS for the held executor, README and eight-check CODEGEN protocol. This is a source-only review; no experiment imports, tests, builds, disassembly or native execution were performed. The command/reuse recipe was authored by this reviewer and is independently reviewed by packed_runner; this note does not represent independent authorship of that recipe.
+
+The inherited `receipt()` and `environment()` functions are byte-identical to the completed in-place executor. The new flat bridge binds the owner inventory and all declared inputs, retains serial bounded ownership and failures, checks exact tool output/product/receipt inventories, and replays prior-stage digests before proceeding. Correctness requires the actual eight-listing collection plus two distinct substantive review notes, and saved correctness replay repeats that manual binding and the positive-output comparisons.
+
+The 79/8/14 inventory fits the finite stages. All fourteen positives remain represented; full native/SAN outputs compare all 65 fields within each policy, fresh reference matches historical selected-prefix streams, and cross-policy comparison keeps the 61 unchanged fields while retaining the four differences. Helper and solver markers, ordered aggregate observations, plain retention and standalone certificates have explicit output checks. No invalid old diagnostic `3*edges` constraint is imposed on fusion. The source oracle remains responsible for the exact four branch formulas and private 18-field phase equality.
+
+The README uses the canonical Python interpreter, stops after codegen for actual review, and relies on the existing final replay rather than requesting redundant checks. No capture or performance result is claimed. Exact current hashes and the inherited-source binding are in the companion JSON.

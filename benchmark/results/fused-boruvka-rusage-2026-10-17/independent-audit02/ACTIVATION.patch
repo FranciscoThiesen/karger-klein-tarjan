@@ -1,0 +1,17 @@
+--- audit01/audit.py
++++ audit02/audit.py
+@@ -4,10 +4,10 @@
+ import csv,hashlib,io,json
+ 
+ OUT=Path(__file__).resolve().parent
+-SOURCE=Path('/private/tmp/kkt-fused-boruvka-rusage-analysis01')
+-CAPTURE=Path('/private/tmp/kkt-fused-boruvka-rusage-capture01/capture.json')
+-CAPTURE_SHA = '7bb9ca8056ce689cd2fd95ef66e65a2e988c4f9d62e13ea42e62f67bfc6f10b5'  # Bind only after complete capture and strict analysis.
+-ANALYSIS_SHA = '4e9c0df6934ca45a9d6811abe1b48fb2ebcdbaee176d8f1cce7db8119b469429'  # No active/partial result reads.
++SOURCE=Path('/private/tmp/kkt-fused-boruvka-rusage-analysis02')
++CAPTURE=Path('/private/tmp/kkt-fused-boruvka-rusage-capture02/capture.json')
++CAPTURE_SHA = '1dc29dbc69886f467aeaf8acb8183e74c66b2efebed822247fadba48c4f93f55'  # Bind only after complete capture and strict analysis.
++ANALYSIS_SHA = '91f948284bac47237a07a239a11a2a16b6da67b9f172ef6d70a2fd867eb5f997'  # No active/partial result reads.
+ POLICIES=('reference','fused')
+ FAMILIES=('leaf_hierarchy4','leaf_shuffled4','gnm_random')
+ SEEDS=(19000013,19000043)

@@ -1,0 +1,38 @@
+--- review-refinements01/make_report.py
++++ make_report.py
+@@ -93,6 +93,16 @@
+     text+='\n## Execution-context limits\n\n'
+     disagree=[r for r in pairs if any((ratio(r,'cycles_per_N')<1)!=(ratio(r,k)<1) for k in ('cpu_ns_per_N','wall_ns_per_N'))]
+     text+=f'Cycles and at least one clock disagree in direction in {len(disagree)} cases: '+(', '.join(label(r)+f"/{int(r['n']):,}" for r in disagree) or 'none')+'. This is retained evidence, not automatically noise.\n\n'
++    text+='Capture01 also shows a chronological counted-cycle/CPU-time discontinuity. In this schedule the 1M Hierarchy G2 reference is launch 24 and fused is launch 25 (zero-based); G2 starts at the largest size and then descends. The following table retains the preceding G1 largest inputs and both policies for all G2 largest inputs. C/CPU_ns is a descriptive ratio of counted cycles to the original CPU clock, not a measured GHz or proof of a frequency cause.\n\n'
++    chronology=sorted((r for r in cases if r['n']=='1048576'),key=lambda r:int(r['launch_index']))
++    text+=table(['Launch','Input','Policy','C/CPU_ns','CPU seconds','P cycle share','P time share'],[[r['launch_index'],label(r),r['policy'],fmt(F(int(r['sum_cycles']),int(r['sum_cpu_ns'])),6),fmt(F(int(r['sum_cpu_ns']),2_000_000_000),6),fmt(r['coherent_p_cycle_share_exact'],6),fmt(r['coherent_p_time_share_exact'],6)] for r in chronology])
++    anomalous=sorted((r for r in calls if r['family']=='leaf_hierarchy4' and r['graph_seed']==SEEDS[1] and r['n']=='1048576'),key=lambda r:(int(r['launch_index']),int(r['repetition'])))
++    need(len(anomalous)==6,'complete hierarchy G2 largest raw observations')
++    all_p=all(r['cycles']==r['pcycles'] and r['instructions']==r['pinstructions'] and int(r['user_time_mach'])+int(r['system_time_mach'])==int(r['user_ptime_mach'])+int(r['system_ptime_mach']) for r in anomalous)
++    text+='\nAll six Hierarchy G2 largest calls, including warmups, are shown below. '+('Their P instruction, cycle and time subsets equal the overall totals; an E-core mixture does not explain this particular contrast. ' if all_p else 'Their P subsets are retained without treating either process as pinned. ')
++    text+='The sustained fused-repeat change and subsequent low counted rates in both policies must not be dismissed as one rogue call or attributed to fusion alone. Raw task-time minus original CPU-time differences retain the wider observation boundary.\n\n'
++    text+=table(['Launch','Policy','Repetition','Warmup','CPU seconds','Wall seconds','C/CPU_ns','Kernel share','Task time − CPU (µs)'],[[r['launch_index'],r['policy'],r['repetition'],r['warmup'],fmt(F(int(r['cpu_ns']),1_000_000_000),6),fmt(F(int(r['wall_ns']),1_000_000_000),6),fmt(F(int(r['cycles']),int(r['cpu_ns'])),6),fmt(r['kernel_tick_share_exact'],6),fmt((F(r['user_time_ns_exact'])+F(r['system_time_ns_exact'])-int(r['cpu_ns']))/1000,3)] for r in anomalous])
++    text+='\nBecause G2 is largest-first, this chronology can alter endpoint growth differently for reference and fused: the reference largest-size observation precedes the discontinuity, while its smaller inputs follow it. Both full and later endpoint intervals above are retained without a causal correction. One full identical 24-case replicate was predeclared to investigate reproducibility; capture01 stays intact and is never pooled with or replaced by that separate campaign. No selected-case retry or new Google fit is used here.\n\n'
+     text+='Largest-input coherent P/kernel shares, reference → fused (undefined stays undefined):\n\n';rows_out=[]
+     for r in largest:
+         selected=[case_map[p,r['family'],r['graph_seed'],r['n']] for p in ('reference','fused')]
+--- review-refinements01/archive.py
++++ archive.py
+@@ -56,7 +56,7 @@
+     for p,h in generation['input_sha256'].items():need(sha(p)==h,'report input drift')
+     maps=[]
+     for part,target in [('capture01','capture01'),('analysis01','analysis01'),('figures01','figures01'),('result-audit01','independent-audit01'),('host01','host-context01'),('build01','build-metadata01')]:maps.append((TMP/('kkt-fused-boruvka-rusage-'+part),RESULT/target))
+-    for name,target in [('kkt-fused-boruvka-rusage-prep','preparation'),('kkt-fused-boruvka-rusage-analysis-prep','analysis'),('kkt-fused-boruvka-counter-plot-prep','plot'),('kkt-fused-boruvka-rusage-pending-source01','provenance/pending-pair'),('kkt-fused-boruvka-counter-plot-pending-source01','provenance/pending-plot'),('kkt-fused-boruvka-rusage-activation01','provenance/paired-activation'),('kkt-two-round-fusion-prep','provenance/source-preparation'),('kkt-prefix-rusage-prep','provenance/counter-main'),('kkt-fused-boruvka-reporting-plan','provenance/reporting-plan'),('kkt-fused-boruvka-rusage-report-prep','provenance/completed-report')]:maps.append((TMP/name,PACKAGE/target))
++    for name,target in [('kkt-fused-boruvka-rusage-prep','preparation'),('kkt-fused-boruvka-rusage-analysis-prep','analysis'),('kkt-fused-boruvka-counter-plot-prep','plot'),('kkt-fused-boruvka-rusage-pending-source01','provenance/pending-pair'),('kkt-fused-boruvka-counter-plot-pending-source01','provenance/pending-plot'),('kkt-fused-boruvka-rusage-activation01','provenance/paired-activation'),('kkt-two-round-fusion-prep','provenance/source-preparation'),('kkt-prefix-rusage-prep','provenance/counter-main'),('kkt-fused-boruvka-rusage-result-audit-prep','provenance/audit-preparation'),('kkt-fused-boruvka-reporting-plan','provenance/reporting-plan'),('kkt-fused-boruvka-rusage-report-prep','provenance/completed-report')]:maps.append((TMP/name,PACKAGE/target))
+     maps += [(TMP/'kkt-root-contraction-omission-theory01',RESULT/'held-designs/root-contraction-omission'),(ATTEMPT,RESULT/'native-gates01'),(ROOT/'benchmark/fused_boruvka_rounds',PACKAGE/'provenance/finite-gate')]
+     copies=[];excluded=[]
+     def plan_file(p,d):
+--- review-refinements01/README.md
++++ README.md
+@@ -18,3 +18,5 @@
+ The archiver validates all completed joins before destination mutation, then plans every copy/link and refuses collisions, symlinks and special files. It preserves raw bytes, receipts, failed records if any, source snapshots and both current/pending source packages. Native objects/executables, caches and cores are excluded with size/SHA provenance. Direct reused metadata/receipts are copied into a flat indexed directory; no historical controller is imported or run. All source/destination hashes are rechecked after copy. The durable report is docs/fused-boruvka-rounds/RESULTS.md; results are benchmark/results/fused-boruvka-rusage-2026-10-17, with groups capture01,analysis01,figures01,independent-audit01,host-context01,build-metadata01,native-gates01. Source copies are benchmark/fused_boruvka_rusage. Existing finite sources remain unchanged. The archive also retains root-only contraction-omission theory as held design and a byte-exact text copy of the prior stable-base report for distinct-baseline context; incomplete Google preparation is excluded.
+ 
+ No imports of these scripts, tests, rendering, native or archive execution occurred during preparation. AST parsing and source/hash comparisons only. No result or adoption is predetermined.
++
++The report now retains a 12-child largest-input chronological counted-rate table and all six Hierarchy G2/1M raw calls, including warmups and task-time/CPU boundary differences. A predeclared full identical capture02 remains separate; do not overwrite or pool capture01. Root holds this archive until the repeat disposition is known; any later replicate section/data copies require a separately reviewed additive delta. The dormant raw-auditor source/review is also copied as provenance/audit-preparation.

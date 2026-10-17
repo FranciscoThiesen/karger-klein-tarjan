@@ -1,0 +1,7 @@
+# Independent dormant fusion raw-auditor source review
+
+SOURCE PASS. The held auditor is an exact literal adaptation of the copied completed stable-base auditor. I independently reconstructed every declared path, schema, policy and scope substitution plus the two completed-result digests becoming `None`; the result and unified patch match byte-for-byte. All ten non-main helper ASTs are identical. The 26 package, origin and activated-controller/analyzer bindings match.
+
+The new schema and `reference`/`fused` labels agree with the frozen adapter and analyzer. The reference is fresh selected031 composed/prefix, not the prior co-located policy. The null-result check precedes result-file reads. The unchanged arithmetic retains 144 observations (48 warmups, 96 measured), 48 coherent policy cases, 24 pairs, 36 adjacent intervals and 24 endpoint rows: 27,000 cells across five reconstructed CSVs. Coherent factor identities, separate median descriptions, both clocks, P/kernel shares and repeat variation remain intact. The four changed work fields and two phase scopes are not represented as an all-65 equality claim.
+
+This is source review only: no auditor import or execution, tests, native work, rendering, or active fusion capture/analysis reads. Root's strict analyzer remains responsible for native prerequisite replay. Actual result activation and arithmetic success remain pending; preserve these held bytes before binding closed results. No correction requested.

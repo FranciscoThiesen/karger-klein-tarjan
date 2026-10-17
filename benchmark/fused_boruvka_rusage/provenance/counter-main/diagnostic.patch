@@ -1,0 +1,55 @@
+--- before/diagnostic.cpp
++++ diagnostic.cpp
+@@ -1,3 +1,4 @@
++#include "rusage_observer.hpp"
+ // One certified input, fixed seeds, separate timing/phase/allocation/work builds.
+ #include "benchmark/core_attachment_fixtures.hpp"
+ #include "benchmark/crossover_fixtures.hpp"
+@@ -84,7 +85,8 @@
+         require(argc==6,"usage: diagnostic FAMILY N GRAPH_SEED SAMPLING_SEED REPETITIONS");
+         const std::string family(argv[1]);const unsigned n=number(argv[2]),g=number(argv[3]),s=number(argv[4]),reps=number(argv[5]);
+         require(family=="leaf_hierarchy4" || family=="leaf_shuffled4" || family=="gnm_random","unsupported family");
+-        require(n>=1024 && n<=(1u<<20) && reps>=1 && reps<=12,"size/repetitions outside diagnostic bounds");
++        require((n==1024 || n==16384 || n==262144 || n==1048576) && reps==2 &&
++                (g==19000013 || g==19000043) && s==3001,"input outside fixed rusage matrix");
+         const int density=family=="gnm_random"?16:32;
+         Graph graph=family=="gnm_random"
+             ? benchmark_crossover::make_fixture({family,static_cast<int>(n),density},g).graph
+@@ -94,8 +96,10 @@
+         Ids expected;expected.reserve(reference.size());for(const auto& e:reference)expected.insert(std::get<3>(e));
+         require(expected.size()==n-1,"invalid unique-MST reference");
+         const auto weighted=fingerprint(graph,n,true),topology=fingerprint(graph,n,false);
++        kkt_rusage_observer::Observer observer;
+         for(unsigned rep=0;rep<=reps;++rep) {
+             kkt_phase::Stats phases;kkt_work::WorkStats work;
++            const auto counters_before=kkt_rusage_observer::read(observer.pid);
+             const auto utc_start=ns(CLOCK_REALTIME),cpu_start=ns(CLOCK_PROCESS_CPUTIME_ID);
+             const auto start=Clock::now();
+             const auto result=[&] {
+@@ -110,6 +114,15 @@
+             }();
+             const auto wall=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count();
+             const auto cpu=ns(CLOCK_PROCESS_CPUTIME_ID)-cpu_start,utc_end=ns(CLOCK_REALTIME);
++            const auto counters_after=kkt_rusage_observer::read(observer.pid);
++            const bool counters_ok=observer.valid_pair(counters_before,counters_after);
++            if(!counters_ok) {
++                // Retain the failed raw pair before fail-stop; no silent V4 fallback.
++                observer.print_pair(std::cerr,counters_before,counters_after,false);
++                std::cerr<<'\n'<<std::flush;
++                require(false,"invalid V6 counter observation");
++            }
++            observer.previous=counters_after;observer.have_previous=true;
+             require(result==expected,"MST differs from independently certified reference");
+             require(wall>0 && cpu>0,"nonpositive clocks");
+             require(phases.invalid_free_accounting==0,"allocation scope freed preexisting storage");
+@@ -123,7 +136,9 @@
+               <<",\"phase_total_ns\":"<<total_phase<<",\"peak_live_usable_bytes\":"<<phases.peak_live_usable_bytes
+               <<",\"returned_live_usable_bytes\":"<<phases.live_usable_bytes<<",\"phases\":";
+             phase_json(phases);std::cout<<",\"work\":";work_json(work);
+-            std::cout<<",\"work_proxy\":"<<benchmark_work::total_work_proxy(work)<<",\"validation\":\"pass\"}\n"<<std::flush;
++            std::cout<<",\"work_proxy\":"<<benchmark_work::total_work_proxy(work)<<",\"validation\":\"pass\",\"rusage\":";
++            observer.print_pair(std::cout,counters_before,counters_after,true);
++            std::cout<<"}\n"<<std::flush;
+         }
+         require(fingerprint(graph,n,true)==weighted,"input graph mutated");
+         return 0;

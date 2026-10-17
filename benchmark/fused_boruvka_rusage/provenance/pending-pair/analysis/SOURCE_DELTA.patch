@@ -1,0 +1,162 @@
+--- /private/tmp/kkt-inplace-rusage-analysis-prep/analyze.py
++++ /private/tmp/kkt-fused-boruvka-rusage-analysis-prep/analyze.py
+@@ -7,11 +7,11 @@
+ import json
+ from pathlib import Path
+ 
+-ADAPTER = Path('/private/tmp/kkt-inplace-rusage-prep/run.py')
+-ADAPTER_SHA = 'd526c1457edcc4b1f5b02b846c2e6217ed8759fa2adbad39655308efbd975396'
++ADAPTER = Path('/private/tmp/kkt-fused-boruvka-rusage-prep/run.py')
++ADAPTER_SHA = None
+ ARITHMETIC = Path('/private/tmp/kkt-prefix-rusage-analysis-prep/analyze.py')
+ ARITHMETIC_SHA = '85e844084119074000792a703fca0afc796bc0450fc070d750b1f4fbee56d639'
+-POLICIES = ('reference', 'inplace')
++POLICIES = ('reference', 'fused')
+ FAMILIES = ('leaf_hierarchy4', 'leaf_shuffled4', 'gnm_random')
+ SEEDS = (19000013, 19000043)
+ SIZES = (1024, 16384, 262144, 1048576)
+@@ -52,15 +52,15 @@
+ def paired(reference, candidate):
+     need(all(type(reference[k]) is type(candidate[k]) and reference[k] == candidate[k]
+              for k in IDENTITY+('N', 'case_index', 'order')), 'paired input/order differs')
+-    need(reference['policy'] == 'reference' and candidate['policy'] == 'inplace'
++    need(reference['policy'] == 'reference' and candidate['policy'] == 'fused'
+          and reference['measured_calls'] == candidate['measured_calls'] == 2
+          and {reference['position'], candidate['position']} == {0, 1}, 'paired policy/call count')
+     row = {k: reference[k] for k in ('case_index',)+IDENTITY+('N', 'order', 'seed_size_order')}
+-    row.update(reference_position=reference['position'], inplace_position=candidate['position'],
++    row.update(reference_position=reference['position'], fused_position=candidate['position'],
+                measured_calls_per_policy=2, excluded_warmup_calls_per_policy=1)
+     for name in ('instructions', 'cycles', 'wall_ns', 'cpu_ns'):
+         row['reference_sum_'+name] = reference['sum_'+name]
+-        row['inplace_sum_'+name] = candidate['sum_'+name]
++        row['fused_sum_'+name] = candidate['sum_'+name]
+     growth = {}
+     for kind in ('coherent_', 'median_call_'):
+         for metric in METRICS:
+@@ -69,9 +69,9 @@
+             r = b/a if a is not None and b is not None and a != 0 else None
+             delta = b-a if a is not None and b is not None else None
+             put(row, 'reference_'+key, a)
+-            put(row, 'inplace_'+key, b)
+-            put(row, 'inplace_over_reference_'+key, r)
+-            put(row, 'inplace_minus_reference_'+key, delta)
++            put(row, 'fused_'+key, b)
++            put(row, 'fused_over_reference_'+key, r)
++            put(row, 'fused_minus_reference_'+key, delta)
+             growth[key] = r
+     need(growth['coherent_cycles_per_N'] == growth['coherent_instructions_per_N'] *
+          growth['coherent_cycles_per_instruction'], 'paired coherent factor identity')
+@@ -84,7 +84,7 @@
+     wanted = {(p, f, g, n) for p in POLICIES for f in FAMILIES for g in SEEDS for n in SIZES}
+     need(len(keys) == len(set(keys)) == 48 and set(keys) == wanted, 'complete 48-policy-case matrix')
+     lookup = dict(zip(keys, cases))
+-    pairs = [paired(lookup['reference', f, g, n], lookup['inplace', f, g, n])
++    pairs = [paired(lookup['reference', f, g, n], lookup['fused', f, g, n])
+              for f in FAMILIES for g in SEEDS for n in SIZES]
+     adjacent, endpoints = [], []
+     for policy in POLICIES:
+@@ -129,7 +129,7 @@
+     cli.add_argument('--output', type=Path, required=True)
+     args = cli.parse_args()
+     need(type(ADAPTER_SHA) is str and len(ADAPTER_SHA) == 64, 'pending final adapter binding')
+-    arithmetic = module(ARITHMETIC, ARITHMETIC_SHA, 'inplace_rusage_reviewed_arithmetic')
++    arithmetic = module(ARITHMETIC, ARITHMETIC_SHA, 'fused_boruvka_rusage_reviewed_arithmetic')
+     inputs = arithmetic.Inputs()
+     for name in ('analyze.py', 'test_analyze.py', 'README.md'):
+         inputs.read(Path(__file__).resolve().parent/name)
+@@ -137,12 +137,12 @@
+     inputs.read(ADAPTER, ADAPTER_SHA)
+     output = args.output.resolve()
+     output.mkdir(parents=True, exist_ok=False)
+-    status = dict(schema='kkt_inplace_rusage_arithmetic_v1', validation='running',
++    status = dict(schema='kkt_fused_boruvka_rusage_arithmetic_v1', validation='running',
+                   capture=str(args.capture.resolve()), input_sha256=inputs.bound, native_execution=False,
+-                  reference_policy='fresh_composed_prefix031', candidate_policy='inplace',
+-                  comparison_scope='fresh selected031 composed/prefix control versus owned second contraction')
++                  reference_policy='fresh_composed_prefix031', candidate_policy='fused',
++                  comparison_scope='fresh selected031 composed/prefix control versus fused two retained-parallel rounds')
+     try:
+-        adapter = module(ADAPTER, ADAPTER_SHA, 'inplace_rusage_strict_adapter')
++        adapter = module(ADAPTER, ADAPTER_SHA, 'fused_boruvka_rusage_strict_adapter')
+         # Mandatory unchanged completed replay. This validates actual builds,
+         # policies, native receipts, original rows and V6 scope; launches nothing.
+         info, validated, proof, _ = adapter.load(args.capture.resolve())
+@@ -166,7 +166,7 @@
+         status.update(validation='pass', table_rows={k: len(v) for k,v in result.items()},
+                       output_sha256={name+'.csv': sha(output/(name+'.csv')) for name in result},
+                       warmup_rows=48, measured_rows=96, rows_removed=0, rows_adjusted=0,
+-                      exact_identity='per-call, coherent policy totals and coherent inplace/reference ratios only',
++                      exact_identity='per-call, coherent policy totals and coherent fused/reference ratios only',
+                       classifications='diagnostic only; no CI, complexity fit, timing certification or CPI-only win',
+                       counter_caveat='A lower C/I can result from more instructions; assess I/N and total C/N together.',
+                       host_quietness='unverified', overhead_subtracted=False,
+--- /private/tmp/kkt-inplace-rusage-analysis-prep/test_analyze.py
++++ /private/tmp/kkt-fused-boruvka-rusage-analysis-prep/test_analyze.py
+@@ -26,20 +26,20 @@
+ 
+ class PairedArithmeticTests(unittest.TestCase):
+     def test_lower_cpi_with_more_total_cycles_is_retained(self):
+-        p = a.paired(row('reference', i=100, c=200), row('inplace', i=200, c=240))
+-        self.assertEqual(Q(p['inplace_over_reference_coherent_instructions_per_N_exact']), 2)
+-        self.assertEqual(Q(p['inplace_over_reference_coherent_cycles_per_instruction_exact']), Q(3,5))
+-        self.assertEqual(Q(p['inplace_over_reference_coherent_cycles_per_N_exact']), Q(6,5))
+-        self.assertIsNone(p['inplace_over_reference_coherent_kernel_tick_share_exact'])
+-        self.assertEqual(Q(p['inplace_over_reference_coherent_cpu_over_wall_exact']), 1)
++        p = a.paired(row('reference', i=100, c=200), row('fused', i=200, c=240))
++        self.assertEqual(Q(p['fused_over_reference_coherent_instructions_per_N_exact']), 2)
++        self.assertEqual(Q(p['fused_over_reference_coherent_cycles_per_instruction_exact']), Q(3,5))
++        self.assertEqual(Q(p['fused_over_reference_coherent_cycles_per_N_exact']), Q(6,5))
++        self.assertIsNone(p['fused_over_reference_coherent_kernel_tick_share_exact'])
++        self.assertEqual(Q(p['fused_over_reference_coherent_cpu_over_wall_exact']), 1)
+ 
+     def test_medians_do_not_replace_coherent_factors(self):
+-        reference, candidate = row('reference'), row('inplace', i=120, c=220)
++        reference, candidate = row('reference'), row('fused', i=120, c=220)
+         reference['median_call_cycles_per_instruction_exact'] = '7/3'
+         candidate['median_call_cycles_per_instruction_exact'] = '5/3'
+         p = a.paired(reference, candidate)
+-        self.assertEqual(Q(p['inplace_over_reference_median_call_cycles_per_instruction_exact']), Q(5,7))
+-        self.assertEqual(Q(p['inplace_over_reference_coherent_cycles_per_instruction_exact']), Q(11,12))
++        self.assertEqual(Q(p['fused_over_reference_median_call_cycles_per_instruction_exact']), Q(5,7))
++        self.assertEqual(Q(p['fused_over_reference_coherent_cycles_per_instruction_exact']), Q(11,12))
+         bad = dict(candidate, topology_fingerprint=3)
+         with self.assertRaisesRegex(ValueError, 'paired input/order'):
+             a.paired(reference, bad)
+@@ -48,7 +48,7 @@
+         rows = []
+         for index, (f,g,n) in enumerate((f,g,n) for f in a.FAMILIES for g in a.SEEDS for n in a.SIZES):
+             for policy in a.POLICIES:
+-                r = row(policy, n, i=n*(2 if policy == 'inplace' else 1), c=3*n)
++                r = row(policy, n, i=n*(2 if policy == 'fused' else 1), c=3*n)
+                 r.update(family=f, graph_seed=g, case_index=index,
+                          seed_size_order='ascending' if g == a.SEEDS[0] else 'descending')
+                 rows.append(r)
+--- /private/tmp/kkt-inplace-rusage-analysis-prep/README.md
++++ /private/tmp/kkt-fused-boruvka-rusage-analysis-prep/README.md
+@@ -1,18 +1,14 @@
+-# In-place paired counter arithmetic
++# Fused-round paired counter arithmetic
+ 
+-Reference is fresh core02 selected031 composed/prefix KKT; candidate is the owned second-contraction policy. Both are measured fresh, with the same exact counter main and seven identical non-KKT objects. This is not the old default KKT baseline.
++Dormant, narrow policy adaptation of the reviewed in-place arithmetic. Reference is fresh selected031 composed/prefix KKT; candidate fuses two retained-parallel rounds. The same original counter main and seven non-KKT objects are shared. The mandatory adapter load replays the flat finite gate and complete paired capture; no co-location controller chain is used. ADAPTER_SHA remains null until all actual prerequisites pass and the final adapter is bound.
+ 
+-This mechanical policy adaptation preserves the existing exact arithmetic and three pure groups. The adapter hash now binds the completed core02/full03/collection/manual prerequisites. The original pending source is preserved at `/private/tmp/kkt-inplace-rusage-pending-source01/analysis`; only its activation literal changes in the Python source. The adapter's mandatory strict `load()` replays every gate and the complete 48-child capture; the analyzer launches nothing. A paired counter capture has not yet been executed for this preparation.
++The arithmetic is unchanged: 144 raw observations including 48 warmups, 48 policy/case coherent summaries, 24 pairs, 36 adjacent rows and 24 endpoints from both 1K and 16K. All inputs, both clocks, instruction repeat variation, kernel/user ticks and P shares are retained. Exact per-call and coherent-total identities preserve C/N=(I/N)*(C/I); independently aggregated medians are reported separately and never multiplied into that identity. No counter overhead subtraction, CPI-only win, CI, frequency/cache inference, complexity fit or certified runtime claim. All losses and busy-host limitations remain.
+ 
+-Outputs retain all 144 call observations with 48 explicitly marked warmups, 48 policy/input coherent summaries, 24 same-input pairs, 36 adjacent-size rows and 24 predeclared 1K→1M/16K→1M endpoint rows. All 24 inputs, both policies, three families, both seeds/orders and both clocks remain. I/N, C/I, C/N, CPU/N, wall/N, CPU/wall, P shares, kernel/user shares and raw instruction repeat variation have exact Fraction and decimal forms. Coherent two-call totals preserve C/N=(I/N)*(C/I) in cases, pairs and scale-growth; separate per-call medians are never multiplied into that identity.
+-
+-Lower CPI alone is not a win. Allocation changes, cache behavior or frequency cannot be inferred from these counters alone. User/kernel and observer-boundary work are retained; raw Mach time uses its recorded timebase. No overhead correction, CI, independent-call claim, complexity fit or certified runtime claim; host quietness remains unverified. All losses and anomalies are retained.
+-
+-Root-only commands after final source review and a complete capture:
++Root-only commands after final binding and a completed capture:
+ 
+ ```sh
+-/usr/bin/python3 -B -m unittest discover -s /private/tmp/kkt-inplace-rusage-analysis-prep -p test_analyze.py
+-/usr/bin/python3 -B /private/tmp/kkt-inplace-rusage-analysis-prep/analyze.py --capture /private/tmp/kkt-inplace-rusage-capture01/capture.json --output /private/tmp/kkt-inplace-rusage-analysis01
++/usr/local/opt/python@3.14/bin/python3.14 -B -m unittest discover -s /private/tmp/kkt-fused-boruvka-rusage-analysis-prep -p test_analyze.py
++/usr/local/opt/python@3.14/bin/python3.14 -B /private/tmp/kkt-fused-boruvka-rusage-analysis-prep/analyze.py --capture /private/tmp/kkt-fused-boruvka-rusage-capture01/capture.json --output /private/tmp/kkt-fused-boruvka-rusage-analysis01
+ ```
+ 
+-No tests, experiment imports, capture reads, native commands or rendering occurred during source preparation. Original paired analysis packages remain unchanged.
++Three prepared pure groups remain unexecuted by the preparer. No experiment imports, current stage/capture reads, tests, native commands or rendering occurred.

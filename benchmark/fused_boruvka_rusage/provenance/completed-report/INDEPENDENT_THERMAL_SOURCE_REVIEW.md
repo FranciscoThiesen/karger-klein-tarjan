@@ -1,0 +1,15 @@
+# Two-campaign report/archive: independent thermal-closeout source review
+
+SOURCE PASS for the held generator and archiver, not yet a generated-report numeric/pixel review or an archive-execution PASS.
+
+The generator keeps capture01 and capture02 in separate sections, each with all24 paired comparisons, six largest absolute cases, both endpoint intervals and all six HierarchyG2/1M raw calls including warmups. It retains both clocks, P/kernel subsets, chronological context and repeat variation. Exact coherent ratios use Fraction arithmetic. All288 raw calls remain in the linked evidence. There is no pooling, selected-case removal, sleep subtraction or retrospective receipt mutation.
+
+The thermal classification is explicit near the opening and again at the capture02 section. Original validatorPASS is accurately distinguished from elapsed-wall timeout enforcement and rejected timing quality. Campaign uptime and first-to-last solverUTC use their respective recorded boundaries; child24's51.442s receipt is contrasted with948.251s solverUTC, not falsely described as the same interval. The actual pmset event, separate arithmetic and primary Darwin semantics are bound and linked. The broader ownerUTC991.600s remains available in the clock sidecar. The text does not identify counted cycles/CPU_ns as GHz, nor infer a cache-level or CPU-frequency cause. Capture01's clock loss and capture02's reversed measured-clock outcome are both retained.
+
+The finite native/source scope remains79 build/8 listing/14 correctness commands, not a new native result. Four work fields and two phase-entry counts intentionally differ; the report does not call all65 fields equal across policies. No new Google result, adoption or speed certification is claimed.
+
+Publication remains blocked on exact completed render/QA and final report-review hashes. The archiver checks complete capture matrices/ownership, shared build/declaration, both strict analyses and independently reconstructed exports, actual native gates/manual notes, all image hashes, and report generation/review. It maps both campaigns, historical pending packages, source/native receipt provenance, thermal evidence, both clock-audit directories and a top-level timing-quality sidecar. Every destination must be absent; symlinks/special aliases reject, exact byte checks bracket copying, and a final ledger records copies and excluded products. Native Mach-O/ELF/fat magic, objects/libraries, caches, dSYM contents and core dumps are excluded with hashes. No imports or native controllers are invoked. Failure during copying can leave an incomplete archive withoutPASS; existing evidence is not overwritten.
+
+All held preparation files and non-null dependencies joined byte-exactly. Future render/report hash fields are intentionally pending. This review did not execute the generator, archiver, tests, native code or rendering. Root owns completion and visual QA; the final generated report still requires its concrete result check.
+
+Bound preparation SHA256: `a9fe3d5146f3317dad8e583031c015c953f682db22fe7984c51a8a693eab9f56`. 48 declared file/dependency bindings verified.

@@ -1,0 +1,27 @@
+{
+  "schema": "darwin_clock_source_review_v1",
+  "validation": "source_and_saved_arithmetic_pass",
+  "timing_quality": "rejected_campaign02_system_sleep",
+  "native_execution": false,
+  "runtime_probe": false,
+  "receipts_modified": false,
+  "production_modified": false,
+  "input_sha256": {
+    "/private/tmp/kkt-darwin-clock-source-audit01/NOTE.md": "732c8584c062aebb32c2a0576f66115e640a83ffdf74beb97de003dcecec33dd",
+    "/private/tmp/kkt-darwin-clock-source-audit01/SOURCES.json": "ffdc99c97f0067e656c7715f5bc403d00250cfa8cc736032141eb4d8b11a35ae",
+    "/private/tmp/kkt-fused-boruvka-rusage-result-audit02/CLOCK_DOMAIN_ARITHMETIC.json": "87f5642f68a753d85e4463334bd63509d3b72eb16bcbafdac3f7cd9c5c219038",
+    "/private/tmp/kkt-fused-boruvka-rusage-result-audit02/AUDIT.json": "f6013de45039375cc2e4205a3ec2eccc303f4d053acf11158400ad3cfd04bbe7",
+    "/private/tmp/kkt-fused-boruvka-rusage-result-audit02/RATE_AUDIT.json": "52146739731bacd36c842a8fb0acec12b18e2f9382b49fa68057883076e07960",
+    "/private/tmp/kkt-fused-boruvka-rusage-result-audit02/NOTE.md": "1639ac6e57480200cd2dbc9a99d2379b39be2adfb27107d0cda11a9db6f8e4ec",
+    "/private/tmp/kkt-fused-boruvka-rusage-result-audit02/REVIEW.json": "f9abc392361c2a000d18f533cc8b4e0e43e6f13dbef9f2c385a2697714a46feb",
+    "/private/tmp/kkt-fused-boruvka-sleep-evidence01/pmset-sleep-events.txt": "462248775ab72848cf04e42590fc0ab2c4fd478ca2162c9d755011f77c81a3ff",
+    "/private/tmp/kkt-fused-boruvka-sleep-evidence01/PROVENANCE.json": "60fd228d1ec39a20263c68913f1122de1d4fcf868ea5873007727a2f24c59ece"
+  },
+  "conclusions": [
+    "Darwin monotonic raw includes system sleep; uptime raw and Mach absolute exclude it.",
+    "Root saved actual interpreter backend matches Mach absolute.",
+    "Saved pmset sleep overlaps child24 warmup and measured clock-domain discrepancy.",
+    "Arithmetic/export PASS is retained and does not certify elapsed-wall timeout enforcement or timing quality.",
+    "No corrected rows, sleep subtraction, outcome-selected exclusion, campaign pooling, or causal CPU-frequency claim."
+  ]
+}

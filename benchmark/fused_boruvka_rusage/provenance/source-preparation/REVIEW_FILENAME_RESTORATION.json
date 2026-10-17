@@ -1,0 +1,12 @@
+{
+  "schema": "kkt_review_filename_collision_restoration_v1",
+  "validation": "pass",
+  "description": "packed_review accidentally wrote its new review at the already-bound packed_runner filenames. Its bytes were preserved under distinct PACKED_REVIEW_PRODUCTION_REVIEW filenames. packed_runner restored its exact original bytes from its recorded tool source; packed_review independently verified the hashes listed here. Production source and preparation manifest were not changed by this repair.",
+  "sha256": {
+    "INDEPENDENT_PRODUCTION_REVIEW.md": "efb78b981b942d68807338f577f0ef1818ed1b485c1178306b97cf30a1fad18b",
+    "INDEPENDENT_PRODUCTION_REVIEW.json": "de04cbc1db64432beb6f731bd76b7e2a627309ffa8f012e1595ab40a72cafbab",
+    "PACKED_REVIEW_PRODUCTION_REVIEW.md": "32aeb82f5cc5fedb315804ca14e6382b4f74ddd989bb05e5c352c84a2771c0ac",
+    "PACKED_REVIEW_PRODUCTION_REVIEW.json": "50b4d1fdab262e93d40e6246f990c78735ece4f6d68cddd496548b863e0e06ba",
+    "PRODUCTION_PREPARATION.json": "e5439377bb52d2150fefb12cb4d85524524f9470fe81dd73e8d538a27ebbebeb"
+  }
+}

@@ -10,6 +10,12 @@
 #if defined(KKT_EXPERIMENT_COMPOSE_QUOTIENT_MAP) && !defined(KKT_EXPERIMENT_PACKED_MINIMUM)
 #error "composed quotient map requires packed minimum"
 #endif
+#if defined(KKT_EXPERIMENT_FUSE_TWO_CONTRACTIONS) && \
+    (!defined(KKT_EXPERIMENT_RETAIN_PARALLEL) || \
+     !defined(KKT_EXPERIMENT_PACKED_MINIMUM) || \
+     !defined(KKT_EXPERIMENT_COMPOSE_QUOTIENT_MAP))
+#error "two-round fusion requires retained parallel, packed minimum and composed quotient map"
+#endif
 #include "../common/work_stats.hpp"
 #include "../common/phase_stats.hpp"
 #include "../verifier/verifier_v2.hpp"
@@ -326,6 +332,20 @@ static void kkt_internal(problem& P, std::mt19937& rng, vector<int>& result)
     }
 
     // Apply Boruvka Step twice
+#ifdef KKT_EXPERIMENT_FUSE_TWO_CONTRACTIONS
+    auto contracted = kkt_experiment::retain_parallel_two_steps_compose_quotient_map(P);
+    result.insert(result.end(), contracted.edges1.begin(), contracted.edges1.end());
+    if (!contracted.second_started) {
+        return;
+    }
+    result.insert(result.end(), contracted.edges2.begin(), contracted.edges2.end());
+    auto& reduced2 = contracted.reduced;
+    KKT_WORK_ROOT_SET(root_after_two_vertices, reduced2.num_vertices);
+    KKT_WORK_ROOT_SET(root_after_two_edges, reduced2.graph_edges.size());
+    if (reduced2.num_vertices == 0 || reduced2.graph_edges.empty()) {
+        return;
+    }
+#else
 #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
 #ifdef KKT_EXPERIMENT_COMPOSE_QUOTIENT_MAP
     auto [edges1, reduced1] = kkt_experiment::retain_parallel_step_compose_quotient_map(P);
@@ -361,6 +381,7 @@ static void kkt_internal(problem& P, std::mt19937& rng, vector<int>& result)
     if (reduced2.num_vertices == 0 || reduced2.graph_edges.empty()) {
         return;
     }
+#endif
 
     problem G = std::move(reduced2);
 

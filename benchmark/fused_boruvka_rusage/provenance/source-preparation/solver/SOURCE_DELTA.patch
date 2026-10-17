@@ -1,0 +1,213 @@
+--- origins/solver_test.cpp
++++ solver_test.cpp
+@@ -1,4 +1,4 @@
+-// Valid-input in-place quotient oracle. The 56 original graph fixtures and their
++// Valid-input fused-round contraction oracle. The 56 original graph fixtures and their
+ // order/seed schedule come from the frozen full-MSF suite; one explicit
+ // two-contraction terminal fixture is added. No timing comparison is made.
+ #include "observation.hpp"
+@@ -14,29 +14,70 @@
+ #include <unordered_set>
+ #include <vector>
+ #ifndef KKT_ENABLE_WORK_STATS
+-#error "Inplace oracle requires WORK"
++#error "Fusion oracle requires WORK"
+ #endif
+ #ifndef KKT_ENABLE_PHASE_STATS
+-#error "Inplace oracle requires PHASE"
++#error "Fusion oracle requires PHASE"
+ #endif
+ #ifdef NDEBUG
+-#error "In-place solver oracle requires assertions"
++#error "Fused-round solver oracle requires assertions"
+ #endif
+ static_assert(benchmark_work::field_count==65, "Review work schema");
+ static_assert(kkt_phase::names.size()==20, "Review phase schema");
+ namespace {
+ std::size_t solver_cases=0;
+ bool empty_case=false,first_terminal=false,second_terminal=false,recursive_case=false;
++struct ChangedTotals {
++    std::uint64_t edge_visits=0,vertex_visits=0,slots=0,materializations=0;
++    std::uint64_t contraction_calls=0,minimum_scan_calls=0;
++};
++ChangedTotals reference_private,fused_private,reference_public,fused_public;
+ void require(bool condition,const std::string& message) {
+     if(!condition)throw std::runtime_error(message);
+ }
+ void same_stats(const kkt_work::WorkStats& a,const kkt_work::WorkStats& b) {
+-    for(const auto& field:benchmark_work::fields)
++    std::size_t compared=0,changed=0;
++    for(const auto& field:benchmark_work::fields) {
++        const std::string name=field.name;
++        if(name=="contraction_edge_visits" || name=="contraction_vertex_visits" ||
++           name=="initialized_slots" || name=="edge_materializations") {
++            ++changed;
++            continue;
++        }
+         require(a.*field.member==b.*field.member,std::string("work differs: ")+field.name);
++        ++compared;
++    }
++    require(compared==61 && changed==4,"unexpected work comparison schema");
+ }
+ void same_calls(const kkt_phase::Stats& a,const kkt_phase::Stats& b) {
+-    for(std::size_t i=0;i<kkt_phase::names.size();++i)
++    std::size_t compared=0,changed=0;
++    for(std::size_t i=0;i<kkt_phase::names.size();++i) {
++        const std::string name=kkt_phase::names[i];
++        if(name=="contraction" || name=="minimum_scan") {
++            ++changed;
++            continue;
++        }
+         require(a.phases[i].calls==b.phases[i].calls,std::string("phase entries differ: ")+kkt_phase::names[i]);
++        ++compared;
++    }
++    require(compared==18 && changed==2,"unexpected phase comparison schema");
++}
++void retain_changed(ChangedTotals& totals,const kkt_work::WorkStats& work,const kkt_phase::Stats& phase) {
++    totals.edge_visits+=work.contraction_edge_visits;
++    totals.vertex_visits+=work.contraction_vertex_visits;
++    totals.slots+=work.initialized_slots;
++    totals.materializations+=work.edge_materializations;
++    totals.contraction_calls+=phase.phases[static_cast<std::size_t>(kkt_phase::Phase::contraction)].calls;
++    totals.minimum_scan_calls+=phase.phases[static_cast<std::size_t>(kkt_phase::Phase::minimum_scan)].calls;
++}
++void print_changed(const char* policy,const char* path,const ChangedTotals& totals) {
++    std::cout<<"OBSERVED fused_boruvka_rounds policy="<<policy<<" path="<<path
++        <<" contraction_edge_visits="<<totals.edge_visits
++        <<" contraction_vertex_visits="<<totals.vertex_visits
++        <<" initialized_slots="<<totals.slots
++        <<" edge_materializations="<<totals.materializations
++        <<" phase_contraction_calls="<<totals.contraction_calls
++        <<" phase_minimum_scan_calls="<<totals.minimum_scan_calls<<'\n';
+ }
+ std::unordered_set<int> sorted_oracle(const problem& input) {
+     auto edges = input.graph_edges;
+@@ -59,10 +100,10 @@
+     const auto before=input.graph_edges;
+     const auto vertices=input.num_vertices;
+     const auto metadata=input.max_edge_id;
+-    const auto reference=observe_reference_quotient(input,seed);
++    const auto reference=observe_reference_fusion(input,seed);
+     require(input.graph_edges==before && input.num_vertices==vertices && input.max_edge_id==metadata,
+             "reference changed input");
+-    const auto candidate=observe_consumed_quotient(input,seed);
++    const auto candidate=observe_fused_rounds(input,seed);
+     require(input.graph_edges==before && input.num_vertices==vertices && input.max_edge_id==metadata,
+             "candidate changed input");
+     require(reference.selected_sequence==candidate.selected_sequence,"selected ID order differs");
+@@ -73,6 +114,10 @@
+             "private/public result differs from independent sorted-label MSF oracle");
+     same_stats(reference.work,candidate.work);same_stats(reference.public_work,candidate.public_work);
+     same_calls(reference.phases,candidate.phases);same_calls(reference.public_phases,candidate.public_phases);
++    retain_changed(reference_private,reference.work,reference.phases);
++    retain_changed(fused_private,candidate.work,candidate.phases);
++    retain_changed(reference_public,reference.public_work,reference.public_phases);
++    retain_changed(fused_public,candidate.public_work,candidate.public_phases);
+     require(reference.work.current_depth==0 && reference.public_work.current_depth==0,"unfinished recursion accounting");
+     if(fixture==0)require(reference.work.root_after_two_vertices==4 && reference.work.root_after_two_edges==96
+                         && reference.work.verifier_edges>0,"selected retained parent discriminator");
+@@ -148,8 +193,12 @@
+     try {
+         solver_tests();
+         require(solver_cases==1368 && empty_case && first_terminal && second_terminal && recursive_case,
+-                "incomplete in-place quotient fixture/branch coverage");
+-        std::cout<<"PASS inplace_quotient fixtures=57 orders=3 seeds=8 cases=1368 api_paths=2 work_fields=65 phase_fields=20 rng_state=exact input_immutable=true\n";
++                "incomplete fused-round contraction fixture/branch coverage");
++        print_changed("reference","private",reference_private);
++        print_changed("fused","private",fused_private);
++        print_changed("reference","public",reference_public);
++        print_changed("fused","public",fused_public);
++        std::cout<<"PASS fused_boruvka_rounds fixtures=57 orders=3 seeds=8 cases=1368 api_paths=2 work_fields=65 equal_work_fields=61 changed_work_fields=4 phase_fields=20 equal_phase_fields=18 changed_phase_fields=2 observation_records=4 rng_state=exact input_immutable=true\n";
+         return 0;
+     } catch(const std::exception& error) {
+         std::cerr<<"FAIL: "<<error.what()<<'\n';return 1;
+--- origins/observe.cpp
++++ observe.cpp
+@@ -1,22 +1,22 @@
+ // Compile this observation TU twice, consistently with WORK+PHASE and the
+ // selected prefix parent flags. Only the candidate gets both test/candidate
+ // macros. Private recursion remains visible without adding a production API.
+-#if defined(KKT_INPLACE_TEST_CANDIDATE) != defined(KKT_EXPERIMENT_INPLACE_QUOTIENT)
+-#error "Inplace observation/candidate dispatch macros must agree"
++#if defined(KKT_FUSION_TEST_CANDIDATE) != defined(KKT_EXPERIMENT_FUSE_TWO_CONTRACTIONS)
++#error "Fusion observation/candidate dispatch macros must agree"
+ #endif
+ #ifndef KKT_ENABLE_WORK_STATS
+-#error "Inplace observation requires WORK"
++#error "Fusion observation requires WORK"
+ #endif
+ #ifndef KKT_ENABLE_PHASE_STATS
+-#error "Inplace observation requires PHASE"
++#error "Fusion observation requires PHASE"
+ #endif
+-#ifdef KKT_INPLACE_TEST_CANDIDATE
+-#define boruvka_step consumed_boruvka_step
+-#define remove_isolated_vertices consumed_remove_isolated_vertices
+-#define get_solution_cost consumed_get_solution_cost
+-#define get_mst_edges_from_problem consumed_get_mst_edges_from_problem
+-#define random_sampling consumed_random_sampling
+-#define kkt consumed_public_kkt
++#ifdef KKT_FUSION_TEST_CANDIDATE
++#define boruvka_step fused_boruvka_step
++#define remove_isolated_vertices fused_remove_isolated_vertices
++#define get_solution_cost fused_get_solution_cost
++#define get_mst_edges_from_problem fused_get_mst_edges_from_problem
++#define random_sampling fused_random_sampling
++#define kkt fused_public_kkt
+ #else
+ #define boruvka_step reference_boruvka_step
+ #define remove_isolated_vertices reference_remove_isolated_vertices
+@@ -34,13 +34,13 @@
+ #undef kkt
+ #include "observation.hpp"
+ 
+-#ifdef KKT_INPLACE_TEST_CANDIDATE
+-InplaceObservation observe_consumed_quotient(problem& input, unsigned seed)
++#ifdef KKT_FUSION_TEST_CANDIDATE
++FusedObservation observe_fused_rounds(problem& input, unsigned seed)
+ #else
+-InplaceObservation observe_reference_quotient(problem& input, unsigned seed)
++FusedObservation observe_reference_fusion(problem& input, unsigned seed)
+ #endif
+ {
+-    InplaceObservation result;
++    FusedObservation result;
+     std::mt19937 rng(seed);
+     {
+         kkt_work::ScopedWorkStats work(result.work);
+@@ -51,8 +51,8 @@
+     {
+     kkt_work::ScopedWorkStats work(result.public_work);
+     kkt_phase::Collector phase(result.public_phases);
+-#ifdef KKT_INPLACE_TEST_CANDIDATE
+-    result.public_ids = consumed_public_kkt(input, seed);
++#ifdef KKT_FUSION_TEST_CANDIDATE
++    result.public_ids = fused_public_kkt(input, seed);
+ #else
+     result.public_ids = reference_public_kkt(input, seed);
+ #endif
+--- origins/observation.hpp
++++ observation.hpp
+@@ -1,10 +1,10 @@
+-#ifndef KKT_INPLACE_QUOTIENT_OBSERVATION_HPP
+-#define KKT_INPLACE_QUOTIENT_OBSERVATION_HPP
++#ifndef KKT_FUSED_BORUVKA_OBSERVATION_HPP
++#define KKT_FUSED_BORUVKA_OBSERVATION_HPP
+ #include "kkt/kkt.hpp"
+ #include "common/phase_stats.hpp"
+ #include <random>
+ 
+-struct InplaceObservation {
++struct FusedObservation {
+     std::vector<int> selected_sequence;
+     std::mt19937 final_rng;
+     std::unordered_set<int> public_ids;
+@@ -13,6 +13,6 @@
+     kkt_work::WorkStats public_work;
+     kkt_phase::Stats public_phases;
+ };
+-InplaceObservation observe_reference_quotient(problem&, unsigned);
+-InplaceObservation observe_consumed_quotient(problem&, unsigned);
++FusedObservation observe_reference_fusion(problem&, unsigned);
++FusedObservation observe_fused_rounds(problem&, unsigned);
+ #endif

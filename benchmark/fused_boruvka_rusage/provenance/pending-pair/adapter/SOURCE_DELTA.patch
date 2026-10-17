@@ -1,0 +1,462 @@
+--- /private/tmp/kkt-inplace-rusage-prep/run.py
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/run.py
+@@ -12,10 +12,10 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ PREFIX_ROOT = Path('/Users/random_person/Desktop/kkt-prefix-label-depth')
+-INPLACE_ROOT = Path('/Users/random_person/Desktop/kkt-inplace-quotient')
++FUSION_ROOT = Path('/Users/random_person/Desktop/kkt-fused-boruvka-rounds')
+ REVISION = '031062b944b6d060b7549f2d1a0925c8343e5d20'
+-PINS_SHA = '5237c91c0efe4ad281f485be74a2f3f333e93300a4f1bde890f48f9f8a441004'
+-POLICIES = ('reference', 'inplace')
++PINS_SHA = None
++POLICIES = ('reference', 'fused')
+ OBJECT_NAMES = ('boruvka.o', 'kruskal.o', 'prim.o', 'lca.o', 'union_find.o',
+                 'graph_utils.o', 'verifier_v2.o', 'kkt.o')
+ SOURCES = ('run.py', 'test_run.py', 'README.md', 'PINS.json')
+@@ -71,7 +71,7 @@
+     def local(value):
+         path = getattr(value, '__file__', None)
+         return path is not None and any(root in Path(path).resolve().parents
+-                                        for root in (PREFIX_ROOT, INPLACE_ROOT))
++                                        for root in (PREFIX_ROOT, FUSION_ROOT))
+     saved = {name: value for name, value in list(sys.modules.items()) if local(value)}
+     for name in saved: del sys.modules[name]
+     try: yield
+@@ -102,89 +102,95 @@
+             if flag != '-UNDEBUG' and flag != '-DNDEBUG' and not flag.startswith('-DNDEBUG=')]
+ 
+ 
+-def paired_objects(core, folder, original):
+-    """Both policies use fresh core02 objects; only their KKT object differs."""
++def paired_objects(stage, folder, original):
++    """Fresh KKT controls; seven exact original selected-prefix objects shared."""
++    require({Path(p).name for p in original} == set(OBJECT_NAMES)
++            and len(original) == 8, 'exact original eight production objects required')
++    shared = {p: h for p, h in original.items() if Path(p).name != 'kkt.o'}
+     objects = {}
+     for policy in POLICIES:
+-        objects[policy] = {}
+-        for name in OBJECT_NAMES:
+-            path = folder/('kkt-'+policy+'.o' if name == 'kkt.o' else name)
+-            digest = core['generated_sha256'][str(path)]
+-            if name != 'kkt.o':
+-                require(name in original and digest == original[name], 'original non-KKT object differs: '+name)
+-            objects[policy][str(path)] = digest
+-    require(set(original) == set(OBJECT_NAMES), 'exact original eight production objects required')
+-    shared = {str(folder/name) for name in OBJECT_NAMES if name != 'kkt.o'}
+-    require(set(objects['reference']) & set(objects['inplace']) == shared
+-            and objects['reference'][str(folder/'kkt-reference.o')] != objects['inplace'][str(folder/'kkt-inplace.o')],
++        path = str(folder/('native-reference-'+policy+'-kkt.o'))
++        require(path in stage['generated_sha256'], 'fresh plain KKT object missing')
++        objects[policy] = dict(shared)
++        objects[policy][path] = stage['generated_sha256'][path]
++    require(set(objects['reference']) & set(objects['fused']) == set(shared)
++            and objects['reference'][str(folder/'native-reference-reference-kkt.o')]
++                != objects['fused'][str(folder/'native-reference-fused-kkt.o')],
+             'sole KKT object pivot required')
+     return objects
+ 
+ 
+ def frozen():
+-    """Completed core/full/manual-codegen proof; no default-policy substitution."""
+-    require(type(PINS_SHA) is str and len(PINS_SHA) == 64, 'pending actual full/codegen bindings')
++    """Replay the single finite fusion gate and original counter-main proof."""
++    require(type(PINS_SHA) is str and len(PINS_SHA) == 64, 'pending actual finite gate bindings')
+     require(sha(HERE/'PINS.json') == PINS_SHA, 'dependency pins drift')
+     pins, _ = read(HERE/'PINS.json')
+     require(pins['status'] == 'bound_completed_gates' and pins['revision'] == REVISION,
+-            'completed in-place prerequisites required')
++            'completed fusion prerequisites required')
+     for path, digest in pins['sha256'].items():
+         canonical(path); require(sha(path) == digest, 'frozen dependency drift: '+path)
+     with project_imports():
+-        old_counter = module(Path(pins['rusage_run']), 'inplace_rusage_frozen_counter')
++        old_counter = module(Path(pins['rusage_run']), 'fusion_rusage_frozen_counter')
+         larger, native, main, parser, bound = old_counter.check_build(canonical(pins['rusage_build']))
+     with project_imports():
+-        collector = module(Path(pins['collector']), 'inplace_rusage_frozen_codegen')
+-        require(collector.ROOT == INPLACE_ROOT and str(collector.FULL) == pins['full_record']
+-                and str(collector.RESULT/'core.json') == pins['core_record']
+-                and str(collector.OUTPUT/'collection.json') == pins['collection'], 'gate path mismatch')
+-        for name in ('full_record', 'collection', 'manual_review'):
+-            require(pins[name] in pins['sha256'], 'missing actual prerequisite digest')
+-        # check_review -> check -> full03.check('full') -> core02.check('core').
+-        # This preserves all strict existing source/receipt/runtime/semantic joins.
+-        gate, proof, collection = collector.check_review(canonical(pins['manual_review']))
+-    require(native.base.ROOT == larger.ROOT == PREFIX_ROOT and gate.ROOT == INPLACE_ROOT
+-            and main['revision'] == REVISION, 'owner or parent mismatch')
+-    core = gate.read(canonical(pins['core_record']))
+-    require(core['suite'] == 'core' and core['commands_completed'] == 49 and core['validation'] == 'pass',
+-            'complete fresh core02 required')
+-    core_binding = gate.read(canonical(pins['core_bindings']))
+-    core_recipe = gate.read(canonical(pins['core_recipe']))
+-    require(core_recipe['parent_revision'] == REVISION and core_recipe['root'] == str(INPLACE_ROOT)
+-            and core_recipe['output'] == str(Path(pins['core_record']).parent), 'core recipe identity')
+-    original_folder = canonical(pins['rusage_build']).parent
+-    focused = Path(pins['core_record']).parent/'focused-native'
+-    require((original_folder/'compiler.stdout').read_text() == (focused/'compiler-version.stdout').read_text()
+-            == core_binding['native_compiler_version']
+-            and (original_folder/'sdk.stdout').read_text().strip() == (focused/'sdk.stdout').read_text().strip()
+-            == core_binding['sdk'], 'compiler/SDK join')
++        gate = module(Path(pins['gate']), 'fusion_rusage_finite_gate')
++        m, owner, proof = gate.setup()
++        require(gate.ROOT == FUSION_ROOT and m['counts'] == {'build':79,'codegen':8,'correctness':14}
++                and m['parent'] == pins['parent'] and gate.STAGES == ('build','codegen','correctness'),
++                'finite fusion gate identity')
++        stages = {}
++        for stage in gate.STAGES:
++            path = canonical(pins[stage+'_record'])
++            require(path == gate.stage_folder(m,stage)/'stage.json'
++                    and type(pins['future_stage_sha256'][stage]) is str
++                    and sha(path) == pins['future_stage_sha256'][stage]
++                    and pins['sha256'].get(str(path)) == sha(path), 'missing completed stage binding')
++            stages[stage] = gate.replay_stage(m,owner,stage,proof)
++        manual = canonical(pins['manual_review'])
++        require(type(pins['manual_review_sha256']) is str
++                and sha(manual) == pins['manual_review_sha256']
++                and stages['correctness']['manual_review'] == {'path':str(manual),'sha256':sha(manual)},
++                'actual manual review binding')
++    require(native.base.ROOT == larger.ROOT == PREFIX_ROOT and owner.ROOT == FUSION_ROOT
++            and main['revision'] == REVISION, 'owner or selected parent mismatch')
++    folder = Path(m['output'])/'build'
++    old_folder = canonical(pins['rusage_build']).parent
++    require((old_folder/'compiler.stdout').read_text() == (folder/'native-compiler-version.stdout').read_text()
++            and (old_folder/'sdk.stdout').read_text() == (folder/'native-sdk.stdout').read_text(),
++            'compiler/SDK join')
++    sdk = (folder/'native-sdk.stdout').read_text().strip()
+     old_commands = [c['command'] for c in main['commands'] if '-c' in c['command']]
+     require(len(old_commands) == 1, 'one existing counter main required')
+-    flags = main_flags(old_commands[0], PREFIX_ROOT)
+-    folder = Path(pins['core_record']).parent/'plain-core'
+-    compile_main = gate.read(folder/'compile-diagnostic.json')['command']
+-    require(main_flags(compile_main, INPLACE_ROOT) == flags, 'effective counter/main flags differ')
++    original_main, _ = read(canonical(pins['original_diagnostic_compile']))
++    require(main_flags(old_commands[0],PREFIX_ROOT) == main_flags(original_main['command'],PREFIX_ROOT),
++            'effective counter/main flags differ')
+     for name, digest in pins['shared_header_sha256'].items():
+-        for root in (PREFIX_ROOT, INPLACE_ROOT):
+-            require(sha(root/name) == digest, 'public/fixture header differs: '+name)
+-            native.add(bound, root/name, digest)
+-    macro = '-DKKT_EXPERIMENT_INPLACE_QUOTIENT'
++        for tree in (PREFIX_ROOT,FUSION_ROOT):
++            require(sha(tree/name) == digest, 'public/fixture header differs: '+name)
++            native.add(bound,tree/name,digest)
++    prior_compile, _ = read(canonical(pins['original_kkt_compile']))
++    expected = prior_compile['command']
++    expected = [v.replace(str(PREFIX_ROOT),str(FUSION_ROOT)) for v in expected[:expected.index('-c')]]
++    expected += ['-UNDEBUG']
++    macro = '-DKKT_EXPERIMENT_FUSE_TWO_CONTRACTIONS'
+     for policy in POLICIES:
+-        commands = [x['argv'] for x in core_recipe['commands']
+-                    if x['stage'] == 'plain-core' and x['label'] == 'compile-kkt-'+policy]
+-        require(len(commands) == 1 and (macro in commands[0]) == (policy == 'inplace')
+-                and not any(x.startswith(('-DKKT_ENABLE_WORK_STATS','-DKKT_ENABLE_PHASE_STATS',
+-                                          '-DKKT_SCALING_ALLOCATIONS')) for x in commands[0]),
+-                'plain KKT control/candidate dispatch mismatch')
+-    original = {Path(path).name: digest for path, digest in main['artifacts']['reused_objects'].items()}
+-    objects = paired_objects(core, folder, original)
+-    for values in objects.values():
+-        for path, digest in values.items(): native.add(bound,path,digest)
+-    for source in (proof, pins['sha256'], inventory()):
+-        for path, digest in source.items(): native.add(bound, path, digest)
++        selected = [x for x in m['commands'] if x['label'] == 'compile-native-reference-'+policy+'-kkt']
++        require(len(selected) == 1, 'one fresh plain KKT compile per policy required')
++        command = selected[0]['argv']
++        wanted = expected + ([macro] if policy == 'fused' else [])
++        wanted += ['-c',str(FUSION_ROOT/'kkt/kkt.cpp'),'-o',str(folder/('native-reference-'+policy+'-kkt.o'))]
++        require(command == wanted, 'plain KKT source/profile/dispatch mismatch')
++    objects = paired_objects(stages['build'],folder,main['artifacts']['reused_objects'])
++    for policy, values in objects.items():
++        path = str(folder/('native-reference-'+policy+'-kkt.o'))
++        require(type(pins['plain_object_sha256'][policy]) is str
++                and values[path] == pins['plain_object_sha256'][policy], 'pending actual plain object binding')
++        for path,digest in values.items():native.add(bound,path,digest)
++    for source in (proof,pins['sha256'],inventory()):
++        for path,digest in source.items():native.add(bound,path,digest)
+     native.base.recheck(bound)
+-    return dict(larger=larger, native=native, parser=parser, main=main, selected={'sdk':core_binding['sdk']},
+-                objects=objects, bound=bound, pins=pins)
++    return dict(larger=larger,native=native,parser=parser,main=main,selected={'sdk':sdk},
++                objects=objects,bound=bound,pins=pins)
+ 
+ 
+ def recipes(context, out):
+@@ -203,7 +209,7 @@
+ def inputs(context):
+     pins = context['pins']
+     return {name: dict(path=pins[name], sha256=sha(pins[name]))
+-            for name in ('rusage_build', 'core_record', 'full_record', 'collection', 'manual_review')}
++            for name in ('rusage_build','build_record','codegen_record','correctness_record','manual_review')}
+ 
+ 
+ def artifacts(context, out):
+@@ -223,7 +229,7 @@
+ def build(out):
+     context = frozen(); native, larger, bound = [context[k] for k in ('native', 'larger', 'bound')]
+     out.mkdir(parents=True, exist_ok=False)
+-    info = dict(schema='kkt_inplace_rusage_build_v1', validation='running', revision=REVISION,
++    info = dict(schema='kkt_fused_boruvka_rusage_build_v1', validation='running', revision=REVISION,
+                 source_sha256=inventory(), inputs=inputs(context), commands=[], bound_sha256=bound)
+     native.base.write(out/'build.json', info)
+     try:
+@@ -252,7 +258,7 @@
+ def check_build(path):
+     context = frozen(); native, larger, bound = [context[k] for k in ('native', 'larger', 'bound')]
+     info, digest = read(path)
+-    require(info.get('schema') == 'kkt_inplace_rusage_build_v1' and info.get('validation') == 'pass'
++    require(info.get('schema') == 'kkt_fused_boruvka_rusage_build_v1' and info.get('validation') == 'pass'
+             and 'error' not in info and info.get('owned_groups_empty') is True
+             and info.get('native_process_may_still_be_running') is False
+             and info.get('revision') == REVISION and exact(info.get('source_sha256'), inventory())
+@@ -287,8 +293,8 @@
+                 classification='diagnostic_only_host_quietness_not_established',
+                 interval='unchanged V6 snapshots outside original clock/lambda block',
+                 policy_identity='outer binding only; original raw rows unchanged',
+-                reference_policy='fresh_composed_prefix031', candidate_policy='inplace',
+-                comparison_scope='fresh selected031 composed/prefix control versus owned second contraction',
++                reference_policy='fresh_composed_prefix031', candidate_policy='fused',
++                comparison_scope='fresh selected031 composed/prefix control versus fused two retained-parallel rounds',
+                 rows_removed=0, rows_adjusted=0)
+ 
+ 
+@@ -352,7 +358,7 @@
+     out.mkdir(parents=True, exist_ok=False); declared = declaration(parser)
+     native.base.write(out/'declaration.json', declared); native.add(bound, out/'declaration.json')
+     start = time.monotonic_ns(); previous = start; ledger = {}
+-    info = dict(schema='kkt_inplace_rusage_capture_v1', validation='running', revision=REVISION,
++    info = dict(schema='kkt_fused_boruvka_rusage_capture_v1', validation='running', revision=REVISION,
+                 build_record=str(build_path), build_record_sha256=sha(build_path), source_sha256=inventory(),
+                 declaration=declared, host_context_sha256={str(p): sha(p) for p in context_paths},
+                 started_monotonic_ns=start, captures=[], bound_sha256=bound)
+@@ -366,7 +372,7 @@
+             previous = larger.c.serial(receipt, previous, time.monotonic_ns()); fixture_pair(ledger, item, rows)
+             saved['budget_checked_monotonic_ns'] = checked; info['captures'].append(saved)
+             native.base.write(out/'progress.json', dict(completed=len(info['captures']), total=48))
+-            print(f'Fresh-composed / in-place paired V6 diagnostic: {len(info["captures"])}/48', flush=True)
++            print(f'Selected-prefix / fused-round paired V6 diagnostic: {len(info["captures"])}/48', flush=True)
+         require(len(info['captures']) == 48 and len(ledger) == 24, 'incomplete paired matrix')
+         native.base.recheck(bound); require(not native.base._launch_blocked, 'unknown owned exit')
+         info['validation'] = 'pass'
+@@ -380,7 +386,7 @@
+ 
+ def load(path):
+     info, digest = read(path)
+-    require(info.get('schema') == 'kkt_inplace_rusage_capture_v1' and info.get('validation') == 'pass'
++    require(info.get('schema') == 'kkt_fused_boruvka_rusage_capture_v1' and info.get('validation') == 'pass'
+             and 'error' not in info and info.get('owned_groups_empty') is True
+             and info.get('native_process_may_still_be_running') is False, 'incomplete paired diagnostic')
+     context, build_record = check_build(canonical(info['build_record']))
+--- /private/tmp/kkt-inplace-rusage-prep/test_run.py
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/test_run.py
+@@ -25,7 +25,7 @@
+         name = '_paired_rusage_pure_fake_helper'
+         self.assertNotIn(name, sys.modules)
+         prefix = SimpleNamespace(__file__=str(run.PREFIX_ROOT/'benchmark/fake.py'))
+-        metadata = SimpleNamespace(__file__=str(run.INPLACE_ROOT/'benchmark/fake.py'))
++        metadata = SimpleNamespace(__file__=str(run.FUSION_ROOT/'benchmark/fake.py'))
+         sys.modules[name] = prefix
+         try:
+             with run.project_imports():
+@@ -40,18 +40,19 @@
+         finally: sys.modules.pop(name, None)
+ 
+     def test_fresh_reference_and_exact_seven_shared_objects(self):
+-        original={name:str(i)*64 for i,name in enumerate(run.OBJECT_NAMES)}
+-        generated={str(Path('/core')/name):digest for name,digest in original.items() if name!='kkt.o'}
+-        generated.update({'/core/kkt-reference.o':'a'*64,'/core/kkt-inplace.o':'b'*64})
+-        core={'generated_sha256':generated}
+-        result=run.paired_objects(core,Path('/core'),original)
+-        self.assertEqual(result['reference']['/core/kkt-reference.o'],'a'*64)
+-        self.assertEqual(result['inplace']['/core/kkt-inplace.o'],'b'*64)
+-        self.assertEqual(len(set(result['reference'])&set(result['inplace'])),7)
+-        bad=copy.deepcopy(core);bad['generated_sha256']['/core/verifier_v2.o']='c'*64
+-        with self.assertRaisesRegex(RuntimeError,'original non-KKT object differs'):
+-            run.paired_objects(bad,Path('/core'),original)
+-        bad=copy.deepcopy(core);bad['generated_sha256']['/core/kkt-inplace.o']='a'*64
++        original={'/original/'+name:str(i)*64 for i,name in enumerate(run.OBJECT_NAMES)}
++        stage={'generated_sha256':{'/core/native-reference-reference-kkt.o':'a'*64,
++                                   '/core/native-reference-fused-kkt.o':'b'*64}}
++        result=run.paired_objects(stage,Path('/core'),original)
++        self.assertEqual(result['reference']['/core/native-reference-reference-kkt.o'],'a'*64)
++        self.assertEqual(result['fused']['/core/native-reference-fused-kkt.o'],'b'*64)
++        self.assertEqual(len(set(result['reference'])&set(result['fused'])),7)
++        for name in run.OBJECT_NAMES[:-1]:
++            self.assertEqual(result['reference']['/original/'+name],original['/original/'+name])
++        bad=dict(original);bad.pop('/original/verifier_v2.o')
++        with self.assertRaisesRegex(RuntimeError,'exact original eight'):
++            run.paired_objects(stage,Path('/core'),bad)
++        bad=copy.deepcopy(stage);bad['generated_sha256']['/core/native-reference-fused-kkt.o']='a'*64
+         with self.assertRaisesRegex(RuntimeError,'sole KKT object pivot'):
+             run.paired_objects(bad,Path('/core'),original)
+ 
+@@ -67,7 +68,7 @@
+             pair = schedule[2*i:2*i+2]
+             self.assertEqual([x['case_index'] for x in pair], [i, i])
+             self.assertEqual([x['position'] for x in pair], [0, 1])
+-            self.assertEqual([x['policy'] for x in pair], ['reference', 'inplace'] if i%2 == 0 else ['inplace', 'reference'])
++            self.assertEqual([x['policy'] for x in pair], ['reference', 'fused'] if i%2 == 0 else ['fused', 'reference'])
+             self.assertEqual(pair[0]['case'], pair[1]['case'])
+         with self.assertRaises(RuntimeError): run.schedule(SimpleNamespace(cases=lambda: parser().cases()[:-1]))
+ 
+@@ -95,7 +96,7 @@
+                        objects={p: {f'/old/{p}/{name}': 'a'*64 for name in run.OBJECT_NAMES} for p in run.POLICIES})
+         recipes = run.recipes(context, Path('/new'))
+         self.assertEqual(len(recipes), 6)
+-        for offset, policy in ((0, 'reference'), (3, 'inplace')):
++        for offset, policy in ((0, 'reference'), (3, 'fused')):
+             path, argv, seconds, rss = recipes[offset]
+             self.assertEqual(path, Path('/new')/policy/'link.json')
+             self.assertEqual([a for a in argv if a.endswith('.o')], list(context['objects'][policy])+['/counter/main.o'])
+@@ -135,7 +136,7 @@
+         row = dict(item['case'], m=32768, input_fingerprint=123, topology_fingerprint=456)
+         rows = [dict(row, repetition=i) for i in range(3)]; before = copy.deepcopy(rows); ledger = {}
+         run.fixture_pair(ledger, item, rows)
+-        run.fixture_pair(ledger, dict(item, policy='inplace'), rows)
++        run.fixture_pair(ledger, dict(item, policy='fused'), rows)
+         self.assertEqual(rows, before)
+         for key in ('m', 'input_fingerprint', 'topology_fingerprint'):
+             changed = copy.deepcopy(rows)
+--- /private/tmp/kkt-inplace-rusage-prep/README.md
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/README.md
+@@ -1,23 +1,22 @@
+-# Fresh composed/prefix versus in-place paired V6 diagnostic
++# Selected-prefix versus fused-round paired counters
+ 
+-Reference is the fresh core02 plain `kkt-reference.o`, using the selected031 composed-contraction/prefix-LCA policy. Candidate substitutes core02 `kkt-inplace.o`, which consumes only the owned second contraction input. This is not the old default/deduplicating algorithm or a cross-capture comparison. Both policies use the exact same seven core02 non-KKT objects and the exact existing V6 main object (836cc9…). All seven were independently hash-checked equal to the original counter build's corresponding objects; no root-path exception or object-identity weakening is needed.
++Dormant source preparation. Reference is a freshly compiled macro-off selected prefix031 KKT object; candidate fuses the two retained-parallel Boruvka rounds. Both relink the exact seven original selected-prefix non-KKT objects and counter main `836cc9c0693a3ef1f323183b4e65a0bcb6e1f1978fea9a8851dc1e912352918b`. There is no co-location, prefetch, or default-policy substitution.
+ 
+-The actual core02 (49 commands), corrected full03 (73 commands), four-listing collection and manual codegen review are now pinned after root completed and validated them. Both written semantic review notes are pinned too. The exact pending packages, including their unset activation pins and independent source reviews, are preserved at `/private/tmp/kkt-inplace-rusage-pending-source01`. Finalization changes only the two activation literals, dependency metadata and documentation; no adapter or arithmetic algorithm changes. Existing source/oracle/profile packages remain untouched. Root alone executes the prepared diagnostic after reviewing this final binding.
++The mandatory bridge uses only the new flat fusion executor plus the existing original counter-main proof. It replays the exact 79 build/profile/rejection commands, eight actual listings and 14 correctness processes, including manual root/independent codegen review and final cross-policy comparisons. The full suite compares 61 unchanged fields across policies and all 65 within native/SAN policy; the helper proves the four changed fields and actual phase entries. The private solver preserves ordered selections, RNG and inputs plus 18 unchanged phase-entry fields. Nothing claims all 65 work or 20 phase fields match across fusion.
+ 
+-The bridge calls the collector's exact `check_review()`. That replays its four actual listings, full03 `check('full')` and core02 `check('core')`, including source/receipt/output equality and the two independent eight-check semantic reviews. It reuses complete strict evidence instead of substituting a new validator. This is 49 passed core commands plus the corrected 73 full commands; the latter retain WORK+PHASE full MSF checks and separate plain retention checks, including sanitizer coverage. The counter relinks use only plain production objects; work, phase and sanitizer clocks never enter this diagnostic.
++Three future stage hashes, the future manual hash and two fresh plain KKT object hashes remain null, as does PINS_SHA. No active native output was read. Activation requires completed PASS records and source-bound actual manual notes; preserve this entire pending package first, then bind exact results. The analyzer likewise remains inactive until its adapter hash is bound.
+ 
+-Both relinks preserve the existing counter main, certificates, fingerprints and byte-identical original timer/lambda interval. The effective main flags, compiler, SDK and eleven public/fixture headers must join across roots; the paired KKT macro is absent in reference and present only in candidate. The exact seven-object identity check remains mandatory. There are six future link/profile commands: two links and each binary's file/otool profile. No production or main recompilation.
++The future operation is six link/profile commands, then the unchanged 24 inputs × two policies = 48 children and 144 raw calls. Inputs use all three families, four sizes (1K, 16K, 256K and 1M), actual graph seeds 19000013 and 19000043, sampler3001, one warmup and two measured calls. Twelve inputs use AB and twelve BA. All 48 warmups, 96 measured calls, losses and raw rows remain. Counter snapshots stay outside the original clocks/lambda; no WORK/PHASE/allocation profile is linked. The old WORK scan bound is therefore irrelevant to these plain rows; no validator projection or weakening is introduced.
+ 
+-The protocol is unchanged: three families, four sizes 1K/16K/262K/1M and two graph seeds, sampler 3001; 24 inputs × two policies = 48 serial children. Twelve AB and 12 BA pairs; each child emits one warmup plus two measured calls (144 rows, 48 warmups). Original rows are not relabeled internally. Strict V6 monotonic/nonzero/ownership checks and all full-solver certificate/input identities are preserved. Caps remain 300 s / 12 GiB per child and 7,200 s for the recorded capture; failed/partial evidence is retained.
++Limits remain 300 seconds and 12 GiB per child, 7200 seconds for capture, with remaining-time cutoff, exclusive outputs, fail-stop and existing owned-process cleanup. Host context is retained; sparse snapshots do not establish quietness. This is a loaded-host-capable diagnostic, with no runtime certification, CI, cache/frequency cause, complexity fit or adoption claim.
+ 
+-This is a diagnostic on a host whose quietness is unverified. Retain I/N, C/I, C/N together plus both original clocks, P/kernel/user shares and repeat variation. A lower CPI alone is not an improvement claim. No overhead subtraction, CI, independent-call claim, complexity fit, allocation-result claim or certified timing win. Allocation behavior intentionally differs, but these counters do not identify its causal contribution.
+-
+-Root commands after final source review and serial release:
++Root-only commands **after final binding and release**:
+ 
+ ```sh
+-/usr/bin/python3 -B -m unittest discover -s /private/tmp/kkt-inplace-rusage-prep -p test_run.py
+-/usr/bin/python3 -B /private/tmp/kkt-inplace-rusage-prep/run.py build /private/tmp/kkt-inplace-rusage-build01 --released
+-/usr/bin/python3 -B /private/tmp/kkt-inplace-rusage-prep/run.py capture /private/tmp/kkt-inplace-rusage-capture01 --build /private/tmp/kkt-inplace-rusage-build01/build.json --released
++/usr/local/opt/python@3.14/bin/python3.14 -B -m unittest discover -s /private/tmp/kkt-fused-boruvka-rusage-prep -p test_run.py
++/usr/local/opt/python@3.14/bin/python3.14 -B /private/tmp/kkt-fused-boruvka-rusage-prep/run.py build /private/tmp/kkt-fused-boruvka-rusage-build01 --released
++/usr/local/opt/python@3.14/bin/python3.14 -B /private/tmp/kkt-fused-boruvka-rusage-prep/run.py capture /private/tmp/kkt-fused-boruvka-rusage-capture01 --build /private/tmp/kkt-fused-boruvka-rusage-build01/build.json --host-context /private/tmp/kkt-fused-boruvka-rusage-host01/before.json --released
++/usr/local/opt/python@3.14/bin/python3.14 -B /private/tmp/kkt-fused-boruvka-rusage-prep/run.py check /private/tmp/kkt-fused-boruvka-rusage-capture01/capture.json
+ ```
+ 
+-Eight inherited/adapted pure groups cover schedule/ownership arithmetic, profile flags and the explicit fresh-KKT/seven-exact-object pivot. They have not been run. Preparation used only source/record/hash reads; no project import, compiler, test, native capture or rendering.
++Eight prepared pure groups have not been executed by the preparer. No project imports, tests, compiler, native command, capture read or rendering occurred during this preparation. Original packages and the active finite gate remain unchanged.
+--- /private/tmp/kkt-inplace-rusage-prep/PINS.json
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/PINS.json
+@@ -1,23 +1,52 @@
+ {
+-  "collection": "/private/tmp/kkt-inplace-quotient-gate02/codegen01/collection.json",
+-  "collector": "/private/tmp/kkt-inplace-quotient-codegen-prep/collect_codegen.py",
+-  "core_bindings": "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_attempt02/EXECUTION_BINDINGS.json",
+-  "core_recipe": "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_attempt02/commands.json",
+-  "core_record": "/private/tmp/kkt-inplace-quotient-gate02/core.json",
+-  "full_record": "/private/tmp/kkt-inplace-quotient-full03/full.json",
+-  "manual_review": "/private/tmp/kkt-inplace-quotient-gate02/codegen01/manual-review.json",
++  "build_record": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/stage.json",
++  "codegen_record": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/stage.json",
++  "correctness_record": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/correctness/stage.json",
++  "future_stage_sha256": {
++    "build": null,
++    "codegen": null,
++    "correctness": null
++  },
++  "gate": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/execute.py",
++  "manual_review": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/manual-review.json",
++  "manual_review_sha256": null,
++  "original_diagnostic_compile": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/compile-8.json",
++  "original_kkt_compile": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/compile-7.json",
++  "parent": "883be8c0b7723fc9e0d5aefb51fb84c28c6fe5bf",
++  "plain_object_sha256": {
++    "fused": null,
++    "reference": null
++  },
+   "revision": "031062b944b6d060b7549f2d1a0925c8343e5d20",
+   "rusage_build": "/private/tmp/kkt-prefix-rusage-build01/build.json",
+   "rusage_run": "/private/tmp/kkt-prefix-rusage-prep/run.py",
+   "sha256": {
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_attempt02/CONTROLLER_PREPARATION.json": "b78c6f3bd603a861745afe37b7aebaae6ce95b70f6dc6fe115ea3ced1444316f",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_attempt02/EXECUTION_BINDINGS.json": "8e709eabc41b3e163c6d0b51193dcc49cedbb8b195974f6205b8957aa95683ae",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_attempt02/commands.json": "19e571e8be590c403f29c8f08ff563952b9cea79740fb3c094ad25fbd444aff1",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_attempt02/execute.py": "7524473e83183376a6248072bde2824d2ebba13d64ba4f0b462025e63f2a7c95",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_full03/CONTROLLER_PREPARATION.json": "7a6d16355cfdb2d268665105ef5f1f2e5161b9d473a7f81498b527b41548c572",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_full03/EXECUTION_BINDINGS.json": "0eb167e6f7f349fec2d1f7fa067565dd789081885065bb6c986a90e58e425e3a",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_full03/execute.py": "1752409593a0140997c06ae5672d94c6530eeb2dd881577f69a7ed8ee8cc6487",
+-    "/Users/random_person/Desktop/kkt-inplace-quotient/benchmark/inplace_quotient_full03/full_suite_commands.json": "83de551c4d8f4f6a05450b4712141ff73ec332c756b37c7e5aabd7cf72a413d9",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/CODEGEN.md": "b14fb48b86183918fbf4c9c85da3a54246a76d935c8598bd239a175d5574cfb5",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/EXECUTOR_ORIGINS.json": "38a196fafedeb06d753906d3772efedb4703a8d7bf480517a914afda59e22793",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/INDEPENDENT_EXECUTOR_REVIEW.json": "879094ea9d7ce9b22430268df31102dcbc515803d7758dc84a255d8a0f8828e1",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/INDEPENDENT_EXECUTOR_REVIEW.md": "b0a0ae447a421cdf1d1cf8978d4ca4451619d48576f5861dd283e36c1eb1a110",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/INDEPENDENT_RECIPE_REVIEW.json": "63041bbf3aa664e16240bdb4f5fb345ef5d963f42a10489f0c534417ad5f3f81",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/INDEPENDENT_RECIPE_REVIEW.md": "26bebf2e06d4bfcfc220008d4e5d1749442b4d8e3c1550129af0f5a76e98d8f2",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/PREPARATION.json": "f12461d6075e10dfe4dca9feebedeed122ae763221eac64ccdb4549adcb33d7d",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/README.md": "901673bbb3d8e4909fbe0dc21069745b811a9f8f5724834b7c3aca56663f8e23",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/RECIPE_ORIGINS.json": "8b99cd6b923e8957da2d2e5310d1540bdacacea40efe99f62e3091b745b7a389",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/REUSED_OBJECTS.json": "640c432adf1433562c7cae0e977eb96312c516132968c9eef3ea1c5aed88dc33",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/REVIEW_STATUS.json": "6196bd872adb162eb1fd364717ad25da85fea0c5d09bd57ad2e79abf7421487c",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/commands.json": "57ac9287aab7562138ca81754499d49b1c8bd70d795f292455aa1c2c6f0dfff2",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/execute.py": "bd5eac523b32032b074c6db6e1a1635215c087bbe0adcc70cd35bca7fec654bf",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/graph_fixtures.hpp": "6d94c080b66b6f2538cbaa1758e82d87de4af25ca1d496ec8b8fed50c41dc98d",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/mst_certificate.hpp": "5e9c37e73c6a1bb78f1bfe5dca361abe9a4ddc4ea2e155a323989b6b34838495",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/work_metrics.hpp": "fc3e8b9e2afba1e12c1e2c47b9c79a7ef4772c3a0185d36ca80f85f25085d9ef",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/common/edge.hpp": "83b38d4622875bb311c967c771c13a888922c45b5e58d7ded61692692008b2ce",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/kruskal/kruskal.hpp": "b0561fc0787b78546cc883c9c7805e71bbd7d91ce31ddb88b17eefbf6ecce8dd",
++    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/compile-7.json": "cee5a76040956de5728381de25bafec89b114907923aeb82ae1ca286f978a27c",
++    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/compile-8.json": "c7935029596d2e83602446e5321e190ca5066fa6fa5a7a90d246196a2296fb08",
+     "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/analyze_continuation.py": "7a0afa5fe802516cb5ec27a7d567a0875c66807aa4a04ce0ff752f0bc31b9168",
+     "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/analyze_mst_search.py": "91d3fcad871444e9325c1465782365b5c3ed08fb2344aeeb62fbfc18254f5ba6",
+     "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+@@ -36,27 +65,6 @@
+     "/Users/random_person/Desktop/kkt-prefix-label-depth/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+     "/Users/random_person/Desktop/kkt-prefix-label-depth/kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+     "/Users/random_person/Desktop/kkt-prefix-label-depth/kruskal/kruskal.hpp": "b0561fc0787b78546cc883c9c7805e71bbd7d91ce31ddb88b17eefbf6ecce8dd",
+-    "/private/tmp/kkt-inplace-quotient-codegen-prep/INDEPENDENT_SOURCE_REVIEW.json": "b0f79985890a391163f9de92ba84c9783478b1e790a498240a96173789b5ecf1",
+-    "/private/tmp/kkt-inplace-quotient-codegen-prep/PREPARATION.json": "ae6015202120182e1358d67b41bb60abc7d40677a39891e124b66c308547adee",
+-    "/private/tmp/kkt-inplace-quotient-codegen-prep/README.md": "6dc8f5658b104cb3ab1cd4a262d74433c9440e6f949fb66f5e646cbbae899295",
+-    "/private/tmp/kkt-inplace-quotient-codegen-prep/SOURCE_BINDINGS.json": "0a4b14f8cee124dd9a11ddf4411ae94bfdbe8391993a5631aababd89b9efbc88",
+-    "/private/tmp/kkt-inplace-quotient-codegen-prep/collect_codegen.py": "3ea3eaf21074a86096c4add981c1014e6cef8c5fd3c77abde10e275fc445c85f",
+-    "/private/tmp/kkt-inplace-quotient-codegen-prep/commands.pending.json": "17a1ba4c9154abf3838f16f99c8e66d0456e126654b7f94f06bf0e7b8e7f6a87",
+-    "/private/tmp/kkt-inplace-quotient-full03/full.json": "08a886564ab20cd53df65828b9570515586ad71c14934374b46c27ad0193be15",
+-    "/private/tmp/kkt-inplace-quotient-gate02/codegen01/INDEPENDENT_REVIEW.md": "26bf8429d1c7c4bc0a9c5ee760cd7a0af632dd9a94469055ea888db573938f9a",
+-    "/private/tmp/kkt-inplace-quotient-gate02/codegen01/ROOT_REVIEW.md": "ba87847d9ab9f6a4b2958e9cff90ac4b415adfea8762064ef6958fb6dca0c7b7",
+-    "/private/tmp/kkt-inplace-quotient-gate02/codegen01/collection.json": "5fbe1122273fc8a98e0896c40c450e64b67f94355318ad19bc231df25881c987",
+-    "/private/tmp/kkt-inplace-quotient-gate02/codegen01/manual-review.json": "34848a346dbb88c99104cab983b4a7b01e496f0da18dbfa1447e8ecbc99a23dc",
+-    "/private/tmp/kkt-inplace-quotient-gate02/core.json": "bd45e7ece55d70953672725fb0794454177082b4a98f6f0bb8134b3bce527339",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/kkt-inplace.o": "2ba6d9b98d55cbee8e3be70741e852ba15e43bac01f69183563b44c20488b2e3",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/kkt-reference.o": "50616c9370e42ebfc3d94c9fc6da1364ccb1369fe931d7d61fe9ff3f6322f592",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/lca.o": "c7d6f8f4c332846ccfe17ccd1435fbfb2780de00f477a060655fb3af309b406c",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+-    "/private/tmp/kkt-inplace-quotient-gate02/plain-core/verifier_v2.o": "63ce4fb0737bc091369c556acf7118ea43a231ae3d115e5c94cf96f275e5eb99",
+     "/private/tmp/kkt-prefix-rusage-build01/build.json": "9e1a4086d673e815335a78db740abadc75d09796ca34f398724e569332ffc4bd",
+     "/private/tmp/kkt-prefix-rusage-build01/reference/diagnostic": "7cdc96334bddb82c0ae0f2544d0f2d08e09ff8f263978a8c474009575aff9802",
+     "/private/tmp/kkt-prefix-rusage-build01/reference/diagnostic.o": "836cc9c0693a3ef1f323183b4e65a0bcb6e1f1978fea9a8851dc1e912352918b",
+@@ -83,5 +91,5 @@
+     "kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+     "kruskal/kruskal.hpp": "b0561fc0787b78546cc883c9c7805e71bbd7d91ce31ddb88b17eefbf6ecce8dd"
+   },
+-  "status": "bound_completed_gates"
++  "status": "pending_actual_fusion_gates"
+ }

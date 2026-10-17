@@ -1,0 +1,70 @@
+{
+  "cases": 1368,
+  "changed_phase_fields": [
+    "contraction",
+    "minimum_scan"
+  ],
+  "changed_work_fields": [
+    "contraction_edge_visits",
+    "contraction_vertex_visits",
+    "initialized_slots",
+    "edge_materializations"
+  ],
+  "complete_final_mt19937": true,
+  "delta_sha256": "45889324cf24ecc50d6afd4c5f07dbaaf6f8af6e4efb95644db50f12eb5b5b0c",
+  "destination": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds",
+  "exact_phase_fields": 18,
+  "exact_work_fields": 61,
+  "fixture_function_byte_identical": true,
+  "fixture_function_sha256": "ee8e1f0f7c4fbe2408690ac6b595f134f8651fac0e9c165e45d4db70fb74c72a",
+  "fixtures": 57,
+  "independent_sorted_label_oracle_byte_identical": true,
+  "input_immutability": true,
+  "new_full_execution": false,
+  "observations_per_case": 4,
+  "ordered_private_ids": true,
+  "orders": 3,
+  "origin_sha256": {
+    "observation.hpp": "8f16b631bf6ab358768a6c7478ebb98363cc0deb138be3c4b76c1002ee79793f",
+    "observe.cpp": "50cb189f88363b2245c82062a26c9edfeba7ae4ab0dd36ecaa12e3b81be8f61f",
+    "solver_test.cpp": "105b957f58eec0e092fd3d946a0d2239a419ba23eb3aaf042c98ba0ab42261e0"
+  },
+  "production_selector_macro": "KKT_EXPERIMENT_FUSE_TWO_CONTRACTIONS",
+  "public_independent_oracle": true,
+  "schema": "kkt_fused_solver_oracle_preparation_v1",
+  "seeds": 8,
+  "source_sha256": {
+    "observation.hpp": "c2f7f1e1fa6d91890c6b201a4749950f5ad8a896293174185883a2b77d91a0e9",
+    "observe.cpp": "89b617e6a58538ad8bbbc8ab41c4c8968b4f03a808de2f2f1b46783778402f96",
+    "solver_test.cpp": "ab1a4c35456498c3aab8a076b1d0f75b8a8e4e228d2bdc9fa29ec3a54a773fa1"
+  },
+  "status": "source-only-unexecuted",
+  "stdout_integer_fields": [
+    "contraction_edge_visits",
+    "contraction_vertex_visits",
+    "initialized_slots",
+    "edge_materializations",
+    "phase_contraction_calls",
+    "phase_minimum_scan_calls"
+  ],
+  "stdout_record_order": [
+    [
+      "reference",
+      "private"
+    ],
+    [
+      "fused",
+      "private"
+    ],
+    [
+      "reference",
+      "public"
+    ],
+    [
+      "fused",
+      "public"
+    ]
+  ],
+  "success_marker": "PASS fused_boruvka_rounds fixtures=57 orders=3 seeds=8 cases=1368 api_paths=2 work_fields=65 equal_work_fields=61 changed_work_fields=4 phase_fields=20 equal_phase_fields=18 changed_phase_fields=2 observation_records=4 rng_state=exact input_immutable=true",
+  "test_selector_macro": "KKT_FUSION_TEST_CANDIDATE"
+}

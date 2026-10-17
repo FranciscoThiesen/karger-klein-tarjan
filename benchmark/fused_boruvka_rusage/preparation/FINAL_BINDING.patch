@@ -1,0 +1,72 @@
+--- /private/tmp/kkt-fused-boruvka-rusage-pending-source01/adapter/run.py
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/run.py
+@@ -14,7 +14,7 @@
+ PREFIX_ROOT = Path('/Users/random_person/Desktop/kkt-prefix-label-depth')
+ FUSION_ROOT = Path('/Users/random_person/Desktop/kkt-fused-boruvka-rounds')
+ REVISION = '031062b944b6d060b7549f2d1a0925c8343e5d20'
+-PINS_SHA = None
++PINS_SHA = '7406836618d24f654de91e562020352f4efbd251c11030aee64de201281d1079'
+ POLICIES = ('reference', 'fused')
+ OBJECT_NAMES = ('boruvka.o', 'kruskal.o', 'prim.o', 'lca.o', 'union_find.o',
+                 'graph_utils.o', 'verifier_v2.o', 'kkt.o')
+--- /private/tmp/kkt-fused-boruvka-rusage-pending-source01/adapter/PINS.json
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/PINS.json
+@@ -3,24 +3,30 @@
+   "codegen_record": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/stage.json",
+   "correctness_record": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/correctness/stage.json",
+   "future_stage_sha256": {
+-    "build": null,
+-    "codegen": null,
+-    "correctness": null
++    "build": "a466d22856bdaabf3095023c2d55664e0fbd5a341529969ce71ee80162c739ed",
++    "codegen": "97fbd44f24059c17cc009488689f093e6e3807051293150633d08a191f4fb48b",
++    "correctness": "fc6c264904249699157cbe2f18ebe3a2af5a87ecaff774aef29881492b1bf086"
+   },
+   "gate": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/execute.py",
+   "manual_review": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/manual-review.json",
+-  "manual_review_sha256": null,
++  "manual_review_sha256": "8896d6e458ba54777595491d03b2353ef30e5fbdf8673568b5eb7627323e53d4",
+   "original_diagnostic_compile": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/compile-8.json",
+   "original_kkt_compile": "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/compile-7.json",
+   "parent": "883be8c0b7723fc9e0d5aefb51fb84c28c6fe5bf",
+   "plain_object_sha256": {
+-    "fused": null,
+-    "reference": null
++    "fused": "d491e692ee24e470036fcd5a2c0c245b74a4c11bc12e5c56eecc7116f009c350",
++    "reference": "3da59c7128b9876b9984ab8fca1bc52af826c9c289daeb311f011f01941f3670"
+   },
+   "revision": "031062b944b6d060b7549f2d1a0925c8343e5d20",
+   "rusage_build": "/private/tmp/kkt-prefix-rusage-build01/build.json",
+   "rusage_run": "/private/tmp/kkt-prefix-rusage-prep/run.py",
+   "sha256": {
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-fused-kkt.o": "d491e692ee24e470036fcd5a2c0c245b74a4c11bc12e5c56eecc7116f009c350",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-reference-kkt.o": "3da59c7128b9876b9984ab8fca1bc52af826c9c289daeb311f011f01941f3670",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/stage.json": "a466d22856bdaabf3095023c2d55664e0fbd5a341529969ce71ee80162c739ed",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/stage.json": "97fbd44f24059c17cc009488689f093e6e3807051293150633d08a191f4fb48b",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/correctness/stage.json": "fc6c264904249699157cbe2f18ebe3a2af5a87ecaff774aef29881492b1bf086",
++    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/manual-review.json": "8896d6e458ba54777595491d03b2353ef30e5fbdf8673568b5eb7627323e53d4",
+     "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+     "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
+     "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
+@@ -91,5 +97,5 @@
+     "kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+     "kruskal/kruskal.hpp": "b0561fc0787b78546cc883c9c7805e71bbd7d91ce31ddb88b17eefbf6ecce8dd"
+   },
+-  "status": "pending_actual_fusion_gates"
++  "status": "bound_completed_gates"
+ }
+--- /private/tmp/kkt-fused-boruvka-rusage-pending-source01/adapter/README.md
++++ /private/tmp/kkt-fused-boruvka-rusage-prep/README.md
+@@ -1,10 +1,10 @@
+ # Selected-prefix versus fused-round paired counters
+ 
+-Dormant source preparation. Reference is a freshly compiled macro-off selected prefix031 KKT object; candidate fuses the two retained-parallel Boruvka rounds. Both relink the exact seven original selected-prefix non-KKT objects and counter main `836cc9c0693a3ef1f323183b4e65a0bcb6e1f1978fea9a8851dc1e912352918b`. There is no co-location, prefetch, or default-policy substitution.
++Activated source preparation after completed native gates. Reference is a freshly compiled macro-off selected prefix031 KKT object; candidate fuses the two retained-parallel Boruvka rounds. Both relink the exact seven original selected-prefix non-KKT objects and counter main `836cc9c0693a3ef1f323183b4e65a0bcb6e1f1978fea9a8851dc1e912352918b`. There is no co-location, prefetch, or default-policy substitution.
+ 
+ The mandatory bridge uses only the new flat fusion executor plus the existing original counter-main proof. It replays the exact 79 build/profile/rejection commands, eight actual listings and 14 correctness processes, including manual root/independent codegen review and final cross-policy comparisons. The full suite compares 61 unchanged fields across policies and all 65 within native/SAN policy; the helper proves the four changed fields and actual phase entries. The private solver preserves ordered selections, RNG and inputs plus 18 unchanged phase-entry fields. Nothing claims all 65 work or 20 phase fields match across fusion.
+ 
+-Three future stage hashes, the future manual hash and two fresh plain KKT object hashes remain null, as does PINS_SHA. No active native output was read. Activation requires completed PASS records and source-bound actual manual notes; preserve this entire pending package first, then bind exact results. The analyzer likewise remains inactive until its adapter hash is bound.
++The completed 79/8/14 stages, actual manual review and two fresh plain KKT objects are now hash-bound. The complete dormant packages are preserved at `/private/tmp/kkt-fused-boruvka-rusage-pending-source01`; activation changes only those bindings, the adapter/analyzer hash literals and this status text. Completed helper/solver markers, native/SAN output equality, historical reference output and all 61 unchanged full-solver fields were checked by direct reads. No native command, import or test was run by the activator. A paired capture has not yet been run by this preparation.
+ 
+ The future operation is six link/profile commands, then the unchanged 24 inputs × two policies = 48 children and 144 raw calls. Inputs use all three families, four sizes (1K, 16K, 256K and 1M), actual graph seeds 19000013 and 19000043, sampler3001, one warmup and two measured calls. Twelve inputs use AB and twelve BA. All 48 warmups, 96 measured calls, losses and raw rows remain. Counter snapshots stay outside the original clocks/lambda; no WORK/PHASE/allocation profile is linked. The old WORK scan bound is therefore irrelevant to these plain rows; no validator projection or weakening is introduced.
+ 

@@ -1,0 +1,236 @@
+{
+  "schema": "kkt_fused_boruvka_independent_actual_codegen_review_v1",
+  "validation": "pass",
+  "reviewer": "packed_review",
+  "scope": "Read-only source, saved actual listings/receipts, and stdlib hash joins. No native launch, disassembly generation, imports of experiment modules, tests or rendering. Correctness/performance pending.",
+  "commands_sha256": "57ac9287aab7562138ca81754499d49b1c8bd70d795f292455aa1c2c6f0dfff2",
+  "collection_sha256": "97fbd44f24059c17cc009488689f093e6e3807051293150633d08a191f4fb48b",
+  "build_sha256": "a466d22856bdaabf3095023c2d55664e0fbd5a341529969ce71ee80162c739ed",
+  "checks": {
+    "matched_selected_prefix_control_and_shared_objects": "PASS. Plain reference kkt_internal calls the original composed helper at object1904 and1940; linked1000120a4/1000120e0 both resolve to1000128dc. PHASE reference calls1e20/1e5c, linked1000116d0/10001170c to100012264. Both policies use the exact same seven non-KKT objects plus diagnostic main for each profile; their actual hashes and link argv are joined below. The selected prefix verifier is unchanged; only the KKT object is replaced.",
+    "fused_dispatch_and_guard_closure": "PASS. Candidate plain object1900 resolves to fused helper21e0, linked100011a10 to10001220c. PHASE object1e1c resolves to2a44, linked100014f94 to100015ad8. Source requires RETAIN_PARALLEL, PACKED_MINIMUM and COMPOSE_QUOTIENT_MAP. Plain helper frees first minimum265c, tests C1 at2660/2664, returns second_started=false at2694 for C1<=1, and separately returns false at2a04 after zero first crossings277c. The caller tests this byte1920 before its second append. These are concrete paths, not symbol-absence inference.",
+    "no_first_quotient_allocation_or_edge_population": "PASS. Plain helper2250 allocates8n first minima;230c reserves4*min(n,m) selected IDs;254c assigns the4n first map. First minima are deleted265c before8C1 second minima26d0. Second IDs reserve27a4 and4C1 second map2a3c occur only after positive first crossings. Surviving later state is degree2/compact2 at2bf8/2c88 and one16*x2 Edge reservation2d0c. The only helper Edge emission loop is2dc8\u20132e44. No intervening16*x1 Edge allocation/population appears between first components and the second original-edge scan. PHASE has the same shape, final Edge allocation37d0 and emission38f4; minimum scopes add instrumentation, not an intermediate quotient.",
+    "original_position_ties_and_mapped_successors": "PASS. Plain first key22a8\u201322b0 and second key2734\u2013273c sign-bias weight then OR the advancing original-position register into low32 bits. The second scan2720\u20132730 loads both original endpoints through S1 and skips equal components before accessing minima. Selected2 at2810\u20132820 and successor walks2b00\u20132b10 /2b70\u20132b80 likewise map original endpoints through S1. Inactive starts are skipped2acc\u20132ad4 before reading their unassigned S2 value. PHASE second scan3198\u201331ec retains these dependencies; linked corresponding key100016248 and endpoint loads10001622c are present. Original-position tie equivalence remains a source/ordered-oracle argument, not a new full-solver tied-weight claim.",
+    "selected_order_terminal_branches_and_root_fields": "PASS. Plain caller appends edges1 at1918, checks second_started1920, appends edges2 at1938, then checks final n/edge emptiness1940/194c. PHASE has the corresponding1e34/1e3c/1e54/1e5c/1e68 sequence. Second-terminal helper return stores both ID vectors then true2be8; normal return true2e94. Plain/PHASE compile out WORK root-field stores; their exact placement after second append and before final early return is verified in source, not asserted to be present in these listings. Future correctness must verify ordered IDs, complete RNG state and all intended fields.",
+    "stable_final_remap_and_added_map_dependencies": "PASS with retained tradeoffs. Degree2 scans original records2c38\u20132c80, tests S1 equality2c48 before S2 loads2c4c/2c50. Compact IDs scan2cd4 onward; composition2d54\u20132d84 follows S1\u2192S2\u2192compact2 and writes\u22121 for inactive entries. Final output advances input by16 bytes, skips equal mapped endpoints, checks both endpoint bounds, and emits original cost/id2e2c\u20132e38. Linked sites100012c74,100012d80,100012e28 and100012e64 agree; PHASE composition381c\u2013384c/output3880\u201338f4 agree. Both reference2980 and fused2e38 call outlined vector<Edge>::emplace_back and spill endpoint temporaries; that call is shared, while fused adds endpoint-range assertions. Helper body grows2300\u21923760 bytes/plain and2764\u21924416/PHASE, frames256\u2192304 and288\u2192336. Caller bodies shrink2148\u21922084/plain and3160\u21923076/PHASE; frames544\u2192512 and576\u2192544. Sizes include in-symbol cleanup but exclude separately named cold routines, not total binary/I-cache or peak-stack claims.",
+    "unchanged_verifier_sampling_and_rng_continuation": "PASS for source/dispatch, runtime equality pending. After moving reduced2 into G, both callers reserve the sample and retain the same mt19937 machinery and p=1/8 low-bit decision (plain fused setup19d0\u201319ec, reference19f0\u20131a0c). Sample recovery, verifier Edge overload, stable filtering and remaining-graph recursion follow. Plain verifier call1c88 (linked100011d98\u219210000c320) versus reference1ca8 (100012448\u219210000c9b0); PHASE23d8 (100015550\u219210000e55c) versus reference23f0 (100011ca0\u219210000ac94). PHASE recursive calls100015384/1000157c4 target the same candidate kkt_internal100014ec0, matching the reference topology100011ad4/100011f14\u21921000115f8. Shared verifier/main object hashes exclude hidden co-location/batch/prefetch interventions. Different helper/control code size and placement remain engineering confounds; exact future RNG/graph equality requires the focused solver gate.",
+    "honest_work_and_phase_scope_changes": "PASS. Actual PHASE fused helper enters contraction at2aec/2af4\u20132afc and minimum_scan at2bc8/2bd0\u20132bd8, then a second minimum_scan at3148/3150\u20133158 if C1>1, including zero-crossing inputs. Corresponding linked phase IDs are100015b80,100015c5c and1000161dc. Source charges logical round volume explicitly while actual visits/materializations follow the independent four-delta contract; all65/all20 equality is intentionally not claimed. One fused contraction scope replaces two when the second round exists; minimum_scan additionally includes S1 mapping and may execute on the zero-crossing branch. Later phase reporting must retain this changed partition (combined contraction+minimum_scan is relevant). Plain listings do not prove work totals; the prepared oracle and later native/SAN gates own those checks."
+  },
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/commands.json": "57ac9287aab7562138ca81754499d49b1c8bd70d795f292455aa1c2c6f0dfff2",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/stage.json": "a466d22856bdaabf3095023c2d55664e0fbd5a341529969ce71ee80162c739ed",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/stage.json": "97fbd44f24059c17cc009488689f093e6e3807051293150633d08a191f4fb48b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/execute.py": "bd5eac523b32032b074c6db6e1a1635215c087bbe0adcc70cd35bca7fec654bf",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/README.md": "901673bbb3d8e4909fbe0dc21069745b811a9f8f5724834b7c3aca56663f8e23",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/CODEGEN.md": "b14fb48b86183918fbf4c9c85da3a54246a76d935c8598bd239a175d5574cfb5",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/fused_boruvka_rounds/REUSED_OBJECTS.json": "640c432adf1433562c7cae0e977eb96312c516132968c9eef3ea1c5aed88dc33",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-reference-kkt.json": "31b995b853335a1382933e7b4c3a90140c26613b467db77aebbb39ea62bb56f5",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-reference-kkt.stdout": "5483a5e9590bd90246c61ec56144e30f7114c5ef95f07009884cb77a37fa5d49",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-reference-kkt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-reference-kkt.o": "3da59c7128b9876b9984ab8fca1bc52af826c9c289daeb311f011f01941f3670",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-reference-linked.json": "8c158a0d97671b17d89297b3af8f6242fb4bda9516947044afdd9041413deadf",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-reference-linked.stdout": "773bd3768195c44175f8a73ee59acff5a90fa5ad17092a7ed073b0dfab6cb775",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-reference-linked.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-reference-diagnostic": "ca5a811b5cd9b03f0dda9ee02c3f4c9730bafa5b04d0d7b46765aa5ca62012b4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-fused-kkt.json": "4c3aa7d3882eab10f37a3d7bf73c9040376857c0c84fb1eb7ccda706aeddf824",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-fused-kkt.stdout": "509c596056e58c9bb8a6c6f64fc1e3e0762c52cd047692dfdd0f28fde62ad60c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-fused-kkt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-fused-kkt.o": "d491e692ee24e470036fcd5a2c0c245b74a4c11bc12e5c56eecc7116f009c350",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-fused-linked.json": "27a8829e0715feb8130bb9f775350ba2c6112091b2c3957e289b82c113349b79",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-fused-linked.stdout": "d0d5664ee796d07c366a03f8a703716cabf9701f12e9a73f9e33eebf2a93464c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/reference-fused-linked.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-fused-diagnostic": "f058194bf5dfcfd8f759f85856e0837c7796a00a60d82b4bd70428e621289c04",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-reference-kkt.json": "b24e484c224f4e151d873a0e06eae5f8578edaf9830e8bd6119e4f51b56f4ab7",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-reference-kkt.stdout": "5c765a85e2e52c783d33e9c0a5e93d52fc33648b3d911ecf449d502cedb0d9e2",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-reference-kkt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-phase-reference-kkt.o": "3543a2a5a35cb0446f066b8b255cd58af8b146a4aaa6972bc685575374a4feee",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-reference-linked.json": "51fed02d41efe74fdacff8bc004903dd81371ac397de66390afc7981cc28ee5b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-reference-linked.stdout": "d9bc07d1247fb456d0e3fd22d873774e213d6c9d4742bb0c3c08f31e24e50e7e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-reference-linked.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-phase-reference-diagnostic": "a79931b08896d3da2b4ae169d060eaa2f37db802293a2e785a9e0751b73581ba",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-fused-kkt.json": "b02d1131e7b09b294a17ad1ee4830c19e0826e54b7155a60e542634a702bb631",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-fused-kkt.stdout": "2041136fb6a54d5638f1f17b8b8bf167d3a705bec10708dfc2fbc105799567ff",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-fused-kkt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-phase-fused-kkt.o": "072309048eb3d1e9e1c240aeb2d57228e11be7dc3c69362f8a72a1de414531e7",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-fused-linked.json": "4d5b23bbf1105f435313add798809b1ead9863c28ccfceddcce4e5494497fd50",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-fused-linked.stdout": "58eaa2c6ee845489245b8680d4b9463b3733555568b62ed292c15f92e580046f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/phase-fused-linked.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-phase-fused-diagnostic": "714edc87a66af22ba5e974431035770221d09ac62f318ae279c99cdc61275680",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/lca.o": "c7d6f8f4c332846ccfe17ccd1435fbfb2780de00f477a060655fb3af309b406c",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/verifier_v2.o": "63ce4fb0737bc091369c556acf7118ea43a231ae3d115e5c94cf96f275e5eb99",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/diagnostic.o": "822514f158f4180812eed956a4012d61fa94f599210b6e8e9179a0cf0819205d",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/union_find.o": "fcc799fa111afbfdc0afe4e36f2a2db3acf37a061bd7b9d0022bd206046cb1ca",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/verifier_v2.o": "6d11999b7c961226a2c1ba0143b78e448925c72662b39d054f5a64098d55b486",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/lca.o": "24d461dce64f8608b3d48a25d722c631a3dca15c9cd476dbca482a9c8c46501e",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/boruvka.o": "1c58b8cb7c1a54989938eb3c2ec2a786ed2ef0ab2b4f257e99faf9107bfca674",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/graph_utils.o": "1e9aa75afc36902bf470d5fbe94964233b03df5f490d0e115feeaf9307744fe1",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/diagnostic.o": "d186225d9902918f62ce2fd521404cdd5593f0401408e87445f0445dfaff090f",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/kruskal.o": "d0d23eadc6eb81a4285a69077e56d07d32f3b32673e0a53ee6cb8537c659c942",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/prim.o": "4954cd12ab635f0eb57fc95e269f2f77dd4f7b98a7b6012667ca38fb5e0b2f8a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/kkt/kkt.cpp": "5614c067afb745df8fc9f2f0ea5b2df2988aa4703b2cee17724b291a6fb2753d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/kkt/experimental_multigraph_contraction.hpp": "2553eda2fa0f84a6a9eb1fce59c3d5bbadbe225eab9cc96eaa1fb26f118765dd",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/kkt/experimental_eighth_sampling.hpp": "dc58872c0f6c8542ce67d8c9f3a1c5c5c4fd9f2b1e5ae9c1bb65b5e6c70293bd",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/verifier/verifier_v2.cpp": "a0c400e450c440cc88e519640b1ab028f5dcdaff0502de938ce2ab77c68e9eb6"
+  },
+  "shared_link_objects": {
+    "reference": [
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/boruvka.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/diagnostic.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/graph_utils.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/kruskal.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/lca.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/prim.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/union_find.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-reference/verifier_v2.o"
+    ],
+    "phase": [
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/boruvka.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/diagnostic.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/graph_utils.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/kruskal.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/lca.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/prim.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/union_find.o",
+      "/Users/random_person/Desktop/kkt-prefix-label-depth/.build/prefix-label-depth/build01/prefix-phase/verifier_v2.o"
+    ]
+  },
+  "actual_function_sizes": {
+    "phase-fused-kkt.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x1d48",
+        "instruction_bytes": 3076,
+        "end_exclusive": "0x294c",
+        "frame_bytes": 544
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_two_steps_compose_quotient_map(problem const&)",
+        "start": "0x2a44",
+        "instruction_bytes": 4416,
+        "end_exclusive": "0x3b84",
+        "frame_bytes": 336
+      }
+    ],
+    "phase-fused-linked.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x100014ec0",
+        "instruction_bytes": 3076,
+        "end_exclusive": "0x100015ac4",
+        "frame_bytes": 544
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_two_steps_compose_quotient_map(problem const&)",
+        "start": "0x100015ad8",
+        "instruction_bytes": 4416,
+        "end_exclusive": "0x100016c18",
+        "frame_bytes": 336
+      }
+    ],
+    "phase-reference-kkt.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x1d48",
+        "instruction_bytes": 3160,
+        "end_exclusive": "0x29a0",
+        "frame_bytes": 576
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_step_compose_quotient_map(problem const&)",
+        "start": "0x2a98",
+        "instruction_bytes": 2764,
+        "end_exclusive": "0x3564",
+        "frame_bytes": 288
+      }
+    ],
+    "phase-reference-linked.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x1000115f8",
+        "instruction_bytes": 3160,
+        "end_exclusive": "0x100012250",
+        "frame_bytes": 576
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_step_compose_quotient_map(problem const&)",
+        "start": "0x100012264",
+        "instruction_bytes": 2764,
+        "end_exclusive": "0x100012d30",
+        "frame_bytes": 288
+      }
+    ],
+    "reference-fused-kkt.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x18c4",
+        "instruction_bytes": 2084,
+        "end_exclusive": "0x20e8",
+        "frame_bytes": 512
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_two_steps_compose_quotient_map(problem const&)",
+        "start": "0x21e0",
+        "instruction_bytes": 3760,
+        "end_exclusive": "0x3090",
+        "frame_bytes": 304
+      }
+    ],
+    "reference-fused-linked.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x1000119d4",
+        "instruction_bytes": 2084,
+        "end_exclusive": "0x1000121f8",
+        "frame_bytes": 512
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_two_steps_compose_quotient_map(problem const&)",
+        "start": "0x10001220c",
+        "instruction_bytes": 3760,
+        "end_exclusive": "0x1000130bc",
+        "frame_bytes": 304
+      }
+    ],
+    "reference-reference-kkt.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x18c4",
+        "instruction_bytes": 2148,
+        "end_exclusive": "0x2128",
+        "frame_bytes": 544
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_step_compose_quotient_map(problem const&)",
+        "start": "0x2220",
+        "instruction_bytes": 2300,
+        "end_exclusive": "0x2b1c",
+        "frame_bytes": 256
+      }
+    ],
+    "reference-reference-linked.stdout": [
+      {
+        "symbol": "kkt_internal(problem&, std::__1::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::__1::vector<int, std::__1::allocator<int>>&)",
+        "start": "0x100012064",
+        "instruction_bytes": 2148,
+        "end_exclusive": "0x1000128c8",
+        "frame_bytes": 544
+      },
+      {
+        "symbol": "kkt_experiment::retain_parallel_step_compose_quotient_map(problem const&)",
+        "start": "0x1000128dc",
+        "instruction_bytes": 2300,
+        "end_exclusive": "0x1000131d8",
+        "frame_bytes": 256
+      }
+    ]
+  },
+  "readback_note": "One initial read-only inspection used the nonexistent command key name, stopped with KeyError before writing any output, then was corrected to label. No experiment operation occurred.",
+  "note_sha256": "07b7c510bf7caaa9d55725784c4bdc6ade5e0b35efe5b15742c73f4542557990"
+}

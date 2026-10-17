@@ -1,0 +1,9 @@
+# Independent dormant paired source review
+
+PASS for the held fusion adapter and paired arithmetic source. All declared package/origin/dependency hashes, 56 static pins, 22 public/fixture header comparisons and the exact old-to-new source deltas were checked using source reads and standard-library hashing/AST only. No experiment import, test, native command, or active stage/capture read occurred.
+
+The new bridge replays the single flat 79/8/14 fusion executor and its actual manual proof, alongside the unchanged original counter-main proof. The seven original selected-prefix non-KKT objects and main are shared exactly; the fresh macro-off and fused KKT objects are the sole production pivot. Source recipes match the original selected flags with root/source/output substitutions, explicit assertions enabled and only the candidate fusion macro. Both policies are fresh relinks, not reuse of an earlier timed reference binary.
+
+The capture/ownership lifecycle is unchanged apart from identity labels, retaining all 24 inputs, 48 children and 144 observations. Eight focused fixture groups remain source-read and unexecuted here. The analyzer's three groups and exact arithmetic retain 144 call / 48 case / 24 pair / 36 adjacent / 24 endpoint rows, coherent factor identities and independent medians, both clocks, P/kernel shares and repeat variation. Lower CPI alone is not a win.
+
+The README correctly limits the upstream equality proof to 61 work and 18 phase-entry fields across policies; the four/two changes remain explicit. Plain V6 rows need no projection into the old WORK-bound validator. All future stage/manual/plain-object hashes and both activation literals remain null. Final activation and actual emitted-code/native-result joins remain separate requirements. Exact bindings are recorded in the companion JSON.

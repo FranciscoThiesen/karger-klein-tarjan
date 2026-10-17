@@ -1,0 +1,21 @@
+--- /private/tmp/kkt-fused-boruvka-rusage-pending-source01/analysis/analyze.py
++++ /private/tmp/kkt-fused-boruvka-rusage-analysis-prep/analyze.py
+@@ -8,7 +8,7 @@
+ from pathlib import Path
+ 
+ ADAPTER = Path('/private/tmp/kkt-fused-boruvka-rusage-prep/run.py')
+-ADAPTER_SHA = None
++ADAPTER_SHA = 'a4d72884a869d1d40c5e611813216c7a3b287da71eb2003b1acd0f237fd024ce'
+ ARITHMETIC = Path('/private/tmp/kkt-prefix-rusage-analysis-prep/analyze.py')
+ ARITHMETIC_SHA = '85e844084119074000792a703fca0afc796bc0450fc070d750b1f4fbee56d639'
+ POLICIES = ('reference', 'fused')
+--- /private/tmp/kkt-fused-boruvka-rusage-pending-source01/analysis/README.md
++++ /private/tmp/kkt-fused-boruvka-rusage-analysis-prep/README.md
+@@ -1,6 +1,6 @@
+ # Fused-round paired counter arithmetic
+ 
+-Dormant, narrow policy adaptation of the reviewed in-place arithmetic. Reference is fresh selected031 composed/prefix KKT; candidate fuses two retained-parallel rounds. The same original counter main and seven non-KKT objects are shared. The mandatory adapter load replays the flat finite gate and complete paired capture; no co-location controller chain is used. ADAPTER_SHA remains null until all actual prerequisites pass and the final adapter is bound.
++Activated, narrow policy adaptation of the reviewed in-place arithmetic. Reference is fresh selected031 composed/prefix KKT; candidate fuses two retained-parallel rounds. The same original counter main and seven non-KKT objects are shared. The mandatory adapter load replays the flat finite gate and complete paired capture; no co-location controller chain is used. ADAPTER_SHA binds the activated adapter after completed 79/8/14 gates and actual manual review. The unchanged pending source is preserved at `/private/tmp/kkt-fused-boruvka-rusage-pending-source01/analysis`.
+ 
+ The arithmetic is unchanged: 144 raw observations including 48 warmups, 48 policy/case coherent summaries, 24 pairs, 36 adjacent rows and 24 endpoints from both 1K and 16K. All inputs, both clocks, instruction repeat variation, kernel/user ticks and P shares are retained. Exact per-call and coherent-total identities preserve C/N=(I/N)*(C/I); independently aggregated medians are reported separately and never multiplied into that identity. No counter overhead subtraction, CPI-only win, CI, frequency/cache inference, complexity fit or certified runtime claim. All losses and busy-host limitations remain.
+ 

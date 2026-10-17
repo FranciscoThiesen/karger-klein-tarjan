@@ -1,0 +1,27 @@
+--- before-thermal-disclosure/plot.py
++++ plot.py
+@@ -17,6 +17,7 @@
+ 
+ def main():
+     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--output',type=Path,required=True);args=cli.parse_args()
++    for p,h in {'/private/tmp/kkt-fused-boruvka-sleep-evidence01/PROVENANCE.json': '60fd228d1ec39a20263c68913f1122de1d4fcf868ea5873007727a2f24c59ece', '/private/tmp/kkt-fused-boruvka-sleep-evidence01/pmset-sleep-events.txt': '462248775ab72848cf04e42590fc0ab2c4fd478ca2162c9d755011f77c81a3ff', '/private/tmp/kkt-fused-boruvka-sleep-evidence01/pmset.stderr': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}.items():read(p,h)
+     read(__file__);info=json.loads(read(ANALYSIS,ANALYSIS_SHA));audit=json.loads(read(AUDIT,AUDIT_SHA))
+     need(info['validation']==audit['validation']=='pass' and audit['cells_checked']==27000 and audit['input_sha256'][str(ANALYSIS)]==ANALYSIS_SHA,'completed independent audit')
+     need(info['schema']=='kkt_fused_boruvka_rusage_arithmetic_v1' and info['table_rows']==dict(calls=144,cases=48,pairs=24,adjacent=36,endpoints=24),'complete matrix')
+@@ -54,7 +55,7 @@
+     names=[f"{LABELS[FAMILIES.index(r['family'])]} G{SEEDS.index(int(r['graph_seed']))+1} / {int(r['n']):,}" for r in pairs]
+     bx.set_yticks(range(24),names);bx.invert_yaxis();bx.axvline(1,color='#777777',lw=1,ls='--');bx.set(xlabel='Fused / fresh selected031 reference wall time',title='All 24 wall ratios; lower is lower',xlim=(0,max(float(v) for v in wall)+.25));bx.grid(axis='x',alpha=.22)
+     fig.suptitle('Fusion capture01: counter/time discontinuity and retained clock losses',fontsize=16,y=.97)
+-    fig.text(.5,.045,'Diagnostic on Apple M3 Max; assertions enabled; host quietness unverified. No causal frequency or cache inference.\nP subsets describe task-wide counters, not pinned execution. Warmups remain in the raw archive; displayed process totals exclude them.\nThe wall panel retains the 1.93× observation. Capture02 is a separate predeclared full repeat; no pooling.',ha='center',va='bottom',fontsize=9)
++    fig.text(.5,.045,'Diagnostic on Apple M3 Max; assertions enabled; host quietness unverified. No causal frequency or cache inference.\nP subsets describe task-wide counters, not pinned execution. Warmups remain in the raw archive; displayed process totals exclude them.\nThe wall panel retains the 1.93× observation. Capture02 is a separate full repeat: timing quality REJECTED by confirmed thermal sleep; no pooling.',ha='center',va='bottom',fontsize=9)
+     fig.subplots_adjust(left=.075,right=.97,bottom=.16,top=.89,wspace=.5)
+     args.output=args.output.resolve();args.output.mkdir(parents=True,exist_ok=False)
+     with (args.output/'diagnostic-data.csv').open('x',newline='') as f:w=csv.DictWriter(f,fieldnames=list(exact[0]));w.writeheader();w.writerows(exact)
+--- before-thermal-disclosure/README.md
++++ README.md
+@@ -9,3 +9,5 @@
+ ```
+ 
+ Root must inspect the original-resolution PNG and write ROOT_VISUAL_REVIEW.json binding render_sha256 and png_sha256. Source-only preparation; no imports, tests, rendering or native work.
++
++Capture02 has a separate timing-quality rejection: the bounded root pmset log records a Dark Wake Thermal Emergency sleep at 2026-10-17 08:01:06 -0700, duration 942 seconds, ending with DarkWake at 08:16:48. Original raw data and validator PASS are unchanged. The figure explicitly discloses this and hash-binds the log/provenance. No certified runtime or physical-frequency claim is made.

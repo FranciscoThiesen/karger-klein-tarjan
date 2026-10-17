@@ -1,0 +1,21 @@
+--- pending/plot.py
++++ plot.py
+@@ -14,7 +14,7 @@
+ METRICS = ('instructions_per_N', 'cycles_per_instruction', 'cycles_per_N')
+ COLORS = ('#0072B2', '#D55E00', '#009E73')
+ LABELS = ('Hierarchy', 'Shuffled weights', 'Random G(n,m)')
+-ANALYSIS_SHA = None  # Bind only completed strict analysis after independent audit.
++ANALYSIS_SHA = '4e9c0df6934ca45a9d6811abe1b48fb2ebcdbaee176d8f1cce7db8119b469429'  # Bind only completed strict analysis after independent audit.
+ 
+ 
+ def sha(data):
+--- pending/README.md
++++ README.md
+@@ -1,6 +1,6 @@
+ # Fused-round paired counter plot
+ 
+-Dormant mechanical adaptation of the reviewed stable-base plot. ANALYSIS_SHA is null; no results were read. Once completed strict analysis and direct raw audit pass, preserve this pending source and bind only the actual analysis hash. The figure keeps all24 pairs/72 values, three columns, common axes and losses. The prominent note states host quietness unverified; no sparse low-load snapshot certifies quietness. CPU/wall anomalies remain in report tables and CSVs.
++Activated from the reviewed stable-base plot adaptation after completed strict analysis and the independent 27,000-cell raw audit passed. The exact pending package is preserved in /private/tmp/kkt-fused-boruvka-counter-plot-pending-source01; the only plotting-code change is the completed analysis digest. The figure keeps all24 pairs/72 values, three columns, common axes and losses. The prominent note states host quietness unverified; no sparse low-load snapshot certifies quietness. CPU/wall anomalies remain in report tables and CSVs.
+ 
+ Root-only after activation:
+ 

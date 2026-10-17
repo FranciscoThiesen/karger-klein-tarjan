@@ -1,0 +1,72 @@
+{
+  "actual_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-fused-kkt.o": "d491e692ee24e470036fcd5a2c0c245b74a4c11bc12e5c56eecc7116f009c350",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/native-reference-reference-kkt.o": "3da59c7128b9876b9984ab8fca1bc52af826c9c289daeb311f011f01941f3670",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/build/stage.json": "a466d22856bdaabf3095023c2d55664e0fbd5a341529969ce71ee80162c739ed",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/codegen/stage.json": "97fbd44f24059c17cc009488689f093e6e3807051293150633d08a191f4fb48b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/correctness/stage.json": "fc6c264904249699157cbe2f18ebe3a2af5a87ecaff774aef29881492b1bf086",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/fused-boruvka-rounds/attempt01/manual-review.json": "8896d6e458ba54777595491d03b2353ef30e5fbdf8673568b5eb7627323e53d4"
+  },
+  "fresh_reference_historical_exact": true,
+  "full_native_sanitizer_exact": true,
+  "full_records_per_policy_profile": 1344,
+  "helper_marker": "PASS two_round_fusion graph_cases=13017 legacy_cases=13011 extra_cases=6 pair_comparisons=13017 key_pairs=784 branches=4 scan_delta_signs=2 work_fields=65 changed_fields=4 phase_fields=20",
+  "native_execution": false,
+  "operational_changes": "Only activation assignments and exact result pins; status prose updated.",
+  "package_manifests": {
+    "/private/tmp/kkt-fused-boruvka-rusage-analysis-prep/PREPARATION.json": "441dcd98e9ac893a5ecb07791fab915c92d929f393eec6bbb9cd7a5700ecaca8",
+    "/private/tmp/kkt-fused-boruvka-rusage-prep/PREPARATION.json": "fa90404ba2a8e9cefa514da0d4435c8dae5f1c3db04df3eccd01ad79d9cffe00"
+  },
+  "plain_object_sha256": {
+    "fused": "d491e692ee24e470036fcd5a2c0c245b74a4c11bc12e5c56eecc7116f009c350",
+    "reference": "3da59c7128b9876b9984ab8fca1bc52af826c9c289daeb311f011f01941f3670"
+  },
+  "project_imports_or_tests": false,
+  "schema": "kkt_fused_boruvka_activation_readback_v1",
+  "snapshot_sha256": "4424a6c9c92dce2f7e406044b6f7aea43669da3b2ecb97ca06769fe78bd25555",
+  "solver_marker": "PASS fused_boruvka_rounds fixtures=57 orders=3 seeds=8 cases=1368 api_paths=2 work_fields=65 equal_work_fields=61 changed_work_fields=4 phase_fields=20 equal_phase_fields=18 changed_phase_fields=2 observation_records=4 rng_state=exact input_immutable=true",
+  "solver_observations": [
+    {
+      "contraction_edge_visits": 1209125,
+      "contraction_vertex_visits": 289739,
+      "edge_materializations": 245915,
+      "initialized_slots": 320278,
+      "path": "private",
+      "phase_contraction_calls": 3597,
+      "phase_minimum_scan_calls": 3597,
+      "policy": "reference"
+    },
+    {
+      "contraction_edge_visits": 895586,
+      "contraction_vertex_visits": 267468,
+      "edge_materializations": 72136,
+      "initialized_slots": 299662,
+      "path": "private",
+      "phase_contraction_calls": 2379,
+      "phase_minimum_scan_calls": 3717,
+      "policy": "fused"
+    },
+    {
+      "contraction_edge_visits": 1209125,
+      "contraction_vertex_visits": 289739,
+      "edge_materializations": 245915,
+      "initialized_slots": 320278,
+      "path": "public",
+      "phase_contraction_calls": 3597,
+      "phase_minimum_scan_calls": 3597,
+      "policy": "reference"
+    },
+    {
+      "contraction_edge_visits": 895586,
+      "contraction_vertex_visits": 267468,
+      "edge_materializations": 72136,
+      "initialized_slots": 299662,
+      "path": "public",
+      "phase_contraction_calls": 2379,
+      "phase_minimum_scan_calls": 3717,
+      "policy": "fused"
+    }
+  ],
+  "unchanged_work_scalar_comparisons_both_profiles": 163968,
+  "validation": "pass"
+}
