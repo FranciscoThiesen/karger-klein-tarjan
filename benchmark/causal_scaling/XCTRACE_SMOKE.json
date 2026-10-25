@@ -1,0 +1,56 @@
+{
+  "schema": "kkt_xctrace_stock_capability_plan_v1",
+  "released": false,
+  "scope": "stock-template launch/access smoke only, not cache/TLB measurement",
+  "record_argv": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/xctrace",
+    "record",
+    "--template",
+    "/Applications/Xcode.app/Contents/Applications/Instruments.app/Contents/Packages/CPU Counters.instrdst/Contents/Templates/CPU Counters.tracetemplate",
+    "--time-limit",
+    "5s",
+    "--output",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/xctrace-capability01/stock.trace",
+    "--target-stdout",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/xctrace-capability01/target.stdout",
+    "--no-prompt",
+    "--launch",
+    "--",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/native",
+    "--bytes",
+    "65536",
+    "--seed",
+    "19000013",
+    "--loads",
+    "16777216"
+  ],
+  "export_toc_argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/xctrace",
+    "export",
+    "--input",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/xctrace-capability01/stock.trace",
+    "--toc",
+    "--output",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/xctrace-capability01/toc.xml"
+  ],
+  "source_sha256": {
+    "/Applications/Xcode.app/Contents/Applications/Instruments.app/Contents/Packages/CPU Counters.instrdst/Contents/Templates/CPU Counters.tracetemplate": "a4812bccc930be3b2c474b29c193ab7748f83f41545076123b04b614f4fac3ec",
+    "/Applications/Xcode.app/Contents/Developer/usr/share/man/man1/xctrace.1": "9e8c24aca1fdeee2e21f161f29e779a118541575508f21dbbde678bc71da480f"
+  },
+  "template_observations": {
+    "samplingType": "time",
+    "samplingRate": 1000,
+    "pmcEvents": [],
+    "pmc_events_with_formulas": []
+  },
+  "execution_notes": [
+    "Root must use fresh output and an external continuous deadline for recorder cleanup. --time-limit bounds recording, not the complete launch/cleanup operation.",
+    "Instruments may launch the target via a helper; do not infer target ownership or termination solely from recorder PGID. Record target identity/exit and stop if unknown.",
+    "--no-prompt avoids an interactive permission change; inability to record remains a capability result, not proof every supported authorized configuration is impossible.",
+    "Do not run alongside baseline/calibration campaigns. Preserve exit/stderr and trace metadata even if no events are collected.",
+    "For useful miss events, configure CPU Counters in Instruments, select actual supported events, save a custom template, and pass that path. This manual has no event-selection command-line flag.",
+    "No native xctrace command was executed to prepare this file."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "kkt_causal_scaling_separate_pass_reproducibility_v1",
+  "validation": "pass",
+  "passes_pooled": false,
+  "source_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_scaling/run.py": "f6b6a2f90dbbc0707abd8575e39dc39096691e23593b9cf7f9def59033c83844",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_scaling/prepare_build.py": "6a7227ed2dee9f9964befb5dd651185b318976e9ed415174be22717437879a3d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_scaling/README.md": "3eb8d3ce3a6f8ba65ae50fd217f1a9d15a39c631a559f4d70c517dab944bb1b0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_scaling/PINS.json": "5d2592e8f91167249fbd324b36965d5de5dc8380aef5b5fe705330f508246d94",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_scaling/INPUTS.json": "a1ce15ddd2476e62edba6321c975af46ebb350e26a80978058699d455f18b21f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_scaling/BUILD_COMMANDS.json": "b70c24ab8a9987eddfd666077ec9bb59092febec3d9a46b1a9793ad426da2140"
+  },
+  "same_build_sha256": "39e28f496dbd5f12513810307d37d18dd30f2d93fb7fe8cf6e5bed22c927443c",
+  "analysis_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis01/analysis.json": "7a0d3d7f9cca6f0b86a4b56d472a37f0156e9d4d9be384574d75135e1ded64b7",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis02/analysis.json": "0420b3e7f9aa3d8e6f7d2716adf05e74782c00d15b0be41faf309ce658a68778"
+  },
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis01/pairs.csv": "6e29ab34c9ee7afdf0fd01ff666acae80d16ce512a1c06f3df362c434a9f31e1",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis01/cases.csv": "148e387b6bced6d6e6815846e0d24ba66d89cb92b78f0b0f0a9c7d848d6f029a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis01/curves.csv": "6683ca7e163d132e907431d9c7f3e5e82453f247f7ed7d189080b05bc8b46047",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis01/choices.csv": "e97e926352822db38407f950ee1435ef44550b67c4a062bdfe0c75d0727ae099",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis02/pairs.csv": "450a8c06cdc6ff5dbbf7bed94a9b37680a092b18c25d6f9f13ecd37bfbcbeca3",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis02/cases.csv": "8042a5fdc9e24765219264a48f2a1837e97dfe3e11ebb65b3a3c94f307ffdf13",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis02/curves.csv": "e54ee92505aa3974139aa9789219ce84a200087e4dca7118319be2076778395c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/analysis02/choices.csv": "a122e59114c6d054edd6410d855ecb04427776c1d2a7b145d1f373d4f0c2d965"
+  },
+  "matched_input_fingerprints": 24,
+  "mirrored_policy_launch_indices": 48,
+  "reproducibility": {
+    "instructions_per_N": {
+      "direction_agreement": 24,
+      "lower_both": 24,
+      "ratio_of_ratios_minimum": 0.9897119316371867,
+      "ratio_of_ratios_maximum": 1.004606615992896
+    },
+    "cycles_per_instruction": {
+      "direction_agreement": 24,
+      "lower_both": 0,
+      "ratio_of_ratios_minimum": 0.9342733103815879,
+      "ratio_of_ratios_maximum": 1.0627771261043044
+    },
+    "cycles_per_N": {
+      "direction_agreement": 23,
+      "lower_both": 23,
+      "ratio_of_ratios_minimum": 0.9365966570520456,
+      "ratio_of_ratios_maximum": 1.0628102842582146
+    },
+    "cpu_ns_per_N": {
+      "direction_agreement": 23,
+      "lower_both": 23,
+      "ratio_of_ratios_minimum": 0.8772277917014759,
+      "ratio_of_ratios_maximum": 1.087655222790358
+    },
+    "wall_ns_per_N": {
+      "direction_agreement": 22,
+      "lower_both": 22,
+      "ratio_of_ratios_minimum": 0.8720677666399267,
+      "ratio_of_ratios_maximum": 1.0991355815468733
+    },
+    "cycles_per_cpu_ns": {
+      "direction_agreement": 15,
+      "lower_both": 8,
+      "ratio_of_ratios_minimum": 0.9508793715281268,
+      "ratio_of_ratios_maximum": 1.0676778208718372
+    }
+  },
+  "output_sha256": {
+    "paired_effect_reproducibility.csv": "dad8bb81cb0f5155015d2fc1c618594b6b66847676ab106a44c81c1781ff2e64",
+    "same_policy_reproducibility.csv": "51d92c20dfd385e79dba90c0ae23b294db0bb26445fc7a57a8ec124a907df555"
+  },
+  "scope": "Descriptive replication under complementary orders; no pooling, confidence interval, random-independent sample assumption, frequency, hardware-miss or asymptotic claim. Inter-pass gap unmonitored."
+}

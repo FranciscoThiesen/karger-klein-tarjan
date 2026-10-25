@@ -1,0 +1,379 @@
+{
+  "schema": "kkt_causal_scaling_pass_summary_v1",
+  "validation": "pass",
+  "pass_index": 2,
+  "analysis_sha256": "0420b3e7f9aa3d8e6f7d2716adf05e74782c00d15b0be41faf309ce658a68778",
+  "input_sha256": {
+    "pairs.csv": "450a8c06cdc6ff5dbbf7bed94a9b37680a092b18c25d6f9f13ecd37bfbcbeca3",
+    "cases.csv": "8042a5fdc9e24765219264a48f2a1837e97dfe3e11ebb65b3a3c94f307ffdf13",
+    "curves.csv": "e54ee92505aa3974139aa9789219ce84a200087e4dca7118319be2076778395c",
+    "choices.csv": "a122e59114c6d054edd6410d855ecb04427776c1d2a7b145d1f373d4f0c2d965"
+  },
+  "all24": {
+    "instructions_per_N": {
+      "lower": 24,
+      "minimum": 0.8922694369996353,
+      "maximum": 0.9142104493124074
+    },
+    "cycles_per_instruction": {
+      "lower": 0,
+      "minimum": 1.0055071996939864,
+      "maximum": 1.0911132597987978
+    },
+    "cycles_per_N": {
+      "lower": 24,
+      "minimum": 0.906637930270002,
+      "maximum": 0.9788884081385184
+    },
+    "cpu_ns_per_N": {
+      "lower": 24,
+      "minimum": 0.9030023094688222,
+      "maximum": 0.9979892761394102
+    },
+    "wall_ns_per_N": {
+      "lower": 23,
+      "minimum": 0.9040763347216964,
+      "maximum": 1.0064540054869777
+    },
+    "cycles_per_cpu_ns": {
+      "lower": 10,
+      "minimum": 0.9614465970778711,
+      "maximum": 1.0145863591782212
+    }
+  },
+  "growth": [
+    {
+      "policy": "reference",
+      "interval": "1K_to_1M",
+      "metrics": {
+        "instructions_per_N": [
+          1.004846460436259,
+          1.098451311687561
+        ],
+        "cycles_per_instruction": [
+          1.547826945094264,
+          1.6556652615472314
+        ],
+        "cycles_per_N": [
+          1.6162049903098634,
+          1.761965855715496
+        ],
+        "cpu_ns_per_N": [
+          1.6145799835426755,
+          1.7885375649296247
+        ],
+        "wall_ns_per_N": [
+          1.61649533971507,
+          1.7917553959782422
+        ],
+        "cycles_per_cpu_ns": [
+          0.9851433317727524,
+          1.0203147221545237
+        ]
+      }
+    },
+    {
+      "policy": "reference",
+      "interval": "16K_to_1M",
+      "metrics": {
+        "instructions_per_N": [
+          0.9875308627953314,
+          1.0202796668068324
+        ],
+        "cycles_per_instruction": [
+          1.4327474981317116,
+          1.5404983143380855
+        ],
+        "cycles_per_N": [
+          1.4148823729978617,
+          1.5628693935926945
+        ],
+        "cpu_ns_per_N": [
+          1.4397334230146415,
+          1.5521740910579758
+        ],
+        "wall_ns_per_N": [
+          1.438232106502668,
+          1.5509445962306132
+        ],
+        "cycles_per_cpu_ns": [
+          0.9610516028232167,
+          1.0166666781628364
+        ]
+      }
+    },
+    {
+      "policy": "fused",
+      "interval": "1K_to_1M",
+      "metrics": {
+        "instructions_per_N": [
+          1.0103744489878774,
+          1.1152591436326607
+        ],
+        "cycles_per_instruction": [
+          1.57324729749693,
+          1.7261987482391679
+        ],
+        "cycles_per_N": [
+          1.6384429873366502,
+          1.8227974575677732
+        ],
+        "cpu_ns_per_N": [
+          1.64072265625,
+          1.8049697290601023
+        ],
+        "wall_ns_per_N": [
+          1.645900517129809,
+          1.8031169130708127
+        ],
+        "cycles_per_cpu_ns": [
+          0.9986105702236353,
+          1.0145176738632484
+        ]
+      }
+    },
+    {
+      "policy": "fused",
+      "interval": "16K_to_1M",
+      "metrics": {
+        "instructions_per_N": [
+          1.0006502822662477,
+          1.021467311671596
+        ],
+        "cycles_per_instruction": [
+          1.5068119103035098,
+          1.5982792640157484
+        ],
+        "cycles_per_N": [
+          1.512438233143031,
+          1.614749470349111
+        ],
+        "cpu_ns_per_N": [
+          1.485758496026418,
+          1.5922764059340353
+        ],
+        "wall_ns_per_N": [
+          1.4855322644698434,
+          1.5947553170161952
+        ],
+        "cycles_per_cpu_ns": [
+          0.9888361606664827,
+          1.017956981022129
+        ]
+      }
+    }
+  ],
+  "descriptive_fit_choices": [
+    {
+      "policy": "reference",
+      "interval": "1K_to_1M",
+      "metric": "instructions",
+      "models": {
+        "N": 6
+      },
+      "rms_percent_range": [
+        0.06407717913284626,
+        0.30255195145288394
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "1K_to_1M",
+      "metric": "cycles",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.3101627264638754,
+        1.2066268561235816
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "1K_to_1M",
+      "metric": "cpu_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.33941845398568715,
+        1.4051326728157332
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "1K_to_1M",
+      "metric": "wall_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.3413843795894037,
+        1.3569361480167146
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "16K_to_1M",
+      "metric": "instructions",
+      "models": {
+        "N": 6
+      },
+      "rms_percent_range": [
+        0.055531296262091044,
+        0.2619569056098712
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "16K_to_1M",
+      "metric": "cycles",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.268709588557698,
+        1.0454628942498585
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "16K_to_1M",
+      "metric": "cpu_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.29404439362300816,
+        1.2174014009373246
+      ]
+    },
+    {
+      "policy": "reference",
+      "interval": "16K_to_1M",
+      "metric": "wall_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.2957488577119034,
+        1.1756417579572775
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "1K_to_1M",
+      "metric": "instructions",
+      "models": {
+        "N": 6
+      },
+      "rms_percent_range": [
+        0.1165971496479379,
+        1.6872625884039378
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "1K_to_1M",
+      "metric": "cycles",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.4193168318037374,
+        5.51019412533542
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "1K_to_1M",
+      "metric": "cpu_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.696589527889966,
+        4.535604363947491
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "1K_to_1M",
+      "metric": "wall_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.7181519730494179,
+        4.5693077842386804
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "16K_to_1M",
+      "metric": "instructions",
+      "models": {
+        "N": 6
+      },
+      "rms_percent_range": [
+        0.10015245493102495,
+        1.462158359006383
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "16K_to_1M",
+      "metric": "cycles",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.36324611317822875,
+        4.77410909197131
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "16K_to_1M",
+      "metric": "cpu_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.6034973883210942,
+        3.9297324624381615
+      ]
+    },
+    {
+      "policy": "fused",
+      "interval": "16K_to_1M",
+      "metric": "wall_ns",
+      "models": {
+        "NlgN": 6
+      },
+      "rms_percent_range": [
+        0.6221805023190456,
+        3.9589454974695584
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "family": "leaf_shuffled4",
+      "graph_seed": "19000013",
+      "n": "1024",
+      "instructions_per_N": 0.8922694369996353,
+      "cycles_per_instruction": 1.0911132597987978,
+      "cycles_per_N": 0.9735670140235102,
+      "cpu_ns_per_N": 0.9979892761394102,
+      "wall_ns_per_N": 1.0064540054869777,
+      "cycles_per_cpu_ns": 0.9755285325205354
+    }
+  ],
+  "host_load_1m_range": [
+    5.78173828125,
+    8.44677734375
+  ],
+  "busy_children_by_load_above_logical_cpus": 0,
+  "scope": "One separately preserved campaign; two measured calls per child, no confidence interval or hypothesis test; descriptive fits only."
+}

@@ -1,0 +1,349 @@
+{
+  "schema": "kkt_continuous_owned_v1",
+  "command": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/causal-scaling/build01/fused-diagnostic",
+    "leaf_shuffled4",
+    "262144",
+    "19000043",
+    "3001",
+    "2"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds",
+  "pgid": 59521,
+  "exit_code": 0,
+  "validation": "pass",
+  "group_empty": true,
+  "native_process_may_still_be_running": false,
+  "deadline_seconds": 300,
+  "rss_limit_bytes": 12884901888,
+  "observations": [
+    {
+      "utc": "2026-10-25T06:04:45.896574+00:00",
+      "monotonic_ns": 4386707609082124,
+      "process_group": 59521,
+      "validation": "pass",
+      "members": [
+        {
+          "pid": 59521,
+          "rss_kib": 751216,
+          "command": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/causal-scaling/build01/fused-diagnostic"
+        }
+      ],
+      "rss_kib": 751216
+    },
+    {
+      "utc": "2026-10-25T06:04:47.903609+00:00",
+      "monotonic_ns": 4386709616117708,
+      "process_group": 59521,
+      "validation": "pass",
+      "members": [
+        {
+          "pid": 59521,
+          "rss_kib": 874496,
+          "command": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/causal-scaling/build01/fused-diagnostic"
+        }
+      ],
+      "rss_kib": 874496
+    },
+    {
+      "utc": "2026-10-25T06:04:49.546838+00:00",
+      "monotonic_ns": 4386711259335249,
+      "process_group": 59521,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    }
+  ],
+  "peak_sampled_group_rss_bytes": 895483904,
+  "environment_policy": {
+    "removed": {
+      "CPATH": null,
+      "LIBRARY_PATH": null
+    },
+    "required_empty": {
+      "APPVEYOR": null,
+      "CC": null,
+      "CFLAGS": null,
+      "CMAKE_GENERATOR": null,
+      "CMAKE_OSX_ARCHITECTURES": null,
+      "CMAKE_POLICY_VERSION_MINIMUM": null,
+      "CMAKE_TOOLCHAIN_FILE": null,
+      "CPLUS_INCLUDE_PATH": null,
+      "CPPFLAGS": null,
+      "CXX": null,
+      "CXXFLAGS": null,
+      "C_INCLUDE_PATH": null,
+      "LDFLAGS": null,
+      "MACOSX_DEPLOYMENT_TARGET": null
+    },
+    "retained": {
+      "SDKROOT": null,
+      "DEVELOPER_DIR": null
+    }
+  },
+  "started_continuous_ns": 5178864001759165,
+  "exit_observed_continuous_ns": 5178869667354040,
+  "cleanup": {
+    "started_monotonic_ns": 4386711259863374,
+    "process_group": 59521,
+    "signals": [],
+    "native_exit_known": true,
+    "group_exit_known": true,
+    "returncode": 0,
+    "group_verification": {
+      "utc": "2026-10-25T06:04:49.547368+00:00",
+      "monotonic_ns": 4386711259868041,
+      "process_group": 59521,
+      "validation": "pass",
+      "members": [],
+      "rss_kib": 0
+    },
+    "finished_monotonic_ns": 4386711260018166,
+    "native_process_may_still_be_running": false
+  },
+  "finished_continuous_ns": 5178869667752082,
+  "timing_quality": "observations_accepted",
+  "clock_reasons": [],
+  "clock_policy": {
+    "backend": "Darwin CLOCK_MONOTONIC_RAW=4 / CLOCK_UPTIME_RAW=8",
+    "campaign_budget_ns": 7200000000000,
+    "suspend_tolerance_ns": 1000000,
+    "max_bracket_ns": 100000
+  },
+  "campaign_origin": {
+    "index": 0,
+    "label": "campaign_start",
+    "raw": {
+      "uptime_before_ns": 4386534078221833,
+      "continuous_ns": 5178692485781207,
+      "uptime_after_ns": 4386534078242541,
+      "utc_ns": 1792908112364480000
+    },
+    "validation": "pass",
+    "bracket_ns": 20708,
+    "offset_lower_ns": 792158407538666,
+    "offset_upper_ns": 792158407559374,
+    "campaign_continuous_elapsed_ns": 0
+  },
+  "clock_samples": [
+    {
+      "index": 382,
+      "label": "021-fused:before_launch",
+      "raw": {
+        "uptime_before_ns": 4386705594219416,
+        "continuous_ns": 5178864001759165,
+        "uptime_after_ns": 4386705594220333,
+        "utc_ns": 1792908283881679000
+      },
+      "validation": "pass",
+      "bracket_ns": 917,
+      "offset_lower_ns": 792158407538832,
+      "offset_upper_ns": 792158407539749,
+      "suspend_offset_growth_lower_ns": -20542,
+      "suspend_offset_growth_upper_ns": 1083,
+      "campaign_continuous_elapsed_ns": 171515977958
+    },
+    {
+      "index": 383,
+      "label": "021-fused:before_wait",
+      "raw": {
+        "uptime_before_ns": 4386705603005291,
+        "continuous_ns": 5178864010546124,
+        "uptime_after_ns": 4386705603008374,
+        "utc_ns": 1792908283890467000
+      },
+      "validation": "pass",
+      "bracket_ns": 3083,
+      "offset_lower_ns": 792158407537750,
+      "offset_upper_ns": 792158407540833,
+      "suspend_offset_growth_lower_ns": -21624,
+      "suspend_offset_growth_upper_ns": 2167,
+      "campaign_continuous_elapsed_ns": 171524764917,
+      "child_continuous_elapsed_ns": 8786959
+    },
+    {
+      "index": 384,
+      "label": "021-fused:after_wait",
+      "raw": {
+        "uptime_before_ns": 4386707609048541,
+        "continuous_ns": 5178866016589040,
+        "uptime_after_ns": 4386707609050124,
+        "utc_ns": 1792908285896523000
+      },
+      "validation": "pass",
+      "bracket_ns": 1583,
+      "offset_lower_ns": 792158407538916,
+      "offset_upper_ns": 792158407540499,
+      "suspend_offset_growth_lower_ns": -20458,
+      "suspend_offset_growth_upper_ns": 1833,
+      "campaign_continuous_elapsed_ns": 173530807833,
+      "child_continuous_elapsed_ns": 2014829875
+    },
+    {
+      "index": 385,
+      "label": "021-fused:after_resource_sample",
+      "raw": {
+        "uptime_before_ns": 4386707609828999,
+        "continuous_ns": 5178866017368624,
+        "uptime_after_ns": 4386707609829791,
+        "utc_ns": 1792908285897302000
+      },
+      "validation": "pass",
+      "bracket_ns": 792,
+      "offset_lower_ns": 792158407538833,
+      "offset_upper_ns": 792158407539625,
+      "suspend_offset_growth_lower_ns": -20541,
+      "suspend_offset_growth_upper_ns": 959,
+      "campaign_continuous_elapsed_ns": 173531587417,
+      "child_continuous_elapsed_ns": 2015609459
+    },
+    {
+      "index": 386,
+      "label": "021-fused:before_wait",
+      "raw": {
+        "uptime_before_ns": 4386707609854374,
+        "continuous_ns": 5178866017393665,
+        "uptime_after_ns": 4386707609854749,
+        "utc_ns": 1792908285897327000
+      },
+      "validation": "pass",
+      "bracket_ns": 375,
+      "offset_lower_ns": 792158407538916,
+      "offset_upper_ns": 792158407539291,
+      "suspend_offset_growth_lower_ns": -20458,
+      "suspend_offset_growth_upper_ns": 625,
+      "campaign_continuous_elapsed_ns": 173531612458,
+      "child_continuous_elapsed_ns": 2015634500
+    },
+    {
+      "index": 387,
+      "label": "021-fused:after_wait",
+      "raw": {
+        "uptime_before_ns": 4386709616090833,
+        "continuous_ns": 5178868023631082,
+        "uptime_after_ns": 4386709616092166,
+        "utc_ns": 1792908287903580000
+      },
+      "validation": "pass",
+      "bracket_ns": 1333,
+      "offset_lower_ns": 792158407538916,
+      "offset_upper_ns": 792158407540249,
+      "suspend_offset_growth_lower_ns": -20458,
+      "suspend_offset_growth_upper_ns": 1583,
+      "campaign_continuous_elapsed_ns": 175537849875,
+      "child_continuous_elapsed_ns": 4021871917
+    },
+    {
+      "index": 388,
+      "label": "021-fused:after_resource_sample",
+      "raw": {
+        "uptime_before_ns": 4386709616993666,
+        "continuous_ns": 5178868024533374,
+        "uptime_after_ns": 4386709616994583,
+        "utc_ns": 1792908287904482000
+      },
+      "validation": "pass",
+      "bracket_ns": 917,
+      "offset_lower_ns": 792158407538791,
+      "offset_upper_ns": 792158407539708,
+      "suspend_offset_growth_lower_ns": -20583,
+      "suspend_offset_growth_upper_ns": 1042,
+      "campaign_continuous_elapsed_ns": 175538752167,
+      "child_continuous_elapsed_ns": 4022774209
+    },
+    {
+      "index": 389,
+      "label": "021-fused:before_wait",
+      "raw": {
+        "uptime_before_ns": 4386709617034666,
+        "continuous_ns": 5178868024573957,
+        "uptime_after_ns": 4386709617034999,
+        "utc_ns": 1792908287904522000
+      },
+      "validation": "pass",
+      "bracket_ns": 333,
+      "offset_lower_ns": 792158407538958,
+      "offset_upper_ns": 792158407539291,
+      "suspend_offset_growth_lower_ns": -20416,
+      "suspend_offset_growth_upper_ns": 625,
+      "campaign_continuous_elapsed_ns": 175538792750,
+      "child_continuous_elapsed_ns": 4022814792
+    },
+    {
+      "index": 390,
+      "label": "021-fused:after_wait",
+      "raw": {
+        "uptime_before_ns": 4386711259300708,
+        "continuous_ns": 5178869666841665,
+        "uptime_after_ns": 4386711259303166,
+        "utc_ns": 1792908289546803000
+      },
+      "validation": "pass",
+      "bracket_ns": 2458,
+      "offset_lower_ns": 792158407538499,
+      "offset_upper_ns": 792158407540957,
+      "suspend_offset_growth_lower_ns": -20875,
+      "suspend_offset_growth_upper_ns": 2291,
+      "campaign_continuous_elapsed_ns": 177181060458,
+      "child_continuous_elapsed_ns": 5665082500
+    },
+    {
+      "index": 391,
+      "label": "021-fused:after_resource_sample",
+      "raw": {
+        "uptime_before_ns": 4386711259799541,
+        "continuous_ns": 5178869667338832,
+        "uptime_after_ns": 4386711259799916,
+        "utc_ns": 1792908289547299000
+      },
+      "validation": "pass",
+      "bracket_ns": 375,
+      "offset_lower_ns": 792158407538916,
+      "offset_upper_ns": 792158407539291,
+      "suspend_offset_growth_lower_ns": -20458,
+      "suspend_offset_growth_upper_ns": 625,
+      "campaign_continuous_elapsed_ns": 177181557625,
+      "child_continuous_elapsed_ns": 5665579667
+    },
+    {
+      "index": 392,
+      "label": "021-fused:observed_exit",
+      "raw": {
+        "uptime_before_ns": 4386711259814791,
+        "continuous_ns": 5178869667354040,
+        "uptime_after_ns": 4386711259815083,
+        "utc_ns": 1792908289547314000
+      },
+      "validation": "pass",
+      "bracket_ns": 292,
+      "offset_lower_ns": 792158407538957,
+      "offset_upper_ns": 792158407539249,
+      "suspend_offset_growth_lower_ns": -20417,
+      "suspend_offset_growth_upper_ns": 583,
+      "campaign_continuous_elapsed_ns": 177181572833,
+      "child_continuous_elapsed_ns": 5665594875
+    },
+    {
+      "index": 393,
+      "label": "021-fused:before_publication",
+      "raw": {
+        "uptime_before_ns": 4386711260212749,
+        "continuous_ns": 5178869667752082,
+        "uptime_after_ns": 4386711260213124,
+        "utc_ns": 1792908289547712000
+      },
+      "validation": "pass",
+      "bracket_ns": 375,
+      "offset_lower_ns": 792158407538958,
+      "offset_upper_ns": 792158407539333,
+      "suspend_offset_growth_lower_ns": -20416,
+      "suspend_offset_growth_upper_ns": 667,
+      "campaign_continuous_elapsed_ns": 177181970875,
+      "child_continuous_elapsed_ns": 5665992917
+    }
+  ],
+  "stdout_sha256": "f170cad95c543d82be8527a827392d6b93d6a3a619fd7d714014704776259664",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
