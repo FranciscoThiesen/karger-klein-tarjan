@@ -1,0 +1,217 @@
+# Actual-trace query layout: evidence for co-located gather
+
+The host was **not established quiet**: 25 of 48 replay processes and 15 of 24 extraction processes had at least one boundary snapshot whose one-minute load exceeded the 16 logical CPUs. Across 144 snapshots, load ranged from **12.09 to 41.04**; 75 snapshots were busy and none unavailable. Conditions also executed different mixtures of P/E task work. These facts limit causal attribution and any runtime claim.
+
+Within this recorded diagnostic, co-located layout A used fewer coherent gather cycles than separated layout B on 20 of 24 inputs, including all six largest inputs. The largest A/B cycle ratios were **0.49522–0.76618**, with essentially unchanged instructions per query. This supports testing a production co-location design. It does **not** establish a cache mechanism, a full-solver speedup, an asymptotic improvement or an adopted policy. The useful scatter address-placement control varies substantially and is retained below.
+
+The [completed capture](../../benchmark/results/query-layout-diagnostic-2026-10-17/capture/capture.json) contains 24 extractions, 48 replay processes and all 1,152 observations: 288 warmups and 864 measured calls. All 24 selected helpers were eligible; there were no exclusions. The recorded collection/first-pass-validation interval was 918.502455167 seconds. Boundary snapshots run from 11:59:40.909759 through 12:14:36.544215 UTC on 2026-10-17; they are sparse observations, not continuous host monitoring. The independent [raw audit](../../benchmark/results/query-layout-diagnostic-2026-10-17/independent-result-audit/AUDIT.json) matched **248,646 cells** across 11 exported tables and all raw/helper JSONL records. No observations were filtered.
+
+## What was compared
+
+The extractor runs the selected experimental, assertions-on prefix/composed/packed implementation from `031062b944b6d060b7549f2d1a0925c8343e5d20` on the established three families × four sizes × two graph seeds, sampling seed 3001. G1/G2 mean seeds **19000013/19000043**, not 1/2. G1 sizes ascend and G2 descend, so seed and size order remain confounded. For each input it inventories every invoked nonempty verifier helper, independently reconstructs the selected helper's ordered query trace, and chooses maximum Q with earliest-ordinal ties. Pre-helper skips are not inventoried.
+
+A places labels and metadata in the same constructed 32-byte Slot array. B uses A's label base and metadata from a second live Slot array, with the same 32-byte stride and the **same emitted function**. D uses separate dense 16-byte label/metadata arrays and a different emitted kernel. Both Slot arrays and both dense arrays remain live, for 96V layout bytes, excluding trace/query/value/oracle storage. This isolates a replay design, not the memory lifetime or allocation cost of a production integration.
+
+Each process has one warmup and three measured calls per kernel/condition. Condition order is ABD in process 0 and DBA in process 1. Metadata-reset and volatile label-touch order rotate together through ABD, ADB, BAD, BDA, DAB and DBA across six measured rounds; every condition/kernel in a round gets the same setup. Setup and oracle verification are outside the kernel clock brackets. Rotating recency does not make cache state neutral. Calls share processes and history; they are not six independent sessions.
+
+Actual [object/linked instruction review](../../benchmark/results/query-layout-diagnostic-2026-10-17/build/codegen/INDEPENDENT_REVIEW.md) confirms shared A/B gather32 and scatter32 entries without pointer-distance/alias-version branches; labels and metadata remain typed subobjects, and assertions and ordered mask updates remain. D has different addressing code. The [manual review](../../benchmark/results/query-layout-diagnostic-2026-10-17/build/manual-review.json) binds all three listings after the 31-command build/profile/focused gate. Each focused native/sanitizer run covers 84 cases, 504 kernel calls, two owned traces, one synthetic nonword oracle and 11 throwing negative cases. Extraction also retains the full-solver certificate and selected-trace oracle. These are diagnostic correctness prerequisites, not timing evidence.
+
+## Coherent comparisons and all cases
+
+For six measured calls, I/Q = sum(I)/(6Q), C/I = sum(C)/sum(I), and C/Q = sum(C)/(6Q), so C/Q = (I/Q)(C/I) exactly. CPU/Q and wall/Q use the same natural query count, including loops. Tables use ratios of these coherent quantities. Median-of-paired ratios and ratios of separate medians remain separately labeled in the exports; their factors are not multiplied. Lower CPI alone is not a benefit. P/E and kernel activity, observer boundary work and clock disagreements remain part of the observations.
+
+H = hierarchy, S = shuffled hierarchy, R = random. Ratios below one favor the numerator. A/B isolates the shared-code address arrangement; D/A is a **different-code/density engineering comparison**. Every input, both native clocks and all losses are shown.
+
+| Kernel / numerator | I lower/tie/higher | CPI lower/tie/higher | C lower/tie/higher | CPU lower/tie/higher | Wall lower/tie/higher |
+| --- | --- | --- | --- | --- | --- |
+| gather A/B | 16/0/8 | 20/0/4 | 20/0/4 | 20/1/3 | 21/0/3 |
+| gather D/A | 11/0/13 | 9/0/15 | 9/0/15 | 8/1/15 | 7/0/17 |
+| scatter A/B | 13/0/11 | 15/0/9 | 14/0/10 | 16/0/8 | 14/0/10 |
+| scatter D/A | 24/0/0 | 12/0/12 | 15/0/9 | 14/1/9 | 15/0/9 |
+
+### Gather A/B
+
+| Family/seed | n | I/Q | C/I | C/Q | CPU/Q | Wall/Q |
+| --- | --- | --- | --- | --- | --- | --- |
+| H G1 | 1,024 | 1.00103 | 1.00291 | 1.00394 | 1.00711 | 1.05168 |
+| S G1 | 1,024 | 1.00001 | 1.00075 | 1.00076 | 0.99670 | 0.99959 |
+| R G1 | 1,024 | 0.99691 | 0.94641 | 0.94348 | 0.94770 | 0.98614 |
+| H G1 | 16,384 | 0.99993 | 0.71023 | 0.71018 | 0.70915 | 0.70970 |
+| S G1 | 16,384 | 0.99997 | 0.99850 | 0.99847 | 1.00218 | 1.00340 |
+| R G1 | 16,384 | 0.99988 | 0.99503 | 0.99491 | 0.99565 | 0.99502 |
+| H G1 | 262,144 | 0.99836 | 0.65477 | 0.65369 | 0.65969 | 0.64214 |
+| S G1 | 262,144 | 1.00005 | 0.71308 | 0.71311 | 0.70027 | 0.72309 |
+| R G1 | 262,144 | 0.99997 | 0.64340 | 0.64338 | 0.62288 | 0.62301 |
+| H G1 | 1,048,576 | 0.99961 | 0.65995 | 0.65969 | 0.65188 | 0.66448 |
+| S G1 | 1,048,576 | 1.00002 | 0.70123 | 0.70124 | 0.66794 | 0.70135 |
+| R G1 | 1,048,576 | 0.99921 | 0.56945 | 0.56899 | 0.56819 | 0.56123 |
+| H G2 | 1,048,576 | 0.99977 | 0.76636 | 0.76618 | 0.71075 | 0.72334 |
+| S G2 | 1,048,576 | 0.99884 | 0.49579 | 0.49522 | 0.54824 | 0.53358 |
+| R G2 | 1,048,576 | 1.00025 | 0.65576 | 0.65593 | 0.65048 | 0.67049 |
+| H G2 | 262,144 | 0.99953 | 0.65207 | 0.65177 | 0.64182 | 0.65290 |
+| S G2 | 262,144 | 0.99970 | 0.68501 | 0.68480 | 0.73066 | 0.73129 |
+| R G2 | 262,144 | 0.99976 | 0.78670 | 0.78650 | 0.64356 | 0.64207 |
+| H G2 | 16,384 | 1.00105 | 0.76338 | 0.76418 | 0.76424 | 0.77299 |
+| S G2 | 16,384 | 0.99993 | 0.91966 | 0.91959 | 0.92411 | 0.84098 |
+| R G2 | 16,384 | 0.99856 | 0.99625 | 0.99482 | 0.97605 | 0.77900 |
+| H G2 | 1,024 | 1.00001 | 0.99652 | 0.99653 | 1.00761 | 1.00280 |
+| S G2 | 1,024 | 0.99999 | 1.01550 | 1.01548 | 0.99203 | 0.98995 |
+| R G2 | 1,024 | 1.00001 | 1.00198 | 1.00199 | 1.00000 | 0.99821 |
+
+### Gather D/A
+
+| Family/seed | n | I/Q | C/I | C/Q | CPU/Q | Wall/Q |
+| --- | --- | --- | --- | --- | --- | --- |
+| H G1 | 1,024 | 0.99897 | 0.99368 | 0.99266 | 0.99395 | 0.95534 |
+| S G1 | 1,024 | 0.99999 | 0.99010 | 0.99009 | 0.99338 | 0.99050 |
+| R G1 | 1,024 | 0.99994 | 1.12664 | 1.12658 | 1.02208 | 1.01228 |
+| H G1 | 16,384 | 1.00009 | 0.98323 | 0.98331 | 0.98571 | 0.98549 |
+| S G1 | 16,384 | 0.99996 | 1.00096 | 1.00092 | 0.99749 | 0.99618 |
+| R G1 | 16,384 | 1.00000 | 0.99969 | 0.99969 | 0.99798 | 0.99842 |
+| H G1 | 262,144 | 1.00112 | 1.29823 | 1.29968 | 1.21016 | 1.31866 |
+| S G1 | 262,144 | 1.00108 | 1.39202 | 1.39353 | 1.29464 | 1.26212 |
+| R G1 | 262,144 | 0.99997 | 1.40647 | 1.40642 | 1.41881 | 1.41805 |
+| H G1 | 1,048,576 | 0.99894 | 1.26726 | 1.26592 | 1.37147 | 1.30997 |
+| S G1 | 1,048,576 | 1.00006 | 1.18180 | 1.18187 | 1.34995 | 1.27000 |
+| R G1 | 1,048,576 | 1.00298 | 1.88504 | 1.89065 | 1.76553 | 1.87126 |
+| H G2 | 1,048,576 | 1.00105 | 1.39090 | 1.39236 | 1.50865 | 1.49668 |
+| S G2 | 1,048,576 | 1.00050 | 1.53814 | 1.53892 | 1.74893 | 1.70124 |
+| R G2 | 1,048,576 | 0.99958 | 1.26154 | 1.26101 | 1.14778 | 1.12594 |
+| H G2 | 262,144 | 0.99989 | 1.31447 | 1.31432 | 1.40604 | 1.37555 |
+| S G2 | 262,144 | 1.00007 | 1.30544 | 1.30553 | 1.36202 | 1.32427 |
+| R G2 | 262,144 | 1.00159 | 1.28849 | 1.29053 | 1.41661 | 1.50440 |
+| H G2 | 16,384 | 0.99906 | 0.79985 | 0.79910 | 0.90291 | 0.89368 |
+| S G2 | 16,384 | 1.00028 | 0.91426 | 0.91452 | 1.02223 | 1.42416 |
+| R G2 | 16,384 | 1.00031 | 0.87062 | 0.87088 | 0.98032 | 1.02092 |
+| H G2 | 1,024 | 1.00000 | 1.01987 | 1.01986 | 1.01813 | 1.02054 |
+| S G2 | 1,024 | 1.00002 | 0.98044 | 0.98045 | 0.99900 | 0.99941 |
+| R G2 | 1,024 | 1.00000 | 0.99937 | 0.99938 | 1.00000 | 1.01235 |
+
+### Scatter A/B
+
+| Family/seed | n | I/Q | C/I | C/Q | CPU/Q | Wall/Q |
+| --- | --- | --- | --- | --- | --- | --- |
+| H G1 | 1,024 | 0.99959 | 0.94157 | 0.94118 | 1.00147 | 0.99545 |
+| S G1 | 1,024 | 0.99999 | 0.99969 | 0.99968 | 1.00049 | 1.00006 |
+| R G1 | 1,024 | 0.99963 | 0.98684 | 0.98647 | 0.99084 | 0.99147 |
+| H G1 | 16,384 | 1.00006 | 0.99799 | 0.99805 | 0.99922 | 0.99926 |
+| S G1 | 16,384 | 0.99995 | 0.99448 | 0.99443 | 0.97397 | 0.97389 |
+| R G1 | 16,384 | 1.00002 | 0.99998 | 1.00000 | 0.99986 | 0.99913 |
+| H G1 | 262,144 | 1.00077 | 1.02249 | 1.02328 | 0.98145 | 0.96302 |
+| S G1 | 262,144 | 1.00088 | 1.07422 | 1.07516 | 0.99667 | 1.02942 |
+| R G1 | 262,144 | 0.99999 | 1.00025 | 1.00025 | 0.97394 | 0.97406 |
+| H G1 | 1,048,576 | 0.99879 | 0.82346 | 0.82246 | 0.85700 | 0.82556 |
+| S G1 | 1,048,576 | 0.99906 | 0.79305 | 0.79231 | 0.84113 | 0.80471 |
+| R G1 | 1,048,576 | 1.00042 | 1.06741 | 1.06786 | 1.02606 | 1.06244 |
+| H G2 | 1,048,576 | 1.00003 | 1.11969 | 1.11973 | 1.02495 | 1.05457 |
+| S G2 | 1,048,576 | 0.99952 | 0.91412 | 0.91367 | 0.90290 | 0.88067 |
+| R G2 | 1,048,576 | 0.99953 | 0.80180 | 0.80143 | 0.82477 | 0.80157 |
+| H G2 | 262,144 | 1.00066 | 1.13214 | 1.13289 | 1.05499 | 1.10718 |
+| S G2 | 262,144 | 1.00036 | 1.03399 | 1.03436 | 0.99611 | 1.01083 |
+| R G2 | 262,144 | 1.00128 | 1.08810 | 1.08949 | 0.97030 | 1.00010 |
+| H G2 | 16,384 | 1.00002 | 1.00385 | 1.00387 | 1.00087 | 1.01320 |
+| S G2 | 16,384 | 0.99917 | 0.91706 | 0.91630 | 1.09864 | 1.09131 |
+| R G2 | 16,384 | 1.00015 | 0.97779 | 0.97794 | 0.98483 | 0.99759 |
+| H G2 | 1,024 | 0.99999 | 0.99992 | 0.99991 | 1.00520 | 1.00241 |
+| S G2 | 1,024 | 0.99934 | 0.98600 | 0.98536 | 0.99102 | 0.97997 |
+| R G2 | 1,024 | 0.99999 | 0.99867 | 0.99866 | 0.99498 | 0.99163 |
+
+### Scatter D/A
+
+| Family/seed | n | I/Q | C/I | C/Q | CPU/Q | Wall/Q |
+| --- | --- | --- | --- | --- | --- | --- |
+| H G1 | 1,024 | 0.98274 | 1.09976 | 1.08077 | 0.98086 | 0.98048 |
+| S G1 | 1,024 | 0.98267 | 1.01840 | 1.00075 | 1.00049 | 1.00033 |
+| R G1 | 1,024 | 0.98272 | 1.01158 | 0.99411 | 1.00206 | 1.00077 |
+| H G1 | 16,384 | 0.98256 | 0.97855 | 0.96148 | 0.96034 | 0.95971 |
+| S G1 | 16,384 | 0.98262 | 1.01861 | 1.00090 | 0.99695 | 0.99701 |
+| R G1 | 16,384 | 0.98256 | 1.01636 | 0.99863 | 0.99944 | 0.99937 |
+| H G1 | 262,144 | 0.98108 | 0.77606 | 0.76138 | 0.85522 | 0.79106 |
+| S G1 | 262,144 | 0.98198 | 0.91413 | 0.89765 | 1.00160 | 0.96897 |
+| R G1 | 262,144 | 0.98258 | 0.97836 | 0.96132 | 0.95943 | 0.95929 |
+| H G1 | 1,048,576 | 0.98376 | 1.17915 | 1.16000 | 1.13676 | 1.17659 |
+| S G1 | 1,048,576 | 0.98374 | 1.18546 | 1.16619 | 1.05990 | 1.11389 |
+| R G1 | 1,048,576 | 0.98111 | 0.74310 | 0.72906 | 0.79523 | 0.74108 |
+| H G2 | 1,048,576 | 0.98259 | 0.91837 | 0.90238 | 0.92762 | 0.91969 |
+| S G2 | 1,048,576 | 0.98211 | 0.91888 | 0.90244 | 0.88493 | 0.89793 |
+| R G2 | 1,048,576 | 0.98300 | 1.08656 | 1.06809 | 1.10224 | 1.12760 |
+| H G2 | 262,144 | 0.98232 | 0.90376 | 0.88779 | 0.88396 | 0.87313 |
+| S G2 | 262,144 | 0.98224 | 0.95365 | 0.93671 | 0.93822 | 0.92444 |
+| R G2 | 262,144 | 0.98163 | 0.90905 | 0.89236 | 0.99798 | 0.97484 |
+| H G2 | 16,384 | 0.98324 | 0.99023 | 0.97364 | 0.95904 | 0.95128 |
+| S G2 | 16,384 | 0.98269 | 1.09111 | 1.07222 | 0.90193 | 0.97732 |
+| R G2 | 16,384 | 0.98253 | 0.93697 | 0.92061 | 1.00982 | 1.60599 |
+| H G2 | 1,024 | 0.98266 | 1.01676 | 0.99913 | 1.00000 | 1.00095 |
+| S G2 | 1,024 | 0.98351 | 1.02832 | 1.01136 | 1.00136 | 1.00572 |
+| R G2 | 1,024 | 0.98273 | 1.02237 | 1.00471 | 1.00504 | 1.00534 |
+
+Exact fractions, paired medians/ranges and every raw call remain in [comparisons.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/analysis/comparisons.csv), [round_pairs.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/analysis/round_pairs.csv) and [calls.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/analysis/calls.csv).
+
+## Largest inputs: consistency, core mix and the address control
+
+For largest-input gather A/B, A is lower in cycles, CPU and wall in **35/36** paired rounds. Process 0 has 18/18 lower rounds; process 1 has 17/18. Five reset permutations have 6/6 lower rounds; BDA has 5/6. For A/D (the inverse orientation of the D/A tables), A is lower in cycles in 34/36 rounds, CPU in 32/36 and wall in 33/36. All six coherent largest-input A/D comparisons favor A, but the individual exceptions are material.
+
+The following table retains every largest gather round that fails to improve at least one of cycles/CPU/wall. P-cycle entries show numerator/denominator percentages. Process and repetition are explicit; neither the bad rounds nor their whole input is discarded.
+
+| Case | Ratio | Process/rep | Reset/touch | C/Q | CPU/Q | Wall/Q | P-cycle % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H G1 | A/D | 1/3 | DBA | 1.60976 | 1.53700 | 1.77567 | 32.86/99.92 |
+| S G1 | A/D | 0/1 | ABD | 0.79620 | 1.07122 | 1.10035 | 75.73/100.00 |
+| S G1 | A/D | 1/1 | BDA | 1.15709 | 0.83569 | 0.95939 | 40.19/93.74 |
+| H G2 | A/B | 1/1 | BDA | 1.40860 | 1.53696 | 1.65873 | 34.20/100.00 |
+| R G2 | A/D | 0/2 | ADB | 0.63759 | 1.02551 | 1.02562 | 100.00/100.00 |
+| R G2 | A/D | 1/1 | BDA | 0.93327 | 1.00985 | 0.98097 | 36.29/14.24 |
+
+Core mix is a material confound: coherent largest-condition P-cycle shares range from **50.68% to 99.80%**, and an individual measured call reaches 14.24%. Within largest gather A/B pairs, A−B P-cycle-share differences span −65.80 to +66.31 percentage points. Twelve of the 35 cycle-improving pairs have lower A P-cycle share; 23 have equal or higher share. For A/D, the corresponding split is 8 and 26 of 34 improvements. Thus the lead is not confined to one condition ordering or one sign of core-share difference, but this is descriptive association, not a correction for scheduling.
+
+One counter/clock disagreement remains even when both P-time shares are 100%: random G2, process 0/repetition 2, A/D has cycle ratio 0.63759 but CPU 1.02551 and wall 1.02562. P/E mixing alone therefore does not describe all clock differences. Counted cycles per CPU nanosecond are retained in the diagnostics; they are not asserted operating frequency.
+
+For further description, the table below splits coherent gather counts into P cycles / P instructions and complementary `(C−PC)/(I−PI)`. The complementary subset is labeled E here. These subsets cover **different query segments, task-thread kernel activity and boundary work**; they are neither pinned-core measurements nor whole-query corrected costs. Zero/undefined subsets for other sizes remain in the complete exported table.
+
+| Case | Condition | P cycles % | P time % | Whole CPI | P subset CPI | E subset CPI |
+| --- | --- | --- | --- | --- | --- | --- |
+| H G1 | A | 77.30 | 84.02 | 0.25355 | 0.20384 | 1.49452 |
+| H G1 | B | 83.09 | 88.24 | 0.38420 | 0.33087 | 1.84766 |
+| H G1 | D | 99.80 | 99.87 | 0.32132 | 0.32083 | 1.43464 |
+| S G1 | A | 58.81 | 71.55 | 0.27703 | 0.19064 | 0.78468 |
+| S G1 | B | 75.79 | 84.07 | 0.39506 | 0.32206 | 1.35993 |
+| S G1 | D | 87.64 | 92.52 | 0.32739 | 0.30051 | 0.89462 |
+| R G1 | A | 98.70 | 99.22 | 0.18994 | 0.18778 | 1.52639 |
+| R G1 | B | 91.78 | 95.06 | 0.33355 | 0.31094 | 1.77422 |
+| R G1 | D | 75.35 | 84.10 | 0.35805 | 0.30109 | 0.84929 |
+| H G2 | A | 57.65 | 67.21 | 0.32207 | 0.20380 | 1.53404 |
+| H G2 | B | 75.33 | 82.73 | 0.42025 | 0.33532 | 1.85651 |
+| H G2 | D | 64.52 | 74.81 | 0.44796 | 0.32287 | 1.51594 |
+| S G2 | A | 81.58 | 86.76 | 0.21701 | 0.18839 | 0.66283 |
+| S G2 | B | 63.55 | 70.99 | 0.43770 | 0.31925 | 1.23978 |
+| S G2 | D | 80.05 | 87.38 | 0.33379 | 0.29964 | 0.61492 |
+| R G2 | A | 58.48 | 71.34 | 0.25873 | 0.18967 | 0.53102 |
+| R G2 | B | 69.36 | 79.15 | 0.39455 | 0.31105 | 1.00576 |
+| R G2 | D | 72.54 | 78.58 | 0.32640 | 0.29594 | 0.44825 |
+
+Largest coherent A/B P-subset CPI ratios are 0.59011–0.61606; complementary E-subset ratios are 0.52798–0.86032. Both are lower for A in all six cases. A/D P-subset ratios are 0.62367–0.64089, while E-subset ratios span 0.87711–1.79725 and are mixed. This adds useful detail to the raw lead without isolating its cause or adjusting the whole-query result. Full subset counts/ratios and all paired round share differences are retained in [condition_subset_cpi.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/independent-result-audit/condition_subset_cpi.csv), [subset_cpi_comparisons.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/independent-result-audit/subset_cpi_comparisons.csv) and [paired_round_diagnostics.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/independent-result-audit/paired_round_diagnostics.csv).
+
+Scatter A/B is a useful address-placement control: it reads metadata rather than labels, retains equal density and the same emitted function, and changes which live Slot array supplies metadata. Its largest coherent cycle ratios span **0.79231–1.11973**; all-size ratios reach 1.13289. Largest individual scatter rounds split 19 lower / 17 higher in cycles. This substantial variation cautions against attributing every gather difference solely to label/metadata co-location. Setup recency, allocation/address placement, dependencies, migration and host interference remain possible contributors; no cache-level or miss-counter attribution was measured.
+
+## Trace coverage and figures
+
+The 243 inventoried helpers yield selected-Q coverage of **84.5941%–100%** of invoked nonempty-helper queries per input. This is query-volume coverage, not time coverage and not a census of pre-helper skips. Natural Q is not amplified. All 24 coverages, depth/label histograms and helper records are in [coverage.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/analysis/coverage.csv) and [helpers.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/analysis/helpers.csv). Largest selected helpers are:
+
+| Case | Selected V | Selected Q | Invoked helpers | Selected Q coverage |
+| --- | --- | --- | --- | --- |
+| H G1 | 173,114 | 32,636,928 | 32 | 84.5941% |
+| S G1 | 83,118 | 32,571,082 | 13 | 86.4967% |
+| R G1 | 66,301 | 15,781,939 | 10 | 85.9155% |
+| H G2 | 173,206 | 32,636,928 | 31 | 84.5984% |
+| S G2 | 83,201 | 32,571,159 | 12 | 86.5504% |
+| R G2 | 66,244 | 15,781,885 | 10 | 85.8657% |
+
+All binary traces total **4,331,247,856 bytes**. They remain local, with exact size/SHA and regeneration commands in [trace_ledger.csv](../../benchmark/results/query-layout-diagnostic-2026-10-17/analysis/trace_ledger.csv). The independent arithmetic audit checked sizes and bound the completed analyzer’s trace hashes; it did not redundantly rehash the 4.33 GB payload.
+
+![Same-code A/B comparisons](../../benchmark/results/query-layout-diagnostic-2026-10-17/figures/fixed-code-address-comparison.png)
+
+![Dense D/A engineering comparisons](../../benchmark/results/query-layout-diagnostic-2026-10-17/figures/dense-layout-engineering-comparison.png)
+
+The two figures preserve all 288 plotted coherent values and observed round ranges on shared axes. Whiskers are observed ranges, not confidence intervals. They display instructions and cycles; both clocks and the exceptions above remain in the tables. [Rendering](../../benchmark/results/query-layout-diagnostic-2026-10-17/figures/render.json) and [root original-resolution visual QA](../../benchmark/results/query-layout-diagnostic-2026-10-17/figures/ROOT_VISUAL_REVIEW.md) passed; the [independent plot/data check](../../benchmark/results/query-layout-diagnostic-2026-10-17/independent-plot-review/NOTE.md) rejoined the exact plotted values and ranges.
+
+The supported conclusion is a strong recorded gather lead for the co-located replay layout, including both process orders and most individual rounds, with near-equal instructions. It motivates a separately measured production integration. The experiment does not establish its full-solver benefit, construction/peak-memory tradeoff, cache mechanism, quiet-host reproducibility or changed complexity.

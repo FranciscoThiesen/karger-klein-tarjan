@@ -1,0 +1,11 @@
+# Independent Google plotting source review
+
+SOURCE PASS for plot_google.py f4e2d1c12618c63017fbda848d268fc42378b57f3fe847847e3527f8a3a132bf. No change requested. Review was source-only: no project imports, capture/measurement reads, execution or rendering. Visual layout remains subject to root's actual image QA.
+
+The complete-analyzer and optional window-analysis schemas match the previously reviewed producers. Input/output hashes, analyzer/window source identities, actual full11 selections, 12 family/seed/order identities, proper N=n+m, two native calls per callback and three callbacks per size are joined. All 528 size/clock rows and 288 full-menu model rows must exist before selecting the 132 actual library-CPU plotting points. The figure retains all eleven sizes and twelve curves. Mean and callback min/max are normalized by the same N; observed ranges are explicitly not confidence intervals. All three family panels use the same zero-based linear y limit and logarithmic size axis. Seed colors and ascending/descending line/marker styles are consistent.
+
+Optional window input requires all 336 choices and 2,016 six-model scores, the same completed analysis, all 28 fixed endpoints and the actual full11 label. Every heatmap cell retains its winner among all six models. Matrix row=lower size index and column=upper size index minus four correctly fills the 28 valid cells; the gold box at column six,row zero is the 1K–1M full window.
+
+Color encodes log2(RMS_N/RMS_NlogN). The RdBu mapping therefore makes ratios below one red (N lower RMS) and above one blue (N log N lower RMS), consistent with the captions. Color compares only these two scores; text preserves any other winning model. One common symmetric range is derived from every finite positive ratio, so ordinary finite values are not clipped. Exact zero/infinity and undefined 0/0 cases have distinct endpoint/gray handling and exported text. Overlapping-window dependence and lack of new fits or asymptotic certification are explicit.
+
+Both pre-render and final source/data rechecks are present. PNG/SVG/PDF and exact plot-input CSV hashes are written in the final render record, with visual review explicitly false until root checks the images. The plot does not claim to replay capture ownership, refit models or establish host quietness. No active Google data was read for this review.

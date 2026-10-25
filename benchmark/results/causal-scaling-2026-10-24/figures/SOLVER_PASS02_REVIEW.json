@@ -1,0 +1,28 @@
+{
+  "validation": "pass",
+  "command": [
+    "/Users/random_person/.venvs/py314/bin/python",
+    "-B",
+    "benchmark/causal_analysis/plot.py",
+    "--solver",
+    "benchmark/results/causal-scaling-2026-10-24/analysis02",
+    "--name",
+    "pass02",
+    "--output",
+    "benchmark/results/causal-scaling-2026-10-24/figures"
+  ],
+  "cwd": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds",
+  "exit_code": 0,
+  "input_sha256": {
+    "benchmark/causal_analysis/plot.py": "391a009813e32257478fc4e667a49e16e8e22daa95bb96bd4f5e38c2a8a79cdf",
+    "benchmark/results/causal-scaling-2026-10-24/analysis02/analysis.json": "0420b3e7f9aa3d8e6f7d2716adf05e74782c00d15b0be41faf309ce658a68778",
+    "benchmark/results/causal-scaling-2026-10-24/analysis02/cases.csv": "8042a5fdc9e24765219264a48f2a1837e97dfe3e11ebb65b3a3c94f307ffdf13"
+  },
+  "output_sha256": {
+    "solver-pass02.png": "767c95693d1acfdb838f7692ff5d96a3ca54f8178b29cff4a0a5e1eb51d101f0",
+    "solver-pass02.svg": "31357e152b841770a1787adddcb5a87de964b2b5ba336c584cba895f77c5e88d"
+  },
+  "visual_inspection": "Original-resolution PNG viewed: all four panels, six reference curves per panel, four sizes, normalization labels, legend, and full footer readable; no clipping. SVG is the same renderer output but not separately pixel-rendered.",
+  "data_scope": "24 reference cases,96 normalized values; fused observations remain in original analysis; no pooling or complexity proof.",
+  "native_benchmark_execution": false
+}

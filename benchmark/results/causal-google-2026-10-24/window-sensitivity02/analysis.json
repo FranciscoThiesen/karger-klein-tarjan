@@ -1,0 +1,219 @@
+{
+  "schema": "kkt_google_window_sensitivity_v1",
+  "validation": "pass",
+  "analysis": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/analysis.json",
+  "analysis_sha256": "8ed1aca85027d2081147e8bfb1b6a6f0efa3036d821621223670f83948ee5957",
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_analysis/fit_window_sensitivity.py": "6a2ef08350e4e1a356cb28cab7f2a156b758f3301f69e10d0ffa9995f8b1b4fb",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/analysis.json": "8ed1aca85027d2081147e8bfb1b6a6f0efa3036d821621223670f83948ee5957",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_analysis/analyze_google.py": "7d04a48193f554576af58f90a8259807f54417cda07e481e4b7a338618f59918",
+    "/Users/random_person/Desktop/kkt-prefix-label-depth/benchmark/current_complexity/analyze_complexity.py": "4ccd57d906c3fea7191f6819a6bf57e3aecdfa966b7eb0a11737752cdfc19c3f",
+    "/Users/random_person/Desktop/kkt-benchmark-dependencies/google-benchmark-v1.5.2-attempt04/src/complexity.cc": "4ed74169a0db8eed8948448e9f70ce0d60cfa832db4f0afc7bdf6ed448d72b09",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture02/capture.json": "96ccf2a67f03f5b52959cae7c63dfebb345b528793b6f63292123c6654f146c2",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/native_calls.csv": "290a7a0d242908b7ac150f9ffacd40f358814131607c85de78a21ad415c6a5df",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/observations.csv": "b92ddb45585d1cec319a821f8829f53cb7a433d829fcdfe52100922d930ddbe9",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/library_selection.csv": "5d7a01176ffc6034e1b2238cc58d4370f8f8ce090d5c10d3661147c23d5a5774",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/size_times.csv": "527bbcf2dac0a519561bf81ba6deaa5298566ed90acfe7c8a4b2c4c19a336d45",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/adjacent.csv": "daa66f145a28deae194af5587ea680406aeacb3e10d58dcd0c671d0b3398697c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/model_fits.csv": "11112205e5317309c70d145c6edd49aa01b7b13dda071d1b68441f9d2bdf9e45",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/model_choices.csv": "0b208cfbc7c79235b72246042be8d3f9261eaaa7471c4224e116d332c7fcc390",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/residuals.csv": "e89f5e9c4ab860730e9b5a1bd779da36c6d3f98b69f0f849773d838638e1ca56",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/library-contexts.json": "6f0c47e69aba99e89e9de189ddc6648a475e2f3070bea299a269e55e6a10b873",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/analysis02/clock-flags.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "output_sha256": {
+    "model_fits.csv": "7906d53c90b16d6d5167ef4a9ae7e1e88f7a9e29dae5563dfa29a7e9ef759ffc",
+    "window_choices.csv": "ab25bd5935540506479bf853c1a9bcb15456720eeb531c46911c107c1456b803"
+  },
+  "curves": 12,
+  "windows_per_curve": 28,
+  "model_rows": 2016,
+  "choice_rows": 336,
+  "windows": [
+    {
+      "index": 0,
+      "lower_n": 1024,
+      "upper_n": 16384,
+      "sizes": 5
+    },
+    {
+      "index": 1,
+      "lower_n": 1024,
+      "upper_n": 32768,
+      "sizes": 6
+    },
+    {
+      "index": 2,
+      "lower_n": 1024,
+      "upper_n": 65536,
+      "sizes": 7
+    },
+    {
+      "index": 3,
+      "lower_n": 1024,
+      "upper_n": 131072,
+      "sizes": 8
+    },
+    {
+      "index": 4,
+      "lower_n": 1024,
+      "upper_n": 262144,
+      "sizes": 9
+    },
+    {
+      "index": 5,
+      "lower_n": 1024,
+      "upper_n": 524288,
+      "sizes": 10
+    },
+    {
+      "index": 6,
+      "lower_n": 1024,
+      "upper_n": 1048576,
+      "sizes": 11
+    },
+    {
+      "index": 7,
+      "lower_n": 2048,
+      "upper_n": 32768,
+      "sizes": 5
+    },
+    {
+      "index": 8,
+      "lower_n": 2048,
+      "upper_n": 65536,
+      "sizes": 6
+    },
+    {
+      "index": 9,
+      "lower_n": 2048,
+      "upper_n": 131072,
+      "sizes": 7
+    },
+    {
+      "index": 10,
+      "lower_n": 2048,
+      "upper_n": 262144,
+      "sizes": 8
+    },
+    {
+      "index": 11,
+      "lower_n": 2048,
+      "upper_n": 524288,
+      "sizes": 9
+    },
+    {
+      "index": 12,
+      "lower_n": 2048,
+      "upper_n": 1048576,
+      "sizes": 10
+    },
+    {
+      "index": 13,
+      "lower_n": 4096,
+      "upper_n": 65536,
+      "sizes": 5
+    },
+    {
+      "index": 14,
+      "lower_n": 4096,
+      "upper_n": 131072,
+      "sizes": 6
+    },
+    {
+      "index": 15,
+      "lower_n": 4096,
+      "upper_n": 262144,
+      "sizes": 7
+    },
+    {
+      "index": 16,
+      "lower_n": 4096,
+      "upper_n": 524288,
+      "sizes": 8
+    },
+    {
+      "index": 17,
+      "lower_n": 4096,
+      "upper_n": 1048576,
+      "sizes": 9
+    },
+    {
+      "index": 18,
+      "lower_n": 8192,
+      "upper_n": 131072,
+      "sizes": 5
+    },
+    {
+      "index": 19,
+      "lower_n": 8192,
+      "upper_n": 262144,
+      "sizes": 6
+    },
+    {
+      "index": 20,
+      "lower_n": 8192,
+      "upper_n": 524288,
+      "sizes": 7
+    },
+    {
+      "index": 21,
+      "lower_n": 8192,
+      "upper_n": 1048576,
+      "sizes": 8
+    },
+    {
+      "index": 22,
+      "lower_n": 16384,
+      "upper_n": 262144,
+      "sizes": 5
+    },
+    {
+      "index": 23,
+      "lower_n": 16384,
+      "upper_n": 524288,
+      "sizes": 6
+    },
+    {
+      "index": 24,
+      "lower_n": 16384,
+      "upper_n": 1048576,
+      "sizes": 7
+    },
+    {
+      "index": 25,
+      "lower_n": 32768,
+      "upper_n": 524288,
+      "sizes": 5
+    },
+    {
+      "index": 26,
+      "lower_n": 32768,
+      "upper_n": 1048576,
+      "sizes": 6
+    },
+    {
+      "index": 27,
+      "lower_n": 65536,
+      "upper_n": 1048576,
+      "sizes": 5
+    }
+  ],
+  "formula": "Pinned Google Benchmark v1.5.2, all six models, no intercept, equal absolute-error weight per callback, RMS divided by mean duration; strict < tie order.",
+  "linear_identity": "a=sum(N*T)/sum(N^2)=sum(w*(T/N)), w=N^2/sum(N^2). Three callbacks per size; the common factor three cancels in per-size weights.",
+  "full11_largest_weight_exact": "1048576/1398101",
+  "full11_largest_weight": 0.750000178813977,
+  "full11_two_largest_weight_exact": "1310720/1398101",
+  "full11_two_largest_weight": 0.9375002235174712,
+  "actual_full11_label_changed": false,
+  "campaigns_pooled": false,
+  "native_execution": false,
+  "limitations": [
+    "Every contiguous window with at least five sizes is retained; none is selected as the answer.",
+    "Window results are offline descriptive reconstructions, not new actual Google executions or asymptotic proofs.",
+    "Overlapping windows reuse observations and are strongly dependent; counts of chosen models are not independent votes.",
+    "Three callbacks share each curve process; no confidence interval, p-value or effective sample-size claim.",
+    "Only actual library CPU observations are fitted; no metric switching to choose a favorable result.",
+    "This stage verifies the completed analysis artifacts and source/capture joins; it does not rerun the original capture validator."
+  ]
+}

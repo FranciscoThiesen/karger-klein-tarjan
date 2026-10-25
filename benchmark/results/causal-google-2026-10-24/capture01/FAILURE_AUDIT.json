@@ -1,0 +1,104 @@
+{
+  "schema": "kkt_causal_google_failure_audit_v1",
+  "audit_validation": "pass",
+  "campaign_validation": "failed",
+  "timing_quality": "timing_quality_rejected",
+  "accepted_complete_campaign": false,
+  "samples_independently_recomputed": 400,
+  "recorded_successful_curves": 1,
+  "failed_curve_index": 1,
+  "jump": {
+    "previous_index": 396,
+    "first_failed_index": 397,
+    "previous_label": "curve-01:before_wait",
+    "failed_label": "curve-01:after_wait",
+    "previous_utc": "2026-10-25T06:25:13.340141+00:00",
+    "failed_utc": "2026-10-25T06:49:03.870660+00:00",
+    "continuous_delta_ns": 1430533586085,
+    "uptime_delta_lower_ns": 2052141792,
+    "uptime_delta_upper_ns": 2052147084,
+    "offset_growth_lower_ns": 1428481417085,
+    "offset_growth_upper_ns": 1428481444543,
+    "child_elapsed_at_rejection_ns": 1606845957251,
+    "campaign_elapsed_at_rejection_ns": 1690481631085
+  },
+  "cleanup": [
+    {
+      "index": 0,
+      "pgid": 63149,
+      "exit_code": 0,
+      "cleanup": {
+        "started_monotonic_ns": 4387758665996958,
+        "process_group": 63149,
+        "signals": [],
+        "native_exit_known": true,
+        "group_exit_known": true,
+        "returncode": 0,
+        "group_verification": {
+          "utc": "2026-10-25T06:22:16.970824+00:00",
+          "monotonic_ns": 4387758666010749,
+          "process_group": 63149,
+          "validation": "pass",
+          "members": [],
+          "rss_kib": 0
+        },
+        "finished_monotonic_ns": 4387758666353416,
+        "native_process_may_still_be_running": false
+      }
+    },
+    {
+      "index": 1,
+      "pgid": 63283,
+      "exit_code": -15,
+      "cleanup": {
+        "started_monotonic_ns": 4387937090960583,
+        "process_group": 63283,
+        "signals": [
+          "SIGTERM"
+        ],
+        "native_exit_known": true,
+        "group_exit_known": true,
+        "returncode": -15,
+        "group_verification": {
+          "utc": "2026-10-25T06:49:04.002514+00:00",
+          "monotonic_ns": 4387937222795416,
+          "process_group": 63283,
+          "validation": "pass",
+          "members": [],
+          "rss_kib": 0
+        },
+        "finished_monotonic_ns": 4387937223580000,
+        "native_process_may_still_be_running": false
+      }
+    }
+  ],
+  "final_campaign_continuous_elapsed_ns": 1690621579418,
+  "power_evidence_scope": "Root-provided filtered readback; no power query or live process probe executed by auditor.",
+  "relevant_power_lines": [
+    "2026-10-24 23:25:14 -0700 Sleep               \tEntering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=active Using Batt (Charge:73%) 1429 secs ",
+    "2026-10-24 23:49:03 -0700 DarkWake            \tDarkWake from Deep Idle [CDN] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance Using BATT (Charge:73%) 16 secs   "
+  ],
+  "partial_files_retained": true,
+  "partial_timings_analyzed": false,
+  "input_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/continuous-campaign.json": "188a1ffeed2cbc5e77a8ba69175018af0185d4df9b0f6e0c08f7c91dfe059ecb",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/power-events.txt": "e315051e511f2b3f6c14a23b65299d13d79d29a13449e5fbe07add7273aa2f52",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/curve-00.json": "2665a21c8a16a225d0918bf294da75621816032c0fbb50d2bfcd7055948b518c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/curve-00.stdout": "75684d475c87d06b6983f44cdfa37111e8f1a2deb476ec0441ad3efc4aed7fb7",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/curve-00.stderr": "cfe15927234681b846496b9e0b8bdc91a0a780caa1f65f0cf4d013a773566743",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/00.csv": "5883f387c284d00a114006ce87afd60d70db7ad4983c9fd232250e0383200a2e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/00.benchmark.json": "2889cd2a4c2df5b3ea04cb118ede7056c268a1d4e6c55c932401bc1c59f324b4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/curve-01.json": "764f460e84f8df9f080ffa7f3534573df7755582864d78e8f9000c374b659f6d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/curve-01.stdout": "82f2a6ba5834f7912b6e09abdcfacf9b2a6836f6f885ce219f8c2b4f8c96b613",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/curve-01.stderr": "7f469afff115589a5b12d9452de69e6a3cde9cf24dffdb832c146d9e7795c2b3",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/01.csv": "dbec4eec73e496eda8eb1d89769dfdf90132a33d5066378ae8c0e1c115503e1c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/01.benchmark.json": "4631562de44920335dce4133cec0b15c12d13a812de499ce52b4e39a102e713d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_google/run.py": "ddb76dec145b9fc6de57c3cf712f2727e5c03c2c585c66c0abc4b5741fd57e3b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_google/COMMANDS.json": "ece413b09406e91f1bd9df1e8d92f8acd242396334ce24b8d355be3d1127d21c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/causal_google/PREPARATION.json": "eac4ee0282db4455f4e3bfc387aa4bdef785d77602503fadbd47b823f334752b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/continuous_guard.py": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-google-2026-10-24/capture01/audit_failure.py": "543ddfa5f8e0b35ce67eeadc4a3c52f09252697339f90114b722326153b01170"
+  },
+  "native_execution": false,
+  "project_imports": false
+}

@@ -1,0 +1,101 @@
+# Staged mark scatter: fresh scalar versus batched metadata
+
+Staging answer lookups did not establish a broad improvement in this diagnostic. Instructions per N increased in 23 of 24 pairs; cycles per N and elapsed time improved in 12 each, and CPU time improved in 13. At 1M vertices, cycles ranged from 0.861987 to 1.496107 times the fresh scalar baseline. These are observations under substantial host variability: the after-capture load snapshot reached **261.86 / 137.73 / 68.92**, versus 13.03 / 14.24 / 16.42 before. The snapshots are sparse and do not locate the interference interval. Neither the apparent gains nor the large hierarchy losses can be attributed solely to batching. This is not a certified speed result or a change of the selected baseline.
+
+The reference is **fresh scalar metadata**, compiled against the same new physical helper header as the batched candidate, from metadata parent `93ee5bc52064383e395cc0f9c1ff7caad2ed8e48`. The historical metadata verifier, prefix and inline-registration experiment are not this paired baseline. Both binaries share the exact counter main and seven original metadata nonverifier objects; only the fresh verifier object differs. Separate captures cannot be multiplied into a fresh comparison with prefix.
+
+The candidate stages full blocks of 32 edges: validate and compute indices for at most 64 endpoint requests, load answer values in a second loop, then commit marks in original edge order. Self-loops remain unmarked and a scalar tail handles the remainder. Registration remains out of line; no prefetch or registration-inline intervention is selected. Actual code inspection confirms the separated loops in both verifier APIs, together with extra stores, reloads, calls and larger frames. The plain caller frame grows from 688/768 bytes to 1,584 bytes; the batch helper adds 560 bytes. Emitted separation establishes scheduling structure, not measured memory-level parallelism or a cache mechanism.
+
+[Root and independent actual-code review](../../benchmark/results/batched-scatter-rusage-2026-10-17/native-gates01/codegen/manual-review.json). [Root instruction notes](../../benchmark/results/batched-scatter-rusage-2026-10-17/native-gates01/codegen/ROOT_REVIEW.md).
+
+The fixed matrix is three families × four sizes (1K, 16K, 256K, 1M) × two graph seeds, with sampling seed 3001. Hierarchy and shuffled hierarchy have m=32n; random has m=16n; N=n+m. Inputs are loop-free undirected graphs with distinct weights within the represented integer domain. G1 is seed 19000013 in ascending size order; G2 is 19000043 in descending order. Seed and size order therefore remain confounded. Twelve pairs use AB and twelve BA. All 48 processes and 144 calls remain, including 48 warmups and 96 measured calls. Two calls in one process are not independent process replicates.
+
+The assertions-on Apple M3 Max capture passed certificates, fingerprints and immutability checks. Strict analysis passed, and an independent standard-library audit reconstructed all **27,000 exported cells** from raw records and matched all five CSV byte hashes. The recorded capture interval is 854.9181045 monotonic seconds; host snapshot times are not its boundaries. No rows were removed or adjusted.
+
+[Capture and owned receipts](../../benchmark/results/batched-scatter-rusage-2026-10-17/capture01/capture.json) · [Strict analysis](../../benchmark/results/batched-scatter-rusage-2026-10-17/analysis01/analysis.json) · [Independent raw arithmetic](../../benchmark/results/batched-scatter-rusage-2026-10-17/independent-audit01/NOTE.md).
+
+Every ratio below is batched/fresh-scalar using coherent totals from the two measured calls; below 1 means lower cost. I/N=sum(I)/(2N), C/I=sum(C)/sum(I), and C/N=sum(C)/(2N), so their product identity is exact. Separate call medians remain exported but their product is not asserted to equal median C/N. CPU and wall are the original clocks, not values inferred from cycles.
+
+| Family/seed | n | I/N | C/I | C/N | Wall/N | CPU/N |
+|---|---:|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 1.015055 | 1.018030 | 1.033357 | 1.075003 | 1.034475 |
+| Hierarchy G1 | 16,384 | 1.012961 | 0.985116 | 0.997883 | 0.938040 | 0.938059 |
+| Hierarchy G1 | 262,144 | 1.012901 | 0.970701 | 0.983224 | 0.920063 | 0.928802 |
+| Hierarchy G1 | 1,048,576 | 1.016082 | 1.472427 | 1.496107 | 1.425459 | 1.309253 |
+| Hierarchy G2 | 1,024 | 1.013805 | 1.007289 | 1.021194 | 1.636407 | 1.636454 |
+| Hierarchy G2 | 16,384 | 1.013559 | 0.983249 | 0.996581 | 0.936062 | 0.939138 |
+| Hierarchy G2 | 262,144 | 1.015266 | 1.342791 | 1.363291 | 1.518311 | 1.422419 |
+| Hierarchy G2 | 1,048,576 | 1.014557 | 1.152900 | 1.169683 | 1.142888 | 1.108246 |
+| Shuffled G1 | 1,024 | 1.012618 | 0.984055 | 0.996472 | 0.827904 | 0.827875 |
+| Shuffled G1 | 16,384 | 1.036811 | 1.539344 | 1.596008 | 2.244498 | 2.000711 |
+| Shuffled G1 | 262,144 | 1.013850 | 0.923437 | 0.936226 | 1.081884 | 1.096982 |
+| Shuffled G1 | 1,048,576 | 1.012734 | 1.018188 | 1.031154 | 0.974336 | 0.969269 |
+| Shuffled G2 | 1,024 | 1.000009 | 0.925709 | 0.925718 | 0.926854 | 0.926744 |
+| Shuffled G2 | 16,384 | 1.015325 | 1.743578 | 1.770299 | 2.447750 | 1.769438 |
+| Shuffled G2 | 262,144 | 1.014908 | 1.076867 | 1.092921 | 1.162392 | 1.130235 |
+| Shuffled G2 | 1,048,576 | 1.004640 | 0.915890 | 0.920139 | 0.884509 | 0.891705 |
+| Random G1 | 1,024 | 0.984120 | 0.611221 | 0.601515 | 0.435351 | 0.468368 |
+| Random G1 | 16,384 | 1.017140 | 1.272353 | 1.294161 | 1.767472 | 0.979613 |
+| Random G1 | 262,144 | 1.015273 | 1.276739 | 1.296238 | 1.156264 | 1.079561 |
+| Random G1 | 1,048,576 | 1.012652 | 0.851217 | 0.861987 | 0.860497 | 0.897003 |
+| Random G2 | 1,024 | 1.013164 | 0.985870 | 0.998848 | 1.186213 | 1.185999 |
+| Random G2 | 16,384 | 1.013738 | 1.452808 | 1.472767 | 0.985572 | 0.939199 |
+| Random G2 | 262,144 | 1.011603 | 0.767594 | 0.776500 | 0.816172 | 0.903004 |
+| Random G2 | 1,048,576 | 1.013242 | 0.964689 | 0.977463 | 0.907521 | 0.918635 |
+
+Lower/equal/higher counts are I/N 1/0/23, C/I 12/0/12, C/N 12/0/12, wall/N 12/0/12 and CPU/N 13/0/11. All losses are retained.
+
+![All 24 paired instruction and cycle ratios](../../benchmark/results/batched-scatter-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+The rendered figure passed root pixel QA. Its three panels contain I/N, C/I and C/N on shared axes; clock disagreements remain in the table and original exports. [Render bindings](../../benchmark/results/batched-scatter-rusage-2026-10-17/figures01/render.json) · [Pixel QA](../../benchmark/results/batched-scatter-rusage-2026-10-17/figures01/ROOT_VISUAL_REVIEW.json).
+
+Largest-input absolute values below are fresh scalar → batched. Times are means of two measured calls, in seconds.
+
+| Family/seed at 1M | I/N | C/I | C/N | Wall seconds | CPU seconds |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 558.623 → 567.607 | 0.279 → 0.411 | 156.014 → 233.414 | 3.338252 → 4.758541 | 3.318440 → 4.344677 |
+| Hierarchy G2 | 559.090 → 567.228 | 0.323 → 0.372 | 180.499 → 211.126 | 3.892577 → 4.448780 | 3.744601 → 4.149940 |
+| Shuffled G1 | 536.084 → 542.911 | 0.277 → 0.282 | 148.433 → 153.057 | 3.321433 → 3.236191 | 3.224493 → 3.125401 |
+| Shuffled G2 | 538.848 → 541.348 | 0.277 → 0.254 | 149.365 → 137.436 | 3.275348 → 2.897074 | 3.231678 → 2.881702 |
+| Random G1 | 521.543 → 528.141 | 0.322 → 0.274 | 167.799 → 144.640 | 1.879110 → 1.616968 | 1.801313 → 1.615783 |
+| Random G2 | 521.713 → 528.622 | 0.314 → 0.303 | 163.985 → 160.289 | 1.939388 → 1.760036 | 1.884786 → 1.731429 |
+
+Normalized endpoint growth is high-size cost/N divided by low-size cost/N. Each range includes all six family/seed curves. “Flatter” counts candidate/reference growth below 1; it does not identify a faster endpoint.
+
+| Interval | Metric | Scalar growth range | Batched growth range | Relative growth range | Flatter/steeper |
+|---|---|---:|---:|---:|---:|
+| 1K → 1M | I/N | 0.997408–1.102867 | 1.007712–1.102952 | 1.000077–1.028992 | 0/6 |
+| 1K → 1M | C/I | 0.916201–1.841023 | 1.325146–2.107157 | 0.978515–1.446349 | 2/4 |
+| 1K → 1M | C/N | 0.940748–1.853846 | 1.362027–2.123407 | 0.978591–1.447813 | 2/4 |
+| 1K → 1M | Wall/N | 1.226992–2.515746 | 1.260410–2.908681 | 0.698413–1.976558 | 3/3 |
+| 1K → 1M | CPU/N | 1.264626–2.419343 | 1.253245–2.807865 | 0.677224–1.915167 | 3/3 |
+| 16K → 1M | I/N | 0.990860–1.018316 | 0.993914–1.017818 | 0.976778–1.003082 | 4/2 |
+| 16K → 1M | C/I | 1.478404–1.734967 | 0.808454–2.209733 | 0.525293–1.494674 | 4/2 |
+| 16K → 1M | C/N | 1.464892–1.753533 | 0.813278–2.196284 | 0.519765–1.499280 | 4/2 |
+| 16K → 1M | Wall/N | 1.386662–2.734779 | 0.675099–3.866004 | 0.361356–1.519615 | 4/2 |
+| 16K → 1M | CPU/N | 1.329814–2.654866 | 1.122886–3.529548 | 0.484462–1.395704 | 4/2 |
+
+The later interval has four flatter C/N curves, but the two hierarchy curves become steeper. The shuffled 16K baselines are particularly poor for the batched policy, so later flattening is not isolated evidence of improved scaling. The full interval has only two flatter C/N curves. All 36 adjacent transitions and all 24 policy endpoints remain available; no complexity model or asymptotic conclusion is fitted here.
+
+The host and raw observations matter to interpretation. Before/middle/after snapshots were 11:08:24, 11:14:27 and 11:27:24 UTC, with one-minute loads 13.03, 12.76 and 261.86. Recorded P-core time shares vary widely; they are task-counter shares, not affinity settings or a proof of a particular scheduling cause. Hierarchy G1 at 1K has zero P time in both measured policies. The largest hierarchy G1 loss also has very different P shares, and variation exists inside each process:
+
+| Hierarchy G1, 1M | Call | I/N | C/N | Wall s | CPU s | P time % | Kernel ticks % | Counted cycles/CPU ns |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Batched | warmup | 584.473 | 157.552 | 3.289002 | 3.287157 | 99.801 | 3.492 | 1.659 |
+| Batched | 1 | 567.285 | 203.155 | 4.236038 | 3.981572 | 69.994 | 0.730 | 1.766 |
+| Batched | 2 | 567.929 | 263.672 | 5.281044 | 4.707781 | 48.396 | 1.044 | 1.938 |
+| Scalar | warmup | 578.166 | 228.306 | 4.930392 | 4.641025 | 69.536 | 3.863 | 1.702 |
+| Scalar | 1 | 558.696 | 157.576 | 3.436833 | 3.413047 | 95.112 | 0.173 | 1.598 |
+| Scalar | 2 | 558.550 | 154.452 | 3.239671 | 3.223832 | 97.655 | 0.158 | 1.658 |
+
+For these six calls, converted V6 user+kernel time exceeds the original CPU clock by only 12.125–20.917 microseconds. This wider observer boundary does not explain the large elapsed differences; it also does not identify their cause. “Counted cycles/CPU ns” is an arithmetic ratio, not an asserted clock frequency.
+
+At 16K shuffled G1/G2, the batched P-time shares are 28.845%/14.864%, against scalar 100%/100%; C/N ratios are 1.596008/1.770299 and wall ratios 2.244498/2.447750. Random G2 at 16K has higher C/N (1.472767) but lower CPU/N (0.939199), with counted cycles/CPU ns 2.258 versus 1.440. Random G1 at 16K has C/N 1.294161, wall/N 1.767472 and CPU/N 0.979613. These disagreements remain evidence, not excluded outliers. Conversely the apparent random G1 1K improvement (C/N 0.601515) starts from a scalar P-time share of only 40.204%; it is not a clean batching effect.
+
+Across all 48 policy cases, two-call instruction range/mean spans 0.005399%–3.938024%; cycle spread reaches 36.548711%, wall spread 33.232391% and CPU spread 32.056831%. The full raw view retains every warmup, P/kernel/user share, repeat and observer bracket. No overhead is subtracted, and no CI, frequency/cache attribution, fresh Google run, allocation result or quiet-host timing certification is claimed.
+
+[Host snapshots](../../benchmark/results/batched-scatter-rusage-2026-10-17/host-context01/after.json) · [All raw calls](../../benchmark/results/batched-scatter-rusage-2026-10-17/analysis01/calls.csv) · [All policy cases](../../benchmark/results/batched-scatter-rusage-2026-10-17/analysis01/cases.csv) · [All paired metrics](../../benchmark/results/batched-scatter-rusage-2026-10-17/analysis01/pairs.csv) · [Adjacent growth](../../benchmark/results/batched-scatter-rusage-2026-10-17/analysis01/adjacent.csv) · [Both endpoint intervals](../../benchmark/results/batched-scatter-rusage-2026-10-17/analysis01/endpoints.csv) · [All-call clock/boundary diagnostics](../../benchmark/results/batched-scatter-rusage-2026-10-17/independent-audit01/clock-diagnostic.csv).
+
+The source-bound prerequisite completed 71 build commands, ten actual disassemblies with manual review, and 22 correctness executions: 12 positives and ten expected assertion deaths. Focused native and ASan/UBSan gates compare all 65 logical work fields and 20 phase-entry fields; full-solver native and ASan/UBSan gates retain exact work and certificate checks. These diagnostic fields do not count machine instructions or prove locality. The paired capture reuses plain objects and adds six link/profile commands. [Build record](../../benchmark/results/batched-scatter-rusage-2026-10-17/native-gates01/build/stage.json) · [Correctness record](../../benchmark/results/batched-scatter-rusage-2026-10-17/native-gates01/correctness/stage.json).
+
+The implementation successfully separates guarded index calculation from value loading, but its added instruction and stack costs are real, and this run does not show a consistent overall benefit. The severe host-load change and per-call counter/clock differences prevent treating either direction as an isolated batching effect. The experiment is retained as completed diagnostic evidence; the selected baseline is unchanged.

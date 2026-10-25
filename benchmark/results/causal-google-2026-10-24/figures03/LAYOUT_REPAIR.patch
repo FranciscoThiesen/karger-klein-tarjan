@@ -1,0 +1,11 @@
+--- figures02/plot-source.py.txt
++++ benchmark/causal_analysis/plot_google.py
+@@ -269,7 +269,7 @@
+     fig.suptitle('KKT CPU time per input item across 11 sizes', x=.065, y=.965, ha='left', fontsize=21)
+     fig.text(.065, .915, 'Actual Google Benchmark v1.5.2  ·  selected prefix configuration  ·  N = n + m', color='#444444')
+     fig.legend(handles=handles, ncol=4, loc='upper left', bbox_to_anchor=(.060, .895), frameon=False, fontsize=9)
+-    fig.text(.065, .057, 'Points: means of three callback observations; bands/whiskers: observed min–max, not confidence intervals. Each callback averages two solver calls.\n'
++    fig.text(.065, .085, 'Points: means of three callback observations; bands/whiskers: observed min–max, not confidence intervals. Each callback averages two solver calls.\n'
+              'G1 = 19000013; G2 = 19000043. ↑ / ↓ denote execution order, not trend. Shared linear y scale; all 12 curves and all 132 size points retained.\n'
+              'Model labels use the library CPU selection over all 11 sizes. A selected finite-range model is not an asymptotic certificate.',
+              fontsize=9, color='#444444', va='top', linespacing=1.5)

@@ -48,6 +48,15 @@ Alternatively, use Bazel:
 
 ### How to run benchmarks
 
+The [24–25 October scaling investigation](docs/causal-scaling/RESULTS.md)
+separates instruction growth from execution cost in the selected experimental
+prefix implementation. Reordered and reversed solver campaigns reproduce nearly
+flat instructions per input item with rising cycles per instruction. Native
+memory controls and an exact first-contraction replay demonstrate sensitivity to
+address placement, while preserving correctness checks and rejected runs. The
+report includes figures, current fit analysis and specific remaining engineering
+targets; it does not claim that the default solver now has linear wall time.
+
 The [15 October investigation](docs/kkt-report/current-2026-10-15/README.md)
 collects the implementation repairs, current Google Benchmark fits, six-solver
 comparisons, graph visualizations and audited work counts. The distance-ranked

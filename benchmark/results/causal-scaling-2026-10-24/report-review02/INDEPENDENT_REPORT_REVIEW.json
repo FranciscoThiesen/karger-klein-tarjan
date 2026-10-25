@@ -1,0 +1,89 @@
+{
+  "aggregates": 36,
+  "all_call_p_time_share_exactly_one": true,
+  "all_padded_cycle_cpu_wall_ratios_gt_one": true,
+  "calls": 180,
+  "dense_endpoint_growth": [
+    {
+      "cpu_ns_per_edge": "45047/15248",
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000013,
+      "instructions_per_edge": "2519149935/2522159488"
+    },
+    {
+      "cpu_ns_per_edge": "361131/120256",
+      "family": "leaf_hierarchy4",
+      "graph_seed": 19000043,
+      "instructions_per_edge": "157453675/157635488"
+    },
+    {
+      "cpu_ns_per_edge": "18181/5984",
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000013,
+      "instructions_per_edge": "1259573291/1261076544"
+    },
+    {
+      "cpu_ns_per_edge": "60349/20352",
+      "family": "leaf_shuffled4",
+      "graph_seed": 19000043,
+      "instructions_per_edge": "17021147/17048032"
+    },
+    {
+      "cpu_ns_per_edge": "187683/75328",
+      "family": "gnm_random",
+      "graph_seed": 19000013,
+      "instructions_per_edge": "1244115851/1247018112"
+    },
+    {
+      "cpu_ns_per_edge": "37501/14144",
+      "family": "gnm_random",
+      "graph_seed": 19000043,
+      "instructions_per_edge": "414642931/415638400"
+    }
+  ],
+  "displayed_table_cells": 12,
+  "execution": "stdlib arithmetic only; no native or project imports; no rendering; no active Google reads",
+  "input_sha256": {
+    "benchmark/causal_analysis/plot.py": "e0420d6517dbcaa84a70a1cac7d448aab4bc818b1edb5438ef59e14f7ac76f96",
+    "benchmark/contraction_address_replay/PROTOCOL.md": "ca4e36ac1315b0cc5af04f3fde8fff45e39fa562977090e6aec247ceb5bc8ec6",
+    "benchmark/contraction_address_replay/kernel.cpp": "40e5c6de873a3462dba149e372df064a225756cf26404c967f70c5ee5819250f",
+    "benchmark/contraction_address_replay/trace.hpp": "24f48f98d5049bfdf8ced7064f2f17e8d35949662d67648d55f0b54bc1d9258b",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-analysis01/aggregates.csv": "5058ffdf2e1a839a9076b4bfe829caa8b9a16211d25eac2e8a032b846f6593f1",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-analysis01/analysis.json": "3f88078e3200eeafadf2bba9a1d5461b4480bc9c27e7605766884987dc46de55",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-analysis01/calls.csv": "7a2e7f408a76e35ffc699ab45f8b905c15aed01ac47a41986511b4a7e39d8c7e",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-analysis01/pairs.csv": "bcc5325e588cd3ab3e3c9280458162b7f96c2cd746c5f8c4362ebb98b1505e7b",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-check01/CODEGEN_REVIEW.md": "1ca62f4a7ac7ede4a6d4de81b836e448e5b73c276c098858e86aa16c6ecc22c8",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-check01/children/check-native.stdout": "ebdcd8bad4f9ec99f5ecf49c87d6d6e408f97f9de1a592d14d3211a985645771",
+    "benchmark/results/causal-scaling-2026-10-24/contraction-check01/children/check-sanitizer.stdout": "ebdcd8bad4f9ec99f5ecf49c87d6d6e408f97f9de1a592d14d3211a985645771",
+    "benchmark/results/causal-scaling-2026-10-24/figures/contraction-address.png": "7a551b7cbafb64d505d33f1dc8a444ec74c8d37cab30ad654fa578cce8f9d652",
+    "benchmark/results/causal-scaling-2026-10-24/figures/contraction-address.svg": "751bf74fad15ca976cde33f3ea8863567750fe90143a9134da4d8d2188dd7add",
+    "docs/causal-scaling/RESULTS.md": "c3801bdc35cdb089525f8d3ba0b1f21dff7b92e90dd9974cfed651dd747d7743"
+  },
+  "largest_table": [
+    {
+      "family": "leaf_hierarchy4",
+      "table_row": "| Hierarchy | 1.822 | 1.882 | 1.000109 | 1.001450 |"
+    },
+    {
+      "family": "leaf_shuffled4",
+      "table_row": "| Shuffled hierarchy | 1.937 | 1.977 | 1.000366 | 1.000175 |"
+    },
+    {
+      "family": "gnm_random",
+      "table_row": "| Random | 2.492 | 2.612 | 1.000224 | 1.000449 |"
+    }
+  ],
+  "optional_wording": "Add over the measured range to opening instruction-volume conclusion.",
+  "pairs": 18,
+  "plot_centers": 36,
+  "plot_range_endpoints": 72,
+  "report_sha256": "c3801bdc35cdb089525f8d3ba0b1f21dff7b92e90dd9974cfed651dd747d7743",
+  "review_note_sha256": "44fc383547655f9fbdb7de9c1f8d2ac0905e97158b2b6cf882219b6b8e53a8c4",
+  "schema": "causal_contraction_report_review_v1",
+  "scope": [
+    "opening",
+    "actual contraction section",
+    "contraction-address plot source and existing PNG"
+  ],
+  "validation": "pass"
+}

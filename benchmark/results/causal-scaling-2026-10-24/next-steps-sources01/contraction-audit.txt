@@ -1,0 +1,15 @@
+# Independent contraction replay arithmetic audit
+
+PASS. Reconstructed all 23,706 cells in the four exported CSVs directly from the closed 18 child stdout streams, without importing the analyzer or any experiment module. All four regenerated CSVs and the 18-record metadata JSON are byte-identical to the original exports. All 180 observations remain, including 36 warmups and 144 measured calls; the coherent tables contain 36 mode aggregates, 18 input pairs and 90 round pairs.
+
+The independent equations use exact rational V6 deltas, Mach time conversion, original kernel CPU/wall clocks, four-call sums, every observed range, and padded/dense ratios. Both per-call and coherent aggregate factor identities hold. Every original analyzer-bound input/output hash was checked at entry and again before publication. This closes the source analyzer's lack of a final input recheck for this particular immutable completed analysis; it does not change that analyzer or its historical record.
+
+All 18 fixture input/topology fingerprints match the separate frozen solver-input ledger. Every metadata full-quotient oracle and all 180 per-call degree-vector oracles report PASS. The source-reviewed native oracle reconstructs components independently and compares the exact quotient sequence and entire degree vector. This Python audit binds those native assertions and does not claim to regenerate the graphs independently.
+
+Recomputed all 212 continuous-clock samples and their offset/deadline arithmetic. All 18 owned child receipts join their exact commands and streams, serial continuous intervals, 300-second child / 7,200-second campaign limits and 12 GiB caps. All report known exited, empty groups. No row or incomplete child was discarded.
+
+The retained actual linked disassembly contains one degree_pass entry at 0x10000dfac–0x10000e010, with the timed direct call at 0x100002454 and two self-test calls. Its scalar loop loads both endpoints and component IDs, compares the IDs, and conditionally performs both degree updates. There is no mode/stride branch or vector clone in that body. The native and ASan/UBSan self-test receipts both contain the exact 12-case, 3-terminal, 37-kernel-call, 8-negative PASS marker. The binary, full listing, extracted body and root codegen review are bound in AUDIT.json; no disassembler was run for this audit.
+
+All 18 coherent padded/dense pairs have greater counted cycles, CPU time and wall time per edge. Counted-cycle ratios range from 1.265601 to 2.628449; instruction ratios range from 0.999916 to 1.001450. All 180 per-call P instruction, cycle and task-time shares equal 1. This is a same-entry, fixed-allocation root-first-contraction address-spacing diagnostic after encoding and degree zeroing. It jointly changes cache/page/indexing effects. It does not isolate a cache level, prove a pure TLB mechanism, or establish a full-solver speedup; counted cycles per CPU ns is not a measured frequency.
+
+The implementation's separate ANALYSIS_RESULT.md interprets the closed tables. This note is the independent raw-to-export verification. No native workload, project import, test suite or rendering was executed.

@@ -1,0 +1,65 @@
+# Cached successors: fewer observed cycles, with host and code-generation limits
+
+Caching contraction successors reduces observed cycles/N in **20 of 24 cases**, including all six largest inputs. At 1M vertices, C/N falls **0.4304–6.2023%** even though instructions/N rises **0.2625–0.3878%**. Process CPU falls in all six largest cases; wall time falls in five and rises **2.1684%** for shuffled weights G2. This is promising evidence for the complete compiled candidate, with substantial host-state qualifications. It does not establish a reproducible speedup or change the selected baseline or public default.
+
+The [candidate source](../../kkt/experimental_multigraph_contraction.hpp) branches from experimental prefix parent `031062b944b6d060b7549f2d1a0925c8343e5d20`. After minimum selection, each incident vertex’s existing 64-bit minimum cell keeps its low-word input edge index and replaces the now-dead high-word cost with the successor vertex. Both component walks then read that upper word directly. The cell stays eight bytes; no successor array is added. Minimum selection, mutual-pair suppression, crossing count, degree vector, reserve, component numbering, quotient order, IDs and prefix verifier remain unchanged.
+
+The [actual code-generation review](../../benchmark/results/composed-successor-2026-10-17/codegen01/INDEPENDENT_REVIEW.md) confirms both KKT callsites and both cached walks, removing their minimum-index → selected-edge → endpoint chain. It also records **seven rearranged words in the 26-word minimum-scan loop**, despite unchanged source comparisons, plus other register/layout differences. Thus these measurements cannot isolate the cost of successor lookup or establish cache causality.
+
+**Validation and scope.** The prior [89-command correctness gate](../../benchmark/results/composed-successor-2026-10-17/correctness01/gate.json) passed ten positive executions and three prerequisite compiler rejections. Native and sanitizer profiles each checked 1,344 full-solver records with equal IDs, fingerprints and all 65 work fields; the focused oracle covered 13,023 graphs and 112 cached-word checks. This report claims no separate WORK sweep. The [counter build](../../benchmark/results/successor-rusage-2026-10-17/build-metadata01/build.json) used six commands: two links and four inspections, without compilation. It reused the successful counter main and eight existing plain production objects per policy; only `kkt.o` differs. Assertions remain enabled; WORK, phase, allocation, sanitizer and LTO instrumentation are absent from these production objects.
+
+The [capture](../../benchmark/results/successor-rusage-2026-10-17/capture01/capture.json) covers three families × four sizes × two graph seeds, with sampler 3001. G1=19000013 ascends and G2=19000043 descends: seed and size order are confounded. Hierarchy and shuffled-weight hierarchy use m=32n; random uses m=16n; **N=n+m**. The workload is loop-free, undirected and distinct-weight. Twelve pairs run reference first, twelve candidate first. All **48 processes / 144 calls** remain: one warmup and two measured calls per process. Original MSF certification and input-immutability checks pass. Within-process calls are not independent process replicates.
+
+**All 24 comparisons.** Ratios are cached-successor/reference using coherent two-call totals; I/N and C/N divide by 2N. Below one means lower in this capture. Nothing was removed or subtracted.
+
+| Input | n | I/N | C/N | Wall | CPU |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 0.997322 | 0.640341 | 0.447883 | 0.495348 |
+| Hierarchy G1 | 16,384 | 1.005189 | 1.073365 | 1.208573 | 1.159179 |
+| Hierarchy G1 | 262,144 | 1.003668 | 1.020598 | 1.034106 | 1.051610 |
+| Hierarchy G1 | 1,048,576 | 1.003283 | 0.976340 | 0.974285 | 0.980466 |
+| Hierarchy G2 | 1,024 | 1.002486 | 0.942303 | 0.931543 | 0.931034 |
+| Hierarchy G2 | 16,384 | 1.004118 | 0.994054 | 1.000576 | 1.001000 |
+| Hierarchy G2 | 262,144 | 1.003308 | 0.991854 | 0.975557 | 0.986768 |
+| Hierarchy G2 | 1,048,576 | 1.002625 | 0.952715 | 0.900036 | 0.947237 |
+| Shuffled weights G1 | 1,024 | 1.000495 | 0.968818 | 0.984086 | 0.982547 |
+| Shuffled weights G1 | 16,384 | 1.003274 | 0.983907 | 1.002440 | 1.002038 |
+| Shuffled weights G1 | 262,144 | 1.003857 | 0.972952 | 0.958019 | 0.976222 |
+| Shuffled weights G1 | 1,048,576 | 1.003610 | 0.969682 | 0.986576 | 0.971120 |
+| Shuffled weights G2 | 1,024 | 0.990610 | 0.646113 | 0.416238 | 0.487019 |
+| Shuffled weights G2 | 16,384 | 0.983616 | 0.929365 | 0.914600 | 0.915614 |
+| Shuffled weights G2 | 262,144 | 1.003554 | 0.981726 | 0.982259 | 0.982815 |
+| Shuffled weights G2 | 1,048,576 | 1.003878 | 0.995696 | 1.021684 | 0.999419 |
+| Random G1 | 1,024 | 0.999345 | 0.957953 | 0.898474 | 0.899568 |
+| Random G1 | 16,384 | 1.006186 | 0.973979 | 0.943911 | 0.943876 |
+| Random G1 | 262,144 | 1.002631 | 0.957974 | 0.938077 | 0.945420 |
+| Random G1 | 1,048,576 | 1.002786 | 0.937977 | 0.889609 | 0.931611 |
+| Random G2 | 1,024 | 0.993926 | 1.007550 | 1.093969 | 1.097006 |
+| Random G2 | 16,384 | 1.004460 | 1.044617 | 1.106625 | 1.080098 |
+| Random G2 | 262,144 | 1.002755 | 0.981287 | 0.995214 | 0.987936 |
+| Random G2 | 1,048,576 | 1.002975 | 0.960581 | 0.957602 | 0.957006 |
+
+Across all cases, wall time is lower in **17/24**, process CPU in **18/24**, and CPI in **20/24**. Instructions/N is higher in 19/24; none of these comparisons tie. The four C/N losses are hierarchy G1 at 16K and 262K, and random G2 at 1K and 16K. Every ratio, difference and repeat remains in [pairs.csv](../../benchmark/results/successor-rusage-2026-10-17/analysis01/pairs.csv) and [calls.csv](../../benchmark/results/successor-rusage-2026-10-17/analysis01/calls.csv). The [independent raw audit](../../benchmark/results/successor-rusage-2026-10-17/independent-audit01/NOTE.md) reconstructed all **27,000 cells and all five CSV byte hashes** exactly.
+
+**Largest inputs.** Reference → cached-successor; clocks are seconds per measured call.
+
+| Input at n=1,048,576 | Instructions/N | Cycles/N | Wall seconds | CPU seconds |
+|---|---:|---:|---:|---:|
+| Hierarchy G1 | 538.58 → 540.35 | 162.05 → 158.22 | 1.5763 → 1.5357 | 1.5510 → 1.5208 |
+| Hierarchy G2 | 538.92 → 540.33 | 167.76 → 159.83 | 1.7351 → 1.5616 | 1.6303 → 1.5442 |
+| Shuffled weights G1 | 513.90 → 515.75 | 145.77 → 141.35 | 1.4115 → 1.3926 | 1.3970 → 1.3566 |
+| Shuffled weights G2 | 513.67 → 515.66 | 143.90 → 143.28 | 1.4009 → 1.4313 | 1.3837 → 1.3829 |
+| Random G1 | 502.67 → 504.08 | 170.97 → 160.36 | 0.9204 → 0.8188 | 0.8586 → 0.7999 |
+| Random G2 | 502.68 → 504.17 | 162.68 → 156.27 | 0.8153 → 0.7807 | 0.8073 → 0.7726 |
+
+At 1M, CPI falls 0.8151–6.4629% and process CPU falls 0.0581–6.8389%. Wall ratios span 0.889609–1.021684. The exact identity `C/N=(I/N)(C/I)` explains how slightly more retired instructions coexist with fewer cycles. Separately medianed per-call ratios are not multiplied.
+
+![All 24 cached-successor/reference counter comparisons](../../benchmark/results/successor-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+**Growth remains.** From 16K→1M, reference C/N grows **1.470309–1.669878×** and cached-successor **1.450396–1.600434×**; candidate I/N grows 1.003576–1.017545× and CPI 1.439835–1.594672×. Five relative C/N curves flatten, but shuffled G2 steepens: its candidate/reference C/N ratio rises from 0.929365 at 16K to 0.995696 at 1M. Over 1K→1M, reference C/N grows 1.075936–1.882768× and successor 1.658077–1.794999×; only two relative curves flatten. Both [endpoint ranges](../../benchmark/results/successor-rusage-2026-10-17/analysis01/endpoints.csv) and every [adjacent interval](../../benchmark/results/successor-rusage-2026-10-17/analysis01/adjacent.csv) are retained. A relative growth ratio equals the large-case ratio divided by the small-case ratio; it cannot by itself establish improvement.
+
+**Anomalies remain visible.** Reference hierarchy G1/1K has coherent P-core instruction/cycle/time shares of **32.23% / 24.08% / 18.06%**; its first measured call has zero P counters. Reference shuffled G2/1K shares are **37.71% / 25.45% / 19.36%**. These small-case reference observations weaken the apparent gains and full-range comparisons. Candidate hierarchy G1/16K and random G2/16K have only 82.25% and 82.37% P-time shares; their cycle/time losses remain. At 1M, rounded minimum coherent P shares across both policies are 99.19% instructions, 98.40% cycles and 97.70% time—not affinity or frequency evidence.
+
+Largest repeat spreads (max/min−1) are 4.0444% instructions at reference shuffled G2/16K, 23.4869% cycles and 48.0652% CPU at reference hierarchy G1/1K, and 32.2883% wall at reference shuffled G2/1K. The highest coherent kernel tick share is 4.6103%, reference shuffled G2/16K. No anomaly is excluded.
+
+V6 totals include task execution levels, including kernel work; their envelope is wider than the unchanged original timing interval. Raw API times are Mach ticks converted with the recorded timebase. Single load observations were **65.956 before** and **96.706 after** ([before](../../benchmark/results/successor-rusage-2026-10-17/host-context01/before.json), [after](../../benchmark/results/successor-rusage-2026-10-17/host-context01/after.json)). They provide no continuous quiet-host coverage. AB/BA does not remove interference, and small differences are not significance claims. No cache/frequency cause, Google fit, asymptotic proof or competitor comparison follows. Reproduction sources are in the [native protocol](../../benchmark/composed_successor/PROTOCOL.md) and [counter adapter](../../benchmark/successor_rusage/preparation/README.md).

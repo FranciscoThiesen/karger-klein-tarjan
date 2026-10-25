@@ -1,0 +1,35 @@
+{
+  "schema": "kkt_google_plot_visual_qa_v1",
+  "validation": "pass",
+  "reviewer": "packed_implementation",
+  "source_sha256": "9d2293ddbc8ba97bbd290097d3c569b4e08ac4402d1b8bacd44c2918e67b23b2",
+  "render_sha256": "28225ee81704ee3d60f400f88655d951fa30b15ade4257fce5862466c3a1d742",
+  "layout_repair_sha256": "46186a0f03ef4c80235781c4148bbfbb5be26669d1a069d1f35fb03cb46fdf89",
+  "images": {
+    "google-cpu-per-N.png": {
+      "sha256": "7df2ddd4ffcb669c7c4f1a3ae8706bc8e0c5e24976621c2e21bae722ac665fa9",
+      "dimensions": [
+        3400,
+        1520
+      ]
+    },
+    "google-fit-window-sensitivity.png": {
+      "sha256": "af73e63580ded8e2d54d4bba247568e33c414d32d51f217ca41a23a8db804e1e",
+      "dimensions": [
+        3400,
+        2760
+      ]
+    }
+  },
+  "inspection": "Both PNGs inspected at original image detail.",
+  "checks": {
+    "first_footer_all_three_lines_visible": true,
+    "first_footer_clear_of_model_labels": true,
+    "all_three_family_panels_and_four_curve_styles_visible": true,
+    "full11_model_labels_and_callback_ranges_visible": true,
+    "heatmap_all_twelve_panels_visible": true,
+    "heatmap_legend_and_four_footer_lines_readable": true,
+    "no_visible_clipping_or_overlap": true
+  },
+  "scope": "Visual QA and layout-only byte checks. Analysis exports unchanged; no benchmark or new fit executed. Root independent first-figure inspection remains separate."
+}

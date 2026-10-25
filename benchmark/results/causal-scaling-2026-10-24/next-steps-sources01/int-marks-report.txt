@@ -1,0 +1,65 @@
+# Marking nonempty components: fewer instructions, no broad cycle benefit
+
+Replacing degree increments with stores of one retires fewer instructions/N in all 24 cases, but does not produce a broad cycle improvement in this diagnostic. At 1M vertices, instructions/N falls **2.4832–2.5593%**, while cycles/N rises **0.2010–3.4030% in all six cases**. Both original clocks also rise in all six largest cases. These observations do not justify adopting the candidate as the selected baseline. Host quietness was unverified; small differences are not statistical significance claims.
+
+The [candidate source](../../kkt/experimental_multigraph_contraction.hpp) retains the selected experimental prefix parent `031062b944b6d060b7549f2d1a0925c8343e5d20`. Only the composed contraction degree pass changes: two `++` operations become assignments of `1`, because later consumers test whether the component is nonempty. Storage remains an equally sized, zero-initialized `int` vector. The separate crossing-edge count, reserve, minimum selection, component numbering, quotient order, IDs and prefix verifier stay unchanged. This is not the earlier byte-storage candidate, and the public default is unchanged.
+
+The [actual code-generation review](../../benchmark/results/int-degree-mark-screen01/codegen01/INDEPENDENT_REVIEW.md) confirms direct stores without the previous degree-cell load/add chains at both KKT callsites. Required component-map reads remain. Register allocation and surrounding code also differ, so this is not an isolated measurement of those load dependencies.
+
+**Evidence.** The prior [89-command correctness gate](../../benchmark/results/int-degree-mark-screen01/correctness01/gate.json) passed ten positive executions and three prerequisite compiler rejections. Native and sanitizer profiles each checked 1,344 full-solver records with exact IDs, fingerprints and all 65 work fields, alongside the 13,017-input focused contraction oracle. This report does not claim a separate WORK campaign. The [counter build](../../benchmark/results/intmark-rusage-2026-10-17/build-metadata01/build.json) reused the successful counter main and eight existing plain production objects per policy: only `kkt.o` differs. Six commands performed two links and four inspections, with no compilation. Assertions remain enabled; WORK, phase, allocation, sanitizer and LTO instrumentation are absent from these production objects.
+
+The [capture](../../benchmark/results/intmark-rusage-2026-10-17/capture01/capture.json) covers three families × four sizes × two graph seeds, with sampler seed 3001. G1=19000013 ascends and G2=19000043 descends, so graph seed and size order remain confounded. Hierarchy and shuffled-weight hierarchy use m=32n; random uses m=16n; **N=n+m**. The represented workload is loop-free, undirected and distinct-weight. Twelve input pairs run reference then candidate, twelve reverse that order. All 48 processes retain one warmup plus two measured calls: **144 rows, including 48 warmups and 96 measured calls**. Original MSF certification and input-immutability checks pass. Calls within one process are not independent process replicates.
+
+**All 24 comparisons.** Ratios are int-marks/reference, using coherent two-call totals; I/N and C/N divide by 2N. Below one is lower in this capture. No observation or overhead was subtracted.
+
+| Input | n | I/N | C/N | Wall | CPU |
+|---|---:|---:|---:|---:|---:|
+| Hierarchy G1 | 1,024 | 0.968071 | 0.632578 | 0.433058 | 0.460182 |
+| Hierarchy G1 | 16,384 | 0.994450 | 1.032224 | 1.002938 | 1.002970 |
+| Hierarchy G1 | 262,144 | 0.974996 | 1.014760 | 1.018388 | 1.014124 |
+| Hierarchy G1 | 1,048,576 | 0.974771 | 1.020021 | 1.024839 | 1.022174 |
+| Hierarchy G2 | 1,024 | 0.968445 | 0.950935 | 1.012660 | 1.012864 |
+| Hierarchy G2 | 16,384 | 0.976755 | 1.005358 | 0.985454 | 0.986061 |
+| Hierarchy G2 | 262,144 | 0.975187 | 1.034718 | 1.081941 | 1.048875 |
+| Hierarchy G2 | 1,048,576 | 0.974688 | 1.031221 | 1.028091 | 1.032217 |
+| Shuffled weights G1 | 1,024 | 0.974883 | 0.984746 | 0.968844 | 0.969190 |
+| Shuffled weights G1 | 16,384 | 0.996180 | 1.029509 | 1.011339 | 1.011471 |
+| Shuffled weights G1 | 262,144 | 0.974748 | 1.023063 | 1.041955 | 1.040070 |
+| Shuffled weights G1 | 1,048,576 | 0.974544 | 1.034030 | 1.060286 | 1.044656 |
+| Shuffled weights G2 | 1,024 | 0.973342 | 0.967425 | 0.931291 | 0.930218 |
+| Shuffled weights G2 | 16,384 | 0.972518 | 0.991979 | 1.011549 | 1.011198 |
+| Shuffled weights G2 | 262,144 | 0.974145 | 0.986941 | 0.977027 | 0.980264 |
+| Shuffled weights G2 | 1,048,576 | 0.974407 | 1.002010 | 1.003916 | 1.006895 |
+| Random G1 | 1,024 | 0.975646 | 0.979532 | 1.004392 | 1.005794 |
+| Random G1 | 16,384 | 0.975368 | 0.959372 | 0.929384 | 0.936663 |
+| Random G1 | 262,144 | 0.975257 | 1.011078 | 1.019581 | 1.016940 |
+| Random G1 | 1,048,576 | 0.975168 | 1.006071 | 1.005515 | 1.004710 |
+| Random G2 | 1,024 | 0.976032 | 0.982441 | 0.977017 | 0.975816 |
+| Random G2 | 16,384 | 0.976883 | 1.010951 | 1.022617 | 1.023304 |
+| Random G2 | 262,144 | 0.974995 | 1.010971 | 0.999233 | 0.999239 |
+| Random G2 | 1,048,576 | 0.975105 | 1.013506 | 1.021651 | 1.020862 |
+
+Across all 24 cases, C/N is lower in **9/24**, and wall and process CPU in **8/24** each; none tie. CPI is lower in 4/24. All ratios, signed differences, both policies and repeats remain in the [paired table](../../benchmark/results/intmark-rusage-2026-10-17/analysis01/pairs.csv) and [individual calls](../../benchmark/results/intmark-rusage-2026-10-17/analysis01/calls.csv). The [independent raw audit](../../benchmark/results/intmark-rusage-2026-10-17/independent-audit01/NOTE.md) reconstructed all 27,000 exported cells and all five CSV byte hashes exactly.
+
+**Largest inputs.** Each cell is reference → int-marks; clocks are seconds per measured call.
+
+| Input at n=1,048,576 | Instructions/N | Cycles/N | Wall seconds | CPU seconds |
+|---|---:|---:|---:|---:|
+| Hierarchy G1 | 538.53 → 524.94 | 155.63 → 158.75 | 1.5012 → 1.5385 | 1.5006 → 1.5339 |
+| Hierarchy G2 | 538.61 → 524.97 | 153.28 → 158.06 | 1.4691 → 1.5104 | 1.4607 → 1.5078 |
+| Shuffled weights G1 | 513.77 → 500.69 | 140.95 → 145.74 | 1.3578 → 1.4396 | 1.3563 → 1.4169 |
+| Shuffled weights G2 | 513.63 → 500.49 | 141.68 → 141.97 | 1.3599 → 1.3652 | 1.3541 → 1.3635 |
+| Random G1 | 502.51 → 490.03 | 153.77 → 154.70 | 0.7681 → 0.7724 | 0.7662 → 0.7698 |
+| Random G2 | 502.73 → 490.22 | 161.35 → 163.53 | 0.7980 → 0.8153 | 0.7957 → 0.8123 |
+
+At 1M, CPI rises 2.8328–6.1040%, wall time 0.3916–6.0286%, and process CPU 0.4710–4.4656%. The coherent identity `C/N=(I/N)(C/I)` holds exactly; it explains why fewer instructions can coexist with more total cycles. Separately exported per-call ratio medians are not multiplied.
+
+![All 24 int-marks/reference counter comparisons](../../benchmark/results/intmark-rusage-2026-10-17/figures01/paired-counter-cost.png)
+
+**Growth and anomalies.** Over 16K→1M, reference C/N grows 1.515111–1.611447× and int-marks 1.550719–1.615519×. Five of six candidate curves grow proportionally more. Hierarchy G1 grows slightly less, but its C/N ratio still exceeds one at both endpoints: 1.032224 at 16K and 1.020021 at 1M. A flatter relative curve is not a win. Over the full 1K→1M range, C/N grows 1.050697–1.899052× for reference and 1.694231–1.959100× for int-marks; all six relative growth ratios exceed one. Both [endpoint ranges](../../benchmark/results/intmark-rusage-2026-10-17/analysis01/endpoints.csv) and all [adjacent intervals](../../benchmark/results/intmark-rusage-2026-10-17/analysis01/adjacent.csv) are retained.
+
+The prominent hierarchy G1/1K apparent gain has a major qualification: reference P-core shares are only **22.7046% of instructions, 13.3267% of cycles and 9.6249% of task time ticks**, versus 100% for the candidate. Its reference process-CPU repeats differ by 23.6079% (max/min−1). The low P shares and that small-case denominator affect the full-range comparison; the row is retained, not presented as clean evidence of the source change. Shuffled G1/16K candidate instructions are 278,619,696 versus 267,270,155, a 4.2465% repeat spread; its coherent kernel tick share is 4.3695%. That anomaly also remains.
+
+V6 totals cover counted task execution levels, including kernel work, and the observer envelope is wider than the unchanged original timer. Raw API times are Mach ticks; the analysis applies the recorded timebase. P shares imply neither pinning nor frequency. Single one-minute load observations were **15.89 before** and **22.77 after** ([before](../../benchmark/results/intmark-rusage-2026-10-17/host-context01/before.json), [after](../../benchmark/results/intmark-rusage-2026-10-17/host-context01/after.json)); the latter was recorded after capture and analyzer start. Neither observation nor AB/BA proves a quiet host. No cache/frequency cause, certified speedup, new Google fit, asymptotic result or competitor comparison follows.
+
+Reproduction sources and limits are preserved in [the native protocol](../../benchmark/int_degree_marks/PROTOCOL.md) and [the paired-counter adapter](../../benchmark/intmark_rusage/preparation/README.md).

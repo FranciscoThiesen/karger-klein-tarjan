@@ -1,0 +1,25 @@
+# Independent actual integer-degree-mark code-generation review
+
+PASS for the nine source/dispatch/code-generation requirements. This review reads the completed64-command build and six owned disassemblies; it executes no compiler, solver, test or disassembler. It is not runtime correctness or performance evidence.
+
+Parent031062b944b6d060b7549f2d1a0925c8343e5d20; build930b663ca61ce0a95cb472455e089c87b290e87c8dd16f9a2162d33054a11c73. Native helper starts at object0x2220 in all three policies. Addresses below are hexadecimal, with end ranges exclusive.
+
+**composed_parent_body_preserved** — Removing the added helper/comment reproduces the exact parent header. Replacing only the new name and two =1 statements with the parent name and ++ statements reproduces the whole composed helper body.
+
+**both_kkt_calls_select_policy** — Object relocations at0x1904 and0x1940 target retain_parallel_step_compose_int_marks. Linked calls0x1000120e0/0x10001211c resolve to candidate helper0x100012918. Both source dispatches are guarded identically.
+
+**controls_no_int_marks_dispatch** — Both controls call composed quotient-map at linked0x1000120a4/0x1000120e0→0x1000128dc. Their object instruction maps differ only assertion line immediates106→111 at0xafc and384→393 at0x1f48. Neither control object has the candidate helper.
+
+**packed_minimum_scan_preserved** — All26 instruction words in0x22c8..0x2330 are byte-identical reference/candidate: sign-normalized cost/index key, unsigned minima, endpoint order. Linked copies checked. Selection and both successor walks still gather original edge endpoints; no successor-cache change is bundled.
+
+**int_degree_storage_and_initialization_preserved** — Candidate0x2768 computes4*component_count,0x2770 calls operator new and0x277c calls bzero; reference uses0x277c/2784/2790. Storage remains int, with the same zero construction and eventual deletion. Positive activity scan candidate0x2810..2824 compares int against1 before compact-ID assignment.
+
+**crossing_endpoints_store_one_without_degree_gather** — Candidate0x2794 setsw8=1. Endpoint/component loads0x27a8..27b0 and inequality0x27b4/27b8 precede STRw8 at0x27bc/27c0, linked0x100012eb4/eb8. No old degree-cell load/add feeds these stores. Reference0x27d8..27f0 retains two LDR/ADD/STR chains, linked0x100012e94..eac. Required component-map reads remain.
+
+**crossing_count_and_reserve_preserved** — Candidate crossing scalarx21 increments once at0x27c4 only for unequal endpoints. Reserve0x2834..2850 checks zero and length, computes16*count and allocates exact Edge capacity; linked allocation0x100012f3c. Reference countx23/reserve0x286c..2888 has the same semantics.
+
+**composition_and_output_preserved** — Candidate0x287c..28d4 preserves four-vertex-unrolled composition plus scalar tail; the recurrence words match reference0x28bc..2914. Candidate output0x2904..2948 performs direct vertex-to-compact reads, skips equal endpoints, orders endpoints, and passes unchanged cost/id into emplace_back at0x2944 (linked0x10001303c), advancing16bytes in original edge order.
+
+**all_65_work_and_phase_charges_preserved** — All23 ordered KKT_WORK*/KKT_PHASE statements in both helper bodies are identical. For each reference/work/phase pair the eight non-KKT object hashes match, including prefix verifier. Plain compile recipes have assertions enabled by default, no NDEBUG/LTO/instrumentation flags; candidate macro is present only in candidate KKT TU, with composed/packed/retained prerequisites.
+
+The sidecar binds32 actual artifacts and records217 inspected object/linked instruction positions across15 ranges. Receipt joins have actual exit0, serial known-empty groups, retained raw hashes and empty stderr. Register allocation and surrounding code layout differ beyond the changed stores; unchanged logical work/allocation does not promise identical placement or speed. Missing-prerequisite compiler rejection, focused oracles, full solver tests and measurement remain separate gates.

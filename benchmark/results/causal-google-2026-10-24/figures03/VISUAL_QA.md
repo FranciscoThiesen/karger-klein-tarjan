@@ -1,0 +1,3 @@
+Visual QA PASS. Both original-resolution PNGs were inspected. The CPU/N figure now shows all three footer lines with a clear bottom margin and no collision with model selections. Its three panels, four curve styles, callback ranges and twelve full-range selections are readable. The twelve heatmap panels, model labels, color scale and four-line footer are clear.
+
+The sole source change raises the first footer from y=.057 to .085. Both plot-data CSVs and the heatmap PNG are byte-identical to figures02. All other bound inputs and all prior outputs remain unchanged. Source, patch, render and image hashes are recorded alongside this note. No benchmark or new fit was run; root independent visual review is separate.
