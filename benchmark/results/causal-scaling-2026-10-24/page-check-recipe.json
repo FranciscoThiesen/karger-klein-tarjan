@@ -1,0 +1,48 @@
+{
+  "schema": "kkt_continuous_recipe_v1",
+  "released": true,
+  "campaign_seconds": 120,
+  "commands": [
+    {
+      "label": "selftest-native",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/page-span-calibration/native",
+        "--self-test"
+      ],
+      "timeout": 30,
+      "rss_cap": 1073741824
+    },
+    {
+      "label": "selftest-sanitizer",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/page-span-calibration/sanitizer",
+        "--self-test"
+      ],
+      "timeout": 30,
+      "rss_cap": 1073741824
+    },
+    {
+      "label": "disassembly",
+      "argv": [
+        "/usr/bin/otool",
+        "-tvV",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/page-span-calibration/native"
+      ],
+      "timeout": 30,
+      "rss_cap": 1073741824
+    }
+  ],
+  "native_inputs_sha256": {
+    "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/page-span-calibration/native": "8c04517f0060879e9a036a88a23bee82d58c3fb7c8facc3c4ee7fd76e8ef2df8",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/page-span-calibration/sanitizer": "5cad7dd713c34c9f5e2da1b39401e3772a9b90127bd3a8086bbd3d3419964d7d",
+    "/usr/bin/otool": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9"
+  },
+  "guard_sha256": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+  "entrypoint_sha256": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+  "owner_pins_sha256": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498"
+}

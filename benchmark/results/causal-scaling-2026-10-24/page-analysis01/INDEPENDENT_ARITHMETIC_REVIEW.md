@@ -1,0 +1,9 @@
+# Independent page-span arithmetic review
+
+PASS: all 80 raw calls (16 warmups, 64 measured), 16 four-call aggregates, eight coherent comparisons and 40 round comparisons. Independently rebuilt 2,320 raw integer cells, 4,864 exact/float derived cells and 464 aggregate sum/defined-count cells; all matched. All 53 declared input bindings and five output digests matched. No project imports or native execution.
+
+Both seeds reproduce a strong address-placement effect with the same dependent-chase kernel and the same count of active cache lines. Sparse/dense cycle ratios are 1.0005–1.0021 at K=128, 2.5027–2.5081 at 512, 3.5083–3.6292 at 2,048, and 4.6195–4.9813 at 8,192. The last pair's CPU ratios are 4.6445 and 5.0383. Instructions per target load differ by 1.64–2.89% at the largest K; the task counter envelope includes work outside the kernel and kernel execution, so exact emitted-kernel equality is not exact counted-instruction equality.
+
+This is evidence that address placement can strongly affect the cost of a fixed dependent traversal on this machine. It is not a direct TLB-miss measurement: page count, address span, cache-set/physical mapping and possible prefetch interactions change together. Equal K and equal 128-byte active-line totals do not hold cache hit behavior fixed. It also does not establish the fraction of KKT time caused by translation or caches. All raw warmups and measured rounds remain available.
+
+The source read confirms re-encoding each overlapping layout before use, independent physical-link/checksum validation, the complete-cycle warm traversal outside the observed interval, and coherent four-round totals. Source/data hashes and checked counts are in [the review JSON](INDEPENDENT_ARITHMETIC_REVIEW.json); [the standalone reader](independent_arithmetic_review.py) imports only Python standard-library modules.

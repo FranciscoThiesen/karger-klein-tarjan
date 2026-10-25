@@ -1,0 +1,94 @@
+[
+  {
+    "command": [
+      "/usr/bin/arch",
+      "-arm64",
+      "/usr/sbin/sysctl",
+      "hw.model",
+      "hw.memsize",
+      "hw.logicalcpu",
+      "hw.cachelinesize",
+      "hw.pagesize",
+      "hw.l1dcachesize",
+      "hw.l2cachesize",
+      "hw.perflevel0.name",
+      "hw.perflevel0.l1dcachesize",
+      "hw.perflevel0.l2cachesize",
+      "hw.perflevel0.cpusperl2",
+      "hw.perflevel1.name",
+      "hw.perflevel1.l2cachesize",
+      "sysctl.proc_translated",
+      "kern.osversion"
+    ],
+    "returncode": 0,
+    "stdout": "hw.model: Mac15,9\nhw.memsize: 137438953472\nhw.logicalcpu: 16\nhw.cachelinesize: 128\nhw.pagesize: 16384\nhw.l1dcachesize: 65536\nhw.l2cachesize: 4194304\nhw.perflevel0.name: Performance\nhw.perflevel0.l1dcachesize: 131072\nhw.perflevel0.l2cachesize: 16777216\nhw.perflevel0.cpusperl2: 6\nhw.perflevel1.name: Efficiency\nhw.perflevel1.l2cachesize: 4194304\nsysctl.proc_translated: 0\nkern.osversion: 25G83\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:48.826447+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/arch",
+      "-x86_64",
+      "/usr/sbin/sysctl",
+      "hw.cachelinesize",
+      "hw.pagesize",
+      "sysctl.proc_translated"
+    ],
+    "returncode": 0,
+    "stdout": "hw.cachelinesize: 64\nhw.pagesize: 4096\nsysctl.proc_translated: 1\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:48.882957+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/uptime"
+    ],
+    "returncode": 0,
+    "stdout": "22:51  up 59 days, 22:21, 31 users, load averages: 4.34 4.82 4.74\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:48.925793+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "assertions"
+    ],
+    "returncode": 0,
+    "stdout": "2026-10-24 22:51:48 -0700 \nNo assertions.\nNo kernel assertions.\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:48.966011+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "returncode": 0,
+    "stdout": "Error:Failed to get thermal warning level with error code 0xe00002bc\nError: Failed to get performance warning level with error code 0xe00002bc\nError: No CPU power status with error code 0xe00002bc\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:49.000296+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "e0bccf32d0f8925f04715ba3de578601dc61d498\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:49.087506+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/clang++",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "Apple clang version 15.0.0 (clang-1500.3.9.4)\nTarget: x86_64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "stderr": "",
+    "utc": "2026-10-25T05:51:49.380641+00:00"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "schema": "kkt_continuous_recipe_v1",
+  "released": true,
+  "campaign_seconds": 300,
+  "commands": [
+    {
+      "label": "compile-sanitizer",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/opt/homebrew/Cellar/llvm/22.1.8/bin/clang-22",
+        "--driver-mode=g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-Wall",
+        "-Wextra",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/main.cpp",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/kernels.cpp",
+        "-o",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/sanitizer"
+      ],
+      "timeout": 120,
+      "rss_cap": 2147483648
+    }
+  ],
+  "native_inputs_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/kernels.hpp": "3bba65c3f55180675d57b387695034e324fa08f9b7a75b9fee53260b79f26606",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/rusage_observer.hpp": "f33c7bf8a3fed9e19c8b12a122e4ad346097a929669ad2c68f17af389e27bbe4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/kernels.cpp": "e3577f33a04a5b9e9c90974c5fc62500b7a5acc0af315d66e09927635af3b845",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/data.hpp": "3b778a5b99edc61a2f082c188b19c270651f34ffa6f6e56682c1b33b40e587f7",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/main.cpp": "a565a672d3aa917bae6a661393924c5c09eeaee3dfcb21c55f3aa9703f47e080",
+    "/usr/bin/clang++": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9",
+    "/opt/homebrew/Cellar/llvm/22.1.8/bin/clang-22": "305697d3868243dca6e4aabf4f628df7de135d701eb4fd78f6a5d7528fef4395",
+    "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0"
+  },
+  "guard_sha256": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+  "entrypoint_sha256": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+  "owner_pins_sha256": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498"
+}

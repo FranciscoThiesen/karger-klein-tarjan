@@ -1,0 +1,48 @@
+{
+  "schema": "kkt_continuous_recipe_v1",
+  "released": true,
+  "campaign_seconds": 120,
+  "commands": [
+    {
+      "label": "selftest-native",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/native",
+        "--self-test"
+      ],
+      "timeout": 30,
+      "rss_cap": 1073741824
+    },
+    {
+      "label": "selftest-sanitizer",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/sanitizer",
+        "--self-test"
+      ],
+      "timeout": 30,
+      "rss_cap": 1073741824
+    },
+    {
+      "label": "disassembly",
+      "argv": [
+        "/usr/bin/otool",
+        "-tvV",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/native"
+      ],
+      "timeout": 30,
+      "rss_cap": 1073741824
+    }
+  ],
+  "native_inputs_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/native": "0d8db2be49d036d008456537698132b4e73554b2044cf5732dc00778f4bfb5be",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/sanitizer": "b6c75f1b761cc44651ebbf2e2c83d1a237e8ff8323c188e5f75b26cf4b92d112",
+    "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0",
+    "/usr/bin/otool": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9"
+  },
+  "guard_sha256": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+  "entrypoint_sha256": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+  "owner_pins_sha256": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498"
+}
