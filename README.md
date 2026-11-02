@@ -48,6 +48,13 @@ Alternatively, use Bazel:
 
 ### How to run benchmarks
 
+The [November dependency experiments](docs/causal-scaling/DEPENDENCY_RESULTS.md)
+follow the scaling problem into the first contraction: controlled component-map
+spacing, predecoded negative controls, and a rejected eight-edge scheduling
+candidate. The report keeps both measured campaigns, raw evidence and
+interpretation limits. Separate notes describe [where KKT wins](docs/causal-scaling/WHERE_KKT_THRIVES.md)
+and a [Lean proof plan](docs/causal-scaling/LEAN_FEASIBILITY.md).
+
 The [24–25 October scaling investigation](docs/causal-scaling/RESULTS.md)
 separates instruction growth from execution cost in the selected experimental
 prefix implementation. Reordered and reversed solver campaigns reproduce nearly

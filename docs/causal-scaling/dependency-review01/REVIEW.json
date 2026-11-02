@@ -1,0 +1,59 @@
+{
+  "input_sha256": {
+    "benchmark/results/contraction-dependency-2026-11-01/audit-forward01/AUDIT.json": "330deb55cf66282fb54040ff0a6f39014c0dfb9bdf16c01d2f3f62848bff0bef",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-forward01/REVIEW.json": "aa585abd2fb35e5a04075f7d8309ef2aa28e9eda24fda3e9a7cff7c9e90a448e",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-forward01/recomputed-aggregates.csv": "a849ad628c397977cc1c331c7b8bd0bf1287c2bece9333e8c5d0bc1450055764",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-forward01/recomputed-comparisons.csv": "ea8357d312dce09423507e123f2b8bdfe608bcf7c4989065e80c92231abb6239",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-forward01/size-growth.csv": "cba73807ff9664833ce190a6875e4d8b242468c40eb124d1cacec103e8208b51",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-reverse01/AUDIT.json": "54f3d3b1496730e1bb72b5f6443e97cf1b4246ecf25e87f9b7df6012c0c2713b",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-reverse01/REVIEW.json": "f7f35b8e1b80be9fb788b1511dbac08976d02834060db8dc479f705fe9e18a70",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-reverse01/recomputed-aggregates.csv": "4ec6b51bae564b6e3900cd1a2b33801413b3c1d26b6b1f4e5d1ecb86a6c11702",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-reverse01/recomputed-comparisons.csv": "a52e428d6ae6db31bc9f361c69e7d4803d8b4f3a1297433a280b8ef489cc6b4f",
+    "benchmark/results/contraction-dependency-2026-11-01/audit-reverse01/size-growth.csv": "46b0a76f06757672517dcac80e2c838e2c00314015328ef8ba5e246d5b5e424d",
+    "benchmark/results/contraction-dependency-2026-11-01/check01/INDEPENDENT_CODEGEN_REVIEW.md": "97ef0c0cda4c7e9107fcd2d35622183fa67721104b1599915d552f788e8f4c4d",
+    "docs/causal-scaling/DEPENDENCY_RESULTS.md": "95ae71fb5a4e419e7c139a26a3b9ff989494b44e1a1c677e5355bb5262312b85"
+  },
+  "issues": [],
+  "local_links_checked": [
+    "../../benchmark/contraction_dependency_replay/PROTOCOL.md",
+    "../../benchmark/results/contraction-dependency-2026-11-01/figures-forward01/dependency-dense-cpu.png",
+    "../../benchmark/results/contraction-dependency-2026-11-01/figures-reverse01/dependency-dense-cpu.png",
+    "../../benchmark/results/contraction-dependency-2026-11-01/figures-forward01/dependency-placement-ratios.png",
+    "../../benchmark/results/contraction-dependency-2026-11-01/figures-reverse01/dependency-placement-ratios.png",
+    "../../benchmark/results/contraction-dependency-2026-11-01/check01/CODEGEN_REVIEW.md",
+    "../../benchmark/results/contraction-dependency-2026-11-01/CAPABILITY.json",
+    "../../benchmark/results/contraction-dependency-2026-11-01/analysis-forward01/analysis.json",
+    "../../benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/analysis.json",
+    "WHERE_KKT_THRIVES.md",
+    "LEAN_FEASIBILITY.md"
+  ],
+  "report_sha256": "95ae71fb5a4e419e7c139a26a3b9ff989494b44e1a1c677e5355bb5262312b85",
+  "review_sha256": "1345ebabb695332dbf59218b5736ab855150d2cddd998584a682e1f33578bd26",
+  "schema": "kkt_dependency_report_independent_review_v1",
+  "scope": "Closed audited tables and source/emitted-code claims; not a fresh native experiment or independent rerun of every raw audit.",
+  "table_ranges": {
+    "forward": {
+      "largest_dense_tile_slowdown": "5.8\u20137.9%",
+      "map_only_dense_cpu_growth": "3.75\u20133.91\u00d7",
+      "map_only_largest_padding_cpu": "2.24\u20134.03\u00d7",
+      "predecoded_dense_cpu_growth": "1.89\u20132.22\u00d7",
+      "predecoded_largest_padding_cpu": "0.994\u20131.005\u00d7",
+      "scalar_dense_cpu_growth": "2.59\u20133.12\u00d7",
+      "scalar_largest_padding_cpu": "2.05\u20132.74\u00d7",
+      "tile8_dense_cpu_growth": "2.54\u20132.94\u00d7",
+      "tile8_largest_padding_cpu": "2.20\u20133.14\u00d7"
+    },
+    "reverse": {
+      "largest_dense_tile_slowdown": "7.0\u20138.2%",
+      "map_only_dense_cpu_growth": "3.67\u20133.83\u00d7",
+      "map_only_largest_padding_cpu": "2.25\u20133.78\u00d7",
+      "predecoded_dense_cpu_growth": "1.84\u20132.20\u00d7",
+      "predecoded_largest_padding_cpu": "0.998\u20131.013\u00d7",
+      "scalar_dense_cpu_growth": "2.54\u20133.03\u00d7",
+      "scalar_largest_padding_cpu": "2.06\u20132.71\u00d7",
+      "tile8_dense_cpu_growth": "2.56\u20132.93\u00d7",
+      "tile8_largest_padding_cpu": "2.19\u20133.06\u00d7"
+    }
+  },
+  "validation": "pass"
+}
