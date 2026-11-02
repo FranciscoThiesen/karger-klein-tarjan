@@ -1,0 +1,99 @@
+{
+  "schema": "kkt_lean_recurrence_preparation_v1",
+  "date": "2026-11-01",
+  "status": "prepared_source_not_lean_checked",
+  "head": "1d3fbaec27a1e5fe129ab490e4dc4804a4998073",
+  "scope": "Three conditional arithmetic closure lemmas only; no sampling, induction, cost semantics or C++ refinement theorem yet.",
+  "files": {
+    "lean/kkt_recurrence/KKTRecurrence.lean": "309c622527d70bc2db9b825c673fdb7483fed165529301c26e425f59118e2cf0",
+    "lean/kkt_recurrence/README.md": "27c5c2b3cca4aab7e8a1dcc4410d85a7dda723e6f1cf08dc88dbec0c6daa8172",
+    "docs/causal-scaling/LEAN_FEASIBILITY.md": "36090356e40ead97d41a16986412408ca63c132e292c7babbd3e4dbe002d9615"
+  },
+  "source_sha256": {
+    "kkt/kkt.cpp": "5614c067afb745df8fc9f2f0ea5b2df2988aa4703b2cee17724b291a6fb2753d",
+    "kkt/experimental_eighth_sampling.hpp": "dc58872c0f6c8542ce67d8c9f3a1c5c5c4fd9f2b1e5ae9c1bb65b5e6c70293bd",
+    "kkt/experimental_multigraph_contraction.hpp": "2553eda2fa0f84a6a9eb1fce59c3d5bbadbe225eab9cc96eaa1fb26f118765dd",
+    "verifier/verifier_v2.cpp": "a0c400e450c440cc88e519640b1ab028f5dcdaff0502de938ce2ab77c68e9eb6",
+    "verifier/experimental_prefix_label_depth.hpp": "e7a8d6db14a513b7760263d972fa89e98c3dd3cc53217f6d1c8846860b5955ed",
+    "verifier/experimental_depth_queries.hpp": "20c7db6642329d3911c29fcf976478f39712a0b5d986ba6dac03ccf304fa1fd8",
+    "verifier/experimental_compressed_queries.hpp": "6de4b8e32e98883e95ab8deaee3daf83803a993ff96268680edaea241ca3812f",
+    "verifier/median_table.hpp": "9aeb79481afe0e949347eb29045ad9f5dc6017d114fa7ce813e348adadfb382a",
+    "docs/prefix-label-depth/ALGORITHM_AUDIT.md": "79f22f34a8836a6237ff82b3d4eb960b767b51c920fe687ec74ec44b633139c2",
+    "docs/causal-scaling/SOURCE_AUDIT.md": "e7c44a4836260f7e3a66438cd7bc08283c3d78a1a96e9d25550b053f6c376347",
+    "benchmark/fused_boruvka_rounds/commands.json": "57ac9287aab7562138ca81754499d49b1c8bd70d795f292455aa1c2c6f0dfff2"
+  },
+  "tool_inventory": {
+    "PATH": {
+      "lean": null,
+      "lake": null
+    },
+    "exists": {
+      "/Users/random_person/.elan": false,
+      "/Users/random_person/.elan/bin": false,
+      "/usr/local/bin/lean": false,
+      "/usr/local/bin/lake": false,
+      "/opt/homebrew/bin/lean": false,
+      "/opt/homebrew/bin/lake": false
+    },
+    "additional_readonly_scan": "rg --files under Desktop and Homebrew Cellar roots found no lean-toolchain/lakefile/lean/lake basename matches; no assertion about every machine path",
+    "executed_lean_lake_compiler_installer": false
+  },
+  "primary_sources_browsed": [
+    "https://people.csail.mit.edu/karger/Papers/mst.pdf",
+    "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+    "https://lean-lang.org/doc/reference/latest/The--vcgen--tactic/",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Constructions.html",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Monad.html",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Bochner/Basic.html",
+    "https://github.com/leanprover/SampCert",
+    "https://doi.org/10.1016/j.scico.2017.05.001",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain"
+  ],
+  "upstream_toolchain_observation": "mathlib master lean-toolchain was leanprover/lean4:v4.36.0-rc2; moving URL, not selected/pinned/installed",
+  "math": {
+    "sampling_p_half": {
+      "a_over_c": "2",
+      "b_over_c": "4"
+    },
+    "selected_p_eighth": {
+      "a_over_c": "8/7",
+      "b_over_c": "46/7"
+    },
+    "conditions": [
+      "0<p<1",
+      "c>=0",
+      "local charged work <=c(m+n)",
+      "sample mean edges <=pm",
+      "light mean edges <=n/(4p)",
+      "both child vertices <=n/4",
+      "uniform induction hypothesis for all smaller admissible states",
+      "terminal/empty-call overhead explicitly accounted"
+    ]
+  },
+  "not_performed": [
+    "Lean elaboration",
+    "kernel proof checking",
+    "dependency install or download",
+    "C++ compilation or execution",
+    "benchmark",
+    "native tests"
+  ],
+  "editorial_revision": {
+    "change": "Use state rather than check for the unelaborated arithmetic lemmas.",
+    "previous_preparation_sha256": "dbde537c894f9c36ae32eb2f4bfd27fbfcb02e4e2c344b12c0b7a33f05336914",
+    "previous_doc_sha256": "380d66e555de96e007a8548dd5d05c9610487a748bdfe366f8a19bb1f6301210"
+  },
+  "root_tool_availability_followup": {
+    "official_release_curl": "Could not resolve host: github.com",
+    "official_live_editor": "iab browser unavailable; browser inventory empty",
+    "lean_executed": false
+  },
+  "readme_status_revision": {
+    "change": "State intended conditional lemmas; replace invented permission gate with recorded DNS/browser availability limits.",
+    "previous_preparation_sha256": "459980ed105990db5b4070b3fb464f82ddd1bfe858f499c35e017f4a64788b3b",
+    "previous_readme_sha256": "76d9753f93616090b77a7a6ecaff160689ec13670e7a1d50df7ce68bdae4cb86",
+    "preserved_under": "lean/kkt_recurrence/preparation02-readme-status",
+    "lean_source_changed": false,
+    "lean_executed": false
+  }
+}
