@@ -1,0 +1,757 @@
+{
+  "aggregates": 144,
+  "analysis": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01",
+  "auditor_sha256": "68f90f3efe2dc0cdf3c70f3f0ac7dd977c20567fb428dda2d1049dcb31fe0878",
+  "calls": 720,
+  "campaign_order": "reverse",
+  "capture": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01",
+  "children": 18,
+  "clock_samples_recomputed": 290,
+  "comparison_ranges": {
+    "map_only_over_scalar:map_only:dense": {
+      "cpu_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "14334/27133",
+        "min_exact": "359/1146"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 6,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1510476132/1438887437",
+        "min_exact": "19373666854160/19586159481221"
+      },
+      "cycles_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "151013902/284789091",
+        "min_exact": "1318042/4008043"
+      },
+      "cycles_per_instruction": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "13588686208874530/7855876602802263",
+        "min_exact": "25711743856260/24384400542281"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 8,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "6111760754/5879799081",
+        "min_exact": "155024760256672/156773989341377"
+      },
+      "instructions_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "3041961/9742427",
+        "min_exact": "772158363/2519393515"
+      },
+      "task_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "206613/390926",
+        "min_exact": "1467/4637"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "43034293/81426208",
+        "min_exact": "119042/384597"
+      }
+    },
+    "map_only_over_scalar:map_only:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2404/3003",
+        "min_exact": "29807/61824"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 10,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "752791316/745309485",
+        "min_exact": "158046902/166086345"
+      },
+      "cycles_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "8500607/10627811",
+        "min_exact": "21025609/43900306"
+      },
+      "cycles_per_instruction": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "334998321613071/128796039623714",
+        "min_exact": "6539927056508065/4239956438132268"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "671794782/665344375",
+        "min_exact": "616540964702/648700046301"
+      },
+      "instructions_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2027956/6494975",
+        "min_exact": "772567292/2527764623"
+      },
+      "task_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "29042/36125",
+        "min_exact": "238767/494969"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2402459/3000833",
+        "min_exact": "9938236/20613403"
+      }
+    },
+    "padded_over_dense:map_only:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "111033/29363",
+        "min_exact": "29807/21473"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 10,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "11592761662507/11501143378608",
+        "min_exact": "3090232847/3261303000"
+      },
+      "cycles_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1184425467/310749328",
+        "min_exact": "21025609/15197780"
+      },
+      "cycles_per_instruction": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "152472163851191591/40037330613182688",
+        "min_exact": "1015414398476357/733912027359420"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 10,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "14989759104/14812045535",
+        "min_exact": "6284443919/6552467725"
+      },
+      "instructions_per_edge": {
+        "below_one": 5,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "12142358/12113079",
+        "min_exact": "12068874/12072131"
+      },
+      "task_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2665124/705093",
+        "min_exact": "716301/516143"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "333312542/88157209",
+        "min_exact": "7453677/5370604"
+      }
+    },
+    "padded_over_dense:predecoded:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 9,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1685/1608",
+        "min_exact": "151/157"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2448144222/2407859945",
+        "min_exact": "1497544776/1536959969"
+      },
+      "cycles_per_edge": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "6089911/5715988",
+        "min_exact": "357143/373041"
+      },
+      "cycles_per_instruction": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "28811569908063/27322925646944",
+        "min_exact": "324437629775/338579928359"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 10,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "236099759559/232960806928",
+        "min_exact": "36227206008/37062853865"
+      },
+      "instructions_per_edge": {
+        "below_one": 8,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "4780088/4731033",
+        "min_exact": "8168591/8175825"
+      },
+      "task_ns_per_edge": {
+        "below_one": 9,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "40756/38769",
+        "min_exact": "21872/22885"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 10,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1683709/1604957",
+        "min_exact": "903124/948583"
+      }
+    },
+    "padded_over_dense:scalar:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "168078/62051",
+        "min_exact": "12263/8592"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 6,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "627040849/611833313",
+        "min_exact": "20621736357/20854258316"
+      },
+      "cycles_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1794108142/661181971",
+        "min_exact": "216541606/151709393"
+      },
+      "cycles_per_instruction": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1115970665665857944/411478299834568037",
+        "min_exact": "33683935824863433/23593481455363765"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 6,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "49823177968/48576875675",
+        "min_exact": "27660938574/27862768913"
+      },
+      "instructions_per_edge": {
+        "below_one": 5,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2527764623/2519617888",
+        "min_exact": "3247521/3251255"
+      },
+      "task_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "12102939/4468712",
+        "min_exact": "490735/343958"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "504603958/186278375",
+        "min_exact": "61343251/43021667"
+      }
+    },
+    "padded_over_dense:tile8:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "308477/100714",
+        "min_exact": "16509/11483"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 7,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "26013823359/25724121200",
+        "min_exact": "24938290588/25606693273"
+      },
+      "cycles_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2197058139/710172190",
+        "min_exact": "38887214/26928369"
+      },
+      "cycles_per_instruction": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1199167514615034/387894789817465",
+        "min_exact": "7244049965123509/5015945058575373"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 7,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "626369932219/619217426874",
+        "min_exact": "600509745875/615552156156"
+      },
+      "instructions_per_edge": {
+        "below_one": 6,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "11676461/11663829",
+        "min_exact": "150494889/150586921"
+      },
+      "task_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "7404029/2417702",
+        "min_exact": "792956/551647"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "308764979/100773666",
+        "min_exact": "3669507/2553794"
+      }
+    },
+    "predecoded_over_scalar:predecoded:dense": {
+      "cpu_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1608/1885",
+        "min_exact": "21529/40898"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "10815372777/10374272549",
+        "min_exact": "10849462807/11043713668"
+      },
+      "cycles_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2857994/3339965",
+        "min_exact": "80198696/151709393"
+      },
+      "cycles_per_instruction": {
+        "below_one": 16,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "112630325438756/110610392436915",
+        "min_exact": "24950472837092856/39539683971540863"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "130206645040/125197232103",
+        "min_exact": "65488106133/66789804311"
+      },
+      "instructions_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "11042789/13136271",
+        "min_exact": "260627791/311108211"
+      },
+      "task_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "38769/45388",
+        "min_exact": "1034165/1963922"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1604957/1881874",
+        "min_exact": "22625625/43021667"
+      }
+    },
+    "predecoded_over_scalar:predecoded:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1685/3078",
+        "min_exact": "110435/504234"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "21774346856/21445736181",
+        "min_exact": "942623304/973774273"
+      },
+      "cycles_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "6089911/11072423",
+        "min_exact": "389486467/1794108142"
+      },
+      "cycles_per_instruction": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "7058736671257/10896767476252",
+        "min_exact": "242392013513829749/935231318871977299"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 11,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "448525795073411/441992838148731",
+        "min_exact": "22669409196/23481973705"
+      },
+      "instructions_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "16730308/19704479",
+        "min_exact": "2116477320/2527764623"
+      },
+      "task_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "40756/74119",
+        "min_exact": "2651480/12102939"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "1683709/3077125",
+        "min_exact": "55248396/252301979"
+      }
+    },
+    "tile8_over_scalar:tile8:dense": {
+      "cpu_ns_per_edge": {
+        "below_one": 1,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2295/1913",
+        "min_exact": "1082/1085"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 9,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "4910280782/4834155517",
+        "min_exact": "132352120947780/133918689526489"
+      },
+      "cycles_per_edge": {
+        "below_one": 1,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "8168605/6850939",
+        "min_exact": "3899099/3901795"
+      },
+      "cycles_per_instruction": {
+        "below_one": 18,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "322031985002255/322404970109952",
+        "min_exact": "37986687373273/45523643009405"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 9,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "121431094362/119082965573",
+        "min_exact": "1588588467055164/1607339782046459"
+      },
+      "instructions_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "372619263/311052851",
+        "min_exact": "47059968/39423131"
+      },
+      "task_ns_per_edge": {
+        "below_one": 1,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "27673/23094",
+        "min_exact": "26146/26291"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 1,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2291749/1917291",
+        "min_exact": "540542/541063"
+      }
+    },
+    "tile8_over_scalar:tile8:padded": {
+      "cpu_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "308477/252117",
+        "min_exact": "323/305"
+      },
+      "cycles_per_cpu_ns": {
+        "below_one": 8,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "225330601814/223563361653",
+        "min_exact": "108040887/110724230"
+      },
+      "cycles_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "2197058139/1794108142",
+        "min_exact": "90759/87353"
+      },
+      "cycles_per_instruction": {
+        "below_one": 16,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "455770517711943711/445872100815657335",
+        "min_exact": "1768432308075/2037874472011"
+      },
+      "cycles_per_task_ns": {
+        "below_one": 8,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "717004870012/711357792297",
+        "min_exact": "46829722243/47954664013"
+      },
+      "instructions_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "11676461/9742563",
+        "min_exact": "3009881196/2527764623"
+      },
+      "task_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "14808058/12102939",
+        "min_exact": "46717/44159"
+      },
+      "wall_ns_per_edge": {
+        "below_one": 0,
+        "count": 18,
+        "defined": 18,
+        "max_exact": "308764979/252301979",
+        "min_exact": "1936791/1828666"
+      }
+    }
+  },
+  "comparisons": 180,
+  "csv_cells_checked": 167076,
+  "growth_rows": 144,
+  "inputs_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/contraction-dependency-replay/native": "e8cbb2d43608b9d1b46546471adeffb4d5e36f7c3722d37d5c4ca40117e552f3",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/analyze_continuation.py": "7a0afa5fe802516cb5ec27a7d567a0875c66807aa4a04ce0ff752f0bc31b9168",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/analyze_mst_search.py": "91d3fcad871444e9325c1465782365b5c3ed08fb2344aeeb62fbfc18254f5ba6",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/OWNER_PINS.json": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/continuous_guard.py": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/continuous_clock_guard/guarded_recipe.py": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/kernel.cpp": "40e5c6de873a3462dba149e372df064a225756cf26404c967f70c5ee5819250f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/kernel.hpp": "0b5195544db17704e6a7a65f4d55b99a9e51a6cd17d027199d6a99d72abd3543",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/graph_fixtures.hpp": "6d94c080b66b6f2538cbaa1758e82d87de4af25ca1d496ec8b8fed50c41dc98d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/common/edge.hpp": "83b38d4622875bb311c967c771c13a888922c45b5e58d7ded61692692008b2ce",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/kkt/experimental_multigraph_contraction.hpp": "68ad802cfdffbd45e1cac3f9aba919222be729405a9b0b266c454ed638d857f0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/trace.hpp": "24f48f98d5049bfdf8ced7064f2f17e8d35949662d67648d55f0b54bc1d9258b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/ANALYSIS.md": "af58d732e2fab8f279f4eea4e9d3bc9e65a511afcb86c387ff711109be97f17c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/AUDIT_PREPARATION.json": "14c4428490bc8148c70084ab2544c3dda1e5dd459a43f1fcebb62ea0d73ed799",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/HELD_RECIPE.json": "99dedb931400d29091bf355d4c1b62058d487775fd89a78a04d38ded982d29ea",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/ORIGINS.json": "d346807f4ca9c0ff1ba93018ddfb64ae4873ef300254c64b77ac5f766162b537",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/PREPARATION.json": "91184f472600349112e057eca2eb830ae64fbe99ff043a094c804d6dfcdd379b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/PROTOCOL.md": "e29f90acf5394453f352ec6a7067067869dcf23730ea12dd1ed739deaa3bdffc",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/REPAIR.md": "c8e0e5d5a1d4dea2a146fa0b31355ac1253645881b2515f42c1af3bcdb366369",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/REPAIR.patch": "d0367934c1cbcd7fa926162a72df7dc2ab3209fa6b087ba8ec3110132f26bc15",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/SCHEDULE.json": "d4369dfeec49379e5d2a6f977dc300f061f4c0d91c478ece3616877b05afa959",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/SOURCE_BINDINGS.json": "b1d6f28381dcc1f1e3684bbc578a771a96d108b654eb0dc859fae46bbccbb5a5",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/analyze.py": "236ed05384a4a96af0a885a6fd391e209d0a371fcd539eb125c6d01940c5ca6a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/independent_audit.py": "68f90f3efe2dc0cdf3c70f3f0ac7dd977c20567fb428dda2d1049dcb31fe0878",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/kernels.cpp": "ec1f84cf12c54d6086a3c55a2c73dca937976fd4e94d4dac74bef93cc541044d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/kernels.hpp": "df741b8925e67c59fec77540638c0c03168b68cc71f29c91d56bcda13e8a2322",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/main.cpp": "e83547517f2697687f59810f53b9dd081dfc2bde54e65c49b5bfa77a142b5db4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/make_recipe.py": "933f3d8622a31ae7d4b2e0115aa74cf389c1583ad941ca9690437b83db4e4440",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/replay.hpp": "b0332d0205266fde6cee3b8445ac98873c9cc0cf7b091ff6dd31d89e45ea4b4e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/crossover_clocks.py": "725d469933eaf5ead32a38bf52b9f32e46a7ee3d4e386777c257c1ab3929fc0b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/rusage_observer.hpp": "f33c7bf8a3fed9e19c8b12a122e4ad346097a929669ad2c68f17af389e27bbe4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/contract.py": "b2fb61337c0c28290ef5beb8eb7f1ae5dffa1a3a29c2363993bc20b49b236336",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/run.py": "2d1f93660e42f58c068555dfc3c03f145596b68ba219a1a189d4eaf3b20f9eb0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/test_contract.py": "c606ceaf4fb007a5eff2333e670bb9f67a706c44a6d128779ac53f516739a658",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/prefix_label_depth/test_run.py": "469d2c00f44c08a2817d2af1d394c9a2727ad57ace459409be0ab07f160b6694",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/recover_mst_search.py": "73f02f494f29b2f9183c9fc889dcda73444fe2ca4a240469a7d57dfec226058b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/causal-scaling-2026-10-24/contraction-analysis01/metadata.json": "6c8495befa40401bbe96480c287dd69c20adfbb7072cf686d7ef309227cd815d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/aggregates.csv": "4ec6b51bae564b6e3900cd1a2b33801413b3c1d26b6b1f4e5d1ecb86a6c11702",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/analysis.json": "b4b8564c172575e8d5afae19488f883e4d3d01ae19ea80c492197711af64abaa",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/calls.csv": "e94af106da8dcff84df5b4f1802fae3234482f56ed3888d2a6266eaab78a28b4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/comparisons.csv": "a52e428d6ae6db31bc9f361c69e7d4803d8b4f3a1297433a280b8ef489cc6b4f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/metadata.json": "a3555a12ef8ef9d52d6f2c5d2b3eaa8ec4b8cdc6e79907be944ee8aa4ea8d80d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/analysis-reverse01/round_comparisons.csv": "43f2ebfc17e30dc705fd7481da44d4380895463a97af6cf3018ff898bf06b50c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/check01/INDEPENDENT_CODEGEN_REVIEW.json": "d521d19c24e959428efb0dfa00810384a3bdb47eaab70a4181b4e89c69701a5b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/check01/INDEPENDENT_CODEGEN_REVIEW.md": "97ef0c0cda4c7e9107fcd2d35622183fa67721104b1599915d552f788e8f4c4d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse-recipe01.json": "0d2e89d3ad56ac7bf0647cb88d1a20a945c4882900680015240f463547054c2a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-00-gnm_random-n16384-s19000013.json": "22992199ebd818c959db5295e33b88686db07503f27df8200bd349e0dc6181ea",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-00-gnm_random-n16384-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-00-gnm_random-n16384-s19000013.stdout": "fd30335d5d288bb7f73bb8b16e04755efafe339f71624523feae215c0a6eb8e8",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-01-leaf_shuffled4-n16384-s19000013.json": "3368bd0db83475cfc13530928f8e8c0c0690630bcdcfec2685364f7191802f48",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-01-leaf_shuffled4-n16384-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-01-leaf_shuffled4-n16384-s19000013.stdout": "915b3885b3ecfe2f52dd5dde9cffe60d2b7c71344b9a60376293faccee9f47a4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-02-gnm_random-n1048576-s19000013.json": "22dcb34639693d6e1b452176a06c163d6280f6e93012400f27925671a605ea6a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-02-gnm_random-n1048576-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-02-gnm_random-n1048576-s19000013.stdout": "7c2a8ce0a225cb13f8dd2c80b82374b3549f4c4ee409114305f66d4a1d8d8678",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-03-gnm_random-n262144-s19000013.json": "bffe44e8718551a4d2b17ccce51f30f3684301ecea91bb9271dffe889e87c848",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-03-gnm_random-n262144-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-03-gnm_random-n262144-s19000013.stdout": "27c462dca96fc23f8df124ecdef46a7c0564c85d5330ac09e1b419cba27ff10f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-04-leaf_hierarchy4-n16384-s19000013.json": "6d0630b4174a2f8dad7c151af1f4f4c893563ac16a07a1985d0eb76d36285129",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-04-leaf_hierarchy4-n16384-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-04-leaf_hierarchy4-n16384-s19000013.stdout": "a4f15e476b0bc0338ad7cfd4d0db4eaaba3439b4ef2800461867b13717541aa8",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-05-leaf_shuffled4-n1048576-s19000013.json": "c83d4c1b2980f2ce8a97263236241e370e3cb35e909d2285d28312daad084c0c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-05-leaf_shuffled4-n1048576-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-05-leaf_shuffled4-n1048576-s19000013.stdout": "a14510052bba430cc5237b2e8a9a55e81c84766a9cb8821d56ce5798d63f1424",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-06-leaf_hierarchy4-n1048576-s19000013.json": "67a907e54746dc95bcf86ea9f64df28e888af2428531192acca6d743f06452ff",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-06-leaf_hierarchy4-n1048576-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-06-leaf_hierarchy4-n1048576-s19000013.stdout": "e30427342490972a45e5d068ff05bf7b044dc1533cd3748f823c07f0fade9529",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-07-leaf_shuffled4-n262144-s19000013.json": "7d6f9ae29eff26282846dc2e52e6a34e9f9e7f09327e658c6bf6e42e14a75e1b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-07-leaf_shuffled4-n262144-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-07-leaf_shuffled4-n262144-s19000013.stdout": "5a508dc3ffe6345bb9ee64c98e1a1a26b00b6c5759a06e19bfbd54e584073a00",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-08-leaf_hierarchy4-n262144-s19000013.json": "0ea31b694ce37f23d003875389586050e6118819ae2c54a5c32facaec7013855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-08-leaf_hierarchy4-n262144-s19000013.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-08-leaf_hierarchy4-n262144-s19000013.stdout": "a908fdd19b3b79de5addca5128693772abfdf64270782808c0bc3996b0d5ba13",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-09-leaf_hierarchy4-n262144-s19000043.json": "46e2ac30dce871b1c8f2688ff644040ecf0ece752ed2abddec8ffc5c43c2e608",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-09-leaf_hierarchy4-n262144-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-09-leaf_hierarchy4-n262144-s19000043.stdout": "6592bf555c8379bb267806de504925f4a14816252747ab1fed5bf898856a80a1",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-10-leaf_shuffled4-n262144-s19000043.json": "e173dee4d434530155e41fbf5feac3338532498cfa23896ed111d2679b4a3a96",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-10-leaf_shuffled4-n262144-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-10-leaf_shuffled4-n262144-s19000043.stdout": "e4a661757447fad781a6fdd4cf6e2db06c0c9185a61b50731d6308a67f774b8c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-11-leaf_hierarchy4-n1048576-s19000043.json": "1ad6fdaa603c812c6c80c1336823586076ef4013ceab3c821b1876b45415c654",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-11-leaf_hierarchy4-n1048576-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-11-leaf_hierarchy4-n1048576-s19000043.stdout": "ec96d842359938021eb5a6cd0f8276fbcaa1d6b104dc629af2210d432984e966",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-12-leaf_shuffled4-n1048576-s19000043.json": "a91966a16cd882eab7aad435189d37223619c042a646253443122f4d9f48e4bc",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-12-leaf_shuffled4-n1048576-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-12-leaf_shuffled4-n1048576-s19000043.stdout": "35bd6db2bb0ef01a3ac4881071fb307fc1e635684a4ce059da35c9d53b71b69a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-13-leaf_hierarchy4-n16384-s19000043.json": "b6264866e03dce63742450b988b073345730e9ee7726dda69c9dd361a6dc5122",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-13-leaf_hierarchy4-n16384-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-13-leaf_hierarchy4-n16384-s19000043.stdout": "e2c6a7d01f39d384efddb346a242502fe6794d6ee01461e745bbfb5f05324f5d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-14-gnm_random-n262144-s19000043.json": "df5fccb370787df3924954b93224bb1e27b6db1c4330bb38acf8aa9047cd5ea1",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-14-gnm_random-n262144-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-14-gnm_random-n262144-s19000043.stdout": "ac1b34d8dc0c2e313ad173573c28c5d9eaff89c0fffe9b3da0bab35c593231c9",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-15-gnm_random-n1048576-s19000043.json": "1b22c00ed128be14ac9f8058ba29b3519f1d29243bc5663fcae518c6b12c3f4c",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-15-gnm_random-n1048576-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-15-gnm_random-n1048576-s19000043.stdout": "db292a84532ece6539165eaa35271aa46045af2b04b9ee77b7457645ba450454",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-16-leaf_shuffled4-n16384-s19000043.json": "6a59292017fa4af6ef1bdd3cfc02b3aa3140235dbd349d67de6e9399e6a37e47",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-16-leaf_shuffled4-n16384-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-16-leaf_shuffled4-n16384-s19000043.stdout": "5e96951d8e77b1ef78869bf3cf26eaf16087b4402259d0e049f4d49fc71fbd9b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-17-gnm_random-n16384-s19000043.json": "1f0d59661ada999647bbf6b1d87f11ef260e00841758892274b15d6fa75417c1",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-17-gnm_random-n16384-s19000043.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/children/dependency-17-gnm_random-n16384-s19000043.stdout": "f239887e9f546615b9df594d540d0b6f4842f8f71b1ee9fb179f981d9904ff61",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/reverse01/continuous-campaign.json": "b5a836a9f2c57f76e626999230f0c66c3a71c61d867c8e54514aff1e4a45ea00",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/run_crossover.py": "1669d3b761e0d4c09c432382c3a2e8738c0031c1c9e6dc69cfcb7734809a052f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/run_crossover_baselines.py": "2291db9114448516fc5ffb6c4b0fd119d23741bcfa2275ad7f25996c3b73921e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/run_mst_search.py": "843d65154d232bc12a946ad7d8793ab26840f7785507286a6e4d8ed09dfcad80",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/scaling_investigation/candidates/run_candidate.py": "afd30b4ddb81d15990316d3414d30ea1bc2f1449c24ca8cdfdf034e9ee8936cf",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/scaling_investigation/run.py": "a4b721a522f5a6f21673abfcc4d06f3c688742d45fec5aad5c80c670a3a87be7",
+    "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0"
+  },
+  "limits": [
+    "Independent stdlib raw arithmetic and record replay; no experiment imports/native execution.",
+    "Full array/quotient oracle status is bound to executed native checks, not reconstructed from unavailable arrays.",
+    "All first/root cases, warmups, controls and losses retained. No campaign pooling.",
+    "Predecoded placements are duplicated semantics with distinct setup history; no additive latency, pure cache/TLB, frequency or whole-solver claim."
+  ],
+  "measured_calls": 576,
+  "native_oracle_records": 720,
+  "output_sha256": {
+    "recomputed-aggregates.csv": "4ec6b51bae564b6e3900cd1a2b33801413b3c1d26b6b1f4e5d1ecb86a6c11702",
+    "recomputed-calls.csv": "e94af106da8dcff84df5b4f1802fae3234482f56ed3888d2a6266eaab78a28b4",
+    "recomputed-comparisons.csv": "a52e428d6ae6db31bc9f361c69e7d4803d8b4f3a1297433a280b8ef489cc6b4f",
+    "recomputed-metadata.json": "a3555a12ef8ef9d52d6f2c5d2b3eaa8ec4b8cdc6e79907be944ee8aa4ea8d80d",
+    "recomputed-round_comparisons.csv": "43f2ebfc17e30dc705fd7481da44d4380895463a97af6cf3018ff898bf06b50c",
+    "size-growth.csv": "46b0a76f06757672517dcac80e2c838e2c00314015328ef8ba5e246d5b5e424d"
+  },
+  "raw_metadata_rows": 18,
+  "round_comparisons": 900,
+  "schema": "contraction_dependency_independent_audit_v1",
+  "table_checks": {
+    "aggregates.csv": {
+      "cells": 22176,
+      "columns": 154,
+      "rows": 144,
+      "sha256": "4ec6b51bae564b6e3900cd1a2b33801413b3c1d26b6b1f4e5d1ecb86a6c11702"
+    },
+    "calls.csv": {
+      "cells": 77040,
+      "columns": 107,
+      "rows": 720,
+      "sha256": "e94af106da8dcff84df5b4f1802fae3234482f56ed3888d2a6266eaab78a28b4"
+    },
+    "comparisons.csv": {
+      "cells": 11160,
+      "columns": 62,
+      "rows": 180,
+      "sha256": "a52e428d6ae6db31bc9f361c69e7d4803d8b4f3a1297433a280b8ef489cc6b4f"
+    },
+    "round_comparisons.csv": {
+      "cells": 56700,
+      "columns": 63,
+      "rows": 900,
+      "sha256": "43f2ebfc17e30dc705fd7481da44d4380895463a97af6cf3018ff898bf06b50c"
+    }
+  },
+  "validation": "pass",
+  "warmups": 144
+}

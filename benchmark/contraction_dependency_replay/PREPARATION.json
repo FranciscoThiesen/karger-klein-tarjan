@@ -1,0 +1,50 @@
+{
+  "expected_calls": 720,
+  "expected_children": 18,
+  "expected_measured": 576,
+  "expected_warmups": 144,
+  "files": {
+    "HELD_RECIPE.json": "99dedb931400d29091bf355d4c1b62058d487775fd89a78a04d38ded982d29ea",
+    "ORIGINS.json": "d346807f4ca9c0ff1ba93018ddfb64ae4873ef300254c64b77ac5f766162b537",
+    "PROTOCOL.md": "e29f90acf5394453f352ec6a7067067869dcf23730ea12dd1ed739deaa3bdffc",
+    "REPAIR.md": "c8e0e5d5a1d4dea2a146fa0b31355ac1253645881b2515f42c1af3bcdb366369",
+    "REPAIR.patch": "d0367934c1cbcd7fa926162a72df7dc2ab3209fa6b087ba8ec3110132f26bc15",
+    "SCHEDULE.json": "d4369dfeec49379e5d2a6f977dc300f061f4c0d91c478ece3616877b05afa959",
+    "SOURCE_BINDINGS.json": "b1d6f28381dcc1f1e3684bbc578a771a96d108b654eb0dc859fae46bbccbb5a5",
+    "kernels.cpp": "ec1f84cf12c54d6086a3c55a2c73dca937976fd4e94d4dac74bef93cc541044d",
+    "kernels.hpp": "df741b8925e67c59fec77540638c0c03168b68cc71f29c91d56bcda13e8a2322",
+    "main.cpp": "e83547517f2697687f59810f53b9dd081dfc2bde54e65c49b5bfa77a142b5db4",
+    "make_recipe.py": "933f3d8622a31ae7d4b2e0115aa74cf389c1583ad941ca9690437b83db4e4440",
+    "replay.hpp": "b0332d0205266fde6cee3b8445ac98873c9cc0cf7b091ff6dd31d89e45ea4b4e"
+  },
+  "native_execution": false,
+  "repair": {
+    "before_package": "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/build01/source-before-fix",
+    "before_preparation_sha256": "798e7a4821d473d2a74e956a1a403b075c0ee37900243b3ad5b738d0822df757",
+    "only_cpp_change": "split two inferred declarations; expressions unchanged",
+    "original_review_scope": "historical before-fix bytes only"
+  },
+  "schema": "contraction_dependency_preparation_v1",
+  "selftest_expected": "PASS contraction_dependency_replay cases=23 terminal_cases=3 kernel_calls=325 negative_cases=10",
+  "source_sha256": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/kernel.cpp": "40e5c6de873a3462dba149e372df064a225756cf26404c967f70c5ee5819250f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/kernel.hpp": "0b5195544db17704e6a7a65f4d55b99a9e51a6cd17d027199d6a99d72abd3543",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/continuation_fixtures.hpp": "a88aa87fb6aeb9b5ed910f287f0ee9d8415fea085bf36d14ca58875874624d86",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/core_attachment_fixtures.hpp": "d14a914695c73b38b05a329602fc41bbb4f27805bfa7d24bdbe483bfe3b36628",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/crossover_fixtures.hpp": "660b914d959570f006f303c0bcf030b91568cc5ebfe2dbdcb8479422d28dd035",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/benchmark/graph_fixtures.hpp": "6d94c080b66b6f2538cbaa1758e82d87de4af25ca1d496ec8b8fed50c41dc98d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/common/edge.hpp": "83b38d4622875bb311c967c771c13a888922c45b5e58d7ded61692692008b2ce",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/common/phase_stats.hpp": "1c4775ee6a650fbdafdc4d56e2feb2d0cefd3deab8cd94563c082ff718f0943a",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/common/work_stats.hpp": "85f6aca4f517cccef93a01c22005808834e66dbbc6b9dba448bb6b7b4574c1d0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/kkt/experimental_multigraph_contraction.hpp": "68ad802cfdffbd45e1cac3f9aba919222be729405a9b0b266c454ed638d857f0",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/selected/kkt/kkt.hpp": "db6d56d7741a2edaea19b535bcb6a969ba29964aaefb7da21d8935c746771cc2",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_address_replay/trace.hpp": "24f48f98d5049bfdf8ced7064f2f17e8d35949662d67648d55f0b54bc1d9258b",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/kernels.cpp": "ec1f84cf12c54d6086a3c55a2c73dca937976fd4e94d4dac74bef93cc541044d",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/kernels.hpp": "df741b8925e67c59fec77540638c0c03168b68cc71f29c91d56bcda13e8a2322",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/main.cpp": "e83547517f2697687f59810f53b9dd081dfc2bde54e65c49b5bfa77a142b5db4",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/replay.hpp": "b0332d0205266fde6cee3b8445ac98873c9cc0cf7b091ff6dd31d89e45ea4b4e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/memory_calibration/rusage_observer.hpp": "f33c7bf8a3fed9e19c8b12a122e4ad346097a929669ad2c68f17af389e27bbe4"
+  },
+  "tests_executed": false,
+  "validation": "source-prepared"
+}

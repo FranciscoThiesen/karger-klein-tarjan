@@ -1,0 +1,12 @@
+--- build01/source-before-fix/main.cpp
++++ benchmark/contraction_dependency_replay/main.cpp
+@@ -139,7 +139,8 @@
+                 const auto actual_degree_hash=int_fingerprint(replay.degree);
+                 require(reinterpret_cast<std::uintptr_t>(replay.edges.data())==edge_base && reinterpret_cast<std::uintptr_t>(replay.map.data())==map_base &&
+                         reinterpret_cast<std::uintptr_t>(replay.degree.data())==degree_base,"allocation identity changed");
+-                const auto map_span=(stride*(n-1)+1)*sizeof(int),degree_bytes=trace.components*sizeof(int);
++                const auto map_span=(stride*(n-1)+1)*sizeof(int);
++                const auto degree_bytes=trace.components*sizeof(int);
+                 std::cout<<"{\"schema\":\"contraction_dependency_call_v1\",\"position\":"<<position++<<",\"round\":"<<round<<",\"kernel_position\":"<<kernel_slot<<",\"mode_position\":"<<slot
+                          <<",\"kernel\":\""<<spec.name<<"\",\"mode\":\""<<(choice==0?"dense":"padded")<<"\",\"predecoded_semantic_control\":"<<(spec.decoded?"true":"false")
+                          <<",\"warmup\":"<<(round<0?"true":"false")<<",\"family\":\""<<family<<"\",\"n\":"<<n<<",\"m\":"<<replay.edges.size()<<",\"graph_seed\":"<<seed<<",\"map_stride_ints\":"<<stride

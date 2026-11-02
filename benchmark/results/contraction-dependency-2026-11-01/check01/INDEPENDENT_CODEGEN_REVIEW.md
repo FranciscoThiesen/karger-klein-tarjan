@@ -1,0 +1,13 @@
+# Independent retained-disassembly review
+
+SOURCE/EMISSION PASS for the four actual entries in the retained native listing. This review reads existing source, disassembly and completed native/sanitizer receipts only; it runs no binary, disassembler or profiler and makes no measurement-outcome claim. Exact inputs are bound in `INDEPENDENT_CODEGEN_REVIEW.json`.
+
+`degree_pass` (`0x100011bbc`) retains the two component-map reads at `0x100011be0` and `0x100011be8`, the comparison at `0x100011bec`, and the ordered degree load/add/store triples at `0x100011bf8–0x100011c00` and `0x100011c08–0x100011c10`. The loop advances a 16-byte edge and has no frame.
+
+`degree_tile8` (`0x10001170c`) allocates 96 bytes and saves a stack canary. Its component gathers run from `0x100011764` through `0x100011830`, storing the two 8-int arrays at stack offsets `0x28…0x44` and `0x08…0x24`. Each short-tile branch converges at `0x100011838`, before any degree update. The first degree read is `0x10001184c`; successive reload/compare/update blocks preserve original edge and from/to update order, including repeated components. The canary comparison/branch at `0x100011a28/0x100011a2c` and 96-byte release are real overhead. This is neither register-only staging nor instruction-neutral scheduling.
+
+`map_checksum` (`0x100011a40`) saves x20/x19 in a 16-byte frame on nonempty input. The four-edge loop `0x100011a94–0x100011aec` retains eight component loads and eight partial accumulators. The tail at `0x100011b1c–0x100011b3c` retains both component reads. It does not access the degree array: x3 is repurposed as a loop count. The final multiply/rotate/xor consumes the result. Source-level two sums therefore do not imply two machine dependency chains.
+
+`degree_predecoded` (`0x100011b60`) reads component IDs directly with `ldpsw` at `0x100011b80`, compares them, and performs the two ordered degree updates. It never dereferences x2 and has no frame. Dense and padded labels execute this identical function with identical decoded records; the distinction is setup history, not timed map placement.
+
+Both completed self-test stdout files contain the exact marker for 23 cases, 3 terminal cases, 325 kernel calls and 10 negatives. Their receipt hashes and successful owned cleanup are joined. The source's immutable trace/oracle and observed return values keep scans observable; aggregate checksums alone are not collision-free per-load proofs. The assembly supports the intended access differences while retaining the instruction, frame, overlap and setup confounds. Arm-time subtraction cannot isolate an additive map or degree-update latency.

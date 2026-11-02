@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-11-02T02:33:02.167203+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/usr/sbin/sysctl",
+        "hw.model",
+        "hw.physicalcpu",
+        "hw.logicalcpu",
+        "hw.memsize",
+        "hw.cachelinesize",
+        "hw.pagesize",
+        "hw.perflevel0.l1dcachesize",
+        "hw.perflevel0.l2cachesize",
+        "hw.perflevel0.cpusperl2"
+      ],
+      "exit_code": 0,
+      "stdout": "hw.model: Mac15,9\nhw.physicalcpu: 16\nhw.logicalcpu: 16\nhw.memsize: 137438953472\nhw.cachelinesize: 128\nhw.pagesize: 16384\nhw.perflevel0.l1dcachesize: 131072\nhw.perflevel0.l2cachesize: 16777216\nhw.perflevel0.cpusperl2: 6\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/uptime"
+      ],
+      "exit_code": 0,
+      "stdout": "18:33  up 67 days, 19:02, 32 users, load averages: 6.43 5.20 5.02\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pmset",
+        "-g",
+        "batt"
+      ],
+      "exit_code": 0,
+      "stdout": "Now drawing from 'AC Power'\n",
+      "stderr": ""
+    }
+  ]
+}

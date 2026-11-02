@@ -1,0 +1,46 @@
+{
+  "schema": "kkt_continuous_recipe_v1",
+  "released": true,
+  "guard_sha256": "d67689f04a3eb92d167f4236f5bafad6d8a33a6b1b59816f1fbf5b2892bf473e",
+  "entrypoint_sha256": "0b28acb5dd0d8a23f8157ef7ad0db6a70dd2522c9d0a54d573da48690d6817fb",
+  "owner_pins_sha256": "c0899bd6dbc377be2300a24e558938bb5f663b10e5ce4efca7e7a2b7c839c498",
+  "campaign_seconds": 120,
+  "commands": [
+    {
+      "label": "stock-cpu-counters",
+      "argv": [
+        "/usr/bin/arch",
+        "-arm64",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xctrace",
+        "record",
+        "--template",
+        "/Applications/Xcode.app/Contents/Applications/Instruments.app/Contents/Packages/CPU Counters.instrdst/Contents/Templates/CPU Counters.tracetemplate",
+        "--time-limit",
+        "5s",
+        "--output",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/pmu-capability01/stock.trace",
+        "--target-stdout",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/results/contraction-dependency-2026-11-01/pmu-capability01/target.stdout",
+        "--no-prompt",
+        "--launch",
+        "--",
+        "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/native",
+        "--bytes",
+        "65536",
+        "--seed",
+        "19000013",
+        "--loads",
+        "16777216"
+      ],
+      "timeout": 90,
+      "rss_cap": 2147483648
+    }
+  ],
+  "native_inputs_sha256": {
+    "/usr/bin/arch": "21fd6ebd8342825a89fc5756719abc344e3cc05edc764ca239fa91777e801ec0",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/xctrace": "5af2fb6481ac7e73bd4240bd4ddc268e215c9226a9709f4075a818d30f383e0f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/.build/memory-calibration/native": "0d8db2be49d036d008456537698132b4e73554b2044cf5732dc00778f4bfb5be",
+    "/Applications/Xcode.app/Contents/Applications/Instruments.app/Contents/Packages/CPU Counters.instrdst/Contents/Templates/CPU Counters.tracetemplate": "a4812bccc930be3b2c474b29c193ab7748f83f41545076123b04b614f4fac3ec",
+    "/Applications/Xcode.app/Contents/Developer/usr/share/man/man1/xctrace.1": "9e8c24aca1fdeee2e21f161f29e779a118541575508f21dbbde678bc71da480f"
+  }
+}
