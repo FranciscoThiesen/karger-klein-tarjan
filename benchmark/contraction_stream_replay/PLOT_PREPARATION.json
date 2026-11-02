@@ -1,0 +1,26 @@
+{
+  "capture_reads": false,
+  "curves_per_figure": 12,
+  "dependencies": {
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_dependency_replay/plot.py": "f26431e5cdaec4861f812bbd2c7897a44ccdb1156cf97dd71a96a919566a5556",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_stream_replay/ANALYSIS.md": "c80708b2f545a0d4e57ccc95db167b8387ac44ac4139e3534ff9950948c345eb",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_stream_replay/ANALYSIS_PREPARATION.json": "f3c0af030cb69a14dc2c8e6561aaff632e676f00981f07d86899150faf91114f",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_stream_replay/INDEPENDENT_ANALYSIS_SOURCE_REVIEW.json": "3e52f1feded17876c4459fe99b279cd5f6a59ec4d9ee4423095afcea39f1352e",
+    "/Users/random_person/Desktop/kkt-fused-boruvka-rounds/benchmark/contraction_stream_replay/analyze.py": "ea9503b7828e5d1cbda574c6694700a5911279e44e2f4e99376923e570a6190f"
+  },
+  "expected_figures": 2,
+  "files": {
+    "PLOT_SOURCE_DELTA.patch": "b464f23398271eed7632a83adbc33c1590e5b07d004f127aaef8afc44a8d6b18",
+    "plot.py": "6fb0c87d6fe6159858603fc7072f3bca09dd7a89ab8b3a0b4715302e0f622fbf"
+  },
+  "first_figure": "Dense CPU ns/edge, coherent four-call mean and observed min/max, 3 families x 2 kernels x 2 seeds x 7 sizes.",
+  "footprint_labels": "Per-family upper axis is 16*m bytes / 2^20, all seven sizes. Dense map4*n bytes; padded span4*(16*(n-1)+1). Not measured transfers.",
+  "input_scope": "One complete forward or reverse campaign per invocation; no pooling or new fits.",
+  "native_execution": false,
+  "new_fits": false,
+  "points_per_figure": 84,
+  "rendering": false,
+  "schema": "contraction_stream_plot_preparation_v1",
+  "second_figure": "Padded/dense CPU ratios and observed four paired-round range, parity1, stream explicitly no-map control.",
+  "validation": "source-prepared"
+}

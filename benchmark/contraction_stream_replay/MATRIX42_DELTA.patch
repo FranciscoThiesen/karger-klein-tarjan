@@ -1,0 +1,11 @@
+--- preparation18/main.cpp
++++ main.cpp
+@@ -108,7 +108,7 @@
+             else if(flag=="--seed") { require(!have_seed,"duplicate seed");seed=number(argv[i+1]);have_seed=true; }
+             else require(false,"unknown flag");
+         }
+-        require(!family.empty() && have_n && have_seed && (n==16384 || n==262144 || n==1048576) &&
++        require(!family.empty() && have_n && have_seed && n>=16384 && n<=1048576 && (n&(n-1))==0 &&
+                 (seed==19000013 || seed==19000043),"fixed fixture matrix required");
+         const Geometry geometry;Trace trace(fixture(family,static_cast<int>(n),static_cast<unsigned>(seed)));
+         require(trace.eligible(),"ineligible: production returns before the degree pass");Replay replay(trace);

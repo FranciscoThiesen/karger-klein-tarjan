@@ -1,0 +1,13 @@
+# Independent retained-codegen review
+
+PASS for the intended two-arm source/emission distinction. This is a read of existing disassembly and completed native/SAN check receipts, not a new compiler, disassembler or measurement run. The native binary is `78fd2cb0eaa40fae3a5d780f8cc2d99dd4be10cd912fce7c8fd8c6d8ce6461ee`; both self-tests report 23 cases, 3 terminal cases, 163 calls and 10 negative cases.
+
+`stream_checksum` begins at `0x100011654` with no stack frame. Its four-edge loop, `0x100011690` through `0x1000116b8` inclusive, has **11 instructions**: four 8-byte endpoint-pair loads at 16-byte record spacing, four `uaddw.2d` operations, address advance, count decrement and branch. The four vector accumulators each hold the two unsigned component sums; the reduction, remainder loop and final unsigned mix remain. No map (`x2`) or degree (`x3`) argument is dereferenced. This scans the same 16-byte-stride records but loads only the endpoint pair, not all 16 record bytes per edge.
+
+`map_checksum` begins at `0x100011a40`. The nonempty path saves `x20,x19` in a **16-byte** stack area. Its four-edge loop, `0x100011a94` through `0x100011aec` inclusive, has **23 instructions**: four endpoint-pair loads, eight indexed 32-bit map loads, eight scalar partial-sum additions, address advance, decrement and branch. The scalar remainders and final mix remain. The entire retained symbol listing is byte-identical to the previous dependency-replay listing, including addresses. `x3` is reused as a loop counter; no degree-array access or crossing test occurs.
+
+The source driver has exactly two timed Specs, and dispatches their function pointers after the common preparation and before validation. Stream input component IDs are predecoded outside timing; both source sums/mixes use defined unsigned arithmetic. The source and returned-checksum/full-map/edge/zero-degree oracles are bound separately in the native checks. Dense and padded stream modes are the same timed entry and decoded values, with different setup history.
+
+Consequently this is not an instruction-matched comparison: vectorization, instruction count, accumulator scheduling and the small mapped frame differ along with the removed dependent map accesses. The four-edge body counts imply 2.75 versus 5.75 instructions per edge in those steady loops only, not a whole-call instruction claim. Preserve measured instructions, cycles, both clocks, duplicated stream controls and each size trend. Do not subtract the arm times as a unique map latency, identify a cache level from the ratio, or infer whole-solver speed.
+
+No active capture rows were read. Root's original codegen note and all original outputs remain unchanged.

@@ -1,0 +1,248 @@
+--- dependency/independent_audit.py
++++ stream/independent_audit.py
+@@ -1,4 +1,4 @@
+-"""Independent closed dependency-replay arithmetic audit; stdlib only.
++"""Independent closed stream-replay arithmetic audit; stdlib only.
+ 
+ Does not import the analyzer or any experiment module, launch native code,
+ regenerate fixtures, or accept partial/timing-rejected campaigns.
+@@ -16,7 +16,8 @@
+ HERE = Path(__file__).resolve().parent
+ FIELDS = ('user_time_mach','system_time_mach','instructions','cycles',
+           'user_ptime_mach','system_ptime_mach','pinstructions','pcycles')
+-KERNELS = ('scalar','tile8','map_only','predecoded')
++KERNELS = ('map_only','stream')
++SIZES = tuple(2**k for k in range(14,21))
+ MODES = ('dense','padded')
+ RATIOS = ('instructions_per_edge','cycles_per_edge','cycles_per_instruction',
+           'cpu_ns_per_edge','wall_ns_per_edge','task_ns_per_edge',
+@@ -105,17 +106,16 @@
+ 
+ def contrasts(values,identity):
+     # Reference/candidate orientation is declared independently of exported CSVs.
+-    definitions = [('padded_over_dense',(k,'dense'),(k,'padded'),k=='predecoded') for k in KERNELS]
+-    definitions += [(k+'_over_scalar',('scalar',m),(k,m),False)
+-                    for m in MODES for k in ('tile8','map_only','predecoded')]
++    definitions = [('padded_over_dense',(k,'dense'),(k,'padded'),k=='stream') for k in KERNELS]
++    definitions += [('stream_over_map_only',('map_only',m),('stream',m),False) for m in MODES]
+     return [comparison(values[a],values[b],dict(identity,comparison=kind,
+         reference_kernel=a[0],reference_mode=a[1],candidate_kernel=b[0],candidate_mode=b[1],
+-        duplicated_predecoded_control=control)) for kind,a,b,control in definitions]
++        duplicated_stream_control=control)) for kind,a,b,control in definitions]
+ 
+ 
+ def clock_audit(summary):
+     need(summary['validation']=='pass' and summary['timing_quality']=='observations_accepted' and
+-         summary['reasons']==[] and summary['campaign_aborted'] is False and summary['completed_children']==18,
++         summary['reasons']==[] and summary['campaign_aborted'] is False and summary['completed_children']==42,
+          'complete accepted campaign required')
+     need((summary['campaign_budget_ns'],summary['max_bracket_ns'],summary['suspend_tolerance_ns']) ==
+          (7200*10**9,100000,10**6), 'clock limits')
+@@ -144,28 +144,39 @@
+     need(not output.exists(), 'fresh output required')
+     prep=read(HERE/'AUDIT_PREPARATION.json')
+     for path,h in prep['source_sha256'].items(): pin(path,h)
+-    manifest=read(analysis/'analysis.json')
+-    need(manifest['schema']=='contraction_dependency_analysis_v1' and manifest['validation']=='pass' and
+-         Path(manifest['capture']).resolve()==capture, 'closed matching analysis required')
+-    need(tuple(manifest[k] for k in ('children','calls','warmups','measured_calls','aggregates','comparisons','round_comparisons')) ==
+-         (18,720,144,576,144,180,900), 'complete analysis dimensions')
+-    pin(HERE/'analyze.py',manifest['analysis_source_sha256'])
+-    for path,h in manifest['input_sha256'].items(): pin(path,h)
+-    for name,h in manifest['output_sha256'].items(): pin(analysis/name,h)
++    if analysis is not None:
++        manifest=read(analysis/'analysis.json')
++        need(manifest['schema']=='contraction_stream_analysis_v1' and manifest['validation']=='pass' and
++             Path(manifest['capture']).resolve()==capture, 'closed matching analysis required')
++        need(tuple(manifest[k] for k in ('children','calls','warmups','measured_calls','aggregates','comparisons','round_comparisons')) ==
++             (42,840,168,672,168,168,840), 'complete analysis dimensions')
++        pin(HERE/'analyze.py',manifest['analysis_source_sha256'])
++        for path,h in manifest['input_sha256'].items(): pin(path,h)
++        for name,h in manifest['output_sha256'].items(): pin(analysis/name,h)
+     summary=read(capture/'continuous-campaign.json'); clock_audit(summary)
+     context=summary['recipe_context']; pin(context['recipe_path'],context['recipe_sha256']); recipe=read(context['recipe_path'])
+     held=read(HERE/'HELD_RECIPE.json'); schedule=read(HERE/'SCHEDULE.json')['children']
+-    need(recipe['released'] is True and len(recipe['commands'])==18, 'released recipe')
++    need(recipe['released'] is True and len(recipe['commands'])==42, 'released recipe')
+     if recipe['commands']==held['commands']: order='forward'
+     elif recipe['commands']==held['commands'][::-1]: order='reverse'; schedule=schedule[::-1]
+     else: raise AssertionError('not declared complete forward/reverse order')
+-    need(manifest['campaign_order']==order, 'order label')
++    if analysis is not None: need(manifest['campaign_order']==order, 'order label')
++    for k in ('schema','guard_sha256','entrypoint_sha256','owner_pins_sha256','campaign_seconds'):
++        need(recipe[k]==held[k],'recipe policy '+k)
++    need(set(recipe['native_inputs_sha256'])==set(held['native_inputs_sha256']) and
++         context['native_inputs_sha256']==recipe['native_inputs_sha256'],'recipe/context inventory')
++    for path,h in recipe['native_inputs_sha256'].items():
++        need(held['native_inputs_sha256'][path] in (None,h),'held source/product digest');pin(path,h)
++    for k in ('helper_sha256','owner_sha256'):
++        for path,h in context[k].items():pin(path,h)
+     ledger_path=ROOT/'benchmark/results/causal-scaling-2026-10-24/contraction-analysis01/metadata.json'
+     pin(ledger_path,'6c8495befa40401bbe96480c287dd69c20adfbb7072cf686d7ef309227cd815d')
+     ledger={(x['family'],x['n'],x['graph_seed']):x for x in read(ledger_path)}
+     expected={(f,n,s) for f in ('gnm_random','leaf_hierarchy4','leaf_shuffled4')
+-              for n in (16384,262144,1048576) for s in (19000013,19000043)}
+-    need(set(ledger)==expected and {(c['family'],c['n'],c['graph_seed']) for c in schedule}==expected,'input matrix')
++              for n in SIZES for s in (19000013,19000043)}
++    historical={(f,n,s) for f in ('gnm_random','leaf_hierarchy4','leaf_shuffled4')
++                for n in (16384,262144,1048576) for s in (19000013,19000043)}
++    need(set(ledger)==historical and {(c['family'],c['n'],c['graph_seed']) for c in schedule}==expected,'input matrix')
+     calls=[];metadata=[];groups=defaultdict(list);rounds=defaultdict(dict)
+     last_end=None;timebase=None;clock_indices=[];files=set()
+     identities=('family n m graph_seed raw_components active_components crossing_edges selected_count selected_fingerprint '
+@@ -191,12 +202,18 @@
+             if 'child_continuous_elapsed_ns' in s:
+                 need(s['child_continuous_elapsed_ns']==s['raw']['continuous_ns']-start and
+                      0<=s['child_continuous_elapsed_ns']<300*10**9,'child clock deadline')
+-        lines=stdout.splitlines();need(len(lines)==41,'metadata plus forty calls');meta=decode(lines[0]);metadata.append(dict(child_index=child,label=label,**meta))
++        lines=stdout.splitlines();need(len(lines)==21,'metadata plus twenty calls');meta=decode(lines[0])
+         key=(case['family'],case['n'],case['graph_seed']);n=case['n'];m=n*(16 if case['family']=='gnm_random' else 32)
+-        need(all(type(meta[k]) is type(ledger[key][k]) and meta[k]==ledger[key][k] for k in identities),'18 original trace identities')
+-        need(meta['schema']=='contraction_dependency_metadata_v1' and meta['validation']==meta['production_quotient_oracle']=='pass' and
++        need((meta['family'],meta['n'],meta['graph_seed'])==key and meta['m']==m,'42 scheduled fixture identities')
++        if key in historical:
++            need(all(type(meta[k]) is type(ledger[key][k]) and meta[k]==ledger[key][k] for k in identities),'18 original trace identities')
++        else:
++            need(all(uint(meta[k]) for k in identities if k!='family'),'new intermediate native-oracle metadata')
++        need(meta['schema']=='contraction_stream_metadata_v1' and meta['validation']==meta['production_quotient_oracle']=='pass' and
+              meta['trace_scope']=='root_first_contraction' and meta['setup_state']=='post_encode_component_read_and_zero' and
+-             meta['rows']==40 and meta['rounds']==4,'metadata scope/oracle')
++             meta['rows']==20 and meta['rounds']==4,'metadata scope/oracle')
++        identity_evidence='historical18_exact_join' if key in historical else 'new24_native_oracle_only'
++        metadata.append(dict(child_index=child,label=label,identity_evidence=identity_evidence,**meta))
+         c,x=meta['raw_components'],meta['crossing_edges'];need(1<c<=n and meta['selected_count']==n-c and meta['m']==m,'forest dimensions')
+         a,b=meta['component_from_sum'],meta['component_to_sum'];mask=2**64-1
+         need(meta['map_checksum']==((a*0x9e3779b97f4a7c15)^((b<<17)|(b>>47)))&mask,'independent checksum mix')
+@@ -208,20 +225,18 @@
+         zero_hash=14695981039346656037*pow(1099511628211,4*c,2**64)%2**64
+         previous=None
+         for position,line in enumerate(lines[1:]):
+-            r=decode(line);round_id=position//8-1;ks=position%8//2;slot=position%2
+-            kernel=KERNELS[(ks+(round_id if round_id>=0 else 0))%4]
++            r=decode(line);round_id=position//4-1;ks=position%4//2;slot=position%2
++            kernel=KERNELS[(ks+(1 if round_id in (1,2) else 0))%2]
+             mode=MODES[(slot+(round_id%2 if round_id>=0 else 0))%2];stride=1 if mode=='dense' else 16
+             need((r['position'],r['round'],r['kernel_position'],r['mode_position'],r['kernel'],r['mode'],r['warmup'])==
+-                 (position,round_id,ks,slot,kernel,mode,round_id<0),'forty-call chronology')
+-            need(r['schema']=='contraction_dependency_call_v1' and r['oracle']==r['validation']=='pass','call oracle')
++                 (position,round_id,ks,slot,kernel,mode,round_id<0),'twenty-call ABBA chronology')
++            need(r['schema']=='contraction_stream_call_v1' and r['oracle']==r['validation']=='pass','call oracle')
+             need((r['natural_edge_visits'],r['map_loads'],r['degree_updates'],r['crossing_tests'],r['checksum_accumulations'])==
+-                 (m,0 if kernel=='predecoded' else 2*m,0 if kernel=='map_only' else 2*x,
+-                  0 if kernel=='map_only' else m,2*m if kernel=='map_only' else 0),'true logical counts')
+-            need(r['tile_scratch_bytes']==(64 if kernel=='tile8' else 0) and
+-                 r['predecoded_semantic_control']==(kernel=='predecoded') and r['timed_map_reads_present']==(kernel!='predecoded'), 'arm semantics')
+-            need(r['result']==(meta['map_checksum'] if kernel=='map_only' else x) and
+-                 r['result_kind']==('map_checksum' if kernel=='map_only' else 'crossing_count') and
+-                 r['degree_fingerprint']==(zero_hash if kernel=='map_only' else meta['degree_fingerprint']),'result/degree fingerprint')
++                 (m,0 if kernel=='stream' else 2*m,0,0,2*m),'true logical counts')
++            need(r['tile_scratch_bytes']==0 and r['decoded_semantic_control']==(kernel=='stream') and
++                 r['timed_map_reads_present']==(kernel=='map_only'),'arm semantics')
++            need(r['result']==meta['map_checksum'] and r['result_kind']=='map_checksum' and
++                 r['degree_fingerprint']==zero_hash,'result/zero-degree fingerprint')
+             for k in ('family','n','m','graph_seed','raw_components','active_components','input_fingerprint','component_fingerprint','edge_base','map_base','degree_base'):
+                 need(r[k]==meta[k],'stable metadata '+k)
+             need(r['kernel_address']==meta['kernel_addresses'][kernel] and r['map_stride_ints']==stride and
+@@ -249,16 +264,16 @@
+             need(start<=before['before_ns']<=after['after_ns']<=stop and
+                  0<r['wall_ns']<=after['before_ns']-before['after_ns'] and r['cpu_ns']>0,'observed clock envelope')
+             flat={k:v for k,v in r.items() if k not in ('schema','oracle','validation','rusage')}
+-            flat.update(child_index=child,label=label,pid=receipt['pgid'],timebase_numer=tb[0],timebase_denom=tb[1],**d)
++            flat.update(child_index=child,label=label,identity_evidence=identity_evidence,pid=receipt['pgid'],timebase_numer=tb[0],timebase_denom=tb[1],**d)
+             for k in FIELDS:flat['before_'+k]=before[k];flat['after_'+k]=after[k]
+             for k,value in metrics(flat).items():put(flat,k,value)
+             calls.append(flat);need((kernel,mode) not in rounds[key+(round_id,)],'duplicate arm');rounds[key+(round_id,)][kernel,mode]=flat
+             if round_id>=0:groups[key+(kernel,mode)].append(flat)
+     need(sorted(clock_indices)==list(range(1,len(summary['samples'])-1)),'complete clock ledger')
+     need({p.name for p in (capture/'children').iterdir()}==files,'exact child triple inventory')
+-    need((len(calls),sum(r['warmup'] for r in calls),len(groups),len(rounds))==(720,144,144,90),'complete raw matrix')
++    need((len(calls),sum(r['warmup'] for r in calls),len(groups),len(rounds))==(840,168,168,210),'complete raw matrix')
+     aggregates=[]; totals=defaultdict(dict)
+-    fixed=('predecoded_semantic_control raw_components active_components expected_crossing_edges result_kind result '
++    fixed=('decoded_semantic_control raw_components active_components expected_crossing_edges result_kind result '
+            'map_stride_ints tile_scratch_bytes map_backing_bytes map_payload_bytes encoded_map_span_bytes encoded_map_span_lines '
+            'encoded_map_span_pages timed_map_reads_present degree_payload_bytes degree_array_span_lines degree_array_span_pages').split()
+     for (family,n,seed,kernel,mode),rows in sorted(groups.items()):
+@@ -266,7 +281,7 @@
+         t={k:sum(r[k] for r in rows) for k in SUMS};t.update(timebase_numer=timebase[0],timebase_denom=timebase[1])
+         totals[family,n,seed][kernel,mode]=t;first=rows[0]
+         a=dict(family=family,n=n,m=first['m'],graph_seed=seed,kernel=kernel,mode=mode,measured_calls=4,
+-               child_index=first['child_index'],**{k:first[k] for k in fixed},**t)
++               child_index=first['child_index'],identity_evidence=first['identity_evidence'],**{k:first[k] for k in fixed},**t)
+         for metric,value in metrics(t).items():
+             per_call=[metrics(r)[metric] for r in rows];defined=[v for v in per_call if v is not None]
+             put(a,metric,value);put(a,metric+'_min',min(defined) if defined else None);put(a,metric+'_max',max(defined) if defined else None)
+@@ -275,28 +290,32 @@
+     pairs=[];round_pairs=[]
+     for key,v in sorted(totals.items()):pairs+=contrasts(v,dict(zip(('family','n','graph_seed'),key),measured_calls_per_arm=4))
+     for key,v in sorted(rounds.items()):round_pairs+=contrasts(v,dict(zip(('family','n','graph_seed','round'),key),warmup=key[3]<0))
+-    need((len(aggregates),len(pairs),len(round_pairs))==(144,180,900),'derived matrix')
++    need((len(aggregates),len(pairs),len(round_pairs))==(168,168,840),'derived matrix')
+     checked={};published={}
+     for name,rows in [('calls.csv',calls),('aggregates.csv',aggregates),('comparisons.csv',pairs),('round_comparisons.csv',round_pairs)]:
+-        original=raw(analysis/name);reader=csv.DictReader(io.StringIO(original.decode(),newline=''));actual=list(reader);columns=reader.fieldnames
+-        need(len(rows)==len(actual) and all(set(r)==set(columns) for r in rows),'column/row matrix '+name)
++        if analysis is not None:
++            original=raw(analysis/name);reader=csv.DictReader(io.StringIO(original.decode(),newline=''));actual=list(reader);columns=reader.fieldnames
++            need(len(rows)==len(actual) and all(set(r)==set(columns) for r in rows),'column/row matrix '+name)
++        else:
++            columns=list(rows[0]);need(all(set(r)==set(columns) for r in rows),'raw-derived columns')
+         buffer=io.StringIO(newline='');writer=csv.DictWriter(buffer,fieldnames=columns);writer.writeheader();writer.writerows(rows);payload=buffer.getvalue().encode()
+-        if payload!=original:
++        if analysis is not None and payload!=original:
+             ours=list(csv.DictReader(io.StringIO(payload.decode(),newline='')))
+             for i,(a,b) in enumerate(zip(ours,actual)):
+                 for k in columns:need(a[k]==b[k],f'{name}:{i}:{k}: {a[k]} != {b[k]}')
+             raise AssertionError('CSV encoding '+name)
+         checked[name]=dict(rows=len(rows),columns=len(columns),cells=len(rows)*len(columns),sha256=digest(payload))
+         published['recomputed-'+name]=payload
+-    meta_bytes=(json.dumps(metadata,indent=2,sort_keys=True)+'\n').encode();need(meta_bytes==raw(analysis/'metadata.json'),'all metadata exact')
++    meta_bytes=(json.dumps(metadata,indent=2,sort_keys=True)+'\n').encode()
++    if analysis is not None: need(meta_bytes==raw(analysis/'metadata.json'),'all metadata exact')
+     published['recomputed-metadata.json']=meta_bytes
+-    # New descriptive growth table, keeping all kernels/placements and both adjacent intervals.
++    # New descriptive growth table, keeping all kernels/placements and all six adjacent intervals.
+     growth=[]
+     for family in ('gnm_random','leaf_hierarchy4','leaf_shuffled4'):
+         for seed in (19000013,19000043):
+             for kernel in KERNELS:
+                 for mode in MODES:
+-                    for low,high in ((16384,262144),(262144,1048576),(16384,1048576)):
++                    for low,high in tuple(zip(SIZES,SIZES[1:]))+((SIZES[0],SIZES[-1]),):
+                         a,b=metrics(totals[family,low,seed][kernel,mode]),metrics(totals[family,high,seed][kernel,mode])
+                         r=dict(family=family,graph_seed=seed,kernel=kernel,mode=mode,start_n=low,end_n=high)
+                         for metric in RATIOS:put(r,'end_over_start_'+metric,ratio(b[metric],a[metric]) if b[metric] is not None and a[metric] is not None else None)
+@@ -309,17 +328,18 @@
+         summaries.setdefault(label,[]).append(p)
+     ranges={label:{metric:describe(rows,metric) for metric in RATIOS} for label,rows in summaries.items()}
+     for path,h in BOUND.items():need(digest(Path(path).read_bytes())==h,'final input drift '+path)
+-    result=dict(schema='contraction_dependency_independent_audit_v1',validation='pass',campaign_order=order,
+-        capture=str(capture),analysis=str(analysis),children=18,calls=720,warmups=144,measured_calls=576,
+-        aggregates=144,comparisons=180,round_comparisons=900,growth_rows=len(growth),
+-        csv_cells_checked=sum(v['cells'] for v in checked.values()),table_checks=checked,
+-        raw_metadata_rows=18,native_oracle_records=720,clock_samples_recomputed=len(summary['samples']),
++    result=dict(schema='contraction_stream_independent_audit_v1',validation='pass',campaign_order=order,
++        capture=str(capture),analysis=str(analysis) if analysis is not None else None,analysis_exports_compared=analysis is not None,children=42,calls=840,warmups=168,measured_calls=672,
++        aggregates=168,comparisons=168,round_comparisons=840,growth_rows=len(growth),
++        csv_cells_checked=sum(v['cells'] for v in checked.values()) if analysis is not None else 0,
++        csv_cells_derived=sum(v['cells'] for v in checked.values()),table_checks=checked,
++        raw_metadata_rows=42,historical_identity_rows=18,new_native_oracle_rows=24,native_oracle_records=840,clock_samples_recomputed=len(summary['samples']),
+         comparison_ranges=ranges,inputs_sha256=BOUND,auditor_sha256=digest(Path(__file__).read_bytes()),
+         output_sha256={name:digest(data) for name,data in published.items()},
+         limits=['Independent stdlib raw arithmetic and record replay; no experiment imports/native execution.',
+                 'Full array/quotient oracle status is bound to executed native checks, not reconstructed from unavailable arrays.',
+                 'All first/root cases, warmups, controls and losses retained. No campaign pooling.',
+-                'Predecoded placements are duplicated semantics with distinct setup history; no additive latency, pure cache/TLB, frequency or whole-solver claim.'])
++                'Stream placements are duplicated semantics with distinct setup history; no additive latency, pure cache/TLB, frequency or whole-solver claim.'])
+     output.mkdir()
+     for name,data in published.items():(output/name).write_bytes(data)
+     (output/'AUDIT.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+@@ -328,6 +348,6 @@
+ 
+ if __name__=='__main__':
+     parser=argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--capture',type=Path,required=True);parser.add_argument('--analysis',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
++    parser.add_argument('--capture',type=Path,required=True);parser.add_argument('--analysis',type=Path);parser.add_argument('--output',type=Path,required=True)
+     args=parser.parse_args()
+-    audit(args.capture.resolve(),args.analysis.resolve(),args.output.resolve())
++    audit(args.capture.resolve(),args.analysis.resolve() if args.analysis else None,args.output.resolve())
