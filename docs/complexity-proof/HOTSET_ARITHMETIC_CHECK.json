@@ -1,0 +1,32 @@
+{
+  "schema": "hotset_independent_arithmetic_v1",
+  "validation": "pass",
+  "method": "exact fraction recomputation from raw stdout; no analyzer imports; campaigns remain separate",
+  "checker_sha256": "7138e9be069c25dd1e0147c97f5800525971830f8a24852f328be7594aa920f3",
+  "campaigns": [
+    {
+      "order": "forward",
+      "validation": "pass",
+      "children": 14,
+      "calls": 280,
+      "warmups": 56,
+      "groups": 56,
+      "numeric_cells_independently_recomputed": 1256,
+      "analysis_manifest_sha256": "5a07c02a9101a6c6d0d9153701a38db47f1ecf0340f65ee902f9517d0f92cfb9",
+      "closed_capture_sha256": "4aba6f79d627918f65cd10d62c47ebd12d6d92b27762641f0bda993d1bc4e373"
+    },
+    {
+      "order": "reverse",
+      "validation": "pass",
+      "children": 14,
+      "calls": 280,
+      "warmups": 56,
+      "groups": 56,
+      "numeric_cells_independently_recomputed": 1256,
+      "analysis_manifest_sha256": "40ab1b2de4921c1f09a3e9d770a6c518ca43a6a742b7d8612530e820dbb1a1ea",
+      "closed_capture_sha256": "cc83f6af43072938a06877aa9b3c3a0c3b34d92fec6861bb55f29b8364159c81"
+    }
+  ],
+  "numeric_cells_total": 2512,
+  "scope": "Arithmetic and recorded acceptance/hash checks; not an independent native-code or hardware-event proof."
+}

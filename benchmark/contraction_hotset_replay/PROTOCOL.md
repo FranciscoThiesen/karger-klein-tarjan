@@ -1,0 +1,32 @@
+# Does packing the frequently accessed map entries move the transition?
+
+This is a diagnostic intervention on the first contraction's map access, not a production optimization or a whole-solver complexity proof. The experiment was specified before any new timing observations. It reuses the immutable selected-031 fixture/helper snapshot and production/DSU/complete-ordered-quotient oracle in `contraction_address_replay/trace.hpp`.
+
+## Prediction and fixed matrix
+
+Use `leaf_hierarchy4`, the existing seeds 19000013 and 19000043, and every doubling from 16,384 through 1,048,576 vertices. The topology has `m=32n`, exactly `n/4` centers and three private leaves per center. Degree greater than one identifies precisely those centers. Their incident map loads total `253n/4`, or `253/256` of all `2m` loads. The shuffled-weight twin has identical endpoints and first partition, so it is not included as another independent observation of this kernel.
+
+The original label permutation disperses that hot quarter across almost every dense-map cache line. Place centers consecutively, preserving their original-label order, followed by leaves in original-label order. This is a bijection of all n vertices. The hypothesis is that a roughly fourfold reduction in frequently accessed line occupancy moves the steep part of the map-only curve toward larger n. The prediction is about the measured transition, not a claim of a precise cache boundary or a guaranteed fourfold shift. Cold leaf loads, stream interference, replacement and instruction overlap remain.
+
+## Controlled arms
+
+Within one child process all calls reuse the same Edge buffer, n-int map allocation and degree buffer at identical addresses. Both placements retain the same total map allocation and address span. Only endpoint physical indices and the corresponding map entries change. All graph endpoints in logical space, edge order, component values, costs, IDs and returned checksum remain identical. The full native validation checks the bijection, every map slot, every encoded edge and every decoded endpoint value; it also checks the original graph fingerprint after each call. The checksum alone is not a collision-free proof of every load.
+
+- `map_only`: link the unchanged `contraction_dependency_replay/kernels.cpp::map_checksum` in a separate TU, without LTO. Exactly two map reads and two unsigned sum accumulations per edge, no crossing branch or degree update.
+- `stream`: link the unchanged `contraction_stream_replay/stream.cpp::stream_checksum`. Component values are predecoded into the same 16-byte records. Its original/packed layouts are an exact no-map semantic negative control. The code and Edge bytes are identical in both placements, while setup map contents differ.
+
+Both setups write every map slot in ascending physical-address order, read the same original component endpoints while preparing every edge, and zero the same degree buffer. Permutation construction, encoding, allocation, oracles and footprint computation are outside the observation. Source-map reads during map setup follow the chosen inverse permutation, so setup state is not asserted identical. The no-map control measures the residual consequences of that difference. Encoding is not free in production, and its excluded cost prevents reporting the diagnostic ratio as an end-to-end speedup.
+
+Original and packed call labels are alternated each round. Four measured rounds use kernel order ABBA; each kernel therefore occupies both positions with each placement order once. Four warmup calls precede sixteen measured calls: 20 calls per child, 280 total, 56 warmups and 224 measured. A frozen seven-size shuffle is mirrored for the second seed. An optional reversed campaign reverses all 14 child commands; analyze it separately. No size, seed, round or failed observation is silently discarded.
+
+Record instructions, cycles, P-subset counts/time, CPU and wall clocks; retain absolute per-edge costs and individual rounds. Record exact hot entry count, incidence, occupied cache lines/pages, first/last address and span for each placement. The measured platform must report native arm64, 128-byte lines and 16-KiB pages. These are address footprints, not miss counters or resident working sets. Padding is not used. Packing changes line utilization, translation locality, address bits and prefetch interactions together: a shift supports access locality but does not isolate L1, L2, DRAM or TLB events.
+
+## Gates and reproduction
+
+`--self-test` checks 23 fixtures, three terminal cases, 163 kernel calls, ten deliberately corrupted inputs/outputs and one explicit leaf hot-set case. Tests include empty inputs, loops, isolates, parallel and negative-cost edges and tiny tail sizes. Native and ASan/UBSan builds must pass; disassembly must retain the mapped loads and absence of map loads in `stream` before root releases timing.
+
+Build commands are retained in `BUILD.md`. The existing continuous-clock supervisor is reused unchanged, with 300 seconds and 12 GiB per child, and a 7,200-second campaign ceiling. The supervisor's frozen owner lives in the original research worktree, so the child working directory remains that directory; all source and executable paths for this experiment are absolute and point at the new worktree. It checks suspension/deadline/process lifecycle, not host quietness or core pinning.
+
+`make_recipe.py --binary-sha256 SHA --output /ABSOLUTE/FRESH/recipe.json --order forward` creates a released recipe only after checking the frozen source bindings and binary digest. Root launches that recipe through `benchmark/continuous_clock_guard/guarded_recipe.py`. No timing is launched by recipe generation or this source author. `analyze.py --capture DIR --output FRESH_DIR` requires the complete fourteen-child capture and retains all calls, contrasts and growth ratios. The native executable reconstructs traces from pinned generators rather than loading a binary graph archive.
+
+Acceptance of the locality hypothesis requires a reduction in the mapped cost for the same n and no comparable systematic change in the stream negative control. A curve made flatter solely by slowing its smallest input is not an improvement. Report how the cost transition moves, all size-specific ratios, exact footprints, and any instruction-count variation. Never pool this campaign with older timing protocols or subtract stream time from mapped time to estimate an additive latency.
