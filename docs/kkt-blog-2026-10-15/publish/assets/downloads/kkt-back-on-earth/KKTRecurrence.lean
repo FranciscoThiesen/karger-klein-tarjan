@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Prepared source, not yet checked by Lean in this workspace.
+Checked with Lean 4.24.0 / mathlib v4.24.0; see verification-2026-11-05.
 
 These are conditional arithmetic lemmas for ONE expected-cost induction step.
 The variables ms, ml, ns, nl can be expected child sizes, once a separate
@@ -73,12 +73,12 @@ theorem eighth_sample_step
   · positivity
   · exact hm
   · exact hn
-  · linarith
-  · linarith
+  · norm_num [div_eq_mul_inv] at *; linarith
+  · norm_num [div_eq_mul_inv] at *; linarith
   · exact sample_vertices
   · exact light_vertices
-  · linarith
-  · linarith
+  · norm_num [div_eq_mul_inv] at *; linarith
+  · norm_num [div_eq_mul_inv] at *; linarith
 
 end KKTRecurrence
 

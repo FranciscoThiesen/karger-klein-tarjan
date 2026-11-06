@@ -48,6 +48,11 @@ Alternatively, use Bazel:
 
 ### How to run benchmarks
 
+The [checked complexity follow-up](docs/complexity-proof/RESULTS.md) separates a
+quadratic hash-set output case from the dense workload's locality transition.
+It includes a pinned Lean cost model, exact library-loop counts and two
+controlled placement campaigns; it does not claim full C++ verification.
+
 The [November dependency experiments](docs/causal-scaling/DEPENDENCY_RESULTS.md)
 follow the scaling problem into the first contraction: controlled component-map
 spacing, predecoded negative controls, and a rejected eight-edge scheduling

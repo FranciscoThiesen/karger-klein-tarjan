@@ -1,6 +1,6 @@
 # What makes a linear amount of work look superlinear?
 
-November 1, 2026 follow-up to *Maybe KKT is not galactic after all*. These are new diagnostic experiments on an Apple M3 Max; the article's historical solver comparison and Google Benchmark figure remain unchanged.
+November 1, 2026 follow-up to *Maybe KKT is not galactic after all*. **November 5 update:** the [checked Lean model](LEAN_CHECKED.md) and [new complexity findings](COMPLEXITY_FINDINGS.md) supersede the old proof-preparation status below. Variable operation latency alone does not disprove an asymptotic linear bound. These are new diagnostic experiments on an Apple M3 Max; the article's historical solver comparison and Google Benchmark figure remain unchanged.
 
 The practical assumption that fails is **constant execution cost per logical operation across these sizes**. Earlier reordered whole-solver measurements found nearly flat instructions per input item, while cycles per instruction rose 43–57% from 16K to 1M vertices. The new interventions narrow the problem to concrete contraction access paths. They do not explain every cycle in the whole solver or identify a unique cache-miss mechanism.
 
@@ -44,7 +44,7 @@ KKT's cumulative contraction input is about 2.404 times the original edge count 
 
 ## What Lean could establish
 
-[Prepared Lean source](KKTRecurrence.lean) states conditional arithmetic closure for the expected-work recurrence. It is **not elaborated or kernel-checked**. Lean/Lake was not available locally, and a GitHub access attempt failed DNS resolution.
+At the November 1 cutoff, the prepared recurrence source was **not elaborated or kernel-checked**: Lean/Lake was unavailable and a GitHub access attempt failed DNS resolution. The current [source download](KKTRecurrence.lean) is the subsequently repaired and checked version; [the November 5 record](LEAN_CHECKED.md) describes the completed checks and remaining premises.
 
 If two contractions leave at most n/4 vertices, ideal sampling at probability p yields expected sampled edges at most pm and retained light edges at most n/(4p), and nonrecursive work is at most c(m+n), an affine induction budget closes with:
 
@@ -58,4 +58,4 @@ The selected source is the opt-in assertions-on prefix/composed/packed implement
 
 Continuous-clock and process-lifecycle checks passed. They do not certify an idle host, fixed frequency or affinity. No production change or new full-solver complexity fit follows from these controls.
 
-The research checkout contains complete source, raw output, failure receipts, analysis, assembly reviews and figures under `benchmark/contraction_dependency_replay/`, `benchmark/contraction_stream_replay/`, their `benchmark/results/contraction-*-2026-11-01/` directories, and `docs/causal-scaling/DEPENDENCY_RESULTS.md`. This publication kit contains the explanatory note, plots and proposed Lean source; it is not the complete native reproduction package. Neither this kit nor the research branch is represented here as publicly published.
+The research checkout contains complete source, raw output, failure receipts, analysis, assembly reviews and figures under `benchmark/contraction_dependency_replay/`, `benchmark/contraction_stream_replay/`, their `benchmark/results/contraction-*-2026-11-01/` directories, and `docs/causal-scaling/DEPENDENCY_RESULTS.md`. This publication kit contains the explanatory note, plots and current checked conditional Lean source; it is not the complete native reproduction package. Neither this kit nor the research branch is represented here as publicly published.

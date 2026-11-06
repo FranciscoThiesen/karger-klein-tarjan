@@ -1,0 +1,62 @@
+{
+  "status": "pass",
+  "checks": {
+    "lean_root_recompile": "10declarations,zeroexit,standardaxiomsonly",
+    "native_hash_witness": "16casespasswithSDKloopcounts; no timing claim",
+    "hotset_raw_arithmetic": {
+      "schema": "hotset_independent_arithmetic_v1",
+      "validation": "pass",
+      "method": "exact fraction recomputation from raw stdout; no analyzer imports; campaigns remain separate",
+      "checker_sha256": "7138e9be069c25dd1e0147c97f5800525971830f8a24852f328be7594aa920f3",
+      "campaigns": [
+        {
+          "order": "forward",
+          "validation": "pass",
+          "children": 14,
+          "calls": 280,
+          "warmups": 56,
+          "groups": 56,
+          "numeric_cells_independently_recomputed": 1256,
+          "analysis_manifest_sha256": "5a07c02a9101a6c6d0d9153701a38db47f1ecf0340f65ee902f9517d0f92cfb9",
+          "closed_capture_sha256": "4aba6f79d627918f65cd10d62c47ebd12d6d92b27762641f0bda993d1bc4e373"
+        },
+        {
+          "order": "reverse",
+          "validation": "pass",
+          "children": 14,
+          "calls": 280,
+          "warmups": 56,
+          "groups": 56,
+          "numeric_cells_independently_recomputed": 1256,
+          "analysis_manifest_sha256": "40ab1b2de4921c1f09a3e9d770a6c518ca43a6a742b7d8612530e820dbb1a1ea",
+          "closed_capture_sha256": "cc83f6af43072938a06877aa9b3c3a0c3b34d92fec6861bb55f29b8364159c81"
+        }
+      ],
+      "numeric_cells_total": 2512,
+      "scope": "Arithmetic and recorded acceptance/hash checks; not an independent native-code or hardware-event proof."
+    },
+    "blog_package": "9figures,9responsiveversions,2tables,localreferencesandZIPhashespass",
+    "visual_inspection": "Desktop/mobilehotsetfiguresandhashcountfigureinspected; fixedfooterlayoutandretainedallrangeextrema",
+    "independent_editorial_review": "Mapped-loopinstructionqualifierandabstract-model/PRNGwordingtightenedafterreview",
+    "browser_visual_qa": "notperformed;priorlocalnavigationrejectionnotbypassed",
+    "production_changes": "none",
+    "tracked_html_sources": [
+      "benchmark/current_hierarchy_view/viewer.html",
+      "benchmark/results/continuation-2026-10-12/visualization/index.template.html"
+    ]
+  },
+  "source_sha256": {
+    "docs/complexity-proof/RESULTS.md": "d79eaa355f01ebae06c90a9417a18bd9ff5eed229226af603069033dc0a89310",
+    "docs/complexity-proof/HOTSET_RESULTS.md": "96bbb03715ab213e25d56bee9e995a468756474f41c8c48add539dbf67ad7cea",
+    "docs/complexity-proof/LEAN_RESULTS.md": "97782c324baff50487b4e9375ce9c43ed83c81dccaf390d6332c3cd8beaa20d4",
+    "docs/kkt-blog-2026-10-15/POST.md": "22e3431db906a509cbbcc4b773fd55230ed0228c38984b5547fea1122d9f7ddd",
+    "docs/kkt-blog-2026-10-15/validation/build.json": "29ce82b19f2059aeb733eb794abd6d28af63dd06c0b3bb23a06669e2b0c4431f",
+    "lean/kkt_recurrence/verification-2026-11-05/root-recheck/VALIDATION.json": "cbf21e3be1e8ffdfe2a7c3ec9d81ca542c1d688c58d00567cd13fc0a208b3823"
+  },
+  "publication": {
+    "proof_branch": "codex/kkt-checked-cost-model",
+    "verified_remote_commit": "016534527d8d2606c06e7ff205ae05330d018299",
+    "full_research_branch": "codex/kkt-lean-complexity",
+    "full_research_pushed": false
+  }
+}

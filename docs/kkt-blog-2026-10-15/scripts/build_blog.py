@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = 'kkt-back-on-earth'
 POST_NAME = '2026-10-15-Maybe-KKT-Is-Not-Galactic-After-All.md'
 TITLE = 'Maybe KKT is not galactic after all'
+FIGURE_COUNT = 9
 
 FIGURE_CSS = '''
 .kkt-figure { margin: 2.2em 0; }
@@ -110,7 +111,7 @@ def zip_tree(source,target):
 
 def main():
     source=(ROOT/'POST.md').read_text(); body=enrich_picture_tags(source_body(source))
-    assert source.count('<figure ')==8 and TITLE in source
+    assert source.count('<figure ')==FIGURE_COUNT and TITLE in source
     rendered=render(body)
     preview=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -121,9 +122,9 @@ def main():
 {rendered}</article></main><footer>Local article preview. Color scheme follows your system setting. All figures and downloads are local.</footer></div></body></html>'''
     (ROOT/'preview.html').write_text(preview)
     audit=AuditHTML();audit.feed(preview)
-    assert audit.tags.get('figure')==8 and audit.tags.get('figcaption')==8
+    assert audit.tags.get('figure')==FIGURE_COUNT and audit.tags.get('figcaption')==FIGURE_COUNT
     assert audit.tags.get('table')==2 and audit.tags.get('h1')==1
-    assert len(audit.images)==len(audit.sources)==8
+    assert len(audit.images)==len(audit.sources)==FIGURE_COUNT
     assert len(audit.ids)==len(set(audit.ids))
     assert all(a.get('alt','').strip() and a.get('width') and a.get('height') for a in audit.images)
     local=[]
@@ -161,8 +162,8 @@ def main():
         if ref.startswith('https://') or ref.startswith('#'):continue
         assert ref.startswith('/assets/'),ref
         assert (kit/ref.lstrip('/')).is_file(),ref;pub_refs.append(ref)
-    assert len(pub_audit.images)==8 and len(pub_audit.sources)==8
-    assert pub_audit.tags.get('figure')==8 and pub_audit.tags.get('table')==2
+    assert len(pub_audit.images)==FIGURE_COUNT and len(pub_audit.sources)==FIGURE_COUNT
+    assert pub_audit.tags.get('figure')==FIGURE_COUNT and pub_audit.tags.get('table')==2
     assert '/Users/' not in public and 'attempt04' not in public
     assert '{{' not in pub_html and '{%' not in pub_html
     (kit/'HANDOFF.md').write_text('''# chico.dev publication kit
@@ -186,7 +187,7 @@ The Markdown was rendered with Kramdown 2.5.2 and the GFM parser, matching the s
     result={'validation':'pass','markdown_engine':'Kramdown 2.5.2 / GFM',
         'source_sha256':digest(ROOT/'POST.md'),'preview_sha256':digest(ROOT/'preview.html'),
         'publication_zip_sha256':digest(ROOT/'chico-dev-kkt-post.zip'),
-        'figures':8,'responsive_sources':8,'alt_texts':8,'tables':2,
+        'figures':FIGURE_COUNT,'responsive_sources':FIGURE_COUNT,'alt_texts':FIGURE_COUNT,'tables':2,
         'preview_local_references':len(local),'publication_local_references':len(pub_refs),
         'publication_manifest_files':len(manifest),
         'browser_visual_qa':'not performed; prior local-target approval rejection; no alternate route used',
