@@ -3,7 +3,7 @@
 A focused article for chico.dev, with eight original figures and separately composed mobile versions. Updated with the November causal measurements and an explicitly unchecked Lean proof proposal. The eight original article figures retain their historical data; four new diagnostic plots accompany the follow-up download.
 
 - [Read the Markdown](POST.md).
-- [Open the offline HTML preview](preview.html). It follows the site's narrow monospace layout and dark/light color palettes; color scheme follows the reader's system setting.
+- [Build the offline HTML preview locally](#rebuild-the-article-package). Generated HTML is excluded from Git. It follows the site's narrow monospace layout and dark/light color palettes; color scheme follows the reader's system setting.
 - [Copy-ready Jekyll package](chico-dev-kkt-post.zip), containing `_posts/` and `assets/`. Extract into a separate directory, then copy those two directories into the blog repository. The date is October 15, 2026; adjust it if publishing later.
 - [Publication source](publish/_posts/2026-10-15-Maybe-KKT-Is-Not-Galactic-After-All.md).
 - [November causal follow-up](downloads/CAUSAL_FOLLOWUP.md) and [prepared Lean source](downloads/KKTRecurrence.lean).

@@ -1,6 +1,6 @@
 # Current retained-edge KKT root-stage explorer
 
-[Open the standalone offline 3D viewer](index.html). It contains the complete
+The standalone offline 3D viewer is a local generated `index.html`, excluded from Git. Its [source template](../../../current_hierarchy_view/viewer.html) and [build protocol](../../../current_hierarchy_view/PLAN.md) remain tracked. It contains the complete
 certified edge data for the ordered and shuffled n=1,024, m=32,768 fixtures
 from the completed extension, with graph seed 17000011 and sampler seed 2801.
 The display limits background context to 512 edges; the exported counts and
