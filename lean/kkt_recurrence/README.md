@@ -1,15 +1,74 @@
-# Conditional KKT recurrence arithmetic
+# Checked conditional KKT cost model
 
-Status: source prepared, **not elaborated or kernel-checked**. No Lean or Lake executable was found in PATH or the inspected standard installation/project locations on 1 November 2026. Nothing was installed or fetched into this workspace.
+**Checked on 5 November 2026 with Lean 4.24.0 and mathlib v4.24.0.**
+The [validation record](verification-2026-11-05/VALIDATION.json) binds the exact
+sources, dependencies and [successful Lake build](verification-2026-11-05/project-build.stdout).
+All ten printed declarations depend only on `propext`, `Classical.choice` and
+`Quot.sound`. There are no admitted goals or custom axioms in these sources.
+This is not a verified C++ implementation or a proved KKT sampling lemma.
 
-`KKTRecurrence.lean` contains three ordinary proof scripts, with no admitted goals, custom axiom declarations, native-evaluation tactic, compiler trust override or custom metaprogramming. They state only the intended affine arithmetic step after explicit expected-size and inductive-cost bounds have been supplied. They do not prove the sampling lemma, the induction, verifier complexity or C++ refinement. The full scope and remaining obligations are in [LEAN_FEASIBILITY.md](../../docs/causal-scaling/LEAN_FEASIBILITY.md).
+## What was checked
 
-The file imports Mathlib, but no Lean/mathlib toolchain has been selected or installed here. The recorded follow-up attempt to reach an official release failed with `Could not resolve host: github.com`; the in-app browser was unavailable and the browser inventory was empty. These are availability limitations, not an authorization requirement. No bootstrap or dependency download completed. Once a pinned environment is available, record its versions and dependency hashes, then run from that environment:
+[`KKTRecurrence.lean`](KKTRecurrence.lean) checks the affine arithmetic step and
+its half- and eighth-sampling specializations. The original prepared file did
+not compile: `linarith` could not normalize two rational-division expressions
+in the eighth-sampling proof. Explicit normalization repairs those tactic steps
+without changing the theorem statements. The original failed run is retained in
+[`original-check.stdout`](verification-2026-11-05/original-check.stdout); its
+`sorryAx` diagnostic belongs to a failed compilation, not the final proof.
+
+[`ExpectedWork.lean`](ExpectedWork.lean) adds a recursive model with finite joint
+outcomes, nonnegative normalized probabilities, nonnegative local costs, and
+strictly decreasing vertex ranks. Lean checks termination and the full affine
+bound by strong induction, including the finite sums of correlated child costs.
+The expected child-size bounds and the linear nonrecursive-work bound remain
+explicit hypotheses. No independence between the two children is needed for
+addition of expectations. The intended KKT instantiation uses `0 < p < 1`;
+the general arithmetic lemma deliberately states only the inequalities it needs.
+
+For the selected eighth-sampling policy, the sufficient budget is
+`(8c/7)m + (46c/7)n`, provided every local call costs at most `c(m+n)` and the
+required mean-size bounds hold. The proof therefore identifies exactly where an
+unaccounted superlinear library operation would invalidate the implementation
+argument. Empty-call overhead must be charged to the parent or added as a
+constant to the public bound.
+
+Additional checked results establish:
+
+- The all-colliding chain walk has `n(n-1)/2` previous-node visits and no uniform
+  linear bound in the unbounded natural-number model. Applying that model to
+  libc++ requires the separately inspected bucket-walk correspondence. Actual
+  fixed-width edge IDs limit the realizable input sizes.
+- A uniform upper bound on each operation's cost preserves a linear total-cost
+  bound. Equal cycle costs are unnecessary. The finite set in
+  `sum_cost_le_uniform` indexes **operation occurrences**, such as positions in
+  an execution trace, so repeated operations are counted separately.
+- A deterministic 32-bit seed cannot cover all 33-bit sampling patterns. The
+  probability argument connecting this cardinality fact to nondegenerate iid
+  Bernoulli sampling is separate. It does not prove PRNG-induced slowdown.
+
+## Reproduce
+
+With Lean's toolchain manager installed, run:
 
 ```sh
-lake env lean /Users/random_person/Desktop/kkt-fused-boruvka-rounds/lean/kkt_recurrence/KKTRecurrence.lean
+cd lean/kkt_recurrence
+lake exe cache get
+lake build
 ```
 
-Retain stdout, stderr and exit status. All three `#print axioms` outputs must exclude `sorryAx`, custom assumptions and native-evaluation axioms; ordinary Lean logical axioms such as `propext`, `Classical.choice`, and `Quot.sound` are not hidden KKT assumptions. Independently read the theorem statements: successful checking would establish these conditional inequalities, not make their hypotheses true for KKT. If elaboration requires a repair, preserve this source and record the exact delta before claiming a checked artifact.
+`lean-toolchain`, `lakefile.toml` and `lake-manifest.json` pin the compiler,
+mathlib commit and transitive dependency commits. Dependencies and compiled
+outputs belong under the ignored `.lake/` directory. This run instead used a
+temporary project with the same sources and pinned manifests; no toolchain or
+compiled library was added to the repository. The official native arm64 release
+archive's SHA-256 was checked against its GitHub release metadata. Mathlib's
+official precompiled cache supplied dependencies; the final declarations were
+elaborated and checked using Lean's ordinary default trust settings.
 
-The latest online Lean reference and mathlib master toolchain read during preparation identify `v4.36.0-rc2`; that is an observation of moving upstream documentation, **not** a selected or installed dependency version.
+The final `project-build.*` logs are authoritative. The separately retained
+`intermediate-ExpectedWork.*` logs predate the final collision-growth lemma.
+Historical `PREPARATION.json` and source-review records describe the earlier
+uncompiled state and remain unchanged. The previous feasibility proposal is
+useful for the remaining graph, sampling, verifier and C++ proof obligations;
+its old statement that Lean was unavailable is superseded by this verification.
