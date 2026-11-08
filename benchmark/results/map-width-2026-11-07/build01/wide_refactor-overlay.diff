@@ -1,0 +1,19 @@
+--- kkt/kkt.cpp
++++ kkt/kkt_wide_refactor.cpp
+@@ -1,6 +1,7 @@
+ #include "kkt.hpp"
+ #include "random_sampling.hpp"
+ #include "experimental_eighth_sampling.hpp"
++#include "experimental_narrow_contraction.hpp"
+ #ifdef KKT_EXPERIMENT_RETAIN_PARALLEL
+ #include "experimental_multigraph_contraction.hpp"
+ #endif
+@@ -333,7 +334,7 @@
+ 
+     // Apply Boruvka Step twice
+ #ifdef KKT_EXPERIMENT_FUSE_TWO_CONTRACTIONS
+-    auto contracted = kkt_experiment::retain_parallel_two_steps_compose_quotient_map(P);
++    auto contracted = kkt_experiment::retain_parallel_two_steps_narrow_map<false>(P);
+     result.insert(result.end(), contracted.edges1.begin(), contracted.edges1.end());
+     if (!contracted.second_started) {
+         return;
