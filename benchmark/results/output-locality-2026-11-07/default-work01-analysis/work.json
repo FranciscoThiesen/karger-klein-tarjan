@@ -1,0 +1,4626 @@
+{
+  "status": "pass",
+  "capture_sha256": "cc34859d7f4064a080d267a026f13af8d6b86be650411fd4fedfc5dab927f74a",
+  "config": "default",
+  "scope": "Untimed solver counters only; excludes preprocessing and implicit library work",
+  "cases": [
+    {
+      "facts": {
+        "type": "case",
+        "family": "hierarchical_path",
+        "n": 65536,
+        "m": 65535,
+        "graph_seed": 19000043,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 544983053687955215,
+        "threshold": 2,
+        "hot_vertices": 65534,
+        "hot_endpoints": 131068,
+        "moved_vertices": 45787
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 21,
+          "kkt_vertices": 103879,
+          "kkt_edges": 98363,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 16384,
+          "root_after_two_edges": 16383,
+          "contraction_calls": 33,
+          "contraction_vertices": 149957,
+          "contraction_edges": 143409,
+          "contraction_vertex_visits": 741291,
+          "contraction_edge_visits": 497140,
+          "contraction_arc_visits": 299914,
+          "contraction_output_vertices": 67997,
+          "contraction_output_edges": 66921,
+          "isolation_calls": 20,
+          "isolation_vertex_visits": 65757,
+          "isolation_edge_visits": 43781,
+          "sampling_calls": 10,
+          "sampling_edge_visits": 21875,
+          "sampled_edges": 10953,
+          "kkt_edge_visits": 54703,
+          "filtered_edges": 21875,
+          "verifier_calls": 10,
+          "verifier_vertices": 21919,
+          "verifier_edges": 21875,
+          "verifier_forest_edges": 10953,
+          "verifier_components": 10964,
+          "verifier_tree_calls": 5471,
+          "verifier_tree_vertices": 16424,
+          "verifier_tree_edges": 10953,
+          "verifier_vertex_visits": 79156,
+          "verifier_edge_visits": 125366,
+          "verifier_arc_visits": 21906,
+          "verifier_queries": 21906,
+          "fbt_calls": 5471,
+          "fbt_input_vertices": 16424,
+          "fbt_rounds": 6532,
+          "fbt_round_vertices": 18887,
+          "fbt_round_edges": 12355,
+          "fbt_vertex_visits": 91972,
+          "fbt_edge_visits": 24710,
+          "fbt_arc_visits": 37774,
+          "fbt_output_vertices": 24358,
+          "path_init_vertices": 24358,
+          "path_visit_vertices": 24358,
+          "path_query_visits": 87624,
+          "path_binary_search_calls": 24358,
+          "path_binary_search_steps": 0,
+          "path_max_height": 3,
+          "median_entries": 20805,
+          "lca_calls": 5471,
+          "lca_queries": 10953,
+          "lca_vertices": 24358,
+          "lca_euler_entries": 43245,
+          "lca_log_entries": 48716,
+          "lca_block_scan_visits": 126247,
+          "lca_sparse_cells": 136276,
+          "lca_mask_slots": 5812,
+          "lca_micro_tables": 5812,
+          "lca_micro_cells": 7176,
+          "initialized_slots": 1703321,
+          "edge_materializations": 185725,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 21,
+          "kkt_vertices": 103879,
+          "kkt_edges": 98363,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 16384,
+          "root_after_two_edges": 16383,
+          "contraction_calls": 33,
+          "contraction_vertices": 149957,
+          "contraction_edges": 143409,
+          "contraction_vertex_visits": 741291,
+          "contraction_edge_visits": 497140,
+          "contraction_arc_visits": 299914,
+          "contraction_output_vertices": 67997,
+          "contraction_output_edges": 66921,
+          "isolation_calls": 20,
+          "isolation_vertex_visits": 65757,
+          "isolation_edge_visits": 43781,
+          "sampling_calls": 10,
+          "sampling_edge_visits": 21875,
+          "sampled_edges": 10953,
+          "kkt_edge_visits": 54703,
+          "filtered_edges": 21875,
+          "verifier_calls": 10,
+          "verifier_vertices": 21919,
+          "verifier_edges": 21875,
+          "verifier_forest_edges": 10953,
+          "verifier_components": 10964,
+          "verifier_tree_calls": 5471,
+          "verifier_tree_vertices": 16424,
+          "verifier_tree_edges": 10953,
+          "verifier_vertex_visits": 79156,
+          "verifier_edge_visits": 125366,
+          "verifier_arc_visits": 21906,
+          "verifier_queries": 21906,
+          "fbt_calls": 5471,
+          "fbt_input_vertices": 16424,
+          "fbt_rounds": 6532,
+          "fbt_round_vertices": 18887,
+          "fbt_round_edges": 12355,
+          "fbt_vertex_visits": 91972,
+          "fbt_edge_visits": 24710,
+          "fbt_arc_visits": 37774,
+          "fbt_output_vertices": 24358,
+          "path_init_vertices": 24358,
+          "path_visit_vertices": 24358,
+          "path_query_visits": 87624,
+          "path_binary_search_calls": 24358,
+          "path_binary_search_steps": 0,
+          "path_max_height": 3,
+          "median_entries": 20805,
+          "lca_calls": 5471,
+          "lca_queries": 10953,
+          "lca_vertices": 24358,
+          "lca_euler_entries": 43245,
+          "lca_log_entries": 48716,
+          "lca_block_scan_visits": 126247,
+          "lca_sparse_cells": 136276,
+          "lca_mask_slots": 5812,
+          "lca_micro_tables": 5812,
+          "lca_micro_cells": 7176,
+          "initialized_slots": 1703321,
+          "edge_materializations": 185725,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 21,
+          "kkt_vertices": 103879,
+          "kkt_edges": 98363,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 16384,
+          "root_after_two_edges": 16383,
+          "contraction_calls": 33,
+          "contraction_vertices": 149957,
+          "contraction_edges": 143409,
+          "contraction_vertex_visits": 741291,
+          "contraction_edge_visits": 497140,
+          "contraction_arc_visits": 299914,
+          "contraction_output_vertices": 67997,
+          "contraction_output_edges": 66921,
+          "isolation_calls": 20,
+          "isolation_vertex_visits": 65757,
+          "isolation_edge_visits": 43781,
+          "sampling_calls": 10,
+          "sampling_edge_visits": 21875,
+          "sampled_edges": 10953,
+          "kkt_edge_visits": 54703,
+          "filtered_edges": 21875,
+          "verifier_calls": 10,
+          "verifier_vertices": 21919,
+          "verifier_edges": 21875,
+          "verifier_forest_edges": 10953,
+          "verifier_components": 10964,
+          "verifier_tree_calls": 5471,
+          "verifier_tree_vertices": 16424,
+          "verifier_tree_edges": 10953,
+          "verifier_vertex_visits": 79156,
+          "verifier_edge_visits": 125366,
+          "verifier_arc_visits": 21906,
+          "verifier_queries": 21906,
+          "fbt_calls": 5471,
+          "fbt_input_vertices": 16424,
+          "fbt_rounds": 6532,
+          "fbt_round_vertices": 18887,
+          "fbt_round_edges": 12355,
+          "fbt_vertex_visits": 91972,
+          "fbt_edge_visits": 24710,
+          "fbt_arc_visits": 37774,
+          "fbt_output_vertices": 24358,
+          "path_init_vertices": 24358,
+          "path_visit_vertices": 24358,
+          "path_query_visits": 87624,
+          "path_binary_search_calls": 24358,
+          "path_binary_search_steps": 0,
+          "path_max_height": 3,
+          "median_entries": 20805,
+          "lca_calls": 5471,
+          "lca_queries": 10953,
+          "lca_vertices": 24358,
+          "lca_euler_entries": 43245,
+          "lca_log_entries": 48716,
+          "lca_block_scan_visits": 126247,
+          "lca_sparse_cells": 136276,
+          "lca_mask_slots": 5812,
+          "lca_micro_tables": 5812,
+          "lca_micro_cells": 7176,
+          "initialized_slots": 1703321,
+          "edge_materializations": 185725,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {}
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "leaf_shuffled4",
+        "n": 65536,
+        "m": 2097152,
+        "graph_seed": 19000043,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 18230781772275241415,
+        "threshold": 64,
+        "hot_vertices": 16384,
+        "hot_endpoints": 4145152,
+        "moved_vertices": 65530
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 15,
+          "kkt_vertices": 74326,
+          "kkt_edges": 2961099,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 4089,
+          "root_after_two_edges": 1697452,
+          "contraction_calls": 22,
+          "contraction_vertices": 92499,
+          "contraction_edges": 5284618,
+          "contraction_vertex_visits": 415134,
+          "contraction_edge_visits": 21064824,
+          "contraction_arc_visits": 184998,
+          "contraction_output_vertices": 22568,
+          "contraction_output_edges": 4034483,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 8790,
+          "isolation_edge_visits": 863947,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1710964,
+          "sampled_edges": 855163,
+          "kkt_edge_visits": 3426315,
+          "filtered_edges": 8784,
+          "verifier_calls": 7,
+          "verifier_vertices": 4395,
+          "verifier_edges": 1710964,
+          "verifier_forest_edges": 4387,
+          "verifier_components": 8,
+          "verifier_tree_calls": 8,
+          "verifier_tree_vertices": 4395,
+          "verifier_tree_edges": 1710961,
+          "verifier_vertex_visits": 5523,
+          "verifier_edge_visits": 5143904,
+          "verifier_arc_visits": 4,
+          "verifier_queries": 3421922,
+          "fbt_calls": 8,
+          "fbt_input_vertices": 4395,
+          "fbt_rounds": 16,
+          "fbt_round_vertices": 5505,
+          "fbt_round_edges": 5489,
+          "fbt_vertex_visits": 26415,
+          "fbt_edge_visits": 10978,
+          "fbt_arc_visits": 11010,
+          "fbt_output_vertices": 5513,
+          "path_init_vertices": 5513,
+          "path_visit_vertices": 5513,
+          "path_query_visits": 13687688,
+          "path_binary_search_calls": 5513,
+          "path_binary_search_steps": 4691,
+          "path_max_height": 5,
+          "median_entries": 108,
+          "lca_calls": 8,
+          "lca_queries": 1710961,
+          "lca_vertices": 5513,
+          "lca_euler_entries": 11018,
+          "lca_log_entries": 11026,
+          "lca_block_scan_visits": 23966,
+          "lca_sparse_cells": 20224,
+          "lca_mask_slots": 53,
+          "lca_micro_tables": 30,
+          "lca_micro_cells": 398,
+          "initialized_slots": 14257200,
+          "edge_materializations": 6991300,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 15,
+          "kkt_vertices": 74326,
+          "kkt_edges": 2961099,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 4089,
+          "root_after_two_edges": 1697452,
+          "contraction_calls": 22,
+          "contraction_vertices": 92499,
+          "contraction_edges": 5284618,
+          "contraction_vertex_visits": 415134,
+          "contraction_edge_visits": 21064824,
+          "contraction_arc_visits": 184998,
+          "contraction_output_vertices": 22568,
+          "contraction_output_edges": 4034483,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 8790,
+          "isolation_edge_visits": 863947,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1710964,
+          "sampled_edges": 855163,
+          "kkt_edge_visits": 3426315,
+          "filtered_edges": 8784,
+          "verifier_calls": 7,
+          "verifier_vertices": 4395,
+          "verifier_edges": 1710964,
+          "verifier_forest_edges": 4387,
+          "verifier_components": 8,
+          "verifier_tree_calls": 8,
+          "verifier_tree_vertices": 4395,
+          "verifier_tree_edges": 1710961,
+          "verifier_vertex_visits": 5523,
+          "verifier_edge_visits": 5143904,
+          "verifier_arc_visits": 4,
+          "verifier_queries": 3421922,
+          "fbt_calls": 8,
+          "fbt_input_vertices": 4395,
+          "fbt_rounds": 16,
+          "fbt_round_vertices": 5505,
+          "fbt_round_edges": 5489,
+          "fbt_vertex_visits": 26415,
+          "fbt_edge_visits": 10978,
+          "fbt_arc_visits": 11010,
+          "fbt_output_vertices": 5513,
+          "path_init_vertices": 5513,
+          "path_visit_vertices": 5513,
+          "path_query_visits": 13687688,
+          "path_binary_search_calls": 5513,
+          "path_binary_search_steps": 4691,
+          "path_max_height": 5,
+          "median_entries": 108,
+          "lca_calls": 8,
+          "lca_queries": 1710961,
+          "lca_vertices": 5513,
+          "lca_euler_entries": 11018,
+          "lca_log_entries": 11026,
+          "lca_block_scan_visits": 23966,
+          "lca_sparse_cells": 20224,
+          "lca_mask_slots": 53,
+          "lca_micro_tables": 30,
+          "lca_micro_cells": 398,
+          "initialized_slots": 14257200,
+          "edge_materializations": 6991300,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 15,
+          "kkt_vertices": 74325,
+          "kkt_edges": 2961720,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 4089,
+          "root_after_two_edges": 1697452,
+          "contraction_calls": 21,
+          "contraction_vertices": 92512,
+          "contraction_edges": 5293766,
+          "contraction_vertex_visits": 415214,
+          "contraction_edge_visits": 21100931,
+          "contraction_arc_visits": 185024,
+          "contraction_output_vertices": 22583,
+          "contraction_output_edges": 4044142,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 8797,
+          "isolation_edge_visits": 864569,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1712096,
+          "sampled_edges": 855747,
+          "kkt_edge_visits": 3428579,
+          "filtered_edges": 8821,
+          "verifier_calls": 7,
+          "verifier_vertices": 4396,
+          "verifier_edges": 1712096,
+          "verifier_forest_edges": 4387,
+          "verifier_components": 7,
+          "verifier_tree_calls": 6,
+          "verifier_tree_vertices": 4393,
+          "verifier_tree_edges": 1712093,
+          "verifier_vertex_visits": 5532,
+          "verifier_edge_visits": 5147321,
+          "verifier_arc_visits": 2,
+          "verifier_queries": 3424186,
+          "fbt_calls": 6,
+          "fbt_input_vertices": 4393,
+          "fbt_rounds": 14,
+          "fbt_round_vertices": 5518,
+          "fbt_round_edges": 5504,
+          "fbt_vertex_visits": 26465,
+          "fbt_edge_visits": 11008,
+          "fbt_arc_visits": 11036,
+          "fbt_output_vertices": 5524,
+          "path_init_vertices": 5524,
+          "path_visit_vertices": 5524,
+          "path_query_visits": 13696744,
+          "path_binary_search_calls": 5524,
+          "path_binary_search_steps": 4010,
+          "path_max_height": 5,
+          "median_entries": 102,
+          "lca_calls": 6,
+          "lca_queries": 1712093,
+          "lca_vertices": 5524,
+          "lca_euler_entries": 11042,
+          "lca_log_entries": 11048,
+          "lca_block_scan_visits": 24000,
+          "lca_sparse_cells": 20221,
+          "lca_mask_slots": 51,
+          "lca_micro_tables": 28,
+          "lca_micro_cells": 396,
+          "initialized_slots": 14272162,
+          "edge_materializations": 7004310,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_vertices": {
+          "original": 74326,
+          "degree_packed": 74325
+        },
+        "kkt_edges": {
+          "original": 2961099,
+          "degree_packed": 2961720
+        },
+        "contraction_calls": {
+          "original": 22,
+          "degree_packed": 21
+        },
+        "contraction_vertices": {
+          "original": 92499,
+          "degree_packed": 92512
+        },
+        "contraction_edges": {
+          "original": 5284618,
+          "degree_packed": 5293766
+        },
+        "contraction_vertex_visits": {
+          "original": 415134,
+          "degree_packed": 415214
+        },
+        "contraction_edge_visits": {
+          "original": 21064824,
+          "degree_packed": 21100931
+        },
+        "contraction_arc_visits": {
+          "original": 184998,
+          "degree_packed": 185024
+        },
+        "contraction_output_vertices": {
+          "original": 22568,
+          "degree_packed": 22583
+        },
+        "contraction_output_edges": {
+          "original": 4034483,
+          "degree_packed": 4044142
+        },
+        "isolation_vertex_visits": {
+          "original": 8790,
+          "degree_packed": 8797
+        },
+        "isolation_edge_visits": {
+          "original": 863947,
+          "degree_packed": 864569
+        },
+        "sampling_edge_visits": {
+          "original": 1710964,
+          "degree_packed": 1712096
+        },
+        "sampled_edges": {
+          "original": 855163,
+          "degree_packed": 855747
+        },
+        "kkt_edge_visits": {
+          "original": 3426315,
+          "degree_packed": 3428579
+        },
+        "filtered_edges": {
+          "original": 8784,
+          "degree_packed": 8821
+        },
+        "verifier_vertices": {
+          "original": 4395,
+          "degree_packed": 4396
+        },
+        "verifier_edges": {
+          "original": 1710964,
+          "degree_packed": 1712096
+        },
+        "verifier_components": {
+          "original": 8,
+          "degree_packed": 7
+        },
+        "verifier_tree_calls": {
+          "original": 8,
+          "degree_packed": 6
+        },
+        "verifier_tree_vertices": {
+          "original": 4395,
+          "degree_packed": 4393
+        },
+        "verifier_tree_edges": {
+          "original": 1710961,
+          "degree_packed": 1712093
+        },
+        "verifier_vertex_visits": {
+          "original": 5523,
+          "degree_packed": 5532
+        },
+        "verifier_edge_visits": {
+          "original": 5143904,
+          "degree_packed": 5147321
+        },
+        "verifier_arc_visits": {
+          "original": 4,
+          "degree_packed": 2
+        },
+        "verifier_queries": {
+          "original": 3421922,
+          "degree_packed": 3424186
+        },
+        "fbt_calls": {
+          "original": 8,
+          "degree_packed": 6
+        },
+        "fbt_input_vertices": {
+          "original": 4395,
+          "degree_packed": 4393
+        },
+        "fbt_rounds": {
+          "original": 16,
+          "degree_packed": 14
+        },
+        "fbt_round_vertices": {
+          "original": 5505,
+          "degree_packed": 5518
+        },
+        "fbt_round_edges": {
+          "original": 5489,
+          "degree_packed": 5504
+        },
+        "fbt_vertex_visits": {
+          "original": 26415,
+          "degree_packed": 26465
+        },
+        "fbt_edge_visits": {
+          "original": 10978,
+          "degree_packed": 11008
+        },
+        "fbt_arc_visits": {
+          "original": 11010,
+          "degree_packed": 11036
+        },
+        "fbt_output_vertices": {
+          "original": 5513,
+          "degree_packed": 5524
+        },
+        "path_init_vertices": {
+          "original": 5513,
+          "degree_packed": 5524
+        },
+        "path_visit_vertices": {
+          "original": 5513,
+          "degree_packed": 5524
+        },
+        "path_query_visits": {
+          "original": 13687688,
+          "degree_packed": 13696744
+        },
+        "path_binary_search_calls": {
+          "original": 5513,
+          "degree_packed": 5524
+        },
+        "path_binary_search_steps": {
+          "original": 4691,
+          "degree_packed": 4010
+        },
+        "median_entries": {
+          "original": 108,
+          "degree_packed": 102
+        },
+        "lca_calls": {
+          "original": 8,
+          "degree_packed": 6
+        },
+        "lca_queries": {
+          "original": 1710961,
+          "degree_packed": 1712093
+        },
+        "lca_vertices": {
+          "original": 5513,
+          "degree_packed": 5524
+        },
+        "lca_euler_entries": {
+          "original": 11018,
+          "degree_packed": 11042
+        },
+        "lca_log_entries": {
+          "original": 11026,
+          "degree_packed": 11048
+        },
+        "lca_block_scan_visits": {
+          "original": 23966,
+          "degree_packed": 24000
+        },
+        "lca_sparse_cells": {
+          "original": 20224,
+          "degree_packed": 20221
+        },
+        "lca_mask_slots": {
+          "original": 53,
+          "degree_packed": 51
+        },
+        "lca_micro_tables": {
+          "original": 30,
+          "degree_packed": 28
+        },
+        "lca_micro_cells": {
+          "original": 398,
+          "degree_packed": 396
+        },
+        "initialized_slots": {
+          "original": 14257200,
+          "degree_packed": 14272162
+        },
+        "edge_materializations": {
+          "original": 6991300,
+          "degree_packed": 7004310
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "star",
+        "n": 65536,
+        "m": 65535,
+        "graph_seed": 19000013,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 15438236192479704046,
+        "threshold": 2,
+        "hot_vertices": 1,
+        "hot_endpoints": 65535,
+        "moved_vertices": 59807
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 1,
+          "kkt_vertices": 65536,
+          "kkt_edges": 65535,
+          "current_depth": 0,
+          "max_depth": 1,
+          "root_after_two_vertices": 0,
+          "root_after_two_edges": 0,
+          "contraction_calls": 1,
+          "contraction_vertices": 65536,
+          "contraction_edges": 65535,
+          "contraction_vertex_visits": 262144,
+          "contraction_edge_visits": 65535,
+          "contraction_arc_visits": 131072,
+          "contraction_output_vertices": 0,
+          "contraction_output_edges": 0,
+          "isolation_calls": 0,
+          "isolation_vertex_visits": 0,
+          "isolation_edge_visits": 0,
+          "sampling_calls": 0,
+          "sampling_edge_visits": 0,
+          "sampled_edges": 0,
+          "kkt_edge_visits": 0,
+          "filtered_edges": 0,
+          "verifier_calls": 0,
+          "verifier_vertices": 0,
+          "verifier_edges": 0,
+          "verifier_forest_edges": 0,
+          "verifier_components": 0,
+          "verifier_tree_calls": 0,
+          "verifier_tree_vertices": 0,
+          "verifier_tree_edges": 0,
+          "verifier_vertex_visits": 0,
+          "verifier_edge_visits": 0,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 0,
+          "fbt_calls": 0,
+          "fbt_input_vertices": 0,
+          "fbt_rounds": 0,
+          "fbt_round_vertices": 0,
+          "fbt_round_edges": 0,
+          "fbt_vertex_visits": 0,
+          "fbt_edge_visits": 0,
+          "fbt_arc_visits": 0,
+          "fbt_output_vertices": 0,
+          "path_init_vertices": 0,
+          "path_visit_vertices": 0,
+          "path_query_visits": 0,
+          "path_binary_search_calls": 0,
+          "path_binary_search_steps": 0,
+          "path_max_height": 0,
+          "median_entries": 0,
+          "lca_calls": 0,
+          "lca_queries": 0,
+          "lca_vertices": 0,
+          "lca_euler_entries": 0,
+          "lca_log_entries": 0,
+          "lca_block_scan_visits": 0,
+          "lca_sparse_cells": 0,
+          "lca_mask_slots": 0,
+          "lca_micro_tables": 0,
+          "lca_micro_cells": 0,
+          "initialized_slots": 131072,
+          "edge_materializations": 0,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 1,
+          "kkt_vertices": 65536,
+          "kkt_edges": 65535,
+          "current_depth": 0,
+          "max_depth": 1,
+          "root_after_two_vertices": 0,
+          "root_after_two_edges": 0,
+          "contraction_calls": 1,
+          "contraction_vertices": 65536,
+          "contraction_edges": 65535,
+          "contraction_vertex_visits": 262144,
+          "contraction_edge_visits": 65535,
+          "contraction_arc_visits": 131072,
+          "contraction_output_vertices": 0,
+          "contraction_output_edges": 0,
+          "isolation_calls": 0,
+          "isolation_vertex_visits": 0,
+          "isolation_edge_visits": 0,
+          "sampling_calls": 0,
+          "sampling_edge_visits": 0,
+          "sampled_edges": 0,
+          "kkt_edge_visits": 0,
+          "filtered_edges": 0,
+          "verifier_calls": 0,
+          "verifier_vertices": 0,
+          "verifier_edges": 0,
+          "verifier_forest_edges": 0,
+          "verifier_components": 0,
+          "verifier_tree_calls": 0,
+          "verifier_tree_vertices": 0,
+          "verifier_tree_edges": 0,
+          "verifier_vertex_visits": 0,
+          "verifier_edge_visits": 0,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 0,
+          "fbt_calls": 0,
+          "fbt_input_vertices": 0,
+          "fbt_rounds": 0,
+          "fbt_round_vertices": 0,
+          "fbt_round_edges": 0,
+          "fbt_vertex_visits": 0,
+          "fbt_edge_visits": 0,
+          "fbt_arc_visits": 0,
+          "fbt_output_vertices": 0,
+          "path_init_vertices": 0,
+          "path_visit_vertices": 0,
+          "path_query_visits": 0,
+          "path_binary_search_calls": 0,
+          "path_binary_search_steps": 0,
+          "path_max_height": 0,
+          "median_entries": 0,
+          "lca_calls": 0,
+          "lca_queries": 0,
+          "lca_vertices": 0,
+          "lca_euler_entries": 0,
+          "lca_log_entries": 0,
+          "lca_block_scan_visits": 0,
+          "lca_sparse_cells": 0,
+          "lca_mask_slots": 0,
+          "lca_micro_tables": 0,
+          "lca_micro_cells": 0,
+          "initialized_slots": 131072,
+          "edge_materializations": 0,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 1,
+          "kkt_vertices": 65536,
+          "kkt_edges": 65535,
+          "current_depth": 0,
+          "max_depth": 1,
+          "root_after_two_vertices": 0,
+          "root_after_two_edges": 0,
+          "contraction_calls": 1,
+          "contraction_vertices": 65536,
+          "contraction_edges": 65535,
+          "contraction_vertex_visits": 262144,
+          "contraction_edge_visits": 65535,
+          "contraction_arc_visits": 131072,
+          "contraction_output_vertices": 0,
+          "contraction_output_edges": 0,
+          "isolation_calls": 0,
+          "isolation_vertex_visits": 0,
+          "isolation_edge_visits": 0,
+          "sampling_calls": 0,
+          "sampling_edge_visits": 0,
+          "sampled_edges": 0,
+          "kkt_edge_visits": 0,
+          "filtered_edges": 0,
+          "verifier_calls": 0,
+          "verifier_vertices": 0,
+          "verifier_edges": 0,
+          "verifier_forest_edges": 0,
+          "verifier_components": 0,
+          "verifier_tree_calls": 0,
+          "verifier_tree_vertices": 0,
+          "verifier_tree_edges": 0,
+          "verifier_vertex_visits": 0,
+          "verifier_edge_visits": 0,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 0,
+          "fbt_calls": 0,
+          "fbt_input_vertices": 0,
+          "fbt_rounds": 0,
+          "fbt_round_vertices": 0,
+          "fbt_round_edges": 0,
+          "fbt_vertex_visits": 0,
+          "fbt_edge_visits": 0,
+          "fbt_arc_visits": 0,
+          "fbt_output_vertices": 0,
+          "path_init_vertices": 0,
+          "path_visit_vertices": 0,
+          "path_query_visits": 0,
+          "path_binary_search_calls": 0,
+          "path_binary_search_steps": 0,
+          "path_max_height": 0,
+          "median_entries": 0,
+          "lca_calls": 0,
+          "lca_queries": 0,
+          "lca_vertices": 0,
+          "lca_euler_entries": 0,
+          "lca_log_entries": 0,
+          "lca_block_scan_visits": 0,
+          "lca_sparse_cells": 0,
+          "lca_mask_slots": 0,
+          "lca_micro_tables": 0,
+          "lca_micro_cells": 0,
+          "initialized_slots": 131072,
+          "edge_materializations": 0,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {}
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "leaf_shuffled4",
+        "n": 65536,
+        "m": 2097152,
+        "graph_seed": 19000013,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 7656309228708478945,
+        "threshold": 64,
+        "hot_vertices": 16384,
+        "hot_endpoints": 4145152,
+        "moved_vertices": 65530
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 15,
+          "kkt_vertices": 74315,
+          "kkt_edges": 2959679,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 4092,
+          "root_after_two_edges": 1695604,
+          "contraction_calls": 20,
+          "contraction_vertices": 92453,
+          "contraction_edges": 5280812,
+          "contraction_vertex_visits": 414872,
+          "contraction_edge_visits": 21048882,
+          "contraction_arc_visits": 184906,
+          "contraction_output_vertices": 22530,
+          "contraction_output_edges": 4029531,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 8791,
+          "isolation_edge_visits": 862528,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1708398,
+          "sampled_edges": 853849,
+          "kkt_edge_visits": 3421178,
+          "filtered_edges": 8678,
+          "verifier_calls": 7,
+          "verifier_vertices": 4392,
+          "verifier_edges": 1708398,
+          "verifier_forest_edges": 4382,
+          "verifier_components": 6,
+          "verifier_tree_calls": 5,
+          "verifier_tree_vertices": 4387,
+          "verifier_tree_edges": 1708394,
+          "verifier_vertex_visits": 5475,
+          "verifier_edge_visits": 5136112,
+          "verifier_arc_visits": 2,
+          "verifier_queries": 3416788,
+          "fbt_calls": 5,
+          "fbt_input_vertices": 4387,
+          "fbt_rounds": 13,
+          "fbt_round_vertices": 5462,
+          "fbt_round_edges": 5449,
+          "fbt_vertex_visits": 26235,
+          "fbt_edge_visits": 10898,
+          "fbt_arc_visits": 10924,
+          "fbt_output_vertices": 5467,
+          "path_init_vertices": 5467,
+          "path_visit_vertices": 5467,
+          "path_query_visits": 13667152,
+          "path_binary_search_calls": 5467,
+          "path_binary_search_steps": 4230,
+          "path_max_height": 5,
+          "median_entries": 99,
+          "lca_calls": 5,
+          "lca_queries": 1708394,
+          "lca_vertices": 5467,
+          "lca_euler_entries": 10929,
+          "lca_log_entries": 10934,
+          "lca_block_scan_visits": 23751,
+          "lca_sparse_cells": 20020,
+          "lca_mask_slots": 50,
+          "lca_micro_tables": 27,
+          "lca_micro_cells": 395,
+          "initialized_slots": 14239452,
+          "edge_materializations": 6981362,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 15,
+          "kkt_vertices": 74315,
+          "kkt_edges": 2959679,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 4092,
+          "root_after_two_edges": 1695604,
+          "contraction_calls": 20,
+          "contraction_vertices": 92453,
+          "contraction_edges": 5280812,
+          "contraction_vertex_visits": 414872,
+          "contraction_edge_visits": 21048882,
+          "contraction_arc_visits": 184906,
+          "contraction_output_vertices": 22530,
+          "contraction_output_edges": 4029531,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 8791,
+          "isolation_edge_visits": 862528,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1708398,
+          "sampled_edges": 853849,
+          "kkt_edge_visits": 3421178,
+          "filtered_edges": 8678,
+          "verifier_calls": 7,
+          "verifier_vertices": 4392,
+          "verifier_edges": 1708398,
+          "verifier_forest_edges": 4382,
+          "verifier_components": 6,
+          "verifier_tree_calls": 5,
+          "verifier_tree_vertices": 4387,
+          "verifier_tree_edges": 1708394,
+          "verifier_vertex_visits": 5475,
+          "verifier_edge_visits": 5136112,
+          "verifier_arc_visits": 2,
+          "verifier_queries": 3416788,
+          "fbt_calls": 5,
+          "fbt_input_vertices": 4387,
+          "fbt_rounds": 13,
+          "fbt_round_vertices": 5462,
+          "fbt_round_edges": 5449,
+          "fbt_vertex_visits": 26235,
+          "fbt_edge_visits": 10898,
+          "fbt_arc_visits": 10924,
+          "fbt_output_vertices": 5467,
+          "path_init_vertices": 5467,
+          "path_visit_vertices": 5467,
+          "path_query_visits": 13667152,
+          "path_binary_search_calls": 5467,
+          "path_binary_search_steps": 4230,
+          "path_max_height": 5,
+          "median_entries": 99,
+          "lca_calls": 5,
+          "lca_queries": 1708394,
+          "lca_vertices": 5467,
+          "lca_euler_entries": 10929,
+          "lca_log_entries": 10934,
+          "lca_block_scan_visits": 23751,
+          "lca_sparse_cells": 20020,
+          "lca_mask_slots": 50,
+          "lca_micro_tables": 27,
+          "lca_micro_cells": 395,
+          "initialized_slots": 14239452,
+          "edge_materializations": 6981362,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 15,
+          "kkt_vertices": 74342,
+          "kkt_edges": 2960906,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 4092,
+          "root_after_two_edges": 1695604,
+          "contraction_calls": 21,
+          "contraction_vertices": 92499,
+          "contraction_edges": 5290247,
+          "contraction_vertex_visits": 415118,
+          "contraction_edge_visits": 21087497,
+          "contraction_arc_visits": 184998,
+          "contraction_output_vertices": 22561,
+          "contraction_output_edges": 4039743,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 8810,
+          "isolation_edge_visits": 863754,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1710402,
+          "sampled_edges": 854873,
+          "kkt_edge_visits": 3425200,
+          "filtered_edges": 8881,
+          "verifier_calls": 7,
+          "verifier_vertices": 4404,
+          "verifier_edges": 1710402,
+          "verifier_forest_edges": 4396,
+          "verifier_components": 6,
+          "verifier_tree_calls": 6,
+          "verifier_tree_vertices": 4402,
+          "verifier_tree_edges": 1710401,
+          "verifier_vertex_visits": 5514,
+          "verifier_edge_visits": 5142219,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 3420802,
+          "fbt_calls": 6,
+          "fbt_input_vertices": 4402,
+          "fbt_rounds": 14,
+          "fbt_round_vertices": 5508,
+          "fbt_round_edges": 5494,
+          "fbt_vertex_visits": 26434,
+          "fbt_edge_visits": 10988,
+          "fbt_arc_visits": 11016,
+          "fbt_output_vertices": 5514,
+          "path_init_vertices": 5514,
+          "path_visit_vertices": 5514,
+          "path_query_visits": 13683208,
+          "path_binary_search_calls": 5514,
+          "path_binary_search_steps": 5086,
+          "path_max_height": 5,
+          "median_entries": 102,
+          "lca_calls": 6,
+          "lca_queries": 1710401,
+          "lca_vertices": 5514,
+          "lca_euler_entries": 11022,
+          "lca_log_entries": 11028,
+          "lca_block_scan_visits": 23957,
+          "lca_sparse_cells": 20188,
+          "lca_mask_slots": 51,
+          "lca_micro_tables": 25,
+          "lca_micro_cells": 355,
+          "initialized_slots": 14259873,
+          "edge_materializations": 6999351,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_vertices": {
+          "original": 74315,
+          "degree_packed": 74342
+        },
+        "kkt_edges": {
+          "original": 2959679,
+          "degree_packed": 2960906
+        },
+        "contraction_calls": {
+          "original": 20,
+          "degree_packed": 21
+        },
+        "contraction_vertices": {
+          "original": 92453,
+          "degree_packed": 92499
+        },
+        "contraction_edges": {
+          "original": 5280812,
+          "degree_packed": 5290247
+        },
+        "contraction_vertex_visits": {
+          "original": 414872,
+          "degree_packed": 415118
+        },
+        "contraction_edge_visits": {
+          "original": 21048882,
+          "degree_packed": 21087497
+        },
+        "contraction_arc_visits": {
+          "original": 184906,
+          "degree_packed": 184998
+        },
+        "contraction_output_vertices": {
+          "original": 22530,
+          "degree_packed": 22561
+        },
+        "contraction_output_edges": {
+          "original": 4029531,
+          "degree_packed": 4039743
+        },
+        "isolation_vertex_visits": {
+          "original": 8791,
+          "degree_packed": 8810
+        },
+        "isolation_edge_visits": {
+          "original": 862528,
+          "degree_packed": 863754
+        },
+        "sampling_edge_visits": {
+          "original": 1708398,
+          "degree_packed": 1710402
+        },
+        "sampled_edges": {
+          "original": 853849,
+          "degree_packed": 854873
+        },
+        "kkt_edge_visits": {
+          "original": 3421178,
+          "degree_packed": 3425200
+        },
+        "filtered_edges": {
+          "original": 8678,
+          "degree_packed": 8881
+        },
+        "verifier_vertices": {
+          "original": 4392,
+          "degree_packed": 4404
+        },
+        "verifier_edges": {
+          "original": 1708398,
+          "degree_packed": 1710402
+        },
+        "verifier_forest_edges": {
+          "original": 4382,
+          "degree_packed": 4396
+        },
+        "verifier_tree_calls": {
+          "original": 5,
+          "degree_packed": 6
+        },
+        "verifier_tree_vertices": {
+          "original": 4387,
+          "degree_packed": 4402
+        },
+        "verifier_tree_edges": {
+          "original": 1708394,
+          "degree_packed": 1710401
+        },
+        "verifier_vertex_visits": {
+          "original": 5475,
+          "degree_packed": 5514
+        },
+        "verifier_edge_visits": {
+          "original": 5136112,
+          "degree_packed": 5142219
+        },
+        "verifier_arc_visits": {
+          "original": 2,
+          "degree_packed": 0
+        },
+        "verifier_queries": {
+          "original": 3416788,
+          "degree_packed": 3420802
+        },
+        "fbt_calls": {
+          "original": 5,
+          "degree_packed": 6
+        },
+        "fbt_input_vertices": {
+          "original": 4387,
+          "degree_packed": 4402
+        },
+        "fbt_rounds": {
+          "original": 13,
+          "degree_packed": 14
+        },
+        "fbt_round_vertices": {
+          "original": 5462,
+          "degree_packed": 5508
+        },
+        "fbt_round_edges": {
+          "original": 5449,
+          "degree_packed": 5494
+        },
+        "fbt_vertex_visits": {
+          "original": 26235,
+          "degree_packed": 26434
+        },
+        "fbt_edge_visits": {
+          "original": 10898,
+          "degree_packed": 10988
+        },
+        "fbt_arc_visits": {
+          "original": 10924,
+          "degree_packed": 11016
+        },
+        "fbt_output_vertices": {
+          "original": 5467,
+          "degree_packed": 5514
+        },
+        "path_init_vertices": {
+          "original": 5467,
+          "degree_packed": 5514
+        },
+        "path_visit_vertices": {
+          "original": 5467,
+          "degree_packed": 5514
+        },
+        "path_query_visits": {
+          "original": 13667152,
+          "degree_packed": 13683208
+        },
+        "path_binary_search_calls": {
+          "original": 5467,
+          "degree_packed": 5514
+        },
+        "path_binary_search_steps": {
+          "original": 4230,
+          "degree_packed": 5086
+        },
+        "median_entries": {
+          "original": 99,
+          "degree_packed": 102
+        },
+        "lca_calls": {
+          "original": 5,
+          "degree_packed": 6
+        },
+        "lca_queries": {
+          "original": 1708394,
+          "degree_packed": 1710401
+        },
+        "lca_vertices": {
+          "original": 5467,
+          "degree_packed": 5514
+        },
+        "lca_euler_entries": {
+          "original": 10929,
+          "degree_packed": 11022
+        },
+        "lca_log_entries": {
+          "original": 10934,
+          "degree_packed": 11028
+        },
+        "lca_block_scan_visits": {
+          "original": 23751,
+          "degree_packed": 23957
+        },
+        "lca_sparse_cells": {
+          "original": 20020,
+          "degree_packed": 20188
+        },
+        "lca_mask_slots": {
+          "original": 50,
+          "degree_packed": 51
+        },
+        "lca_micro_tables": {
+          "original": 27,
+          "degree_packed": 25
+        },
+        "lca_micro_cells": {
+          "original": 395,
+          "degree_packed": 355
+        },
+        "initialized_slots": {
+          "original": 14239452,
+          "degree_packed": 14259873
+        },
+        "edge_materializations": {
+          "original": 6981362,
+          "degree_packed": 6999351
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "random_32",
+        "n": 65536,
+        "m": 2097152,
+        "graph_seed": 19000013,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 7571750710155588505,
+        "threshold": 64,
+        "hot_vertices": 33820,
+        "hot_endpoints": 2373027,
+        "moved_vertices": 65535
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 13,
+          "kkt_vertices": 72684,
+          "kkt_edges": 2826101,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 3374,
+          "root_after_two_edges": 1437878,
+          "contraction_calls": 19,
+          "contraction_vertices": 90372,
+          "contraction_edges": 5012184,
+          "contraction_vertex_visits": 404014,
+          "contraction_edge_visits": 19974259,
+          "contraction_arc_visits": 180744,
+          "contraction_output_vertices": 21263,
+          "contraction_output_edges": 3630523,
+          "isolation_calls": 12,
+          "isolation_vertex_visits": 7152,
+          "isolation_edge_visits": 728949,
+          "sampling_calls": 6,
+          "sampling_edge_visits": 1444440,
+          "sampled_edges": 721700,
+          "kkt_edge_visits": 2892448,
+          "filtered_edges": 7249,
+          "verifier_calls": 6,
+          "verifier_vertices": 3575,
+          "verifier_edges": 1444440,
+          "verifier_forest_edges": 3568,
+          "verifier_components": 5,
+          "verifier_tree_calls": 5,
+          "verifier_tree_vertices": 3573,
+          "verifier_tree_edges": 1444439,
+          "verifier_vertex_visits": 4360,
+          "verifier_edge_visits": 4342027,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 2888878,
+          "fbt_calls": 5,
+          "fbt_input_vertices": 3573,
+          "fbt_rounds": 12,
+          "fbt_round_vertices": 4355,
+          "fbt_round_edges": 4343,
+          "fbt_vertex_visits": 20993,
+          "fbt_edge_visits": 8686,
+          "fbt_arc_visits": 8710,
+          "fbt_output_vertices": 4360,
+          "path_init_vertices": 4360,
+          "path_visit_vertices": 4360,
+          "path_query_visits": 11555512,
+          "path_binary_search_calls": 4360,
+          "path_binary_search_steps": 2600,
+          "path_max_height": 4,
+          "median_entries": 67,
+          "lca_calls": 5,
+          "lca_queries": 1444439,
+          "lca_vertices": 4360,
+          "lca_euler_entries": 8715,
+          "lca_log_entries": 8720,
+          "lca_block_scan_visits": 18970,
+          "lca_sparse_cells": 16236,
+          "lca_mask_slots": 42,
+          "lca_micro_tables": 21,
+          "lca_micro_cells": 281,
+          "initialized_slots": 12617298,
+          "edge_materializations": 6235009,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 13,
+          "kkt_vertices": 72684,
+          "kkt_edges": 2826101,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 3374,
+          "root_after_two_edges": 1437878,
+          "contraction_calls": 19,
+          "contraction_vertices": 90372,
+          "contraction_edges": 5012184,
+          "contraction_vertex_visits": 404014,
+          "contraction_edge_visits": 19974259,
+          "contraction_arc_visits": 180744,
+          "contraction_output_vertices": 21263,
+          "contraction_output_edges": 3630523,
+          "isolation_calls": 12,
+          "isolation_vertex_visits": 7152,
+          "isolation_edge_visits": 728949,
+          "sampling_calls": 6,
+          "sampling_edge_visits": 1444440,
+          "sampled_edges": 721700,
+          "kkt_edge_visits": 2892448,
+          "filtered_edges": 7249,
+          "verifier_calls": 6,
+          "verifier_vertices": 3575,
+          "verifier_edges": 1444440,
+          "verifier_forest_edges": 3568,
+          "verifier_components": 5,
+          "verifier_tree_calls": 5,
+          "verifier_tree_vertices": 3573,
+          "verifier_tree_edges": 1444439,
+          "verifier_vertex_visits": 4360,
+          "verifier_edge_visits": 4342027,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 2888878,
+          "fbt_calls": 5,
+          "fbt_input_vertices": 3573,
+          "fbt_rounds": 12,
+          "fbt_round_vertices": 4355,
+          "fbt_round_edges": 4343,
+          "fbt_vertex_visits": 20993,
+          "fbt_edge_visits": 8686,
+          "fbt_arc_visits": 8710,
+          "fbt_output_vertices": 4360,
+          "path_init_vertices": 4360,
+          "path_visit_vertices": 4360,
+          "path_query_visits": 11555512,
+          "path_binary_search_calls": 4360,
+          "path_binary_search_steps": 2600,
+          "path_max_height": 4,
+          "median_entries": 67,
+          "lca_calls": 5,
+          "lca_queries": 1444439,
+          "lca_vertices": 4360,
+          "lca_euler_entries": 8715,
+          "lca_log_entries": 8720,
+          "lca_block_scan_visits": 18970,
+          "lca_sparse_cells": 16236,
+          "lca_mask_slots": 42,
+          "lca_micro_tables": 21,
+          "lca_micro_cells": 281,
+          "initialized_slots": 12617298,
+          "edge_materializations": 6235009,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 15,
+          "kkt_vertices": 72713,
+          "kkt_edges": 2826347,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 3374,
+          "root_after_two_edges": 1437878,
+          "contraction_calls": 23,
+          "contraction_vertices": 90392,
+          "contraction_edges": 5007057,
+          "contraction_vertex_visits": 404104,
+          "contraction_edge_visits": 19955259,
+          "contraction_arc_visits": 180784,
+          "contraction_output_vertices": 21268,
+          "contraction_output_edges": 3625988,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 7182,
+          "isolation_edge_visits": 729197,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1445278,
+          "sampled_edges": 722119,
+          "kkt_edge_visits": 2894137,
+          "filtered_edges": 7076,
+          "verifier_calls": 7,
+          "verifier_vertices": 3589,
+          "verifier_edges": 1445278,
+          "verifier_forest_edges": 3581,
+          "verifier_components": 8,
+          "verifier_tree_calls": 7,
+          "verifier_tree_vertices": 3588,
+          "verifier_tree_edges": 1445275,
+          "verifier_vertex_visits": 4392,
+          "verifier_edge_visits": 4344588,
+          "verifier_arc_visits": 4,
+          "verifier_queries": 2890550,
+          "fbt_calls": 7,
+          "fbt_input_vertices": 3588,
+          "fbt_rounds": 16,
+          "fbt_round_vertices": 4375,
+          "fbt_round_edges": 4359,
+          "fbt_vertex_visits": 21088,
+          "fbt_edge_visits": 8718,
+          "fbt_arc_visits": 8750,
+          "fbt_output_vertices": 4382,
+          "path_init_vertices": 4382,
+          "path_visit_vertices": 4382,
+          "path_query_visits": 11562200,
+          "path_binary_search_calls": 4382,
+          "path_binary_search_steps": 4769,
+          "path_max_height": 6,
+          "median_entries": 169,
+          "lca_calls": 7,
+          "lca_queries": 1445275,
+          "lca_vertices": 4382,
+          "lca_euler_entries": 8757,
+          "lca_log_entries": 8764,
+          "lca_block_scan_visits": 19054,
+          "lca_sparse_cells": 16180,
+          "lca_mask_slots": 48,
+          "lca_micro_tables": 26,
+          "lca_micro_cells": 340,
+          "initialized_slots": 12617037,
+          "edge_materializations": 6234852,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_calls": {
+          "original": 13,
+          "degree_packed": 15
+        },
+        "kkt_vertices": {
+          "original": 72684,
+          "degree_packed": 72713
+        },
+        "kkt_edges": {
+          "original": 2826101,
+          "degree_packed": 2826347
+        },
+        "contraction_calls": {
+          "original": 19,
+          "degree_packed": 23
+        },
+        "contraction_vertices": {
+          "original": 90372,
+          "degree_packed": 90392
+        },
+        "contraction_edges": {
+          "original": 5012184,
+          "degree_packed": 5007057
+        },
+        "contraction_vertex_visits": {
+          "original": 404014,
+          "degree_packed": 404104
+        },
+        "contraction_edge_visits": {
+          "original": 19974259,
+          "degree_packed": 19955259
+        },
+        "contraction_arc_visits": {
+          "original": 180744,
+          "degree_packed": 180784
+        },
+        "contraction_output_vertices": {
+          "original": 21263,
+          "degree_packed": 21268
+        },
+        "contraction_output_edges": {
+          "original": 3630523,
+          "degree_packed": 3625988
+        },
+        "isolation_calls": {
+          "original": 12,
+          "degree_packed": 14
+        },
+        "isolation_vertex_visits": {
+          "original": 7152,
+          "degree_packed": 7182
+        },
+        "isolation_edge_visits": {
+          "original": 728949,
+          "degree_packed": 729197
+        },
+        "sampling_calls": {
+          "original": 6,
+          "degree_packed": 7
+        },
+        "sampling_edge_visits": {
+          "original": 1444440,
+          "degree_packed": 1445278
+        },
+        "sampled_edges": {
+          "original": 721700,
+          "degree_packed": 722119
+        },
+        "kkt_edge_visits": {
+          "original": 2892448,
+          "degree_packed": 2894137
+        },
+        "filtered_edges": {
+          "original": 7249,
+          "degree_packed": 7076
+        },
+        "verifier_calls": {
+          "original": 6,
+          "degree_packed": 7
+        },
+        "verifier_vertices": {
+          "original": 3575,
+          "degree_packed": 3589
+        },
+        "verifier_edges": {
+          "original": 1444440,
+          "degree_packed": 1445278
+        },
+        "verifier_forest_edges": {
+          "original": 3568,
+          "degree_packed": 3581
+        },
+        "verifier_components": {
+          "original": 5,
+          "degree_packed": 8
+        },
+        "verifier_tree_calls": {
+          "original": 5,
+          "degree_packed": 7
+        },
+        "verifier_tree_vertices": {
+          "original": 3573,
+          "degree_packed": 3588
+        },
+        "verifier_tree_edges": {
+          "original": 1444439,
+          "degree_packed": 1445275
+        },
+        "verifier_vertex_visits": {
+          "original": 4360,
+          "degree_packed": 4392
+        },
+        "verifier_edge_visits": {
+          "original": 4342027,
+          "degree_packed": 4344588
+        },
+        "verifier_arc_visits": {
+          "original": 0,
+          "degree_packed": 4
+        },
+        "verifier_queries": {
+          "original": 2888878,
+          "degree_packed": 2890550
+        },
+        "fbt_calls": {
+          "original": 5,
+          "degree_packed": 7
+        },
+        "fbt_input_vertices": {
+          "original": 3573,
+          "degree_packed": 3588
+        },
+        "fbt_rounds": {
+          "original": 12,
+          "degree_packed": 16
+        },
+        "fbt_round_vertices": {
+          "original": 4355,
+          "degree_packed": 4375
+        },
+        "fbt_round_edges": {
+          "original": 4343,
+          "degree_packed": 4359
+        },
+        "fbt_vertex_visits": {
+          "original": 20993,
+          "degree_packed": 21088
+        },
+        "fbt_edge_visits": {
+          "original": 8686,
+          "degree_packed": 8718
+        },
+        "fbt_arc_visits": {
+          "original": 8710,
+          "degree_packed": 8750
+        },
+        "fbt_output_vertices": {
+          "original": 4360,
+          "degree_packed": 4382
+        },
+        "path_init_vertices": {
+          "original": 4360,
+          "degree_packed": 4382
+        },
+        "path_visit_vertices": {
+          "original": 4360,
+          "degree_packed": 4382
+        },
+        "path_query_visits": {
+          "original": 11555512,
+          "degree_packed": 11562200
+        },
+        "path_binary_search_calls": {
+          "original": 4360,
+          "degree_packed": 4382
+        },
+        "path_binary_search_steps": {
+          "original": 2600,
+          "degree_packed": 4769
+        },
+        "path_max_height": {
+          "original": 4,
+          "degree_packed": 6
+        },
+        "median_entries": {
+          "original": 67,
+          "degree_packed": 169
+        },
+        "lca_calls": {
+          "original": 5,
+          "degree_packed": 7
+        },
+        "lca_queries": {
+          "original": 1444439,
+          "degree_packed": 1445275
+        },
+        "lca_vertices": {
+          "original": 4360,
+          "degree_packed": 4382
+        },
+        "lca_euler_entries": {
+          "original": 8715,
+          "degree_packed": 8757
+        },
+        "lca_log_entries": {
+          "original": 8720,
+          "degree_packed": 8764
+        },
+        "lca_block_scan_visits": {
+          "original": 18970,
+          "degree_packed": 19054
+        },
+        "lca_sparse_cells": {
+          "original": 16236,
+          "degree_packed": 16180
+        },
+        "lca_mask_slots": {
+          "original": 42,
+          "degree_packed": 48
+        },
+        "lca_micro_tables": {
+          "original": 21,
+          "degree_packed": 26
+        },
+        "lca_micro_cells": {
+          "original": 281,
+          "degree_packed": 340
+        },
+        "initialized_slots": {
+          "original": 12617298,
+          "degree_packed": 12617037
+        },
+        "edge_materializations": {
+          "original": 6235009,
+          "degree_packed": 6234852
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "random_32",
+        "n": 65536,
+        "m": 2097152,
+        "graph_seed": 19000043,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 12106654910495683269,
+        "threshold": 64,
+        "hot_vertices": 33570,
+        "hot_endpoints": 2357360,
+        "moved_vertices": 65534
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 15,
+          "kkt_vertices": 72685,
+          "kkt_edges": 2829462,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 3369,
+          "root_after_two_edges": 1444254,
+          "contraction_calls": 22,
+          "contraction_vertices": 90279,
+          "contraction_edges": 5015927,
+          "contraction_vertex_visits": 403454,
+          "contraction_edge_visits": 19990605,
+          "contraction_arc_visits": 180558,
+          "contraction_output_vertices": 21169,
+          "contraction_output_edges": 3637817,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 7155,
+          "isolation_edge_visits": 732313,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1451352,
+          "sampled_edges": 725156,
+          "kkt_edge_visits": 2906271,
+          "filtered_edges": 7154,
+          "verifier_calls": 7,
+          "verifier_vertices": 3575,
+          "verifier_edges": 1451352,
+          "verifier_forest_edges": 3567,
+          "verifier_components": 8,
+          "verifier_tree_calls": 7,
+          "verifier_tree_vertices": 3574,
+          "verifier_tree_edges": 1451351,
+          "verifier_vertex_visits": 4402,
+          "verifier_edge_visits": 4362838,
+          "verifier_arc_visits": 6,
+          "verifier_queries": 2902702,
+          "fbt_calls": 7,
+          "fbt_input_vertices": 3574,
+          "fbt_rounds": 15,
+          "fbt_round_vertices": 4383,
+          "fbt_round_edges": 4368,
+          "fbt_vertex_visits": 21106,
+          "fbt_edge_visits": 8736,
+          "fbt_arc_visits": 8766,
+          "fbt_output_vertices": 4390,
+          "path_init_vertices": 4390,
+          "path_visit_vertices": 4390,
+          "path_query_visits": 11610808,
+          "path_binary_search_calls": 4390,
+          "path_binary_search_steps": 3322,
+          "path_max_height": 5,
+          "median_entries": 105,
+          "lca_calls": 7,
+          "lca_queries": 1451351,
+          "lca_vertices": 4390,
+          "lca_euler_entries": 8773,
+          "lca_log_entries": 8780,
+          "lca_block_scan_visits": 19088,
+          "lca_sparse_cells": 16215,
+          "lca_mask_slots": 48,
+          "lca_micro_tables": 26,
+          "lca_micro_cells": 340,
+          "initialized_slots": 12655492,
+          "edge_materializations": 6254212,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 15,
+          "kkt_vertices": 72685,
+          "kkt_edges": 2829462,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 3369,
+          "root_after_two_edges": 1444254,
+          "contraction_calls": 22,
+          "contraction_vertices": 90279,
+          "contraction_edges": 5015927,
+          "contraction_vertex_visits": 403454,
+          "contraction_edge_visits": 19990605,
+          "contraction_arc_visits": 180558,
+          "contraction_output_vertices": 21169,
+          "contraction_output_edges": 3637817,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 7155,
+          "isolation_edge_visits": 732313,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1451352,
+          "sampled_edges": 725156,
+          "kkt_edge_visits": 2906271,
+          "filtered_edges": 7154,
+          "verifier_calls": 7,
+          "verifier_vertices": 3575,
+          "verifier_edges": 1451352,
+          "verifier_forest_edges": 3567,
+          "verifier_components": 8,
+          "verifier_tree_calls": 7,
+          "verifier_tree_vertices": 3574,
+          "verifier_tree_edges": 1451351,
+          "verifier_vertex_visits": 4402,
+          "verifier_edge_visits": 4362838,
+          "verifier_arc_visits": 6,
+          "verifier_queries": 2902702,
+          "fbt_calls": 7,
+          "fbt_input_vertices": 3574,
+          "fbt_rounds": 15,
+          "fbt_round_vertices": 4383,
+          "fbt_round_edges": 4368,
+          "fbt_vertex_visits": 21106,
+          "fbt_edge_visits": 8736,
+          "fbt_arc_visits": 8766,
+          "fbt_output_vertices": 4390,
+          "path_init_vertices": 4390,
+          "path_visit_vertices": 4390,
+          "path_query_visits": 11610808,
+          "path_binary_search_calls": 4390,
+          "path_binary_search_steps": 3322,
+          "path_max_height": 5,
+          "median_entries": 105,
+          "lca_calls": 7,
+          "lca_queries": 1451351,
+          "lca_vertices": 4390,
+          "lca_euler_entries": 8773,
+          "lca_log_entries": 8780,
+          "lca_block_scan_visits": 19088,
+          "lca_sparse_cells": 16215,
+          "lca_mask_slots": 48,
+          "lca_micro_tables": 26,
+          "lca_micro_cells": 340,
+          "initialized_slots": 12655492,
+          "edge_materializations": 6254212,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 15,
+          "kkt_vertices": 72652,
+          "kkt_edges": 2828706,
+          "current_depth": 0,
+          "max_depth": 4,
+          "root_after_two_vertices": 3369,
+          "root_after_two_edges": 1444254,
+          "contraction_calls": 21,
+          "contraction_vertices": 90209,
+          "contraction_edges": 5006440,
+          "contraction_vertex_visits": 403070,
+          "contraction_edge_visits": 19952354,
+          "contraction_arc_visits": 180418,
+          "contraction_output_vertices": 21117,
+          "contraction_output_edges": 3627636,
+          "isolation_calls": 14,
+          "isolation_vertex_visits": 7128,
+          "isolation_edge_visits": 731556,
+          "sampling_calls": 7,
+          "sampling_edge_visits": 1449902,
+          "sampled_edges": 724428,
+          "kkt_edge_visits": 2903354,
+          "filtered_edges": 7126,
+          "verifier_calls": 7,
+          "verifier_vertices": 3560,
+          "verifier_edges": 1449902,
+          "verifier_forest_edges": 3550,
+          "verifier_components": 8,
+          "verifier_tree_calls": 6,
+          "verifier_tree_vertices": 3556,
+          "verifier_tree_edges": 1449897,
+          "verifier_vertex_visits": 4335,
+          "verifier_edge_visits": 4358329,
+          "verifier_arc_visits": 4,
+          "verifier_queries": 2899794,
+          "fbt_calls": 6,
+          "fbt_input_vertices": 3556,
+          "fbt_rounds": 14,
+          "fbt_round_vertices": 4313,
+          "fbt_round_edges": 4299,
+          "fbt_vertex_visits": 20808,
+          "fbt_edge_visits": 8598,
+          "fbt_arc_visits": 8626,
+          "fbt_output_vertices": 4319,
+          "path_init_vertices": 4319,
+          "path_visit_vertices": 4319,
+          "path_query_visits": 11599176,
+          "path_binary_search_calls": 4319,
+          "path_binary_search_steps": 3830,
+          "path_max_height": 5,
+          "median_entries": 102,
+          "lca_calls": 6,
+          "lca_queries": 1449897,
+          "lca_vertices": 4319,
+          "lca_euler_entries": 8632,
+          "lca_log_entries": 8638,
+          "lca_block_scan_visits": 18790,
+          "lca_sparse_cells": 16075,
+          "lca_mask_slots": 43,
+          "lca_micro_tables": 24,
+          "lca_micro_cells": 324,
+          "initialized_slots": 12637255,
+          "edge_materializations": 6235246,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_vertices": {
+          "original": 72685,
+          "degree_packed": 72652
+        },
+        "kkt_edges": {
+          "original": 2829462,
+          "degree_packed": 2828706
+        },
+        "contraction_calls": {
+          "original": 22,
+          "degree_packed": 21
+        },
+        "contraction_vertices": {
+          "original": 90279,
+          "degree_packed": 90209
+        },
+        "contraction_edges": {
+          "original": 5015927,
+          "degree_packed": 5006440
+        },
+        "contraction_vertex_visits": {
+          "original": 403454,
+          "degree_packed": 403070
+        },
+        "contraction_edge_visits": {
+          "original": 19990605,
+          "degree_packed": 19952354
+        },
+        "contraction_arc_visits": {
+          "original": 180558,
+          "degree_packed": 180418
+        },
+        "contraction_output_vertices": {
+          "original": 21169,
+          "degree_packed": 21117
+        },
+        "contraction_output_edges": {
+          "original": 3637817,
+          "degree_packed": 3627636
+        },
+        "isolation_vertex_visits": {
+          "original": 7155,
+          "degree_packed": 7128
+        },
+        "isolation_edge_visits": {
+          "original": 732313,
+          "degree_packed": 731556
+        },
+        "sampling_edge_visits": {
+          "original": 1451352,
+          "degree_packed": 1449902
+        },
+        "sampled_edges": {
+          "original": 725156,
+          "degree_packed": 724428
+        },
+        "kkt_edge_visits": {
+          "original": 2906271,
+          "degree_packed": 2903354
+        },
+        "filtered_edges": {
+          "original": 7154,
+          "degree_packed": 7126
+        },
+        "verifier_vertices": {
+          "original": 3575,
+          "degree_packed": 3560
+        },
+        "verifier_edges": {
+          "original": 1451352,
+          "degree_packed": 1449902
+        },
+        "verifier_forest_edges": {
+          "original": 3567,
+          "degree_packed": 3550
+        },
+        "verifier_tree_calls": {
+          "original": 7,
+          "degree_packed": 6
+        },
+        "verifier_tree_vertices": {
+          "original": 3574,
+          "degree_packed": 3556
+        },
+        "verifier_tree_edges": {
+          "original": 1451351,
+          "degree_packed": 1449897
+        },
+        "verifier_vertex_visits": {
+          "original": 4402,
+          "degree_packed": 4335
+        },
+        "verifier_edge_visits": {
+          "original": 4362838,
+          "degree_packed": 4358329
+        },
+        "verifier_arc_visits": {
+          "original": 6,
+          "degree_packed": 4
+        },
+        "verifier_queries": {
+          "original": 2902702,
+          "degree_packed": 2899794
+        },
+        "fbt_calls": {
+          "original": 7,
+          "degree_packed": 6
+        },
+        "fbt_input_vertices": {
+          "original": 3574,
+          "degree_packed": 3556
+        },
+        "fbt_rounds": {
+          "original": 15,
+          "degree_packed": 14
+        },
+        "fbt_round_vertices": {
+          "original": 4383,
+          "degree_packed": 4313
+        },
+        "fbt_round_edges": {
+          "original": 4368,
+          "degree_packed": 4299
+        },
+        "fbt_vertex_visits": {
+          "original": 21106,
+          "degree_packed": 20808
+        },
+        "fbt_edge_visits": {
+          "original": 8736,
+          "degree_packed": 8598
+        },
+        "fbt_arc_visits": {
+          "original": 8766,
+          "degree_packed": 8626
+        },
+        "fbt_output_vertices": {
+          "original": 4390,
+          "degree_packed": 4319
+        },
+        "path_init_vertices": {
+          "original": 4390,
+          "degree_packed": 4319
+        },
+        "path_visit_vertices": {
+          "original": 4390,
+          "degree_packed": 4319
+        },
+        "path_query_visits": {
+          "original": 11610808,
+          "degree_packed": 11599176
+        },
+        "path_binary_search_calls": {
+          "original": 4390,
+          "degree_packed": 4319
+        },
+        "path_binary_search_steps": {
+          "original": 3322,
+          "degree_packed": 3830
+        },
+        "median_entries": {
+          "original": 105,
+          "degree_packed": 102
+        },
+        "lca_calls": {
+          "original": 7,
+          "degree_packed": 6
+        },
+        "lca_queries": {
+          "original": 1451351,
+          "degree_packed": 1449897
+        },
+        "lca_vertices": {
+          "original": 4390,
+          "degree_packed": 4319
+        },
+        "lca_euler_entries": {
+          "original": 8773,
+          "degree_packed": 8632
+        },
+        "lca_log_entries": {
+          "original": 8780,
+          "degree_packed": 8638
+        },
+        "lca_block_scan_visits": {
+          "original": 19088,
+          "degree_packed": 18790
+        },
+        "lca_sparse_cells": {
+          "original": 16215,
+          "degree_packed": 16075
+        },
+        "lca_mask_slots": {
+          "original": 48,
+          "degree_packed": 43
+        },
+        "lca_micro_tables": {
+          "original": 26,
+          "degree_packed": 24
+        },
+        "lca_micro_cells": {
+          "original": 340,
+          "degree_packed": 324
+        },
+        "initialized_slots": {
+          "original": 12655492,
+          "degree_packed": 12637255
+        },
+        "edge_materializations": {
+          "original": 6254212,
+          "degree_packed": 6235246
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "leaf_hierarchy4",
+        "n": 65536,
+        "m": 2097152,
+        "graph_seed": 19000043,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 7512930490663393127,
+        "threshold": 64,
+        "hot_vertices": 16384,
+        "hot_endpoints": 4145152,
+        "moved_vertices": 65530
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 37,
+          "kkt_vertices": 89247,
+          "kkt_edges": 3222954,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 8192,
+          "root_after_two_edges": 1993970,
+          "contraction_calls": 63,
+          "contraction_vertices": 115092,
+          "contraction_edges": 6151666,
+          "contraction_vertex_visits": 535790,
+          "contraction_edge_visits": 24526951,
+          "contraction_arc_visits": 230184,
+          "contraction_output_vertices": 37711,
+          "contraction_output_edges": 5132769,
+          "isolation_calls": 36,
+          "isolation_vertex_visits": 26299,
+          "isolation_edge_visits": 1132056,
+          "sampling_calls": 18,
+          "sampling_edge_visits": 2204057,
+          "sampled_edges": 1102194,
+          "kkt_edge_visits": 4419943,
+          "filtered_edges": 23608,
+          "verifier_calls": 18,
+          "verifier_vertices": 11866,
+          "verifier_edges": 2204057,
+          "verifier_forest_edges": 11829,
+          "verifier_components": 33,
+          "verifier_tree_calls": 16,
+          "verifier_tree_vertices": 11845,
+          "verifier_tree_edges": 2203963,
+          "verifier_vertex_visits": 21952,
+          "verifier_edge_visits": 6675731,
+          "verifier_arc_visits": 5086,
+          "verifier_queries": 4407926,
+          "fbt_calls": 16,
+          "fbt_input_vertices": 11845,
+          "fbt_rounds": 48,
+          "fbt_round_vertices": 16790,
+          "fbt_round_edges": 16742,
+          "fbt_vertex_visits": 79005,
+          "fbt_edge_visits": 33484,
+          "fbt_arc_visits": 33580,
+          "fbt_output_vertices": 16806,
+          "path_init_vertices": 16806,
+          "path_visit_vertices": 16806,
+          "path_query_visits": 17631704,
+          "path_binary_search_calls": 16806,
+          "path_binary_search_steps": 17224,
+          "path_max_height": 6,
+          "median_entries": 484,
+          "lca_calls": 16,
+          "lca_queries": 2203963,
+          "lca_vertices": 16806,
+          "lca_euler_entries": 33596,
+          "lca_log_entries": 33612,
+          "lca_block_scan_visits": 72521,
+          "lca_sparse_cells": 57794,
+          "lca_mask_slots": 167,
+          "lca_micro_tables": 103,
+          "lca_micro_cells": 1694,
+          "initialized_slots": 17961024,
+          "edge_materializations": 8819960,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 37,
+          "kkt_vertices": 89247,
+          "kkt_edges": 3222954,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 8192,
+          "root_after_two_edges": 1993970,
+          "contraction_calls": 63,
+          "contraction_vertices": 115092,
+          "contraction_edges": 6151666,
+          "contraction_vertex_visits": 535790,
+          "contraction_edge_visits": 24526951,
+          "contraction_arc_visits": 230184,
+          "contraction_output_vertices": 37711,
+          "contraction_output_edges": 5132769,
+          "isolation_calls": 36,
+          "isolation_vertex_visits": 26299,
+          "isolation_edge_visits": 1132056,
+          "sampling_calls": 18,
+          "sampling_edge_visits": 2204057,
+          "sampled_edges": 1102194,
+          "kkt_edge_visits": 4419943,
+          "filtered_edges": 23608,
+          "verifier_calls": 18,
+          "verifier_vertices": 11866,
+          "verifier_edges": 2204057,
+          "verifier_forest_edges": 11829,
+          "verifier_components": 33,
+          "verifier_tree_calls": 16,
+          "verifier_tree_vertices": 11845,
+          "verifier_tree_edges": 2203963,
+          "verifier_vertex_visits": 21952,
+          "verifier_edge_visits": 6675731,
+          "verifier_arc_visits": 5086,
+          "verifier_queries": 4407926,
+          "fbt_calls": 16,
+          "fbt_input_vertices": 11845,
+          "fbt_rounds": 48,
+          "fbt_round_vertices": 16790,
+          "fbt_round_edges": 16742,
+          "fbt_vertex_visits": 79005,
+          "fbt_edge_visits": 33484,
+          "fbt_arc_visits": 33580,
+          "fbt_output_vertices": 16806,
+          "path_init_vertices": 16806,
+          "path_visit_vertices": 16806,
+          "path_query_visits": 17631704,
+          "path_binary_search_calls": 16806,
+          "path_binary_search_steps": 17224,
+          "path_max_height": 6,
+          "median_entries": 484,
+          "lca_calls": 16,
+          "lca_queries": 2203963,
+          "lca_vertices": 16806,
+          "lca_euler_entries": 33596,
+          "lca_log_entries": 33612,
+          "lca_block_scan_visits": 72521,
+          "lca_sparse_cells": 57794,
+          "lca_mask_slots": 167,
+          "lca_micro_tables": 103,
+          "lca_micro_cells": 1694,
+          "initialized_slots": 17961024,
+          "edge_materializations": 8819960,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 41,
+          "kkt_vertices": 89300,
+          "kkt_edges": 3227384,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 8192,
+          "root_after_two_edges": 1993970,
+          "contraction_calls": 66,
+          "contraction_vertices": 115091,
+          "contraction_edges": 6151475,
+          "contraction_vertex_visits": 535730,
+          "contraction_edge_visits": 24526111,
+          "contraction_arc_visits": 230182,
+          "contraction_output_vertices": 37683,
+          "contraction_output_edges": 5136076,
+          "isolation_calls": 40,
+          "isolation_vertex_visits": 26479,
+          "isolation_edge_visits": 1137103,
+          "sampling_calls": 20,
+          "sampling_edge_visits": 2211985,
+          "sampled_edges": 1106223,
+          "kkt_edge_visits": 4435825,
+          "filtered_edges": 24009,
+          "verifier_calls": 20,
+          "verifier_vertices": 11892,
+          "verifier_edges": 2211985,
+          "verifier_forest_edges": 11855,
+          "verifier_components": 30,
+          "verifier_tree_calls": 17,
+          "verifier_tree_vertices": 11872,
+          "verifier_tree_edges": 2211887,
+          "verifier_vertex_visits": 22198,
+          "verifier_edge_visits": 6701876,
+          "verifier_arc_visits": 5344,
+          "verifier_queries": 4423774,
+          "fbt_calls": 17,
+          "fbt_input_vertices": 11872,
+          "fbt_rounds": 51,
+          "fbt_round_vertices": 16789,
+          "fbt_round_edges": 16738,
+          "fbt_vertex_visits": 79028,
+          "fbt_edge_visits": 33476,
+          "fbt_arc_visits": 33578,
+          "fbt_output_vertices": 16806,
+          "path_init_vertices": 16806,
+          "path_visit_vertices": 16806,
+          "path_query_visits": 17695096,
+          "path_binary_search_calls": 16806,
+          "path_binary_search_steps": 16936,
+          "path_max_height": 6,
+          "median_entries": 467,
+          "lca_calls": 17,
+          "lca_queries": 2211887,
+          "lca_vertices": 16806,
+          "lca_euler_entries": 33595,
+          "lca_log_entries": 33612,
+          "lca_block_scan_visits": 72533,
+          "lca_sparse_cells": 57872,
+          "lca_mask_slots": 168,
+          "lca_micro_tables": 104,
+          "lca_micro_cells": 1695,
+          "initialized_slots": 18002228,
+          "edge_materializations": 8832668,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_calls": {
+          "original": 37,
+          "degree_packed": 41
+        },
+        "kkt_vertices": {
+          "original": 89247,
+          "degree_packed": 89300
+        },
+        "kkt_edges": {
+          "original": 3222954,
+          "degree_packed": 3227384
+        },
+        "contraction_calls": {
+          "original": 63,
+          "degree_packed": 66
+        },
+        "contraction_vertices": {
+          "original": 115092,
+          "degree_packed": 115091
+        },
+        "contraction_edges": {
+          "original": 6151666,
+          "degree_packed": 6151475
+        },
+        "contraction_vertex_visits": {
+          "original": 535790,
+          "degree_packed": 535730
+        },
+        "contraction_edge_visits": {
+          "original": 24526951,
+          "degree_packed": 24526111
+        },
+        "contraction_arc_visits": {
+          "original": 230184,
+          "degree_packed": 230182
+        },
+        "contraction_output_vertices": {
+          "original": 37711,
+          "degree_packed": 37683
+        },
+        "contraction_output_edges": {
+          "original": 5132769,
+          "degree_packed": 5136076
+        },
+        "isolation_calls": {
+          "original": 36,
+          "degree_packed": 40
+        },
+        "isolation_vertex_visits": {
+          "original": 26299,
+          "degree_packed": 26479
+        },
+        "isolation_edge_visits": {
+          "original": 1132056,
+          "degree_packed": 1137103
+        },
+        "sampling_calls": {
+          "original": 18,
+          "degree_packed": 20
+        },
+        "sampling_edge_visits": {
+          "original": 2204057,
+          "degree_packed": 2211985
+        },
+        "sampled_edges": {
+          "original": 1102194,
+          "degree_packed": 1106223
+        },
+        "kkt_edge_visits": {
+          "original": 4419943,
+          "degree_packed": 4435825
+        },
+        "filtered_edges": {
+          "original": 23608,
+          "degree_packed": 24009
+        },
+        "verifier_calls": {
+          "original": 18,
+          "degree_packed": 20
+        },
+        "verifier_vertices": {
+          "original": 11866,
+          "degree_packed": 11892
+        },
+        "verifier_edges": {
+          "original": 2204057,
+          "degree_packed": 2211985
+        },
+        "verifier_forest_edges": {
+          "original": 11829,
+          "degree_packed": 11855
+        },
+        "verifier_components": {
+          "original": 33,
+          "degree_packed": 30
+        },
+        "verifier_tree_calls": {
+          "original": 16,
+          "degree_packed": 17
+        },
+        "verifier_tree_vertices": {
+          "original": 11845,
+          "degree_packed": 11872
+        },
+        "verifier_tree_edges": {
+          "original": 2203963,
+          "degree_packed": 2211887
+        },
+        "verifier_vertex_visits": {
+          "original": 21952,
+          "degree_packed": 22198
+        },
+        "verifier_edge_visits": {
+          "original": 6675731,
+          "degree_packed": 6701876
+        },
+        "verifier_arc_visits": {
+          "original": 5086,
+          "degree_packed": 5344
+        },
+        "verifier_queries": {
+          "original": 4407926,
+          "degree_packed": 4423774
+        },
+        "fbt_calls": {
+          "original": 16,
+          "degree_packed": 17
+        },
+        "fbt_input_vertices": {
+          "original": 11845,
+          "degree_packed": 11872
+        },
+        "fbt_rounds": {
+          "original": 48,
+          "degree_packed": 51
+        },
+        "fbt_round_vertices": {
+          "original": 16790,
+          "degree_packed": 16789
+        },
+        "fbt_round_edges": {
+          "original": 16742,
+          "degree_packed": 16738
+        },
+        "fbt_vertex_visits": {
+          "original": 79005,
+          "degree_packed": 79028
+        },
+        "fbt_edge_visits": {
+          "original": 33484,
+          "degree_packed": 33476
+        },
+        "fbt_arc_visits": {
+          "original": 33580,
+          "degree_packed": 33578
+        },
+        "path_query_visits": {
+          "original": 17631704,
+          "degree_packed": 17695096
+        },
+        "path_binary_search_steps": {
+          "original": 17224,
+          "degree_packed": 16936
+        },
+        "median_entries": {
+          "original": 484,
+          "degree_packed": 467
+        },
+        "lca_calls": {
+          "original": 16,
+          "degree_packed": 17
+        },
+        "lca_queries": {
+          "original": 2203963,
+          "degree_packed": 2211887
+        },
+        "lca_euler_entries": {
+          "original": 33596,
+          "degree_packed": 33595
+        },
+        "lca_block_scan_visits": {
+          "original": 72521,
+          "degree_packed": 72533
+        },
+        "lca_sparse_cells": {
+          "original": 57794,
+          "degree_packed": 57872
+        },
+        "lca_mask_slots": {
+          "original": 167,
+          "degree_packed": 168
+        },
+        "lca_micro_tables": {
+          "original": 103,
+          "degree_packed": 104
+        },
+        "lca_micro_cells": {
+          "original": 1694,
+          "degree_packed": 1695
+        },
+        "initialized_slots": {
+          "original": 17961024,
+          "degree_packed": 18002228
+        },
+        "edge_materializations": {
+          "original": 8819960,
+          "degree_packed": 8832668
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "leaf_hierarchy4",
+        "n": 65536,
+        "m": 2097152,
+        "graph_seed": 19000013,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 6969535509453009709,
+        "threshold": 64,
+        "hot_vertices": 16384,
+        "hot_endpoints": 4145152,
+        "moved_vertices": 65530
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 35,
+          "kkt_vertices": 89345,
+          "kkt_edges": 3233699,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 8192,
+          "root_after_two_edges": 1993768,
+          "contraction_calls": 61,
+          "contraction_vertices": 115148,
+          "contraction_edges": 6158813,
+          "contraction_vertex_visits": 536020,
+          "contraction_edge_visits": 24555438,
+          "contraction_arc_visits": 230296,
+          "contraction_output_vertices": 37714,
+          "contraction_output_edges": 5150118,
+          "isolation_calls": 34,
+          "isolation_vertex_visits": 26007,
+          "isolation_edge_visits": 1141970,
+          "sampling_calls": 17,
+          "sampling_edge_visits": 2225004,
+          "sampled_edges": 1112740,
+          "kkt_edge_visits": 4461890,
+          "filtered_edges": 23807,
+          "verifier_calls": 17,
+          "verifier_vertices": 11911,
+          "verifier_edges": 2225004,
+          "verifier_forest_edges": 11882,
+          "verifier_components": 27,
+          "verifier_tree_calls": 16,
+          "verifier_tree_vertices": 11898,
+          "verifier_tree_edges": 2224939,
+          "verifier_vertex_visits": 21242,
+          "verifier_edge_visits": 6734533,
+          "verifier_arc_visits": 4338,
+          "verifier_queries": 4449878,
+          "fbt_calls": 16,
+          "fbt_input_vertices": 11898,
+          "fbt_rounds": 46,
+          "fbt_round_vertices": 16846,
+          "fbt_round_edges": 16800,
+          "fbt_vertex_visits": 79282,
+          "fbt_edge_visits": 33600,
+          "fbt_arc_visits": 33692,
+          "fbt_output_vertices": 16862,
+          "path_init_vertices": 16862,
+          "path_visit_vertices": 16862,
+          "path_query_visits": 17799512,
+          "path_binary_search_calls": 16862,
+          "path_binary_search_steps": 15403,
+          "path_max_height": 6,
+          "median_entries": 412,
+          "lca_calls": 16,
+          "lca_queries": 2224939,
+          "lca_vertices": 16862,
+          "lca_euler_entries": 33708,
+          "lca_log_entries": 33724,
+          "lca_block_scan_visits": 72762,
+          "lca_sparse_cells": 57989,
+          "lca_mask_slots": 167,
+          "lca_micro_tables": 103,
+          "lca_micro_cells": 1694,
+          "initialized_slots": 18071023,
+          "edge_materializations": 8870485,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 35,
+          "kkt_vertices": 89345,
+          "kkt_edges": 3233699,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 8192,
+          "root_after_two_edges": 1993768,
+          "contraction_calls": 61,
+          "contraction_vertices": 115148,
+          "contraction_edges": 6158813,
+          "contraction_vertex_visits": 536020,
+          "contraction_edge_visits": 24555438,
+          "contraction_arc_visits": 230296,
+          "contraction_output_vertices": 37714,
+          "contraction_output_edges": 5150118,
+          "isolation_calls": 34,
+          "isolation_vertex_visits": 26007,
+          "isolation_edge_visits": 1141970,
+          "sampling_calls": 17,
+          "sampling_edge_visits": 2225004,
+          "sampled_edges": 1112740,
+          "kkt_edge_visits": 4461890,
+          "filtered_edges": 23807,
+          "verifier_calls": 17,
+          "verifier_vertices": 11911,
+          "verifier_edges": 2225004,
+          "verifier_forest_edges": 11882,
+          "verifier_components": 27,
+          "verifier_tree_calls": 16,
+          "verifier_tree_vertices": 11898,
+          "verifier_tree_edges": 2224939,
+          "verifier_vertex_visits": 21242,
+          "verifier_edge_visits": 6734533,
+          "verifier_arc_visits": 4338,
+          "verifier_queries": 4449878,
+          "fbt_calls": 16,
+          "fbt_input_vertices": 11898,
+          "fbt_rounds": 46,
+          "fbt_round_vertices": 16846,
+          "fbt_round_edges": 16800,
+          "fbt_vertex_visits": 79282,
+          "fbt_edge_visits": 33600,
+          "fbt_arc_visits": 33692,
+          "fbt_output_vertices": 16862,
+          "path_init_vertices": 16862,
+          "path_visit_vertices": 16862,
+          "path_query_visits": 17799512,
+          "path_binary_search_calls": 16862,
+          "path_binary_search_steps": 15403,
+          "path_max_height": 6,
+          "median_entries": 412,
+          "lca_calls": 16,
+          "lca_queries": 2224939,
+          "lca_vertices": 16862,
+          "lca_euler_entries": 33708,
+          "lca_log_entries": 33724,
+          "lca_block_scan_visits": 72762,
+          "lca_sparse_cells": 57989,
+          "lca_mask_slots": 167,
+          "lca_micro_tables": 103,
+          "lca_micro_cells": 1694,
+          "initialized_slots": 18071023,
+          "edge_materializations": 8870485,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 39,
+          "kkt_vertices": 89325,
+          "kkt_edges": 3232052,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 8192,
+          "root_after_two_edges": 1993768,
+          "contraction_calls": 66,
+          "contraction_vertices": 115164,
+          "contraction_edges": 6161336,
+          "contraction_vertex_visits": 536140,
+          "contraction_edge_visits": 24565612,
+          "contraction_arc_visits": 230328,
+          "contraction_output_vertices": 37742,
+          "contraction_output_edges": 5150772,
+          "isolation_calls": 38,
+          "isolation_vertex_visits": 25995,
+          "isolation_edge_visits": 1140412,
+          "sampling_calls": 19,
+          "sampling_edge_visits": 2221488,
+          "sampled_edges": 1110939,
+          "kkt_edge_visits": 4454844,
+          "filtered_edges": 23961,
+          "verifier_calls": 19,
+          "verifier_vertices": 11903,
+          "verifier_edges": 2221488,
+          "verifier_forest_edges": 11868,
+          "verifier_components": 33,
+          "verifier_tree_calls": 18,
+          "verifier_tree_vertices": 11886,
+          "verifier_tree_edges": 2221401,
+          "verifier_vertex_visits": 21273,
+          "verifier_edge_visits": 6724117,
+          "verifier_arc_visits": 4336,
+          "verifier_queries": 4442802,
+          "fbt_calls": 18,
+          "fbt_input_vertices": 11886,
+          "fbt_rounds": 51,
+          "fbt_round_vertices": 16862,
+          "fbt_round_edges": 16811,
+          "fbt_vertex_visits": 79334,
+          "fbt_edge_visits": 33622,
+          "fbt_arc_visits": 33724,
+          "fbt_output_vertices": 16880,
+          "path_init_vertices": 16880,
+          "path_visit_vertices": 16880,
+          "path_query_visits": 17771208,
+          "path_binary_search_calls": 16880,
+          "path_binary_search_steps": 16431,
+          "path_max_height": 6,
+          "median_entries": 498,
+          "lca_calls": 18,
+          "lca_queries": 2221401,
+          "lca_vertices": 16880,
+          "lca_euler_entries": 33742,
+          "lca_log_entries": 33760,
+          "lca_block_scan_visits": 72841,
+          "lca_sparse_cells": 58073,
+          "lca_mask_slots": 170,
+          "lca_micro_tables": 106,
+          "lca_micro_cells": 1701,
+          "initialized_slots": 18056495,
+          "edge_materializations": 8866765,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_calls": {
+          "original": 35,
+          "degree_packed": 39
+        },
+        "kkt_vertices": {
+          "original": 89345,
+          "degree_packed": 89325
+        },
+        "kkt_edges": {
+          "original": 3233699,
+          "degree_packed": 3232052
+        },
+        "contraction_calls": {
+          "original": 61,
+          "degree_packed": 66
+        },
+        "contraction_vertices": {
+          "original": 115148,
+          "degree_packed": 115164
+        },
+        "contraction_edges": {
+          "original": 6158813,
+          "degree_packed": 6161336
+        },
+        "contraction_vertex_visits": {
+          "original": 536020,
+          "degree_packed": 536140
+        },
+        "contraction_edge_visits": {
+          "original": 24555438,
+          "degree_packed": 24565612
+        },
+        "contraction_arc_visits": {
+          "original": 230296,
+          "degree_packed": 230328
+        },
+        "contraction_output_vertices": {
+          "original": 37714,
+          "degree_packed": 37742
+        },
+        "contraction_output_edges": {
+          "original": 5150118,
+          "degree_packed": 5150772
+        },
+        "isolation_calls": {
+          "original": 34,
+          "degree_packed": 38
+        },
+        "isolation_vertex_visits": {
+          "original": 26007,
+          "degree_packed": 25995
+        },
+        "isolation_edge_visits": {
+          "original": 1141970,
+          "degree_packed": 1140412
+        },
+        "sampling_calls": {
+          "original": 17,
+          "degree_packed": 19
+        },
+        "sampling_edge_visits": {
+          "original": 2225004,
+          "degree_packed": 2221488
+        },
+        "sampled_edges": {
+          "original": 1112740,
+          "degree_packed": 1110939
+        },
+        "kkt_edge_visits": {
+          "original": 4461890,
+          "degree_packed": 4454844
+        },
+        "filtered_edges": {
+          "original": 23807,
+          "degree_packed": 23961
+        },
+        "verifier_calls": {
+          "original": 17,
+          "degree_packed": 19
+        },
+        "verifier_vertices": {
+          "original": 11911,
+          "degree_packed": 11903
+        },
+        "verifier_edges": {
+          "original": 2225004,
+          "degree_packed": 2221488
+        },
+        "verifier_forest_edges": {
+          "original": 11882,
+          "degree_packed": 11868
+        },
+        "verifier_components": {
+          "original": 27,
+          "degree_packed": 33
+        },
+        "verifier_tree_calls": {
+          "original": 16,
+          "degree_packed": 18
+        },
+        "verifier_tree_vertices": {
+          "original": 11898,
+          "degree_packed": 11886
+        },
+        "verifier_tree_edges": {
+          "original": 2224939,
+          "degree_packed": 2221401
+        },
+        "verifier_vertex_visits": {
+          "original": 21242,
+          "degree_packed": 21273
+        },
+        "verifier_edge_visits": {
+          "original": 6734533,
+          "degree_packed": 6724117
+        },
+        "verifier_arc_visits": {
+          "original": 4338,
+          "degree_packed": 4336
+        },
+        "verifier_queries": {
+          "original": 4449878,
+          "degree_packed": 4442802
+        },
+        "fbt_calls": {
+          "original": 16,
+          "degree_packed": 18
+        },
+        "fbt_input_vertices": {
+          "original": 11898,
+          "degree_packed": 11886
+        },
+        "fbt_rounds": {
+          "original": 46,
+          "degree_packed": 51
+        },
+        "fbt_round_vertices": {
+          "original": 16846,
+          "degree_packed": 16862
+        },
+        "fbt_round_edges": {
+          "original": 16800,
+          "degree_packed": 16811
+        },
+        "fbt_vertex_visits": {
+          "original": 79282,
+          "degree_packed": 79334
+        },
+        "fbt_edge_visits": {
+          "original": 33600,
+          "degree_packed": 33622
+        },
+        "fbt_arc_visits": {
+          "original": 33692,
+          "degree_packed": 33724
+        },
+        "fbt_output_vertices": {
+          "original": 16862,
+          "degree_packed": 16880
+        },
+        "path_init_vertices": {
+          "original": 16862,
+          "degree_packed": 16880
+        },
+        "path_visit_vertices": {
+          "original": 16862,
+          "degree_packed": 16880
+        },
+        "path_query_visits": {
+          "original": 17799512,
+          "degree_packed": 17771208
+        },
+        "path_binary_search_calls": {
+          "original": 16862,
+          "degree_packed": 16880
+        },
+        "path_binary_search_steps": {
+          "original": 15403,
+          "degree_packed": 16431
+        },
+        "median_entries": {
+          "original": 412,
+          "degree_packed": 498
+        },
+        "lca_calls": {
+          "original": 16,
+          "degree_packed": 18
+        },
+        "lca_queries": {
+          "original": 2224939,
+          "degree_packed": 2221401
+        },
+        "lca_vertices": {
+          "original": 16862,
+          "degree_packed": 16880
+        },
+        "lca_euler_entries": {
+          "original": 33708,
+          "degree_packed": 33742
+        },
+        "lca_log_entries": {
+          "original": 33724,
+          "degree_packed": 33760
+        },
+        "lca_block_scan_visits": {
+          "original": 72762,
+          "degree_packed": 72841
+        },
+        "lca_sparse_cells": {
+          "original": 57989,
+          "degree_packed": 58073
+        },
+        "lca_mask_slots": {
+          "original": 167,
+          "degree_packed": 170
+        },
+        "lca_micro_tables": {
+          "original": 103,
+          "degree_packed": 106
+        },
+        "lca_micro_cells": {
+          "original": 1694,
+          "degree_packed": 1701
+        },
+        "initialized_slots": {
+          "original": 18071023,
+          "degree_packed": 18056495
+        },
+        "edge_materializations": {
+          "original": 8870485,
+          "degree_packed": 8866765
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "grid2d_random",
+        "n": 65536,
+        "m": 130560,
+        "graph_seed": 19000043,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 12198820714278017606,
+        "threshold": 4,
+        "hot_vertices": 64516,
+        "hot_endpoints": 258064,
+        "moved_vertices": 65519
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 17,
+          "kkt_vertices": 76667,
+          "kkt_edges": 149130,
+          "current_depth": 0,
+          "max_depth": 5,
+          "root_after_two_vertices": 4947,
+          "root_after_two_edges": 14108,
+          "contraction_calls": 29,
+          "contraction_vertices": 98381,
+          "contraction_edges": 205368,
+          "contraction_vertex_visits": 448354,
+          "contraction_edge_visits": 739149,
+          "contraction_arc_visits": 196762,
+          "contraction_output_vertices": 27387,
+          "contraction_output_edges": 71927,
+          "isolation_calls": 16,
+          "isolation_vertex_visits": 17002,
+          "isolation_edge_visits": 26355,
+          "sampling_calls": 8,
+          "sampling_edge_visits": 15689,
+          "sampled_edges": 7803,
+          "kkt_edge_visits": 36776,
+          "filtered_edges": 10767,
+          "verifier_calls": 8,
+          "verifier_vertices": 5673,
+          "verifier_edges": 15689,
+          "verifier_forest_edges": 5398,
+          "verifier_components": 273,
+          "verifier_tree_calls": 60,
+          "verifier_tree_vertices": 5458,
+          "verifier_tree_edges": 14553,
+          "verifier_vertex_visits": 19073,
+          "verifier_edge_visits": 99492,
+          "verifier_arc_visits": 10796,
+          "verifier_queries": 29106,
+          "fbt_calls": 60,
+          "fbt_input_vertices": 5458,
+          "fbt_rounds": 93,
+          "fbt_round_vertices": 7398,
+          "fbt_round_edges": 7305,
+          "fbt_vertex_visits": 35050,
+          "fbt_edge_visits": 14610,
+          "fbt_arc_visits": 14796,
+          "fbt_output_vertices": 7458,
+          "path_init_vertices": 7458,
+          "path_visit_vertices": 7458,
+          "path_query_visits": 116424,
+          "path_binary_search_calls": 7458,
+          "path_binary_search_steps": 3865,
+          "path_max_height": 6,
+          "median_entries": 468,
+          "lca_calls": 60,
+          "lca_queries": 14553,
+          "lca_vertices": 7458,
+          "lca_euler_entries": 14856,
+          "lca_log_entries": 14916,
+          "lca_block_scan_visits": 32686,
+          "lca_sparse_cells": 30064,
+          "lca_mask_slots": 126,
+          "lca_micro_tables": 103,
+          "lca_micro_cells": 579,
+          "initialized_slots": 813806,
+          "edge_materializations": 168804,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 17,
+          "kkt_vertices": 76667,
+          "kkt_edges": 149130,
+          "current_depth": 0,
+          "max_depth": 5,
+          "root_after_two_vertices": 4947,
+          "root_after_two_edges": 14108,
+          "contraction_calls": 29,
+          "contraction_vertices": 98381,
+          "contraction_edges": 205368,
+          "contraction_vertex_visits": 448354,
+          "contraction_edge_visits": 739149,
+          "contraction_arc_visits": 196762,
+          "contraction_output_vertices": 27387,
+          "contraction_output_edges": 71927,
+          "isolation_calls": 16,
+          "isolation_vertex_visits": 17002,
+          "isolation_edge_visits": 26355,
+          "sampling_calls": 8,
+          "sampling_edge_visits": 15689,
+          "sampled_edges": 7803,
+          "kkt_edge_visits": 36776,
+          "filtered_edges": 10767,
+          "verifier_calls": 8,
+          "verifier_vertices": 5673,
+          "verifier_edges": 15689,
+          "verifier_forest_edges": 5398,
+          "verifier_components": 273,
+          "verifier_tree_calls": 60,
+          "verifier_tree_vertices": 5458,
+          "verifier_tree_edges": 14553,
+          "verifier_vertex_visits": 19073,
+          "verifier_edge_visits": 99492,
+          "verifier_arc_visits": 10796,
+          "verifier_queries": 29106,
+          "fbt_calls": 60,
+          "fbt_input_vertices": 5458,
+          "fbt_rounds": 93,
+          "fbt_round_vertices": 7398,
+          "fbt_round_edges": 7305,
+          "fbt_vertex_visits": 35050,
+          "fbt_edge_visits": 14610,
+          "fbt_arc_visits": 14796,
+          "fbt_output_vertices": 7458,
+          "path_init_vertices": 7458,
+          "path_visit_vertices": 7458,
+          "path_query_visits": 116424,
+          "path_binary_search_calls": 7458,
+          "path_binary_search_steps": 3865,
+          "path_max_height": 6,
+          "median_entries": 468,
+          "lca_calls": 60,
+          "lca_queries": 14553,
+          "lca_vertices": 7458,
+          "lca_euler_entries": 14856,
+          "lca_log_entries": 14916,
+          "lca_block_scan_visits": 32686,
+          "lca_sparse_cells": 30064,
+          "lca_mask_slots": 126,
+          "lca_micro_tables": 103,
+          "lca_micro_cells": 579,
+          "initialized_slots": 813806,
+          "edge_materializations": 168804,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 17,
+          "kkt_vertices": 76653,
+          "kkt_edges": 149141,
+          "current_depth": 0,
+          "max_depth": 5,
+          "root_after_two_vertices": 4947,
+          "root_after_two_edges": 14108,
+          "contraction_calls": 31,
+          "contraction_vertices": 98348,
+          "contraction_edges": 205429,
+          "contraction_vertex_visits": 448186,
+          "contraction_edge_visits": 739414,
+          "contraction_arc_visits": 196696,
+          "contraction_output_vertices": 27371,
+          "contraction_output_edges": 72000,
+          "isolation_calls": 16,
+          "isolation_vertex_visits": 17009,
+          "isolation_edge_visits": 26376,
+          "sampling_calls": 8,
+          "sampling_edge_visits": 15712,
+          "sampled_edges": 7815,
+          "kkt_edge_visits": 36806,
+          "filtered_edges": 10766,
+          "verifier_calls": 8,
+          "verifier_vertices": 5676,
+          "verifier_edges": 15712,
+          "verifier_forest_edges": 5382,
+          "verifier_components": 294,
+          "verifier_tree_calls": 59,
+          "verifier_tree_vertices": 5441,
+          "verifier_tree_edges": 14549,
+          "verifier_vertex_visits": 19065,
+          "verifier_edge_visits": 99398,
+          "verifier_arc_visits": 10762,
+          "verifier_queries": 29098,
+          "fbt_calls": 59,
+          "fbt_input_vertices": 5441,
+          "fbt_rounds": 80,
+          "fbt_round_vertices": 7365,
+          "fbt_round_edges": 7285,
+          "fbt_vertex_visits": 34901,
+          "fbt_edge_visits": 14570,
+          "fbt_arc_visits": 14730,
+          "fbt_output_vertices": 7424,
+          "path_init_vertices": 7424,
+          "path_visit_vertices": 7424,
+          "path_query_visits": 116392,
+          "path_binary_search_calls": 7424,
+          "path_binary_search_steps": 3997,
+          "path_max_height": 6,
+          "median_entries": 429,
+          "lca_calls": 59,
+          "lca_queries": 14549,
+          "lca_vertices": 7424,
+          "lca_euler_entries": 14789,
+          "lca_log_entries": 14848,
+          "lca_block_scan_visits": 32511,
+          "lca_sparse_cells": 30002,
+          "lca_mask_slots": 114,
+          "lca_micro_tables": 91,
+          "lca_micro_cells": 507,
+          "initialized_slots": 812917,
+          "edge_materializations": 168893,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_vertices": {
+          "original": 76667,
+          "degree_packed": 76653
+        },
+        "kkt_edges": {
+          "original": 149130,
+          "degree_packed": 149141
+        },
+        "contraction_calls": {
+          "original": 29,
+          "degree_packed": 31
+        },
+        "contraction_vertices": {
+          "original": 98381,
+          "degree_packed": 98348
+        },
+        "contraction_edges": {
+          "original": 205368,
+          "degree_packed": 205429
+        },
+        "contraction_vertex_visits": {
+          "original": 448354,
+          "degree_packed": 448186
+        },
+        "contraction_edge_visits": {
+          "original": 739149,
+          "degree_packed": 739414
+        },
+        "contraction_arc_visits": {
+          "original": 196762,
+          "degree_packed": 196696
+        },
+        "contraction_output_vertices": {
+          "original": 27387,
+          "degree_packed": 27371
+        },
+        "contraction_output_edges": {
+          "original": 71927,
+          "degree_packed": 72000
+        },
+        "isolation_vertex_visits": {
+          "original": 17002,
+          "degree_packed": 17009
+        },
+        "isolation_edge_visits": {
+          "original": 26355,
+          "degree_packed": 26376
+        },
+        "sampling_edge_visits": {
+          "original": 15689,
+          "degree_packed": 15712
+        },
+        "sampled_edges": {
+          "original": 7803,
+          "degree_packed": 7815
+        },
+        "kkt_edge_visits": {
+          "original": 36776,
+          "degree_packed": 36806
+        },
+        "filtered_edges": {
+          "original": 10767,
+          "degree_packed": 10766
+        },
+        "verifier_vertices": {
+          "original": 5673,
+          "degree_packed": 5676
+        },
+        "verifier_edges": {
+          "original": 15689,
+          "degree_packed": 15712
+        },
+        "verifier_forest_edges": {
+          "original": 5398,
+          "degree_packed": 5382
+        },
+        "verifier_components": {
+          "original": 273,
+          "degree_packed": 294
+        },
+        "verifier_tree_calls": {
+          "original": 60,
+          "degree_packed": 59
+        },
+        "verifier_tree_vertices": {
+          "original": 5458,
+          "degree_packed": 5441
+        },
+        "verifier_tree_edges": {
+          "original": 14553,
+          "degree_packed": 14549
+        },
+        "verifier_vertex_visits": {
+          "original": 19073,
+          "degree_packed": 19065
+        },
+        "verifier_edge_visits": {
+          "original": 99492,
+          "degree_packed": 99398
+        },
+        "verifier_arc_visits": {
+          "original": 10796,
+          "degree_packed": 10762
+        },
+        "verifier_queries": {
+          "original": 29106,
+          "degree_packed": 29098
+        },
+        "fbt_calls": {
+          "original": 60,
+          "degree_packed": 59
+        },
+        "fbt_input_vertices": {
+          "original": 5458,
+          "degree_packed": 5441
+        },
+        "fbt_rounds": {
+          "original": 93,
+          "degree_packed": 80
+        },
+        "fbt_round_vertices": {
+          "original": 7398,
+          "degree_packed": 7365
+        },
+        "fbt_round_edges": {
+          "original": 7305,
+          "degree_packed": 7285
+        },
+        "fbt_vertex_visits": {
+          "original": 35050,
+          "degree_packed": 34901
+        },
+        "fbt_edge_visits": {
+          "original": 14610,
+          "degree_packed": 14570
+        },
+        "fbt_arc_visits": {
+          "original": 14796,
+          "degree_packed": 14730
+        },
+        "fbt_output_vertices": {
+          "original": 7458,
+          "degree_packed": 7424
+        },
+        "path_init_vertices": {
+          "original": 7458,
+          "degree_packed": 7424
+        },
+        "path_visit_vertices": {
+          "original": 7458,
+          "degree_packed": 7424
+        },
+        "path_query_visits": {
+          "original": 116424,
+          "degree_packed": 116392
+        },
+        "path_binary_search_calls": {
+          "original": 7458,
+          "degree_packed": 7424
+        },
+        "path_binary_search_steps": {
+          "original": 3865,
+          "degree_packed": 3997
+        },
+        "median_entries": {
+          "original": 468,
+          "degree_packed": 429
+        },
+        "lca_calls": {
+          "original": 60,
+          "degree_packed": 59
+        },
+        "lca_queries": {
+          "original": 14553,
+          "degree_packed": 14549
+        },
+        "lca_vertices": {
+          "original": 7458,
+          "degree_packed": 7424
+        },
+        "lca_euler_entries": {
+          "original": 14856,
+          "degree_packed": 14789
+        },
+        "lca_log_entries": {
+          "original": 14916,
+          "degree_packed": 14848
+        },
+        "lca_block_scan_visits": {
+          "original": 32686,
+          "degree_packed": 32511
+        },
+        "lca_sparse_cells": {
+          "original": 30064,
+          "degree_packed": 30002
+        },
+        "lca_mask_slots": {
+          "original": 126,
+          "degree_packed": 114
+        },
+        "lca_micro_tables": {
+          "original": 103,
+          "degree_packed": 91
+        },
+        "lca_micro_cells": {
+          "original": 579,
+          "degree_packed": 507
+        },
+        "initialized_slots": {
+          "original": 813806,
+          "degree_packed": 812917
+        },
+        "edge_materializations": {
+          "original": 168804,
+          "degree_packed": 168893
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "grid2d_random",
+        "n": 65536,
+        "m": 130560,
+        "graph_seed": 19000013,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 4074923877981342245,
+        "threshold": 4,
+        "hot_vertices": 64516,
+        "hot_endpoints": 258064,
+        "moved_vertices": 65512
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 17,
+          "kkt_vertices": 76673,
+          "kkt_edges": 149248,
+          "current_depth": 0,
+          "max_depth": 5,
+          "root_after_two_vertices": 4981,
+          "root_after_two_edges": 14200,
+          "contraction_calls": 32,
+          "contraction_vertices": 98407,
+          "contraction_edges": 205481,
+          "contraction_vertex_visits": 448518,
+          "contraction_edge_visits": 739614,
+          "contraction_arc_visits": 196814,
+          "contraction_output_vertices": 27423,
+          "contraction_output_edges": 71976,
+          "isolation_calls": 16,
+          "isolation_vertex_visits": 17065,
+          "isolation_edge_visits": 26520,
+          "sampling_calls": 8,
+          "sampling_edge_visits": 15743,
+          "sampled_edges": 7833,
+          "kkt_edge_visits": 36883,
+          "filtered_edges": 10855,
+          "verifier_calls": 8,
+          "verifier_vertices": 5689,
+          "verifier_edges": 15743,
+          "verifier_forest_edges": 5397,
+          "verifier_components": 292,
+          "verifier_tree_calls": 51,
+          "verifier_tree_vertices": 5448,
+          "verifier_tree_edges": 14556,
+          "verifier_vertex_visits": 19088,
+          "verifier_edge_visits": 99501,
+          "verifier_arc_visits": 10792,
+          "verifier_queries": 29112,
+          "fbt_calls": 51,
+          "fbt_input_vertices": 5448,
+          "fbt_rounds": 80,
+          "fbt_round_vertices": 7372,
+          "fbt_round_edges": 7292,
+          "fbt_vertex_visits": 34936,
+          "fbt_edge_visits": 14584,
+          "fbt_arc_visits": 14744,
+          "fbt_output_vertices": 7423,
+          "path_init_vertices": 7423,
+          "path_visit_vertices": 7423,
+          "path_query_visits": 116448,
+          "path_binary_search_calls": 7423,
+          "path_binary_search_steps": 3764,
+          "path_max_height": 6,
+          "median_entries": 441,
+          "lca_calls": 51,
+          "lca_queries": 14556,
+          "lca_vertices": 7423,
+          "lca_euler_entries": 14795,
+          "lca_log_entries": 14846,
+          "lca_block_scan_visits": 32491,
+          "lca_sparse_cells": 29913,
+          "lca_mask_slots": 112,
+          "lca_micro_tables": 89,
+          "lca_micro_cells": 537,
+          "initialized_slots": 813414,
+          "edge_materializations": 169297,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 17,
+          "kkt_vertices": 76673,
+          "kkt_edges": 149248,
+          "current_depth": 0,
+          "max_depth": 5,
+          "root_after_two_vertices": 4981,
+          "root_after_two_edges": 14200,
+          "contraction_calls": 32,
+          "contraction_vertices": 98407,
+          "contraction_edges": 205481,
+          "contraction_vertex_visits": 448518,
+          "contraction_edge_visits": 739614,
+          "contraction_arc_visits": 196814,
+          "contraction_output_vertices": 27423,
+          "contraction_output_edges": 71976,
+          "isolation_calls": 16,
+          "isolation_vertex_visits": 17065,
+          "isolation_edge_visits": 26520,
+          "sampling_calls": 8,
+          "sampling_edge_visits": 15743,
+          "sampled_edges": 7833,
+          "kkt_edge_visits": 36883,
+          "filtered_edges": 10855,
+          "verifier_calls": 8,
+          "verifier_vertices": 5689,
+          "verifier_edges": 15743,
+          "verifier_forest_edges": 5397,
+          "verifier_components": 292,
+          "verifier_tree_calls": 51,
+          "verifier_tree_vertices": 5448,
+          "verifier_tree_edges": 14556,
+          "verifier_vertex_visits": 19088,
+          "verifier_edge_visits": 99501,
+          "verifier_arc_visits": 10792,
+          "verifier_queries": 29112,
+          "fbt_calls": 51,
+          "fbt_input_vertices": 5448,
+          "fbt_rounds": 80,
+          "fbt_round_vertices": 7372,
+          "fbt_round_edges": 7292,
+          "fbt_vertex_visits": 34936,
+          "fbt_edge_visits": 14584,
+          "fbt_arc_visits": 14744,
+          "fbt_output_vertices": 7423,
+          "path_init_vertices": 7423,
+          "path_visit_vertices": 7423,
+          "path_query_visits": 116448,
+          "path_binary_search_calls": 7423,
+          "path_binary_search_steps": 3764,
+          "path_max_height": 6,
+          "median_entries": 441,
+          "lca_calls": 51,
+          "lca_queries": 14556,
+          "lca_vertices": 7423,
+          "lca_euler_entries": 14795,
+          "lca_log_entries": 14846,
+          "lca_block_scan_visits": 32491,
+          "lca_sparse_cells": 29913,
+          "lca_mask_slots": 112,
+          "lca_micro_tables": 89,
+          "lca_micro_cells": 537,
+          "initialized_slots": 813414,
+          "edge_materializations": 169297,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 19,
+          "kkt_vertices": 76726,
+          "kkt_edges": 149249,
+          "current_depth": 0,
+          "max_depth": 5,
+          "root_after_two_vertices": 4981,
+          "root_after_two_edges": 14200,
+          "contraction_calls": 32,
+          "contraction_vertices": 98450,
+          "contraction_edges": 205503,
+          "contraction_vertex_visits": 448719,
+          "contraction_edge_visits": 739744,
+          "contraction_arc_visits": 196900,
+          "contraction_output_vertices": 27432,
+          "contraction_output_edges": 72030,
+          "isolation_calls": 18,
+          "isolation_vertex_visits": 17122,
+          "isolation_edge_visits": 26539,
+          "sampling_calls": 9,
+          "sampling_edge_visits": 15776,
+          "sampled_edges": 7851,
+          "kkt_edge_visits": 36972,
+          "filtered_edges": 10838,
+          "verifier_calls": 9,
+          "verifier_vertices": 5708,
+          "verifier_edges": 15776,
+          "verifier_forest_edges": 5420,
+          "verifier_components": 286,
+          "verifier_tree_calls": 62,
+          "verifier_tree_vertices": 5482,
+          "verifier_tree_edges": 14672,
+          "verifier_vertex_visits": 19170,
+          "verifier_edge_visits": 100129,
+          "verifier_arc_visits": 10838,
+          "verifier_queries": 29344,
+          "fbt_calls": 62,
+          "fbt_input_vertices": 5482,
+          "fbt_rounds": 83,
+          "fbt_round_vertices": 7415,
+          "fbt_round_edges": 7332,
+          "fbt_vertex_visits": 35142,
+          "fbt_edge_visits": 14664,
+          "fbt_arc_visits": 14830,
+          "fbt_output_vertices": 7477,
+          "path_init_vertices": 7477,
+          "path_visit_vertices": 7477,
+          "path_query_visits": 117376,
+          "path_binary_search_calls": 7477,
+          "path_binary_search_steps": 4072,
+          "path_max_height": 7,
+          "median_entries": 538,
+          "lca_calls": 62,
+          "lca_queries": 14672,
+          "lca_vertices": 7477,
+          "lca_euler_entries": 14892,
+          "lca_log_entries": 14954,
+          "lca_block_scan_visits": 32736,
+          "lca_sparse_cells": 30225,
+          "lca_mask_slots": 116,
+          "lca_micro_tables": 93,
+          "lca_micro_cells": 505,
+          "initialized_slots": 815580,
+          "edge_materializations": 169611,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_calls": {
+          "original": 17,
+          "degree_packed": 19
+        },
+        "kkt_vertices": {
+          "original": 76673,
+          "degree_packed": 76726
+        },
+        "kkt_edges": {
+          "original": 149248,
+          "degree_packed": 149249
+        },
+        "contraction_vertices": {
+          "original": 98407,
+          "degree_packed": 98450
+        },
+        "contraction_edges": {
+          "original": 205481,
+          "degree_packed": 205503
+        },
+        "contraction_vertex_visits": {
+          "original": 448518,
+          "degree_packed": 448719
+        },
+        "contraction_edge_visits": {
+          "original": 739614,
+          "degree_packed": 739744
+        },
+        "contraction_arc_visits": {
+          "original": 196814,
+          "degree_packed": 196900
+        },
+        "contraction_output_vertices": {
+          "original": 27423,
+          "degree_packed": 27432
+        },
+        "contraction_output_edges": {
+          "original": 71976,
+          "degree_packed": 72030
+        },
+        "isolation_calls": {
+          "original": 16,
+          "degree_packed": 18
+        },
+        "isolation_vertex_visits": {
+          "original": 17065,
+          "degree_packed": 17122
+        },
+        "isolation_edge_visits": {
+          "original": 26520,
+          "degree_packed": 26539
+        },
+        "sampling_calls": {
+          "original": 8,
+          "degree_packed": 9
+        },
+        "sampling_edge_visits": {
+          "original": 15743,
+          "degree_packed": 15776
+        },
+        "sampled_edges": {
+          "original": 7833,
+          "degree_packed": 7851
+        },
+        "kkt_edge_visits": {
+          "original": 36883,
+          "degree_packed": 36972
+        },
+        "filtered_edges": {
+          "original": 10855,
+          "degree_packed": 10838
+        },
+        "verifier_calls": {
+          "original": 8,
+          "degree_packed": 9
+        },
+        "verifier_vertices": {
+          "original": 5689,
+          "degree_packed": 5708
+        },
+        "verifier_edges": {
+          "original": 15743,
+          "degree_packed": 15776
+        },
+        "verifier_forest_edges": {
+          "original": 5397,
+          "degree_packed": 5420
+        },
+        "verifier_components": {
+          "original": 292,
+          "degree_packed": 286
+        },
+        "verifier_tree_calls": {
+          "original": 51,
+          "degree_packed": 62
+        },
+        "verifier_tree_vertices": {
+          "original": 5448,
+          "degree_packed": 5482
+        },
+        "verifier_tree_edges": {
+          "original": 14556,
+          "degree_packed": 14672
+        },
+        "verifier_vertex_visits": {
+          "original": 19088,
+          "degree_packed": 19170
+        },
+        "verifier_edge_visits": {
+          "original": 99501,
+          "degree_packed": 100129
+        },
+        "verifier_arc_visits": {
+          "original": 10792,
+          "degree_packed": 10838
+        },
+        "verifier_queries": {
+          "original": 29112,
+          "degree_packed": 29344
+        },
+        "fbt_calls": {
+          "original": 51,
+          "degree_packed": 62
+        },
+        "fbt_input_vertices": {
+          "original": 5448,
+          "degree_packed": 5482
+        },
+        "fbt_rounds": {
+          "original": 80,
+          "degree_packed": 83
+        },
+        "fbt_round_vertices": {
+          "original": 7372,
+          "degree_packed": 7415
+        },
+        "fbt_round_edges": {
+          "original": 7292,
+          "degree_packed": 7332
+        },
+        "fbt_vertex_visits": {
+          "original": 34936,
+          "degree_packed": 35142
+        },
+        "fbt_edge_visits": {
+          "original": 14584,
+          "degree_packed": 14664
+        },
+        "fbt_arc_visits": {
+          "original": 14744,
+          "degree_packed": 14830
+        },
+        "fbt_output_vertices": {
+          "original": 7423,
+          "degree_packed": 7477
+        },
+        "path_init_vertices": {
+          "original": 7423,
+          "degree_packed": 7477
+        },
+        "path_visit_vertices": {
+          "original": 7423,
+          "degree_packed": 7477
+        },
+        "path_query_visits": {
+          "original": 116448,
+          "degree_packed": 117376
+        },
+        "path_binary_search_calls": {
+          "original": 7423,
+          "degree_packed": 7477
+        },
+        "path_binary_search_steps": {
+          "original": 3764,
+          "degree_packed": 4072
+        },
+        "path_max_height": {
+          "original": 6,
+          "degree_packed": 7
+        },
+        "median_entries": {
+          "original": 441,
+          "degree_packed": 538
+        },
+        "lca_calls": {
+          "original": 51,
+          "degree_packed": 62
+        },
+        "lca_queries": {
+          "original": 14556,
+          "degree_packed": 14672
+        },
+        "lca_vertices": {
+          "original": 7423,
+          "degree_packed": 7477
+        },
+        "lca_euler_entries": {
+          "original": 14795,
+          "degree_packed": 14892
+        },
+        "lca_log_entries": {
+          "original": 14846,
+          "degree_packed": 14954
+        },
+        "lca_block_scan_visits": {
+          "original": 32491,
+          "degree_packed": 32736
+        },
+        "lca_sparse_cells": {
+          "original": 29913,
+          "degree_packed": 30225
+        },
+        "lca_mask_slots": {
+          "original": 112,
+          "degree_packed": 116
+        },
+        "lca_micro_tables": {
+          "original": 89,
+          "degree_packed": 93
+        },
+        "lca_micro_cells": {
+          "original": 537,
+          "degree_packed": 505
+        },
+        "initialized_slots": {
+          "original": 813414,
+          "degree_packed": 815580
+        },
+        "edge_materializations": {
+          "original": 169297,
+          "degree_packed": 169611
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "hierarchical_path",
+        "n": 65536,
+        "m": 65535,
+        "graph_seed": 19000013,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 729856672649906872,
+        "threshold": 2,
+        "hot_vertices": 65534,
+        "hot_endpoints": 131068,
+        "moved_vertices": 57228
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 21,
+          "kkt_vertices": 103893,
+          "kkt_edges": 98374,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 16384,
+          "root_after_two_edges": 16383,
+          "contraction_calls": 34,
+          "contraction_vertices": 149977,
+          "contraction_edges": 143419,
+          "contraction_vertex_visits": 741399,
+          "contraction_edge_visits": 497173,
+          "contraction_arc_visits": 299954,
+          "contraction_output_vertices": 68011,
+          "contraction_output_edges": 66926,
+          "isolation_calls": 20,
+          "isolation_vertex_visits": 65781,
+          "isolation_edge_visits": 43797,
+          "sampling_calls": 10,
+          "sampling_edge_visits": 21881,
+          "sampled_edges": 10958,
+          "kkt_edge_visits": 54720,
+          "filtered_edges": 21881,
+          "verifier_calls": 10,
+          "verifier_vertices": 21927,
+          "verifier_edges": 21881,
+          "verifier_forest_edges": 10958,
+          "verifier_components": 10967,
+          "verifier_tree_calls": 5472,
+          "verifier_tree_vertices": 16430,
+          "verifier_tree_edges": 10958,
+          "verifier_vertex_visits": 79196,
+          "verifier_edge_visits": 125442,
+          "verifier_arc_visits": 21916,
+          "verifier_queries": 21916,
+          "fbt_calls": 5472,
+          "fbt_input_vertices": 16430,
+          "fbt_rounds": 6542,
+          "fbt_round_vertices": 18907,
+          "fbt_round_edges": 12365,
+          "fbt_vertex_visits": 92058,
+          "fbt_edge_visits": 24730,
+          "fbt_arc_visits": 37814,
+          "fbt_output_vertices": 24379,
+          "path_init_vertices": 24379,
+          "path_visit_vertices": 24379,
+          "path_query_visits": 87664,
+          "path_binary_search_calls": 24379,
+          "path_binary_search_steps": 0,
+          "path_max_height": 3,
+          "median_entries": 20852,
+          "lca_calls": 5472,
+          "lca_queries": 10958,
+          "lca_vertices": 24379,
+          "lca_euler_entries": 43286,
+          "lca_log_entries": 48758,
+          "lca_block_scan_visits": 126373,
+          "lca_sparse_cells": 136553,
+          "lca_mask_slots": 5814,
+          "lca_micro_tables": 5814,
+          "lca_micro_cells": 7182,
+          "initialized_slots": 1704229,
+          "edge_materializations": 185792,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 21,
+          "kkt_vertices": 103893,
+          "kkt_edges": 98374,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 16384,
+          "root_after_two_edges": 16383,
+          "contraction_calls": 34,
+          "contraction_vertices": 149977,
+          "contraction_edges": 143419,
+          "contraction_vertex_visits": 741399,
+          "contraction_edge_visits": 497173,
+          "contraction_arc_visits": 299954,
+          "contraction_output_vertices": 68011,
+          "contraction_output_edges": 66926,
+          "isolation_calls": 20,
+          "isolation_vertex_visits": 65781,
+          "isolation_edge_visits": 43797,
+          "sampling_calls": 10,
+          "sampling_edge_visits": 21881,
+          "sampled_edges": 10958,
+          "kkt_edge_visits": 54720,
+          "filtered_edges": 21881,
+          "verifier_calls": 10,
+          "verifier_vertices": 21927,
+          "verifier_edges": 21881,
+          "verifier_forest_edges": 10958,
+          "verifier_components": 10967,
+          "verifier_tree_calls": 5472,
+          "verifier_tree_vertices": 16430,
+          "verifier_tree_edges": 10958,
+          "verifier_vertex_visits": 79196,
+          "verifier_edge_visits": 125442,
+          "verifier_arc_visits": 21916,
+          "verifier_queries": 21916,
+          "fbt_calls": 5472,
+          "fbt_input_vertices": 16430,
+          "fbt_rounds": 6542,
+          "fbt_round_vertices": 18907,
+          "fbt_round_edges": 12365,
+          "fbt_vertex_visits": 92058,
+          "fbt_edge_visits": 24730,
+          "fbt_arc_visits": 37814,
+          "fbt_output_vertices": 24379,
+          "path_init_vertices": 24379,
+          "path_visit_vertices": 24379,
+          "path_query_visits": 87664,
+          "path_binary_search_calls": 24379,
+          "path_binary_search_steps": 0,
+          "path_max_height": 3,
+          "median_entries": 20852,
+          "lca_calls": 5472,
+          "lca_queries": 10958,
+          "lca_vertices": 24379,
+          "lca_euler_entries": 43286,
+          "lca_log_entries": 48758,
+          "lca_block_scan_visits": 126373,
+          "lca_sparse_cells": 136553,
+          "lca_mask_slots": 5814,
+          "lca_micro_tables": 5814,
+          "lca_micro_cells": 7182,
+          "initialized_slots": 1704229,
+          "edge_materializations": 185792,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 23,
+          "kkt_vertices": 103908,
+          "kkt_edges": 98374,
+          "current_depth": 0,
+          "max_depth": 8,
+          "root_after_two_vertices": 16384,
+          "root_after_two_edges": 16383,
+          "contraction_calls": 36,
+          "contraction_vertices": 149978,
+          "contraction_edges": 143412,
+          "contraction_vertex_visits": 741392,
+          "contraction_edge_visits": 497143,
+          "contraction_arc_visits": 299956,
+          "contraction_output_vertices": 68000,
+          "contraction_output_edges": 66919,
+          "isolation_calls": 22,
+          "isolation_vertex_visits": 65788,
+          "isolation_edge_visits": 43796,
+          "sampling_calls": 11,
+          "sampling_edge_visits": 21881,
+          "sampled_edges": 10958,
+          "kkt_edge_visits": 54720,
+          "filtered_edges": 21881,
+          "verifier_calls": 11,
+          "verifier_vertices": 21930,
+          "verifier_edges": 21881,
+          "verifier_forest_edges": 10958,
+          "verifier_components": 10970,
+          "verifier_tree_calls": 5484,
+          "verifier_tree_vertices": 16442,
+          "verifier_tree_edges": 10958,
+          "verifier_vertex_visits": 79213,
+          "verifier_edge_visits": 125440,
+          "verifier_arc_visits": 21914,
+          "verifier_queries": 21916,
+          "fbt_calls": 5484,
+          "fbt_input_vertices": 16442,
+          "fbt_rounds": 6550,
+          "fbt_round_vertices": 18908,
+          "fbt_round_edges": 12358,
+          "fbt_vertex_visits": 92074,
+          "fbt_edge_visits": 24716,
+          "fbt_arc_visits": 37816,
+          "fbt_output_vertices": 24392,
+          "path_init_vertices": 24392,
+          "path_visit_vertices": 24392,
+          "path_query_visits": 87664,
+          "path_binary_search_calls": 24392,
+          "path_binary_search_steps": 0,
+          "path_max_height": 3,
+          "median_entries": 20884,
+          "lca_calls": 5484,
+          "lca_queries": 10958,
+          "lca_vertices": 24392,
+          "lca_euler_entries": 43300,
+          "lca_log_entries": 48784,
+          "lca_block_scan_visits": 126476,
+          "lca_sparse_cells": 136699,
+          "lca_mask_slots": 5819,
+          "lca_micro_tables": 5819,
+          "lca_micro_cells": 7159,
+          "initialized_slots": 1704784,
+          "edge_materializations": 185777,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {
+        "kkt_calls": {
+          "original": 21,
+          "degree_packed": 23
+        },
+        "kkt_vertices": {
+          "original": 103893,
+          "degree_packed": 103908
+        },
+        "contraction_calls": {
+          "original": 34,
+          "degree_packed": 36
+        },
+        "contraction_vertices": {
+          "original": 149977,
+          "degree_packed": 149978
+        },
+        "contraction_edges": {
+          "original": 143419,
+          "degree_packed": 143412
+        },
+        "contraction_vertex_visits": {
+          "original": 741399,
+          "degree_packed": 741392
+        },
+        "contraction_edge_visits": {
+          "original": 497173,
+          "degree_packed": 497143
+        },
+        "contraction_arc_visits": {
+          "original": 299954,
+          "degree_packed": 299956
+        },
+        "contraction_output_vertices": {
+          "original": 68011,
+          "degree_packed": 68000
+        },
+        "contraction_output_edges": {
+          "original": 66926,
+          "degree_packed": 66919
+        },
+        "isolation_calls": {
+          "original": 20,
+          "degree_packed": 22
+        },
+        "isolation_vertex_visits": {
+          "original": 65781,
+          "degree_packed": 65788
+        },
+        "isolation_edge_visits": {
+          "original": 43797,
+          "degree_packed": 43796
+        },
+        "sampling_calls": {
+          "original": 10,
+          "degree_packed": 11
+        },
+        "verifier_calls": {
+          "original": 10,
+          "degree_packed": 11
+        },
+        "verifier_vertices": {
+          "original": 21927,
+          "degree_packed": 21930
+        },
+        "verifier_components": {
+          "original": 10967,
+          "degree_packed": 10970
+        },
+        "verifier_tree_calls": {
+          "original": 5472,
+          "degree_packed": 5484
+        },
+        "verifier_tree_vertices": {
+          "original": 16430,
+          "degree_packed": 16442
+        },
+        "verifier_vertex_visits": {
+          "original": 79196,
+          "degree_packed": 79213
+        },
+        "verifier_edge_visits": {
+          "original": 125442,
+          "degree_packed": 125440
+        },
+        "verifier_arc_visits": {
+          "original": 21916,
+          "degree_packed": 21914
+        },
+        "fbt_calls": {
+          "original": 5472,
+          "degree_packed": 5484
+        },
+        "fbt_input_vertices": {
+          "original": 16430,
+          "degree_packed": 16442
+        },
+        "fbt_rounds": {
+          "original": 6542,
+          "degree_packed": 6550
+        },
+        "fbt_round_vertices": {
+          "original": 18907,
+          "degree_packed": 18908
+        },
+        "fbt_round_edges": {
+          "original": 12365,
+          "degree_packed": 12358
+        },
+        "fbt_vertex_visits": {
+          "original": 92058,
+          "degree_packed": 92074
+        },
+        "fbt_edge_visits": {
+          "original": 24730,
+          "degree_packed": 24716
+        },
+        "fbt_arc_visits": {
+          "original": 37814,
+          "degree_packed": 37816
+        },
+        "fbt_output_vertices": {
+          "original": 24379,
+          "degree_packed": 24392
+        },
+        "path_init_vertices": {
+          "original": 24379,
+          "degree_packed": 24392
+        },
+        "path_visit_vertices": {
+          "original": 24379,
+          "degree_packed": 24392
+        },
+        "path_binary_search_calls": {
+          "original": 24379,
+          "degree_packed": 24392
+        },
+        "median_entries": {
+          "original": 20852,
+          "degree_packed": 20884
+        },
+        "lca_calls": {
+          "original": 5472,
+          "degree_packed": 5484
+        },
+        "lca_vertices": {
+          "original": 24379,
+          "degree_packed": 24392
+        },
+        "lca_euler_entries": {
+          "original": 43286,
+          "degree_packed": 43300
+        },
+        "lca_log_entries": {
+          "original": 48758,
+          "degree_packed": 48784
+        },
+        "lca_block_scan_visits": {
+          "original": 126373,
+          "degree_packed": 126476
+        },
+        "lca_sparse_cells": {
+          "original": 136553,
+          "degree_packed": 136699
+        },
+        "lca_mask_slots": {
+          "original": 5814,
+          "degree_packed": 5819
+        },
+        "lca_micro_tables": {
+          "original": 5814,
+          "degree_packed": 5819
+        },
+        "lca_micro_cells": {
+          "original": 7182,
+          "degree_packed": 7159
+        },
+        "initialized_slots": {
+          "original": 1704229,
+          "degree_packed": 1704784
+        },
+        "edge_materializations": {
+          "original": 185792,
+          "degree_packed": 185777
+        }
+      }
+    },
+    {
+      "facts": {
+        "type": "case",
+        "family": "star",
+        "n": 65536,
+        "m": 65535,
+        "graph_seed": 19000043,
+        "solver_seed": 42,
+        "config": "default",
+        "result_contract": "vector",
+        "reverse": false,
+        "fingerprint": 175362033150821372,
+        "threshold": 2,
+        "hot_vertices": 1,
+        "hot_endpoints": 65535,
+        "moved_vertices": 57960
+      },
+      "work": {
+        "original": {
+          "kkt_calls": 1,
+          "kkt_vertices": 65536,
+          "kkt_edges": 65535,
+          "current_depth": 0,
+          "max_depth": 1,
+          "root_after_two_vertices": 0,
+          "root_after_two_edges": 0,
+          "contraction_calls": 1,
+          "contraction_vertices": 65536,
+          "contraction_edges": 65535,
+          "contraction_vertex_visits": 262144,
+          "contraction_edge_visits": 65535,
+          "contraction_arc_visits": 131072,
+          "contraction_output_vertices": 0,
+          "contraction_output_edges": 0,
+          "isolation_calls": 0,
+          "isolation_vertex_visits": 0,
+          "isolation_edge_visits": 0,
+          "sampling_calls": 0,
+          "sampling_edge_visits": 0,
+          "sampled_edges": 0,
+          "kkt_edge_visits": 0,
+          "filtered_edges": 0,
+          "verifier_calls": 0,
+          "verifier_vertices": 0,
+          "verifier_edges": 0,
+          "verifier_forest_edges": 0,
+          "verifier_components": 0,
+          "verifier_tree_calls": 0,
+          "verifier_tree_vertices": 0,
+          "verifier_tree_edges": 0,
+          "verifier_vertex_visits": 0,
+          "verifier_edge_visits": 0,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 0,
+          "fbt_calls": 0,
+          "fbt_input_vertices": 0,
+          "fbt_rounds": 0,
+          "fbt_round_vertices": 0,
+          "fbt_round_edges": 0,
+          "fbt_vertex_visits": 0,
+          "fbt_edge_visits": 0,
+          "fbt_arc_visits": 0,
+          "fbt_output_vertices": 0,
+          "path_init_vertices": 0,
+          "path_visit_vertices": 0,
+          "path_query_visits": 0,
+          "path_binary_search_calls": 0,
+          "path_binary_search_steps": 0,
+          "path_max_height": 0,
+          "median_entries": 0,
+          "lca_calls": 0,
+          "lca_queries": 0,
+          "lca_vertices": 0,
+          "lca_euler_entries": 0,
+          "lca_log_entries": 0,
+          "lca_block_scan_visits": 0,
+          "lca_sparse_cells": 0,
+          "lca_mask_slots": 0,
+          "lca_micro_tables": 0,
+          "lca_micro_cells": 0,
+          "initialized_slots": 131072,
+          "edge_materializations": 0,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "identity_copy": {
+          "kkt_calls": 1,
+          "kkt_vertices": 65536,
+          "kkt_edges": 65535,
+          "current_depth": 0,
+          "max_depth": 1,
+          "root_after_two_vertices": 0,
+          "root_after_two_edges": 0,
+          "contraction_calls": 1,
+          "contraction_vertices": 65536,
+          "contraction_edges": 65535,
+          "contraction_vertex_visits": 262144,
+          "contraction_edge_visits": 65535,
+          "contraction_arc_visits": 131072,
+          "contraction_output_vertices": 0,
+          "contraction_output_edges": 0,
+          "isolation_calls": 0,
+          "isolation_vertex_visits": 0,
+          "isolation_edge_visits": 0,
+          "sampling_calls": 0,
+          "sampling_edge_visits": 0,
+          "sampled_edges": 0,
+          "kkt_edge_visits": 0,
+          "filtered_edges": 0,
+          "verifier_calls": 0,
+          "verifier_vertices": 0,
+          "verifier_edges": 0,
+          "verifier_forest_edges": 0,
+          "verifier_components": 0,
+          "verifier_tree_calls": 0,
+          "verifier_tree_vertices": 0,
+          "verifier_tree_edges": 0,
+          "verifier_vertex_visits": 0,
+          "verifier_edge_visits": 0,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 0,
+          "fbt_calls": 0,
+          "fbt_input_vertices": 0,
+          "fbt_rounds": 0,
+          "fbt_round_vertices": 0,
+          "fbt_round_edges": 0,
+          "fbt_vertex_visits": 0,
+          "fbt_edge_visits": 0,
+          "fbt_arc_visits": 0,
+          "fbt_output_vertices": 0,
+          "path_init_vertices": 0,
+          "path_visit_vertices": 0,
+          "path_query_visits": 0,
+          "path_binary_search_calls": 0,
+          "path_binary_search_steps": 0,
+          "path_max_height": 0,
+          "median_entries": 0,
+          "lca_calls": 0,
+          "lca_queries": 0,
+          "lca_vertices": 0,
+          "lca_euler_entries": 0,
+          "lca_log_entries": 0,
+          "lca_block_scan_visits": 0,
+          "lca_sparse_cells": 0,
+          "lca_mask_slots": 0,
+          "lca_micro_tables": 0,
+          "lca_micro_cells": 0,
+          "initialized_slots": 131072,
+          "edge_materializations": 0,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        },
+        "degree_packed": {
+          "kkt_calls": 1,
+          "kkt_vertices": 65536,
+          "kkt_edges": 65535,
+          "current_depth": 0,
+          "max_depth": 1,
+          "root_after_two_vertices": 0,
+          "root_after_two_edges": 0,
+          "contraction_calls": 1,
+          "contraction_vertices": 65536,
+          "contraction_edges": 65535,
+          "contraction_vertex_visits": 262144,
+          "contraction_edge_visits": 65535,
+          "contraction_arc_visits": 131072,
+          "contraction_output_vertices": 0,
+          "contraction_output_edges": 0,
+          "isolation_calls": 0,
+          "isolation_vertex_visits": 0,
+          "isolation_edge_visits": 0,
+          "sampling_calls": 0,
+          "sampling_edge_visits": 0,
+          "sampled_edges": 0,
+          "kkt_edge_visits": 0,
+          "filtered_edges": 0,
+          "verifier_calls": 0,
+          "verifier_vertices": 0,
+          "verifier_edges": 0,
+          "verifier_forest_edges": 0,
+          "verifier_components": 0,
+          "verifier_tree_calls": 0,
+          "verifier_tree_vertices": 0,
+          "verifier_tree_edges": 0,
+          "verifier_vertex_visits": 0,
+          "verifier_edge_visits": 0,
+          "verifier_arc_visits": 0,
+          "verifier_queries": 0,
+          "fbt_calls": 0,
+          "fbt_input_vertices": 0,
+          "fbt_rounds": 0,
+          "fbt_round_vertices": 0,
+          "fbt_round_edges": 0,
+          "fbt_vertex_visits": 0,
+          "fbt_edge_visits": 0,
+          "fbt_arc_visits": 0,
+          "fbt_output_vertices": 0,
+          "path_init_vertices": 0,
+          "path_visit_vertices": 0,
+          "path_query_visits": 0,
+          "path_binary_search_calls": 0,
+          "path_binary_search_steps": 0,
+          "path_max_height": 0,
+          "median_entries": 0,
+          "lca_calls": 0,
+          "lca_queries": 0,
+          "lca_vertices": 0,
+          "lca_euler_entries": 0,
+          "lca_log_entries": 0,
+          "lca_block_scan_visits": 0,
+          "lca_sparse_cells": 0,
+          "lca_mask_slots": 0,
+          "lca_micro_tables": 0,
+          "lca_micro_cells": 0,
+          "initialized_slots": 131072,
+          "edge_materializations": 0,
+          "hash_lookup_calls": 0,
+          "hash_insert_items": 0
+        }
+      },
+      "changed_fields": {}
+    }
+  ],
+  "cases_with_changed_fields": 9
+}
