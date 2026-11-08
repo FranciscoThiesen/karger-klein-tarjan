@@ -1,0 +1,2119 @@
+{
+  "status": "pass",
+  "stage": "native-only",
+  "checker_sha256": "563a4da0313bd8203313fda61bc8f95669c40fc0e43fcfe7d5d9ee7622a858cd",
+  "build_receipt_sha256": "5169c61ad9df7c251625e213f9a6d4600b0d8ca465ec1fbfa1836aba239d00e8",
+  "arithmetic_counts": {
+    "json_numeric": 4752,
+    "csv_numeric": 4752,
+    "growth_numeric": 972,
+    "work_equivalences": 0
+  },
+  "mirrored_inputs": 66,
+  "native_cases": 132,
+  "raw_native_calls": 2772,
+  "retained_warmups": 396,
+  "measured_calls": 2376,
+  "native_receipts": {
+    "forward": {
+      "capture_sha256": "1908e65fe913dc9f0eb3144444b24f416bb607db1e033b8731bb34a0ff323755",
+      "analysis_sha256": "9a91a31c71804cb6f3cf41665859f66c4b01102a983c55c1d13358d2b675b1e1",
+      "csv_sha256": "875eb121f60386839e06705d17c6bd5fa33e7d2688de517de438a3de9b37965c"
+    },
+    "reverse": {
+      "capture_sha256": "d65c60a773e5069993a9d8b833603eb16018a1bb8443c963024a4b47a9aa201d",
+      "analysis_sha256": "6d0f77159bd6af490166775e79a6d894bc5765139cb9c87d4ad2302dfcb76c9b",
+      "csv_sha256": "ce174b7c506bc63786eac23515f6c4ed9a3ccff1af7f384f78ace99155cdd3b5"
+    }
+  },
+  "predeclared_screen": [
+    {
+      "family": "grid2d_random",
+      "n": 16384,
+      "passed": false
+    },
+    {
+      "family": "grid2d_random",
+      "n": 65536,
+      "passed": false
+    },
+    {
+      "family": "grid2d_random",
+      "n": 262144,
+      "passed": false
+    },
+    {
+      "family": "grid2d_random",
+      "n": 1048576,
+      "passed": false
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 16384,
+      "passed": false
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 65536,
+      "passed": false
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 262144,
+      "passed": false
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 1048576,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 16384,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 32768,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 65536,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 131072,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 262144,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 524288,
+      "passed": false
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 16384,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 32768,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 65536,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 131072,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 262144,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 524288,
+      "passed": false
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 16384,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 32768,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 65536,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 131072,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 262144,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 524288,
+      "passed": false
+    },
+    {
+      "family": "random_32",
+      "n": 1048576,
+      "passed": false
+    },
+    {
+      "family": "star",
+      "n": 16384,
+      "passed": false
+    },
+    {
+      "family": "star",
+      "n": 65536,
+      "passed": false
+    },
+    {
+      "family": "star",
+      "n": 262144,
+      "passed": false
+    },
+    {
+      "family": "star",
+      "n": 1048576,
+      "passed": false
+    }
+  ],
+  "ten_percent_screen_passes": [],
+  "ratio_ranges": [
+    {
+      "family": "grid2d_random",
+      "n": 16384,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.992789794786467,
+        1.0216535433070866
+      ],
+      "cpu_narrow_to_wide": [
+        0.9905921416712784,
+        1.0122596823627752
+      ],
+      "cpu_wide_to_baseline": [
+        1.002218524681087,
+        1.0092800899887515
+      ],
+      "wall_narrow_to_baseline": [
+        0.9927474211174299,
+        1.0215852190734038
+      ],
+      "wall_narrow_to_wide": [
+        0.9907565484475582,
+        1.012689621966738
+      ],
+      "wall_wide_to_baseline": [
+        1.0020094468948917,
+        1.0087841298199438
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 16384,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9870022123893806,
+        1.0002759381898454
+      ],
+      "cpu_narrow_to_wide": [
+        0.9786125582670688,
+        0.9904371584699454
+      ],
+      "cpu_wide_to_baseline": [
+        1.0085730088495575,
+        1.009933774834437
+      ],
+      "wall_narrow_to_baseline": [
+        0.9868653287649605,
+        1.0007932765466891
+      ],
+      "wall_narrow_to_wide": [
+        0.9782770061356151,
+        0.9894744940006825
+      ],
+      "wall_wide_to_baseline": [
+        1.0087790294318282,
+        1.0114391857643972
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 65536,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9837941485742562,
+        0.9932207645471094
+      ],
+      "cpu_narrow_to_wide": [
+        0.9901637303118969,
+        0.9967244094488189
+      ],
+      "cpu_wide_to_baseline": [
+        0.9935671429455063,
+        0.996484840876279
+      ],
+      "wall_narrow_to_baseline": [
+        0.9841661730450496,
+        0.9933526808935375
+      ],
+      "wall_narrow_to_wide": [
+        0.989701010088696,
+        0.9969660574090192
+      ],
+      "wall_wide_to_baseline": [
+        0.9944075665405754,
+        0.9963756273459575
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 65536,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9935264911067815,
+        0.9948424780960666
+      ],
+      "cpu_narrow_to_wide": [
+        0.9837173579109063,
+        0.9958422577800177
+      ],
+      "cpu_wide_to_baseline": [
+        0.9976745647665137,
+        1.0113092648977817
+      ],
+      "wall_narrow_to_baseline": [
+        0.9925052253111227,
+        0.9955839476546888
+      ],
+      "wall_narrow_to_wide": [
+        0.9845013553582657,
+        0.9956191476439288
+      ],
+      "wall_wide_to_baseline": [
+        0.9968723760082608,
+        1.011257061492201
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 262144,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9822230019151207,
+        0.9959310674964098
+      ],
+      "cpu_narrow_to_wide": [
+        1.0005711022272987,
+        1.001953591028394
+      ],
+      "cpu_wide_to_baseline": [
+        0.9803078812332793,
+        0.9953626136907612
+      ],
+      "wall_narrow_to_baseline": [
+        0.9821387017741944,
+        0.9959235512663374
+      ],
+      "wall_narrow_to_wide": [
+        1.0006092475885453,
+        1.0019483441505175
+      ],
+      "wall_wide_to_baseline": [
+        0.9802288785724595,
+        0.9953171566887871
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 262144,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9777099236641221,
+        0.9931454910415582
+      ],
+      "cpu_narrow_to_wide": [
+        0.9978934787480391,
+        1.0019221313307407
+      ],
+      "cpu_wide_to_baseline": [
+        0.9758342420937841,
+        0.9952419894431641
+      ],
+      "wall_narrow_to_baseline": [
+        0.9775825011265681,
+        0.9929735621185236
+      ],
+      "wall_narrow_to_wide": [
+        0.9979347685697617,
+        1.0020269898176843
+      ],
+      "wall_wide_to_baseline": [
+        0.975604959806957,
+        0.9950285263050325
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 1048576,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9905906102450982,
+        1.0043506453405793
+      ],
+      "cpu_narrow_to_wide": [
+        1.0050175552180085,
+        1.0105758625510695
+      ],
+      "cpu_wide_to_baseline": [
+        0.9856450816226979,
+        0.9938399308343111
+      ],
+      "wall_narrow_to_baseline": [
+        0.990936909876829,
+        1.0044246326320685
+      ],
+      "wall_narrow_to_wide": [
+        1.0052437317221135,
+        1.0107983821781032
+      ],
+      "wall_wide_to_baseline": [
+        0.9857678079516348,
+        0.9936943413657823
+      ]
+    },
+    {
+      "family": "grid2d_random",
+      "n": 1048576,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9833005623560854,
+        0.990419552587952
+      ],
+      "cpu_narrow_to_wide": [
+        1.0122200746677412,
+        1.0244907267546899
+      ],
+      "cpu_wide_to_baseline": [
+        0.9667433064282912,
+        0.971429619866857
+      ],
+      "wall_narrow_to_baseline": [
+        0.983124084847318,
+        0.9900115843923171
+      ],
+      "wall_narrow_to_wide": [
+        1.0125198014532986,
+        1.0247043308918375
+      ],
+      "wall_wide_to_baseline": [
+        0.9661436519260866,
+        0.9709677612588039
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 16384,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9772985244040863,
+        0.9956658786446021
+      ],
+      "cpu_narrow_to_wide": [
+        0.9919354838709677,
+        1.0
+      ],
+      "cpu_wide_to_baseline": [
+        0.985244040862656,
+        0.9956658786446021
+      ],
+      "wall_narrow_to_baseline": [
+        0.977164184806104,
+        0.995947360980226
+      ],
+      "wall_narrow_to_wide": [
+        0.9907640093955228,
+        1.0004948985102011
+      ],
+      "wall_wide_to_baseline": [
+        0.9862733966308322,
+        0.9954547119263208
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 16384,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9957380860131732,
+        1.0162633875446252
+      ],
+      "cpu_narrow_to_wide": [
+        0.9838709677419355,
+        0.9850517439632043
+      ],
+      "cpu_wide_to_baseline": [
+        1.0108485083301046,
+        1.0329234430781435
+      ],
+      "wall_narrow_to_baseline": [
+        0.9959627285862225,
+        1.0148339339901817
+      ],
+      "wall_narrow_to_wide": [
+        0.9835614524657246,
+        0.985443395477559
+      ],
+      "wall_wide_to_baseline": [
+        1.0106747207977032,
+        1.0317951475691316
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 65536,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9930555555555556,
+        0.9945294390356977
+      ],
+      "cpu_narrow_to_wide": [
+        0.9923212138033121,
+        0.9937916975537435
+      ],
+      "cpu_wide_to_baseline": [
+        0.9992592592592593,
+        1.0022253129346315
+      ],
+      "wall_narrow_to_baseline": [
+        0.9934940336907815,
+        0.994504516203062
+      ],
+      "wall_narrow_to_wide": [
+        0.9925839393586463,
+        0.9945833352637309
+      ],
+      "wall_wide_to_baseline": [
+        0.9989047659111837,
+        1.0019349263757549
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 65536,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9899202785668468,
+        0.9915441176470589
+      ],
+      "cpu_narrow_to_wide": [
+        0.9908155767817781,
+        0.996310984045006
+      ],
+      "cpu_wide_to_baseline": [
+        0.9935856318152662,
+        1.000735294117647
+      ],
+      "wall_narrow_to_baseline": [
+        0.9894774881514419,
+        0.9919628430247
+      ],
+      "wall_narrow_to_wide": [
+        0.9913819619002537,
+        0.9967764746736248
+      ],
+      "wall_wide_to_baseline": [
+        0.992677408920016,
+        1.0005859306975213
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 262144,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9975281149092529,
+        1.0030927376290495
+      ],
+      "cpu_narrow_to_wide": [
+        0.9881422058565668,
+        0.9970396420860507
+      ],
+      "cpu_wide_to_baseline": [
+        1.000489923171139,
+        1.015129939480242
+      ],
+      "wall_narrow_to_baseline": [
+        0.9973591081904312,
+        1.003504208759434
+      ],
+      "wall_narrow_to_wide": [
+        0.9877768241862276,
+        0.9968588469724581
+      ],
+      "wall_wide_to_baseline": [
+        1.0005018375665646,
+        1.0159220020029962
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 262144,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.996708917055815,
+        0.9983662690508694
+      ],
+      "cpu_narrow_to_wide": [
+        0.9844498133099056,
+        0.9941390145521806
+      ],
+      "cpu_wide_to_baseline": [
+        1.0042521764429424,
+        1.0124527462752946
+      ],
+      "wall_narrow_to_baseline": [
+        0.9967326783853262,
+        0.9983264457618035
+      ],
+      "wall_narrow_to_wide": [
+        0.983750868714107,
+        0.9939191655834356
+      ],
+      "wall_wide_to_baseline": [
+        1.0044342440823957,
+        1.0131962370596819
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 1048576,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9924274978275609,
+        1.0208328213999616
+      ],
+      "cpu_narrow_to_wide": [
+        0.9828589802393596,
+        1.0228435519532
+      ],
+      "cpu_wide_to_baseline": [
+        0.9980341758527991,
+        1.0097353921372028
+      ],
+      "wall_narrow_to_baseline": [
+        0.9924277172628636,
+        1.0209789780234564
+      ],
+      "wall_narrow_to_wide": [
+        0.9827088393073886,
+        1.0230122699185016
+      ],
+      "wall_wide_to_baseline": [
+        0.9980124462288148,
+        1.0098898855558527
+      ]
+    },
+    {
+      "family": "hierarchical_path",
+      "n": 1048576,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9849725934593829,
+        1.0034135772749158
+      ],
+      "cpu_narrow_to_wide": [
+        0.9950655690628889,
+        1.0016244455017758
+      ],
+      "cpu_wide_to_baseline": [
+        0.9898569743368659,
+        1.0017862301396245
+      ],
+      "wall_narrow_to_baseline": [
+        0.9851072443493731,
+        1.0036793578287897
+      ],
+      "wall_narrow_to_wide": [
+        0.9950813886164078,
+        1.00180551576077
+      ],
+      "wall_wide_to_baseline": [
+        0.9899765542988367,
+        1.0018704649141372
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 16384,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9850947986253233,
+        0.996391679637753
+      ],
+      "cpu_narrow_to_wide": [
+        0.9848251748251748,
+        0.9880325329202169
+      ],
+      "cpu_wide_to_baseline": [
+        0.9970266826273314,
+        1.011744729022216
+      ],
+      "wall_narrow_to_baseline": [
+        0.9850126964784578,
+        0.9983638451773125
+      ],
+      "wall_narrow_to_wide": [
+        0.986130090155182,
+        0.9879782571016873
+      ],
+      "wall_wide_to_baseline": [
+        0.9969983543646708,
+        1.0124058226640313
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 16384,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9815837240962033,
+        0.9878156251197364
+      ],
+      "cpu_narrow_to_wide": [
+        0.9921642076293862,
+        0.9956745066234117
+      ],
+      "cpu_wide_to_baseline": [
+        0.9893359552261383,
+        0.9921069772788229
+      ],
+      "wall_narrow_to_baseline": [
+        0.9819186054206333,
+        0.9876489543391888
+      ],
+      "wall_narrow_to_wide": [
+        0.9922414585333467,
+        0.9954301835114767
+      ],
+      "wall_wide_to_baseline": [
+        0.9895964303608399,
+        0.9921830487952064
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 32768,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9540671863529905,
+        0.9584133409448683
+      ],
+      "cpu_narrow_to_wide": [
+        0.9579162128049519,
+        0.9602265730821328
+      ],
+      "cpu_wide_to_baseline": [
+        0.9935854860698431,
+        1.0005189682910374
+      ],
+      "wall_narrow_to_baseline": [
+        0.9541476591133508,
+        0.9584049980992508
+      ],
+      "wall_narrow_to_wide": [
+        0.9579438177006759,
+        0.9602600455677249
+      ],
+      "wall_wide_to_baseline": [
+        0.9936346550264303,
+        1.000481427396945
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 32768,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9486814566764337,
+        0.9573318977493748
+      ],
+      "cpu_narrow_to_wide": [
+        0.9449262941378128,
+        0.9578064777875448
+      ],
+      "cpu_wide_to_baseline": [
+        0.9904730012557555,
+        1.0131286468463463
+      ],
+      "wall_narrow_to_baseline": [
+        0.9489823547593734,
+        0.9573929240741321
+      ],
+      "wall_narrow_to_wide": [
+        0.9448863323424801,
+        0.9576399940887116
+      ],
+      "wall_wide_to_baseline": [
+        0.9909594008366612,
+        1.0132360806835323
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 65536,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9737211272691918,
+        0.9770654305580317
+      ],
+      "cpu_narrow_to_wide": [
+        0.9767101998916422,
+        0.9820621834966485
+      ],
+      "cpu_wide_to_baseline": [
+        0.9915065905523841,
+        1.0003637011945088
+      ],
+      "wall_narrow_to_baseline": [
+        0.9737634512628245,
+        0.9759039839956144
+      ],
+      "wall_narrow_to_wide": [
+        0.9770509112779275,
+        0.9826050342384557
+      ],
+      "wall_wide_to_baseline": [
+        0.9910018953012145,
+        0.9988261335524338
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 65536,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9801711725539208,
+        0.980641240600678
+      ],
+      "cpu_narrow_to_wide": [
+        0.975749594371403,
+        0.9776277372262774
+      ],
+      "cpu_wide_to_baseline": [
+        1.0030824650934624,
+        1.0045314681225834
+      ],
+      "wall_narrow_to_baseline": [
+        0.9802065848132719,
+        0.9806229371072233
+      ],
+      "wall_narrow_to_wide": [
+        0.9757523037147713,
+        0.977484826342422
+      ],
+      "wall_wide_to_baseline": [
+        1.0032103933280925,
+        1.0045649711320617
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 131072,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9807569920140148,
+        0.9910135891232261
+      ],
+      "cpu_narrow_to_wide": [
+        0.9852100597715688,
+        0.9963907487562018
+      ],
+      "cpu_wide_to_baseline": [
+        0.9946033625465832,
+        0.9954800829392805
+      ],
+      "wall_narrow_to_baseline": [
+        0.9806085172916104,
+        0.9908888001238528
+      ],
+      "wall_narrow_to_wide": [
+        0.9851985606864947,
+        0.9963666507608335
+      ],
+      "wall_wide_to_baseline": [
+        0.9945021738405257,
+        0.9953409966497657
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 131072,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9816036917070871,
+        1.0155082489967437
+      ],
+      "cpu_narrow_to_wide": [
+        0.9736507843691424,
+        1.024115306525679
+      ],
+      "cpu_wide_to_baseline": [
+        0.9915956167493143,
+        1.008168131187916
+      ],
+      "wall_narrow_to_baseline": [
+        0.9815270684162962,
+        1.0154127776948514
+      ],
+      "wall_narrow_to_wide": [
+        0.9738901024917376,
+        1.0243181877504697
+      ],
+      "wall_wide_to_baseline": [
+        0.9913060119774154,
+        1.0078417122270975
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 262144,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.992439811019721,
+        0.9968724031370105
+      ],
+      "cpu_narrow_to_wide": [
+        0.9931472627049717,
+        1.002223432776131
+      ],
+      "cpu_wide_to_baseline": [
+        0.9902380832093401,
+        1.0037508439804717
+      ],
+      "wall_narrow_to_baseline": [
+        0.9924754252229997,
+        0.9969885111331284
+      ],
+      "wall_narrow_to_wide": [
+        0.9932560391841729,
+        1.0022301129905145
+      ],
+      "wall_wide_to_baseline": [
+        0.9902670178823422,
+        1.0037578145027148
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 262144,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9846181493210032,
+        0.9864473797779012
+      ],
+      "cpu_narrow_to_wide": [
+        0.9875888655414424,
+        0.9935244399903556
+      ],
+      "cpu_wide_to_baseline": [
+        0.9928768131637274,
+        0.996991950472416
+      ],
+      "wall_narrow_to_baseline": [
+        0.9846264481511813,
+        0.9864368274852172
+      ],
+      "wall_narrow_to_wide": [
+        0.98756254703815,
+        0.9935526648181273
+      ],
+      "wall_wide_to_baseline": [
+        0.992837986767201,
+        0.9970269236153451
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 524288,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9967160995633539,
+        0.9977164781159135
+      ],
+      "cpu_narrow_to_wide": [
+        0.9919703228772903,
+        1.000117716303708
+      ],
+      "cpu_wide_to_baseline": [
+        0.9975990444438189,
+        1.004784192204761
+      ],
+      "wall_narrow_to_baseline": [
+        0.9967278351743969,
+        0.9977150157622834
+      ],
+      "wall_narrow_to_wide": [
+        0.9919155347659974,
+        1.0000654043481285
+      ],
+      "wall_wide_to_baseline": [
+        0.9976497651297345,
+        1.0048515223723509
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 524288,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9788165909385752,
+        0.9875262376410026
+      ],
+      "cpu_narrow_to_wide": [
+        0.9923716458426624,
+        1.0070146695065276
+      ],
+      "cpu_wide_to_baseline": [
+        0.9719983437959544,
+        0.995117345178131
+      ],
+      "wall_narrow_to_baseline": [
+        0.9787045336624535,
+        0.9875024603926718
+      ],
+      "wall_narrow_to_wide": [
+        0.9922380375257948,
+        1.007050682216302
+      ],
+      "wall_wide_to_baseline": [
+        0.9718523118504176,
+        0.9952273779536496
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9970338029874215,
+        0.9994658360116556
+      ],
+      "cpu_narrow_to_wide": [
+        0.9912590371956893,
+        0.9977418009875647
+      ],
+      "cpu_wide_to_baseline": [
+        0.999290399580891,
+        1.0082791667041782
+      ],
+      "wall_narrow_to_baseline": [
+        0.9972641353610056,
+        0.9995716774662023
+      ],
+      "wall_narrow_to_wide": [
+        0.9913614120000199,
+        0.9980086757359079
+      ],
+      "wall_wide_to_baseline": [
+        0.9992539740455129,
+        1.00828180859856
+      ]
+    },
+    {
+      "family": "leaf_hierarchy4",
+      "n": 1048576,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.990500611598858,
+        0.9938970884772599
+      ],
+      "cpu_narrow_to_wide": [
+        0.9949667937568978,
+        1.0037266798124875
+      ],
+      "cpu_wide_to_baseline": [
+        0.9902069043964599,
+        0.9955112249111593
+      ],
+      "wall_narrow_to_baseline": [
+        0.9904813796203945,
+        0.9937261590050199
+      ],
+      "wall_narrow_to_wide": [
+        0.9949793795145059,
+        1.0037500318268766
+      ],
+      "wall_wide_to_baseline": [
+        0.9900135765837907,
+        0.9954793034039497
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 16384,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.976073160156096,
+        0.9845062692616203
+      ],
+      "cpu_narrow_to_wide": [
+        0.9562463796099633,
+        0.9902755955666908
+      ],
+      "cpu_wide_to_baseline": [
+        0.9941740195043695,
+        1.0207339666522133
+      ],
+      "wall_narrow_to_baseline": [
+        0.9747757581454186,
+        0.9844899916431198
+      ],
+      "wall_narrow_to_wide": [
+        0.9559436603435486,
+        0.9904799201798925
+      ],
+      "wall_wide_to_baseline": [
+        0.9939524987687941,
+        1.0197000080476522
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 16384,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9828239454407679,
+        0.9856703333754794
+      ],
+      "cpu_narrow_to_wide": [
+        0.9900097362739703,
+        0.990790646352332
+      ],
+      "cpu_wide_to_baseline": [
+        0.9919592489685948,
+        0.995616807856029
+      ],
+      "wall_narrow_to_baseline": [
+        0.9824580893029414,
+        0.9858556269882927
+      ],
+      "wall_narrow_to_wide": [
+        0.9901688421820497,
+        0.9906721640305342
+      ],
+      "wall_wide_to_baseline": [
+        0.991708584306867,
+        0.9956439598884449
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 32768,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9581209750701276,
+        0.958576624397916
+      ],
+      "cpu_narrow_to_wide": [
+        0.9563392436842931,
+        0.9584617816773378
+      ],
+      "cpu_wide_to_baseline": [
+        0.9996444233732369,
+        1.0023395261967953
+      ],
+      "wall_narrow_to_baseline": [
+        0.9581463419798367,
+        0.9585545064028058
+      ],
+      "wall_narrow_to_wide": [
+        0.9563056765991431,
+        0.9584429247764334
+      ],
+      "wall_wide_to_baseline": [
+        0.9996905576858779,
+        1.0023515805235623
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 32768,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9590276148009075,
+        0.9647979906991346
+      ],
+      "cpu_narrow_to_wide": [
+        0.9612270900715476,
+        0.9677793961343149
+      ],
+      "cpu_wide_to_baseline": [
+        0.9969193336342053,
+        0.9977118047406712
+      ],
+      "wall_narrow_to_baseline": [
+        0.9594101171651603,
+        0.9645736798567212
+      ],
+      "wall_narrow_to_wide": [
+        0.9617528145083944,
+        0.9677151741198564
+      ],
+      "wall_wide_to_baseline": [
+        0.9967536994901495,
+        0.9975641377827092
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 65536,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9734895454739813,
+        0.9864984280737531
+      ],
+      "cpu_narrow_to_wide": [
+        0.9619561084022749,
+        0.9867247987897639
+      ],
+      "cpu_wide_to_baseline": [
+        0.9997705837369361,
+        1.01198956685338
+      ],
+      "wall_narrow_to_baseline": [
+        0.9735788562278247,
+        0.9862276081050734
+      ],
+      "wall_narrow_to_wide": [
+        0.9613033202366298,
+        0.9862398079144099
+      ],
+      "wall_wide_to_baseline": [
+        0.9999876299767677,
+        1.0127696802172421
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 65536,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9667877759213586,
+        0.9699351752225295
+      ],
+      "cpu_narrow_to_wide": [
+        0.9685915480450747,
+        0.9767782501518345
+      ],
+      "cpu_wide_to_baseline": [
+        0.9897720140380655,
+        1.0013871968841423
+      ],
+      "wall_narrow_to_baseline": [
+        0.9667925135379709,
+        0.9699090391813437
+      ],
+      "wall_narrow_to_wide": [
+        0.9685721363108701,
+        0.9767788844310188
+      ],
+      "wall_wide_to_baseline": [
+        0.9897762215663938,
+        1.0013802821910258
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 131072,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9788164179507246,
+        0.9794514520948348
+      ],
+      "cpu_narrow_to_wide": [
+        0.9819318111503001,
+        0.9828695598759176
+      ],
+      "cpu_wide_to_baseline": [
+        0.9965223179955697,
+        0.99682728152383
+      ],
+      "wall_narrow_to_baseline": [
+        0.9787018056947207,
+        0.9795531420638597
+      ],
+      "wall_narrow_to_wide": [
+        0.9819219465363793,
+        0.9828144523247049
+      ],
+      "wall_wide_to_baseline": [
+        0.9966816622882061,
+        0.996720573510942
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 131072,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9918111327035192,
+        0.9925921134734503
+      ],
+      "cpu_narrow_to_wide": [
+        0.9880171940388949,
+        0.9954194876469066
+      ],
+      "cpu_wide_to_baseline": [
+        0.9963750408866142,
+        1.004630404675301
+      ],
+      "wall_narrow_to_baseline": [
+        0.9919350869539495,
+        0.9930734858929302
+      ],
+      "wall_narrow_to_wide": [
+        0.9882303730497504,
+        0.9955544903977694
+      ],
+      "wall_wide_to_baseline": [
+        0.9963644346153532,
+        1.0049007933527012
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 262144,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9996460835680614,
+        1.0047915651056627
+      ],
+      "cpu_narrow_to_wide": [
+        0.9842330148101731,
+        1.002255247153505
+      ],
+      "cpu_wide_to_baseline": [
+        0.9973967074825961,
+        1.0208878893373179
+      ],
+      "wall_narrow_to_baseline": [
+        0.9995552961252513,
+        1.005624205786745
+      ],
+      "wall_narrow_to_wide": [
+        0.9848074292647824,
+        1.0022465856596023
+      ],
+      "wall_wide_to_baseline": [
+        0.9973147431252363,
+        1.0211379158029945
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 262144,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9895043973173304,
+        0.9983228663082275
+      ],
+      "cpu_narrow_to_wide": [
+        0.995240457379554,
+        1.0006050034144653
+      ],
+      "cpu_wide_to_baseline": [
+        0.994236508353643,
+        0.9977192427596802
+      ],
+      "wall_narrow_to_baseline": [
+        0.98942511397812,
+        0.9983719260869286
+      ],
+      "wall_narrow_to_wide": [
+        0.9952953734722085,
+        1.0006901250739744
+      ],
+      "wall_wide_to_baseline": [
+        0.99410199258376,
+        0.9976833997568683
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 524288,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9745030718884538,
+        0.9899473620337864
+      ],
+      "cpu_narrow_to_wide": [
+        0.9990035136935368,
+        0.9999270403301946
+      ],
+      "cpu_wide_to_baseline": [
+        0.974574176498572,
+        0.990934815007539
+      ],
+      "wall_narrow_to_baseline": [
+        0.9743145795611675,
+        0.9898698517902242
+      ],
+      "wall_narrow_to_wide": [
+        0.9989506045950939,
+        0.999960552671987
+      ],
+      "wall_wide_to_baseline": [
+        0.974353015184158,
+        0.990909707884355
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 524288,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9731294233155605,
+        0.9934903315616742
+      ],
+      "cpu_narrow_to_wide": [
+        0.9905765957409891,
+        0.9961209832913326
+      ],
+      "cpu_wide_to_baseline": [
+        0.9823868517584171,
+        0.9973591041913741
+      ],
+      "wall_narrow_to_baseline": [
+        0.9729629458188511,
+        0.993555546156896
+      ],
+      "wall_narrow_to_wide": [
+        0.9904797988021583,
+        0.9961715465126968
+      ],
+      "wall_wide_to_baseline": [
+        0.9823147801656417,
+        0.9973739459182922
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9952779097265959,
+        1.0001680317121668
+      ],
+      "cpu_narrow_to_wide": [
+        0.9979426254742622,
+        1.0003713576709126
+      ],
+      "cpu_wide_to_baseline": [
+        0.9973297906316009,
+        0.9997967495198791
+      ],
+      "wall_narrow_to_baseline": [
+        0.9952720101002476,
+        1.000252007244654
+      ],
+      "wall_narrow_to_wide": [
+        0.997986435317617,
+        1.0004006994710608
+      ],
+      "wall_wide_to_baseline": [
+        0.9972800980841933,
+        0.9998513673306251
+      ]
+    },
+    {
+      "family": "leaf_shuffled4",
+      "n": 1048576,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.992897774672672,
+        0.9935158789098372
+      ],
+      "cpu_narrow_to_wide": [
+        0.9930550744132364,
+        1.0017043087824447
+      ],
+      "cpu_wide_to_baseline": [
+        0.9918255019961325,
+        0.9998416001845041
+      ],
+      "wall_narrow_to_baseline": [
+        0.992907463431424,
+        0.993476327686597
+      ],
+      "wall_narrow_to_wide": [
+        0.9930356310860046,
+        1.001749627512457
+      ],
+      "wall_wide_to_baseline": [
+        0.991741150085172,
+        0.9998709334785496
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 16384,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9660839019663262,
+        0.9816807211398663
+      ],
+      "cpu_narrow_to_wide": [
+        0.966825602068854,
+        0.9925241495170096
+      ],
+      "cpu_wide_to_baseline": [
+        0.9890748971877207,
+        0.999232850163524
+      ],
+      "wall_narrow_to_baseline": [
+        0.9658717843935565,
+        0.9815101265951021
+      ],
+      "wall_narrow_to_wide": [
+        0.9667839159215018,
+        0.9924815193021415
+      ],
+      "wall_wide_to_baseline": [
+        0.9889454942045128,
+        0.9990565300964115
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 16384,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9828710582796764,
+        0.9850447823370131
+      ],
+      "cpu_narrow_to_wide": [
+        0.9853927004882893,
+        0.990781865415235
+      ],
+      "cpu_wide_to_baseline": [
+        0.9942095396792335,
+        0.997440977381542
+      ],
+      "wall_narrow_to_baseline": [
+        0.9827568719564822,
+        0.9851896170402361
+      ],
+      "wall_narrow_to_wide": [
+        0.9854593500377133,
+        0.9907439127839391
+      ],
+      "wall_wide_to_baseline": [
+        0.9943938128995456,
+        0.9972576463137441
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 32768,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9455410678595222,
+        0.9540158579376926
+      ],
+      "cpu_narrow_to_wide": [
+        0.9541682673837879,
+        0.9616594688605319
+      ],
+      "cpu_wide_to_baseline": [
+        0.9909584086799277,
+        0.9920516449217766
+      ],
+      "wall_narrow_to_baseline": [
+        0.9455039374863464,
+        0.9539469584178093
+      ],
+      "wall_narrow_to_wide": [
+        0.9540221151249945,
+        0.9616330825209414
+      ],
+      "wall_wide_to_baseline": [
+        0.9910712996023872,
+        0.9920072174690758
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 32768,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9453147636616508,
+        0.9720169252468265
+      ],
+      "cpu_narrow_to_wide": [
+        0.9529168938390841,
+        0.9532125995868987
+      ],
+      "cpu_wide_to_baseline": [
+        0.992022252699492,
+        1.019727315467795
+      ],
+      "wall_narrow_to_baseline": [
+        0.9451510462169663,
+        0.9722295464159812
+      ],
+      "wall_narrow_to_wide": [
+        0.9530776624594556,
+        0.9530782095322818
+      ],
+      "wall_wide_to_baseline": [
+        0.9916825678773983,
+        1.0200947779083431
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 65536,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9644939904700945,
+        0.9698493811471375
+      ],
+      "cpu_narrow_to_wide": [
+        0.9673129105969723,
+        0.9677545959735614
+      ],
+      "cpu_wide_to_baseline": [
+        0.9966307517246284,
+        1.0026221820492398
+      ],
+      "wall_narrow_to_baseline": [
+        0.964261666328117,
+        0.9697394779393903
+      ],
+      "wall_narrow_to_wide": [
+        0.9672702565238076,
+        0.9676183590746062
+      ],
+      "wall_wide_to_baseline": [
+        0.9965309745159244,
+        1.0025527730217372
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 65536,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9621718856424317,
+        0.9820809661628613
+      ],
+      "cpu_narrow_to_wide": [
+        0.9713751730096181,
+        0.9860357491995444
+      ],
+      "cpu_wide_to_baseline": [
+        0.9905255069072111,
+        0.9959892092757352
+      ],
+      "wall_narrow_to_baseline": [
+        0.9617241867930988,
+        0.9821711808059587
+      ],
+      "wall_narrow_to_wide": [
+        0.9713472728253839,
+        0.9862455871202629
+      ],
+      "wall_wide_to_baseline": [
+        0.9900930529157772,
+        0.9958687710571146
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 131072,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9776569485842027,
+        0.9871508358325324
+      ],
+      "cpu_narrow_to_wide": [
+        0.9887236046785461,
+        0.9932039890642476
+      ],
+      "cpu_wide_to_baseline": [
+        0.988807128663686,
+        0.9939054279902579
+      ],
+      "wall_narrow_to_baseline": [
+        0.977754992755395,
+        0.986731548303907
+      ],
+      "wall_narrow_to_wide": [
+        0.9888064003276004,
+        0.9932310623745452
+      ],
+      "wall_wide_to_baseline": [
+        0.9888234870157151,
+        0.9934561912964144
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 131072,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9782881164610174,
+        0.9854453151380367
+      ],
+      "cpu_narrow_to_wide": [
+        0.974869837661839,
+        0.980203425790147
+      ],
+      "cpu_wide_to_baseline": [
+        0.9980460083297653,
+        1.0108480917837834
+      ],
+      "wall_narrow_to_baseline": [
+        0.9782983660441561,
+        0.9852800980906183
+      ],
+      "wall_narrow_to_wide": [
+        0.9748140829971452,
+        0.9801919333924793
+      ],
+      "wall_wide_to_baseline": [
+        0.99806816677039,
+        1.010736421719816
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 262144,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9923304133055052,
+        0.995944943840547
+      ],
+      "cpu_narrow_to_wide": [
+        0.9812367666539317,
+        0.9951763636396496
+      ],
+      "cpu_wide_to_baseline": [
+        1.000772305521894,
+        1.0113057796329865
+      ],
+      "wall_narrow_to_baseline": [
+        0.9923200496834068,
+        0.9959347338802134
+      ],
+      "wall_narrow_to_wide": [
+        0.9812508565905754,
+        0.9952776857341775
+      ],
+      "wall_wide_to_baseline": [
+        1.0006601656557297,
+        1.011280696489063
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 262144,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9779174144086168,
+        0.9923772209207916
+      ],
+      "cpu_narrow_to_wide": [
+        0.9936031583741036,
+        1.003699883438263
+      ],
+      "cpu_wide_to_baseline": [
+        0.9842132708282103,
+        0.988719075587929
+      ],
+      "wall_narrow_to_baseline": [
+        0.9775756577764831,
+        0.992202178661236
+      ],
+      "wall_narrow_to_wide": [
+        0.9935259479850997,
+        1.0037439679907458
+      ],
+      "wall_wide_to_baseline": [
+        0.9839457738965306,
+        0.9885012615790721
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 524288,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9891075147574628,
+        0.9947735252963488
+      ],
+      "cpu_narrow_to_wide": [
+        0.9906048109548043,
+        0.9927754460015967
+      ],
+      "cpu_wide_to_baseline": [
+        0.9984885030026269,
+        1.0020126195735395
+      ],
+      "wall_narrow_to_baseline": [
+        0.9890815855841575,
+        0.9948096214415443
+      ],
+      "wall_narrow_to_wide": [
+        0.9906621979372774,
+        0.9927921460995333
+      ],
+      "wall_wide_to_baseline": [
+        0.9984044890817364,
+        1.0020321225847095
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 524288,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9921734238681611,
+        1.0012818091870823
+      ],
+      "cpu_narrow_to_wide": [
+        0.9955544711395367,
+        0.9980410539994633
+      ],
+      "cpu_wide_to_baseline": [
+        0.9941208529370723,
+        1.0057529127873737
+      ],
+      "wall_narrow_to_baseline": [
+        0.9921485277777272,
+        1.0013835136025497
+      ],
+      "wall_narrow_to_wide": [
+        0.9955398593252837,
+        0.9980673983164081
+      ],
+      "wall_wide_to_baseline": [
+        0.9940696684926638,
+        1.005869834565164
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 1048576,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9940289854338638,
+        1.0008004272365891
+      ],
+      "cpu_narrow_to_wide": [
+        0.9949265376332824,
+        0.9976722913587067
+      ],
+      "cpu_wide_to_baseline": [
+        0.9990978708824536,
+        1.0031354342552927
+      ],
+      "wall_narrow_to_baseline": [
+        0.9940209984944146,
+        1.000873621162266
+      ],
+      "wall_narrow_to_wide": [
+        0.9948958245243986,
+        0.9977561335686597
+      ],
+      "wall_wide_to_baseline": [
+        0.9991206857960208,
+        1.0031244985510197
+      ]
+    },
+    {
+      "family": "random_32",
+      "n": 1048576,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        1.0010832459090495,
+        1.0096511451375931
+      ],
+      "cpu_narrow_to_wide": [
+        0.9939108883948943,
+        1.0156914455249713
+      ],
+      "cpu_wide_to_baseline": [
+        0.9940530163821002,
+        1.0072162983602466
+      ],
+      "wall_narrow_to_baseline": [
+        1.0011287932157515,
+        1.0097990192138422
+      ],
+      "wall_narrow_to_wide": [
+        0.9938128967039435,
+        1.0157789417094512
+      ],
+      "wall_wide_to_baseline": [
+        0.994112968629232,
+        1.0073614425170692
+      ]
+    },
+    {
+      "family": "star",
+      "n": 16384,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        1.0,
+        1.0
+      ],
+      "cpu_narrow_to_wide": [
+        0.9692307692307692,
+        0.9767441860465116
+      ],
+      "cpu_wide_to_baseline": [
+        1.0238095238095237,
+        1.0317460317460319
+      ],
+      "wall_narrow_to_baseline": [
+        0.9970557835061233,
+        1.0023066602854296
+      ],
+      "wall_narrow_to_wide": [
+        0.9801892076450324,
+        0.9816819317235637
+      ],
+      "wall_wide_to_baseline": [
+        1.015660726031259,
+        1.0225644727241343
+      ]
+    },
+    {
+      "family": "star",
+      "n": 16384,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9829059829059829,
+        1.0
+      ],
+      "cpu_narrow_to_wide": [
+        0.9829059829059829,
+        0.9831932773109243
+      ],
+      "cpu_wide_to_baseline": [
+        1.0,
+        1.017094017094017
+      ],
+      "wall_narrow_to_baseline": [
+        0.9781101694915254,
+        1.0021436227224008
+      ],
+      "wall_narrow_to_wide": [
+        0.9692493966811242,
+        0.9805365820504979
+      ],
+      "wall_wide_to_baseline": [
+        0.9975254237288136,
+        1.0339378349410504
+      ]
+    },
+    {
+      "family": "star",
+      "n": 65536,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9865642994241842,
+        1.0020576131687242
+      ],
+      "cpu_narrow_to_wide": [
+        1.0020576131687242,
+        1.0362903225806452
+      ],
+      "cpu_wide_to_baseline": [
+        0.9520153550863724,
+        1.0
+      ],
+      "wall_narrow_to_baseline": [
+        0.9873897658236215,
+        0.9984600917374682
+      ],
+      "wall_narrow_to_wide": [
+        0.999488224014009,
+        1.0366255938660327
+      ],
+      "wall_wide_to_baseline": [
+        0.9525037503089335,
+        0.9989713412806288
+      ]
+    },
+    {
+      "family": "star",
+      "n": 65536,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9878296146044625,
+        1.012396694214876
+      ],
+      "cpu_narrow_to_wide": [
+        0.9979508196721312,
+        1.0103092783505154
+      ],
+      "cpu_wide_to_baseline": [
+        0.9898580121703854,
+        1.0020661157024793
+      ],
+      "wall_narrow_to_baseline": [
+        0.9863567458312279,
+        1.0108128922788
+      ],
+      "wall_narrow_to_wide": [
+        0.9976163510955381,
+        1.0122887262948634
+      ],
+      "wall_wide_to_baseline": [
+        0.9887134916624558,
+        0.9985420819399371
+      ]
+    },
+    {
+      "family": "star",
+      "n": 262144,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.9891098484848485,
+        0.9923664122137404
+      ],
+      "cpu_narrow_to_wide": [
+        0.9761682242990655,
+        0.9923664122137404
+      ],
+      "cpu_wide_to_baseline": [
+        1.0,
+        1.0132575757575757
+      ],
+      "wall_narrow_to_baseline": [
+        0.9895871788027314,
+        0.9931964669372165
+      ],
+      "wall_narrow_to_wide": [
+        0.9755628134841946,
+        0.9922295819638156
+      ],
+      "wall_wide_to_baseline": [
+        1.0009744569109573,
+        1.0143756661536218
+      ]
+    },
+    {
+      "family": "star",
+      "n": 262144,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9813345776948204,
+        1.0084865629420086
+      ],
+      "cpu_narrow_to_wide": [
+        0.9731574158325751,
+        0.9952673923331756
+      ],
+      "cpu_wide_to_baseline": [
+        0.9860009332711153,
+        1.0363036303630364
+      ],
+      "wall_narrow_to_baseline": [
+        0.9810543526721174,
+        1.008842083223102
+      ],
+      "wall_narrow_to_wide": [
+        0.97377004855898,
+        0.994485029071073
+      ],
+      "wall_wide_to_baseline": [
+        0.9864948430530917,
+        1.0360167523287689
+      ]
+    },
+    {
+      "family": "star",
+      "n": 1048576,
+      "campaign": "forward",
+      "cpu_narrow_to_baseline": [
+        0.978707431925203,
+        1.0825941151016876
+      ],
+      "cpu_narrow_to_wide": [
+        0.958494853629194,
+        1.2818624311515308
+      ],
+      "cpu_wide_to_baseline": [
+        0.8445478147987884,
+        1.0210878318433085
+      ],
+      "wall_narrow_to_baseline": [
+        0.9787177418667121,
+        1.0846841521628632
+      ],
+      "wall_narrow_to_wide": [
+        0.9583037833053614,
+        1.282650964726561
+      ],
+      "wall_wide_to_baseline": [
+        0.8456580800171924,
+        1.0213021788257366
+      ]
+    },
+    {
+      "family": "star",
+      "n": 1048576,
+      "campaign": "reverse",
+      "cpu_narrow_to_baseline": [
+        0.9700595673529104,
+        1.0321802646085998
+      ],
+      "cpu_narrow_to_wide": [
+        0.9976355526895588,
+        1.0515268515268514
+      ],
+      "cpu_wide_to_baseline": [
+        0.9723586581669976,
+        0.9816014332965821
+      ],
+      "wall_narrow_to_baseline": [
+        0.9711432356069455,
+        1.0323387922820841
+      ],
+      "wall_narrow_to_wide": [
+        0.9975847014144634,
+        1.0516974357077447
+      ],
+      "wall_wide_to_baseline": [
+        0.9734945155333408,
+        0.9815929536686253
+      ]
+    }
+  ],
+  "work_cases": 0,
+  "work_receipt": null,
+  "dispatch": [],
+  "max_recorded_load1": 26.2266,
+  "host_idle_certified": false,
+  "scope": "Independent exact-rational arithmetic, schedule, mirrored-input, raw-hash and recorded oracle/clock checks. Build/binary digests are checked for receipt consistency; absent native products are not rebuilt or rehashed. No hardware-event attribution or C++ refinement proof."
+}

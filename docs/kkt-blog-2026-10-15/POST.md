@@ -2,6 +2,7 @@
 layout: post
 title: "Maybe KKT is not galactic after all"
 date: 2026-10-15
+last_modified_at: 2026-11-07
 tags: [algorithms, graphs, performance, cpp]
 description: "Two broken work bounds, a better implementation, and a measured crossover for randomized minimum spanning trees."
 ---
@@ -200,7 +201,7 @@ It is not yet a measured optimization. Nor does the counter difference prove the
 
 ## Did Google Benchmark call it linear?
 
-**No.** GoogleTest checks correctness; Google Benchmark provides the empirical complexity fitter.
+**On the recursive graph families below, no.** GoogleTest checks correctness; Google Benchmark provides the empirical complexity fitter. A later experiment isolates an output-stage defect and does obtain linear fits after its repair; that is a different claim.
 
 In a separate experiment—hierarchical cores and shuffled twins at **m = 32n**, plus connected random graphs at **m = 16n**—I supplied **N = n + m** and eleven sizes from 1,024 to 1,048,576 vertices. Google Benchmark's automatic model selection chose **N log N for all 24 curves**, including all twelve KKT curves. Independent fits over the declared clocks and size windows agreed on that class. The library's automatic choice uses CPU time; its manual-time coefficient is then fitted to that chosen class. [Pinned Google Benchmark fitting implementation](https://raw.githubusercontent.com/google/benchmark/73d4d5e8d6d449fc8663765a42aa8aeeee844489/src/complexity.cc).
 
@@ -224,13 +225,50 @@ The same emitted map-reading loop then takes **63–65% less CPU time**, with es
 <figcaption>Same graph, allocation and map-reading kernel within each placement pair. Each line is one seed; bands retain all four measured calls. The control panels use a different vertical scale. Packing delays the expensive regime rather than eliminating it.</figcaption>
 </figure>
 
+Would that help the complete solver? I tried a general degree-based layout and charged for discovering it, allocating it and relabeling every edge. Across six graph families and reversed runs, it produced **no repeatable 10% win**. On the dense retained-edge cases it was roughly **7–14% slower**; stars lost much more. An identity-copy control stayed much closer to parity. The useful lesson is in the missing work: the real loop also accesses a second minimum array, and preparation itself adds full graph passes. A fast isolated lookup is a target, not a promised solver speedup. The rejected policy and every result remain in the [follow-up evidence](downloads/OUTPUT_REFINEMENT.md).
+
+A cheaper intervention does help, modestly. Once component labels are finalized, **16 bits suffice when there are at most 65,536 components**. I added an opt-in narrow map, charging its allocation, conversion and release of the old map. Across the three dense families at 32K vertices, complete calls use **2.8–5.5% less CPU time**, with gains in both graph seeds and both run orders. A refactored version forced to keep 32-bit labels provides a separate control; the advantage survives that comparison.
+
+At one million vertices, those dense-family ratios are back near parity: **0.991–1.010**. No case passes the predeclared repeated 10% improvement screen. Wider roots exceed the representation limit; only smaller descendants can narrow. The extra conversion work has a geometric bound of at most **2n labels across recursion**, but that does not promise a useful timing curve. This candidate stays experimental.
+
+<figure class="kkt-figure">
+<picture><source media="(max-width: 600px)" srcset="assets/output-refinement/map-width-mobile.svg"><img loading="lazy" src="assets/output-refinement/map-width.svg" alt="Narrowing finalized component labels gives a small repeatable benefit near 32K vertices on three dense families, which fades at larger sizes. Forced-wide refactoring controls and sparse-family losses remain visible. Stars return before map conversion and expose unrelated timing variation."></picture>
+<figcaption>Full-call costs, including conversion. Each line is one graph seed; colors separate opposite campaign orders. Gray lines keep the refactor but force wide labels. Stars never convert a map, yet their timings still vary: every ratio cannot be credited to the width change. The dotted line is the declared 10% target.</figcaption>
+</figure>
+
 Lean sharpened this distinction. A pinned project now checks the **full recursive expected-cost argument for an abstract model**, conditional on the child-size and local-work bounds, plus the original recurrence lemmas. It also checks a useful fact: operations need not have identical latency to preserve linear complexity. A **uniform upper bound** on their costs is enough. A cache transition can spoil a finite-range linear timing fit without proving an asymptotic logarithm. [Checked sources and proof boundaries](downloads/LEAN_CHECKED.md).
 
-Stricter cost accounting did expose a separate implementation trap. The public API converts its selected-ID vector into `unordered_set<int>`. On the inspected library, an 8,192-edge star with deliberately colliding IDs causes **33,550,336 bucket-node visits** during that conversion; the dense-ID twin causes zero. The contraction itself still visits just 8,192 edges, and both return the exact MST. Instrumentation counts the actual library loop; Lean checks its **k(k−1)/2** formula. The API already qualifies its bound with constant-time hashing. This example violates that extra assumption, which a vector-returning interface could avoid. It cannot explain our dense-ID benchmark curves. [Exact witness and measured counts](downloads/COMPLEXITY_FINDINGS.md).
+Stricter cost accounting did expose a separate implementation trap. The original public API converts its selected-ID vector into `unordered_set<int>`. On the inspected library, an 8,192-edge star with deliberately colliding IDs causes **33,550,336 bucket-node visits** during that conversion; the dense-ID twin causes zero. The contraction itself still visits just 8,192 edges, and both return the exact MST. Instrumentation counts the actual library loop; Lean checks its **k(k−1)/2** formula. The API already qualifies its bound with constant-time hashing. This example violates that extra assumption. It cannot explain our dense-ID benchmark curves. [Exact witness and measured counts](downloads/COMPLEXITY_FINDINGS.md).
+
+The repair is almost embarrassingly small: **return the vector we already have**. The new `kkt_edge_ids(graph, seed)` API exposes those IDs directly. The old set-returning function remains available. A faster hash table would still need a collision assumption; a bitmap indexed by original IDs would revive the sparse-ID problem. Enumeration needs neither.
+
+On the same star family, actual Google Benchmark runs now choose **N² for the colliding set output and N for vector output**, in both size orders. Dense-ID versions select N with either API. All outputs are checked against the exact tree. These are explicitly different return contracts, and the timed interval includes result destruction. At 8,192 edges, the colliding-set call takes about **46.6 ms**, versus **24.3 µs** for the vector. A star finishes in one contraction, making the output unusually dominant; this is not a general KKT speedup factor.
+
+<figure class="kkt-figure">
+<picture><source media="(max-width: 600px)" srcset="assets/output-refinement/output-contract-mobile.svg"><img loading="lazy" src="assets/output-refinement/output-contract.svg" alt="Full KKT calls on stars show quadratic growth for deliberately colliding set output and linear fits for vector output in both run orders. Dense set output is also linear but more expensive than returning the vector."></picture>
+<figcaption>A removable library cost, not a different graph algorithm. Lines show five-repetition CPU medians; bands retain the full ranges. Input construction is excluded. These stars invoke neither sampling nor verification.</figcaption>
+</figure>
+
+## An assumption we can actually make fail
+
+Distinct weights are part of this implementation's contract. What happens if we deliberately violate it? Construct a hierarchy-ordered path, append **8n distinct cross-half chords**, and give every edge the same weight. In the retained-edge variant, contraction keeps pairing adjacent blocks, while every chord survives until the last level.
+
+Sampling cannot rescue this case: the filter removes an edge only when it is **strictly heavier** than the heaviest edge on its forest path. Equal weights never pass that test. After two contractions there are **q = n/4** vertices and about **8.25n** surviving edges. With sampling probability **1/8**, the expected-light-edge premise would allow **q/p = 2n**. Yet all **8.25n** remain, regardless of the random sample. This identifies the failed premise directly; no cache hypothesis or timing fit is needed.
+
+The continuation branch alone scans **Ω(m log n)** edges on this constructed family. Counted recursive input volume per original edge rises from **4.09 to 8.10** as vertices grow from 256 to 65,536. Distinct-weight twins stay near **1.42–1.45**. This failure is specific to the retained-edge variant and ordering: the default deduplicating implementation finishes quickly on the same tied-weight control.
+
+There is a practical way to restore the premise for this code's integer weights. An experimental adapter gives every edge a unique rank in **(weight, original input position)** order, using four stable byte-radix passes. It preserves original IDs, endpoints and edge order. The ranked graph has a unique MSF that is also minimum under the original weights. Establish the global tie order before recursion: temporary sample IDs change inside it and cannot define that order.
+
+The ranked versions reproduce the distinct-weight twins on **all nine recorded solver counters**. Their preprocessing is additional linear work and storage, recorded separately; this is not yet a timing win or a default policy. [Code, exact counts, new API measurements and limitations](downloads/OUTPUT_REFINEMENT.md).
+
+<figure class="kkt-figure">
+<picture><source media="(max-width: 600px)" srcset="assets/output-refinement/tie-regime-mobile.svg"><img loading="lazy" src="assets/output-refinement/tie-regime.svg" alt="Unsupported equal weights make recursive edge volume grow per input edge in the retained-edge variant. Ranking ties once reproduces the nearly flat distinct-weight control. The default deduplicating control does not exhibit this failure on the constructed family."></picture>
+<figcaption>A failed ordering premise, measured in operations. Lines show medians over three seeds; bands retain the full ranges. The ranked and distinct curves overlap. The rank adapter's additional linear passes are accounted for separately.</figcaption>
+</figure>
 
 No C++ refinement proof is complete: the sampling lemma, verifier amortization and fully charged local-work bound remain obligations. The [paper's unit-cost RAM model](https://people.csail.mit.edu/karger/Papers/mst.pdf) does not promise a flat nanoseconds-per-edge plot on a laptop. Our measurements pinpoint expensive indexed access; they do not establish that laptops make KKT inherently nonlinear.
 
-The repaired expected-linear accounting assumes a linear verifier, the intended sampling model, expected hash costs, and the relevant machine-word bounds. The timings include allocation, memory traffic, and representation costs. The fit is evidence about these measurements; it neither proves an asymptotic lower bound nor licenses calling the observed runtime linear.
+The repaired expected-linear accounting assumes a linear verifier, the intended sampling model, a consistent strict weight ordering, and the relevant machine-word bounds. The legacy set wrapper additionally assumes expected constant hash costs; the new vector API removes that requirement at the output boundary. The timings include allocation, memory traffic, and representation costs. A finite-range fit neither proves an asymptotic lower bound nor licenses calling the complete implementation linear.
 
 Likewise, O(m + n) versus O(m log n) does not give a hardware crossover. The latter is a worst-case upper bound, and a competitor need not attain it on the family where KKT is fast.
 

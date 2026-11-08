@@ -1,5 +1,10 @@
 # What the implementation's complexity claim actually requires
 
+**7 November follow-up:** the [output and representation study](../output-refinement/RESULTS.md)
+implements the vector API proposed below, checks its actual Google Benchmark
+fits on the collision witness, and investigates tied weights and full-cost
+locality changes. The 5 November observations below retain their original scope.
+
 5 November 2026. The new evidence identifies a genuine quadratic public-output
 case and experimentally moves a memory-cost transition. They are different
 phenomena. Neither the Google Benchmark label nor cache-cost variability alone

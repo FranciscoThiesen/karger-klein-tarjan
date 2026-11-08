@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "checker_sha256": "563a4da0313bd8203313fda61bc8f95669c40fc0e43fcfe7d5d9ee7622a858cd",
+  "checks": {
+    "relocated_without_build_products": {
+      "status": "pass",
+      "identical_receipt_sha256": "98570814218147aa68df33f7138b846ff9c2ef2cc1dc78ba24ea687adacfb2f7"
+    },
+    "changed_exported_median_by_one_ns": {
+      "status": "rejected",
+      "exit_code": 1
+    },
+    "changed_schedule_with_rebound_hashes_and_matching_analysis": {
+      "status": "rejected",
+      "exit_code": 1
+    }
+  },
+  "scope": "Temporary-copy portable replay and two deliberate corruptions; original records were not modified."
+}

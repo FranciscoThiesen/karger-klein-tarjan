@@ -56,6 +56,12 @@ Alternatively, use Bazel:
 
 ### How to run benchmarks
 
+The [7 November output and representation follow-up](docs/output-refinement/RESULTS.md)
+implements a vector-returning API, obtains linear Google Benchmark fits on the
+previous output-collision witness, and tests the costs of restoring a strict
+weight order and changing component-map locality. Those scoped measurements do
+not replace the historical recursive-family or cross-algorithm comparisons.
+
 The [checked complexity follow-up](docs/complexity-proof/RESULTS.md) separates a
 quadratic hash-set output case from the dense workload's locality transition.
 It includes a pinned Lean cost model, exact library-loop counts and two

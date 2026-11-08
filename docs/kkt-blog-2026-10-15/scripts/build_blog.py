@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = 'kkt-back-on-earth'
 POST_NAME = '2026-10-15-Maybe-KKT-Is-Not-Galactic-After-All.md'
 TITLE = 'Maybe KKT is not galactic after all'
-FIGURE_COUNT = 9
+FIGURE_COUNT = 12
 
 FIGURE_CSS = '''
 .kkt-figure { margin: 2.2em 0; }
@@ -117,8 +117,8 @@ def main():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light"><meta name="description" content="Two broken work bounds, a better implementation, and a measured crossover for randomized minimum spanning trees.">
 <title>{TITLE}</title><style>{PREVIEW_CSS}\n{FIGURE_CSS}</style></head>
-<body><div class="container"><header><a href="https://chico.dev/">chico.dev</a><span>Article preview · October 15, 2026</span></header>
-<main><article><h1>{TITLE}</h1><p class="dek">Algorithms · Graphs · Performance &nbsp; / &nbsp; about 16 minutes, plus figures</p>
+<body><div class="container"><header><a href="https://chico.dev/">chico.dev</a><span>Updated November 7, 2026</span></header>
+<main><article><h1>{TITLE}</h1><p class="dek">Algorithms · Graphs · Performance &nbsp; / &nbsp; about 20 minutes, plus figures</p>
 {rendered}</article></main><footer>Local article preview. Color scheme follows your system setting. All figures and downloads are local.</footer></div></body></html>'''
     (ROOT/'preview.html').write_text(preview)
     audit=AuditHTML();audit.feed(preview)
