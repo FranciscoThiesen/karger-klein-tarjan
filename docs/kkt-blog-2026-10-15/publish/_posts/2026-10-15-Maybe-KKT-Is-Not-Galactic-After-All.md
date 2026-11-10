@@ -2,7 +2,7 @@
 layout: post
 title: "Maybe KKT is not galactic after all"
 date: 2026-10-15
-last_modified_at: 2026-11-07
+last_modified_at: 2026-11-09
 tags: [algorithms, graphs, performance, cpp]
 description: "Two broken work bounds, a better implementation, and a measured crossover for randomized minimum spanning trees."
 ---
@@ -253,13 +253,15 @@ On the same star family, actual Google Benchmark runs now choose **N² for the c
 
 ## An assumption we can actually make fail
 
-Distinct weights are part of this implementation's contract. What happens if we deliberately violate it? Construct a hierarchy-ordered path, append **8n distinct cross-half chords**, and give every edge the same weight. In the retained-edge variant, contraction keeps pairing adjacent blocks, while every chord survives until the last level.
+**The original KKT algorithm supports equal weights.** Section 1.1 of the [published paper, page 322](https://www.cs.cmu.edu/~guyb/paralg/papers/KargerKleinTarjan95.pdf#page=2) handles them by numbering edges and breaking ties with those numbers. Distinct weights are then an assumption for exposition. An implementation can compare **(original weight, persistent edge number)** throughout; numbering takes a linear pass and comparisons need no preliminary sort. The weight-ordered scan in the sampling lemma is part of its proof, not a preprocessing requirement.
+
+Our scalar-weight implementation omitted that global tie order from its verifier, so its direct API requires distinct numeric costs. What happens if we deliberately violate that contract? Construct a hierarchy-ordered path, append **8n distinct cross-half chords**, and give every edge the same weight. In the retained-edge variant, contraction keeps pairing adjacent blocks, while every chord survives until the last level. This exposes an implementation limitation, not a failure of the paper's treatment of equal weights.
 
 Sampling cannot rescue this case: the filter removes an edge only when it is **strictly heavier** than the heaviest edge on its forest path. Equal weights never pass that test. After two contractions there are **q = n/4** vertices and about **8.25n** surviving edges. With sampling probability **1/8**, the expected-light-edge premise would allow **q/p = 2n**. Yet all **8.25n** remain, regardless of the random sample. This identifies the failed premise directly; no cache hypothesis or timing fit is needed.
 
 The continuation branch alone scans **Ω(m log n)** edges on this constructed family. Counted recursive input volume per original edge rises from **4.09 to 8.10** as vertices grow from 256 to 65,536. Distinct-weight twins stay near **1.42–1.45**. This failure is specific to the retained-edge variant and ordering: the default deduplicating implementation finishes quickly on the same tied-weight control.
 
-There is a practical way to restore the premise for this code's integer weights. An experimental adapter gives every edge a unique rank in **(weight, original input position)** order, using four stable byte-radix passes. It preserves original IDs, endpoints and edge order. The ranked graph has a unique MSF that is also minimum under the original weights. Establish the global tie order before recursion: temporary sample IDs change inside it and cannot define that order.
+There is a practical way to restore the premise for this code's integer weights. An experimental adapter gives every edge a unique rank in **(weight, original input position)** order, using four stable byte-radix passes. This is a workaround for our existing scalar verifier, not a requirement of KKT or a restriction of its theory to integer weights. It preserves original IDs, endpoints and edge order. The ranked graph has a unique MSF that is also minimum under the original weights. Establish the global tie order before recursion: temporary sample and query IDs are remapped for lookup and do not supply a common immutable tie-break key.
 
 The ranked versions reproduce the distinct-weight twins on **all nine recorded solver counters**. Their preprocessing is additional linear work and storage, recorded separately; this is not yet a timing win or a default policy. [Code, exact counts, new API measurements and limitations]({{ site.baseurl }}/assets/downloads/kkt-back-on-earth/OUTPUT_REFINEMENT.md).
 

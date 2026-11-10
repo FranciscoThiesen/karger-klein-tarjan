@@ -35,6 +35,14 @@ recursive-family fits and cross-algorithm results were not overwritten.
 
 ## A strict-order premise really can fail
 
+The original KKT algorithm supports equal weights. Its
+[published Section 1.1, page 322](https://www.cs.cmu.edu/~guyb/paralg/papers/KargerKleinTarjan95.pdf#page=2)
+prescribes numbering edges and breaking ties by those numbers. Distinctness is
+then a simplification of the analysis. Persistent `(weight, ordinal)` comparisons
+need no initial sorting; the ordered scan in the sampling lemma is a proof
+device. Our scalar verifier omitted that global tie order, so the witness below
+exposes an implementation limitation, not a limitation of KKT.
+
 Globally distinct weights are a precondition of the existing solver. A deliberate
 violation—hierarchy-ordered path plus 8n distinct cross-half chords, all weight
 one—makes the selected retained-edge variant retain all crossing edges. The
@@ -49,7 +57,8 @@ is a negative control: it finishes quickly on this same tied input.
 
 An opt-in adapter resolves ties by assigning unique ranks in (original weight,
 original input position) order with four stable byte-radix passes over signed
-32-bit weights. The global order survives temporary sample-ID remapping. It
+32-bit weights. Those passes are a workaround for this implementation, not a
+theoretical requirement of KKT. The global order survives temporary sample-ID remapping. It
 preserves IDs, endpoints and edge-record order. Its chosen forest is also minimum
 under the original weights; use the original graph when reporting that cost.
 

@@ -2,6 +2,11 @@
 
 A focused article for chico.dev, with twelve figures and separately composed mobile versions. The eight original figures retain their historical data. The follow-ups show repeated hot-entry placement, actual Google Benchmark output-contract fits, a tied-weight work-count witness, and full-cost component-map narrowing. The text distinguishes checked conditional Lean theorems, implementation defects, input assumptions and locality transitions.
 
+The November 9 clarification checks the published paper's explicit support for
+equal weights through consistent edge-number tie-breaking. The tied-weight
+witness concerns the scalar implementation's omitted ordering, not a limitation
+of KKT. Radix ranking is an implementation choice, not a theoretical requirement.
+
 - [Read the Markdown](POST.md).
 - [Build the offline HTML preview locally](#rebuild-the-article-package). Generated HTML is excluded from Git. It follows the site's narrow monospace layout and dark/light color palettes; color scheme follows the reader's system setting.
 - [Copy-ready Jekyll package](chico-dev-kkt-post.zip), containing `_posts/` and `assets/`. Extract into a separate directory, then copy those two directories into the blog repository. The date is October 15, 2026; adjust it if publishing later.

@@ -96,6 +96,14 @@ runner now does. This audit changes no measured value or compiled solver.
 
 ## Tied weights identify a failed recurrence premise
 
+**9 November clarification:** original KKT supports equal weights. Section 1.1
+of the [published paper, page 322](https://www.cs.cmu.edu/~guyb/paralg/papers/KargerKleinTarjan95.pdf#page=2)
+prescribes edge numbering and consistent tie-breaking, then assumes distinctness
+for exposition. A persistent ordinal and lexicographic `(weight, ordinal)`
+comparisons implement that idea without sorting. The ordered scan in the
+sampling lemma is a proof device, not required preprocessing. The failure below
+comes from omitting that ordering in this implementation's numeric verifier.
+
 The existing full-KKT contract requires globally distinct weights. Deliberately
 violating that precondition provides a second concrete superlinear regime,
 separate from output hashing and hardware access cost.
@@ -136,6 +144,15 @@ every configuration or every graph with ties. It does not explain the earlier
 distinct-weight benchmark curves.
 
 ## Restore one global weight order with linear integer passes
+
+Radix ranking is a convenience for this code's scalar integer comparisons, not
+a requirement of the paper or a limitation of KKT to integer weights. A direct
+pair implementation would need to propagate an immutable tie ordinal through
+all minima, contractions, verifier transformations and path maxima. Existing
+`Edge.id` and tuple-ID fields cannot simply be used as that ordinal: sampling
+replaces IDs with parent positions, and disconnected verification gives query
+edges local positions while retaining forest IDs. Those namespaces do not
+provide a common ordering invariant.
 
 The experimental `with_stable_weight_ranks` adapter creates unique ranks ordered
 by `(original cost, original position)`. Four stable byte-radix passes handle
@@ -330,3 +347,8 @@ refinement proof.
 [independent checks](MAP_WIDTH_CHECKS.json), and
 [published production branches](PUBLICATION.json) keep the experiment separate
 from the focused API/ranking repairs.
+
+The [completion criteria](COMPLETION_CRITERIA.md) separate this established
+evidence from the remaining whole-solver attribution, input and hardware
+coverage, and formal proof obligations. The proposed remaining measurements
+have not been run.

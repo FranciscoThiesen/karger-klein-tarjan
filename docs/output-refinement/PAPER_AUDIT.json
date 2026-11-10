@@ -1,0 +1,26 @@
+{
+  "status": "checked",
+  "date": "2026-11-09",
+  "primary_source": {
+    "title": "A Randomized Linear-Time Algorithm to Find Minimum Spanning Trees",
+    "authors": ["David R. Karger", "Philip N. Klein", "Robert E. Tarjan"],
+    "edition": "Journal of the ACM 42(2), March 1995, pages 321-328",
+    "url": "https://www.cs.cmu.edu/~guyb/paralg/papers/KargerKleinTarjan95.pdf",
+    "tie_policy_location": "Section 1.1, printed page 322, PDF page 2",
+    "sampling_location": "Lemma 2.1, printed pages 323-324"
+  },
+  "finding": "The original algorithm supports equal weights by numbering edges and breaking ties consistently. It then assumes distinctness for exposition.",
+  "implementation_interpretation": "Assign an immutable ordinal and compare (original weight, ordinal) consistently. The weight-ordered scan in the sampling-lemma proof does not require the implemented algorithm to sort its input.",
+  "implementation_gap": "The current raw API requires distinct scalar costs. Its verifier compares scalar path maxima and query costs; current edge/query IDs can be replaced by lookup positions and are not an immutable shared tie order.",
+  "existing_adapter": "with_stable_weight_ranks preserves the global order in scalar cost. Its signed-32-bit radix passes are an implementation choice, not a requirement of KKT.",
+  "reviewed_source_locations": [
+    "kkt/kkt.hpp:57",
+    "kkt/kkt.cpp:280",
+    "verifier/verifier_v2.cpp:424",
+    "verifier/verifier_v2.cpp:485",
+    "verifier/verifier_v2.cpp:641",
+    "verifier/verifier_v2.cpp:659",
+    "kkt/experimental_weight_ranks.hpp"
+  ],
+  "scope": "Primary-source and implementation audit; no new timing measurements, C++ proof, or change to the raw API contract. Previously retained tie-witness results remain unchanged."
+}
