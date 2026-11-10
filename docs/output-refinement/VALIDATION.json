@@ -1,29 +1,36 @@
 {
   "status": "pass",
-  "post_sha256": "f80d91890ad5d6baadacd1c1662740e717d73b704c7fee7b9690605e2d6d2d27",
-  "post_words": 5322,
-  "publication_zip_sha256": "15384b81b2aed1bcca0e6e5157a5eb74de6a471ef5b8ab1c2570e273f056f276",
-  "evidence_zip_sha256": "b1324efdddb7970a66472e1ad6b5f49352523e43eaa9355afb38f19191cdf977",
-  "evidence_files": 1025,
+  "scope": "November 9 current-vector whole-solver hardware refresh, independent arithmetic replay, new figures and blog update; no new Lean compilation.",
+  "prior_validation_sha256": "8c7b58943088088d0e518d76c9be3fd59c8963871d27aea1147476d7cd535fd0",
+  "post_sha256": "d1f8c1892d26a02d6ceb2cc898831f1bd0dd910e8a9dcaacf83e810b3cfa5f9f",
+  "post_words": 5647,
+  "publication_zip_sha256": "d600ea55e53dbd2255729467e33417b0b6e7f02e1999e3595dccf014ac79c32a",
+  "evidence_zip_sha256": "8bb0dcf8a173208f1655c1d74c722dea3ca66ca3e6a14d567fda0fc21eec01b1",
+  "evidence_files": 1280,
   "portable_replay": {
     "status": "pass",
-    "archive_sha256": "b1324efdddb7970a66472e1ad6b5f49352523e43eaa9355afb38f19191cdf977",
-    "manifest_files": 1025,
+    "archive_sha256": "8bb0dcf8a173208f1655c1d74c722dea3ca66ca3e6a14d567fda0fc21eec01b1",
+    "manifest_files": 1280,
     "checks": [
       {
-        "script": "check_locality.py",
+        "script": "docs/output-refinement/check_locality.py",
         "exit_code": 0,
         "receipt_identical": true
       },
       {
-        "script": "check_map_width.py",
+        "script": "docs/output-refinement/check_map_width.py",
+        "exit_code": 0,
+        "receipt_identical": true
+      },
+      {
+        "script": "benchmark/hardware_refresh/check.py",
         "exit_code": 0,
         "receipt_identical": true
       }
     ],
     "native_executables_present": false
   },
-  "new_figure_pixel_review": "All four new/supplemental figures inspected in desktop and mobile layouts; no clipping or omitted observations.",
+  "new_figure_pixel_review": "Inspected desktop/mobile accounting figures and supplemental factor/observer-control PNGs; no clipping. Main accounting panels share the same vertical scale. Old figures unchanged.",
   "figure_sha256": {
     "figures/degree-packing-mobile.png": "ab25743cf5468fcc2860294618c629e83183f7a6f679658068fb913728a1b5c2",
     "figures/degree-packing-mobile.svg": "3f9a6806ce8b17298d7d302181d95ba8201af2d60de9b24d5a4da3df235ccc26",
@@ -40,21 +47,43 @@
     "figures/tie-regime-mobile.png": "0b1d566b5f106eac5266882897ce60872ce0c3451e194656890fff6ecad66d6b",
     "figures/tie-regime-mobile.svg": "813feea95f0b33cb210953d4cd2efefddc5861326a3db053deea0617b92771ea",
     "figures/tie-regime.png": "62dd732678896155054d005dc73a6ac56ce4544204d6663743e5b3f67406401c",
-    "figures/tie-regime.svg": "83bc40d370621001e39346e0841ddd7fae5457d33dafa2492e72e86050b5492f"
+    "figures/tie-regime.svg": "83bc40d370621001e39346e0841ddd7fae5457d33dafa2492e72e86050b5492f",
+    "hardware-refresh/hardware-factors.svg": "03974436444a862c169ad39c956c4fd9063f19db74de3c9e63b54fd680113f6e",
+    "hardware-refresh/hardware-accounting-mobile.svg": "9971f0a70a03f742c7424ba84b7155ae1796a634a3fd9158673152e07b1d77ca",
+    "hardware-refresh/hardware-accounting-mobile.png": "1163f6c413757f3d37c852e22b56c6ca39763afa9f012bd65ca5a5bc2c8eb0f3",
+    "hardware-refresh/hardware-factors.png": "eedbc0005d3e625b0271083d9e45098c7229f72337faf4328245ce9db45503d0",
+    "hardware-refresh/hardware-accounting.png": "1e9de2109f52e8f7bc3d1d74a3963d263bde043b1ae1053520a229fca2b81618",
+    "hardware-refresh/hardware-observer-control.svg": "fa8756d050086c8bd3cd003fc0f13256ff7280f2aafce0cbbcd0779004261ed3",
+    "hardware-refresh/hardware-observer-control.png": "2393268e6e27b53420238fc49f491532ef6cede4603323366a2e0d14532749ba",
+    "hardware-refresh/hardware-accounting.svg": "aadd77ec38dfb7a4900d3b2dad96ec1d61916e03a567df8b4c0294909ebeda7c"
   },
   "independent_check_sha256": {
     "LOCALITY_CHECKS.json": "f3c4f193a68ff65f1831b966db4f79c82d411806a2d31cbc0acedf0744fbf6bf",
-    "MAP_WIDTH_CHECKS.json": "98570814218147aa68df33f7138b846ff9c2ef2cc1dc78ba24ea687adacfb2f7"
+    "MAP_WIDTH_CHECKS.json": "98570814218147aa68df33f7138b846ff9c2ef2cc1dc78ba24ea687adacfb2f7",
+    "hardware-refresh/CHECKS.json": "fcf45934a845cfa377442afcd6c868fc66da15331984be1b8481bf40bfbc37c7"
   },
   "source_manifest_verified": true,
   "browser_visual_qa": "not performed; prior local-target approval rejection; no alternate route used",
   "generated_html_tracked": false,
   "blog_published": false,
-  "publication_receipt_sha256": "e031141ab7519f785abd93d810cdd4e1f23ee4432c972d3bb3ca28db3ea9b887",
-  "scope": "November 9 primary-source and documentation clarification; no new native timing or Lean compilation. Existing figure and numerical evidence hashes are unchanged.",
+  "publication_receipt_sha256": "9b62e937bacee55fa429f578675ddd394f0aad56873979d0f2324aa22ce1efc8",
   "publication_validation_date": "2026-11-09",
-  "prior_validation_sha256": "a9e21ff5003bc0e104a562ed488847b060aad805768f696f410379841521dbbf",
-  "figures_unchanged_since_pixel_review": true,
   "paper_audit_sha256": "f41bab07ab616cc6f9926a9163c74092b45bc19e6cb5bff1ed02ebc015aa6438",
-  "completion_criteria_sha256": "7ee4f678e6a41ff223dbd1da16b8b369f1b091ab2c31737d8c30f3d2b788a681"
+  "completion_criteria_sha256": "a86cbbd7c10f13b1b3787803aecfdadb3d7bfbc8c4bea02cf2aa76ba7efeba1d",
+  "hardware_refresh": {
+    "experiment_commit": "bb65f164",
+    "native_cases": 48,
+    "recorded_solves": 672,
+    "warmups": 96,
+    "noops": 96,
+    "work_cases": 24,
+    "repeated_instruction_growth_triggers": 0,
+    "historical_work_equalities": 1560,
+    "failed_captures": 0,
+    "retries": 0,
+    "excluded_samples": 0,
+    "host_idle_certified": false,
+    "production_modified": false
+  },
+  "whitespace_validation": "Authored harness/report scripts pass git diff --check. Immutable copied headers and generated CSV/SVG retain their original formatting; staged bytes match retained files."
 }

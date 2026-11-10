@@ -203,7 +203,7 @@ It is not yet a measured optimization. Nor does the counter difference prove the
 
 ## Did Google Benchmark call it linear?
 
-**On the recursive graph families below, no.** GoogleTest checks correctness; Google Benchmark provides the empirical complexity fitter. A later experiment isolates an output-stage defect and does obtain linear fits after its repair; that is a different claim.
+**In the recursive-family Google Benchmark campaign below, no.** GoogleTest checks correctness; Google Benchmark provides the empirical complexity fitter. A later experiment isolates an output-stage defect and does obtain linear fits after its repair; that is a different claim.
 
 In a separate experiment—hierarchical cores and shuffled twins at **m = 32n**, plus connected random graphs at **m = 16n**—I supplied **N = n + m** and eleven sizes from 1,024 to 1,048,576 vertices. Google Benchmark's automatic model selection chose **N log N for all 24 curves**, including all twelve KKT curves. Independent fits over the declared clocks and size windows agreed on that class. The library's automatic choice uses CPU time; its manual-time coefficient is then fitted to that chosen class. [Pinned Google Benchmark fitting implementation](https://raw.githubusercontent.com/google/benchmark/73d4d5e8d6d449fc8663765a42aa8aeeee844489/src/complexity.cc).
 
@@ -214,7 +214,24 @@ In a separate experiment—hierarchical cores and shuffled twins at **m = 32n**,
 
 There are three different claims here: an expected operation bound under a computational model, a fitted runtime model over finite inputs, and a win against a particular implementation. None substitutes for the others.
 
-**November follow-up: the cost of a step is moving.** Later solver measurements found nearly flat instructions per input item, but rising cycles per instruction. I then replayed actual first-contraction inputs and removed pieces of the loop. The map-reading control became **3.7–3.9 times more expensive per edge** from 16K to 1M vertices, despite slightly fewer instructions per edge. No sorting, recursion, crossing test or degree update remained in that timed control.
+**A fresh check of the complete vector implementation.** On November 9, I froze the current selected solver and measured instructions, cycles and clocks together. The hierarchy, shuffled twin and random families all use **m = 32n**, four sizes from 16K to 1M vertices, two graph seeds and opposite campaign orders. This is a new measurement contract, described below with the vector API; its results are kept separate from the historical fits.
+
+Across all twelve endpoint comparisons, **instructions per item rise only 0.8–2.2%, while CPU time per item rises 52–60%**. Cycles per instruction rise **50–59%**. The counted cycles/CPU-time ratio changes by about −1.0% to +0.3%; it is an accounting rate, not a direct physical-frequency measurement. All factors come from the same six calls at each point:
+
+```text
+CPU time/item = instructions/item × cycles/instruction ÷ cycles/CPU time
+```
+
+<figure class="kkt-figure">
+<picture><source media="(max-width: 600px)" srcset="{{ site.baseurl }}/assets/images/kkt-back-on-earth/hardware-accounting-mobile.svg" width="367" height="1152"><img loading="lazy" src="{{ site.baseurl }}/assets/images/kkt-back-on-earth/hardware-accounting.svg" alt="On the current vector implementation, instruction count per item rises by roughly one to two percent from 16K to one million vertices, while CPU time per item rises by roughly fifty-two to sixty percent. Both graph seeds and opposite campaign orders agree across three families." width="734" height="648"></picture>
+<figcaption>Same vertical scale in every panel. Each line is one seed and campaign order, normalized by its own 16K mean; bands retain every measured call. No curve fitting or sample exclusions.</figcaption>
+</figure>
+
+The controls matter. Calls without surrounding counter snapshots reproduce the timing growth; observed/plain CPU ratios stay within roughly **1.2%** of one. Every one of the **672 recorded solves** returns the independently certified forest. A separate run reproduces all **65 logical-work fields** from the previous baseline on every input. Independent replay checks the raw snapshots, schedules and exact arithmetic. The [full refresh and replayable records]({{ site.baseurl }}/assets/downloads/kkt-back-on-earth/OUTPUT_REFINEMENT.md) retain every range and the host's background load.
+
+That localizes the measured bend mainly to the cost of executing the instructions. It does not identify a cache level: instruction mix, dependencies, branch prediction, memory access and interference can all affect cycles per instruction. The new study supplies no cache/TLB miss rates and proves no asymptotic logarithm.
+
+Earlier experiments examined the access mechanism more directly. I replayed actual first-contraction inputs and removed pieces of the loop. The map-reading control became **3.7–3.9 times more expensive per edge** from 16K to 1M vertices, despite slightly fewer instructions per edge. No sorting, recursion, crossing test or degree update remained in that timed control.
 
 A second intervention kept the map values fixed and spaced them farther apart. At 1M vertices, the ordinary degree pass slowed **2.0–2.7×**. Predecode the component IDs so the timed loop never reads that map, and the large placement penalty disappears—even though the map stays allocated. The predecoded degree-update loop still grows more expensive with size. Reversing the input schedule reproduces both effects. This identifies expensive access paths; it does not measure a particular cache's miss rate or allocate all solver time to them. An eight-edge scheduling tile lost, so I kept that failed optimization out of the implementation. A seven-size follow-up exposed a transition: mapped-gather cost nearly quadrupled overall, but changed by less than 4% from 256K to 1M vertices; sequential reading grew much less. That local plateau does not flatten the complete solver. [Experiment and limitations]({{ site.baseurl }}/assets/downloads/kkt-back-on-earth/CAUSAL_FOLLOWUP.md).
 

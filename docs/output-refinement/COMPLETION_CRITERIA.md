@@ -1,7 +1,7 @@
 # A finite finish line for the hardware investigation
 
-9 November 2026. This is an evidence ledger and a proposed remaining protocol,
-not a new benchmark result. Completion means a defensible explanation for a
+9 November 2026. This is an evidence ledger for the now-completed bounded hardware
+refresh. Completion means a defensible explanation for a
 declared implementation, input domain and machine. It does not require every
 possible optimization, a preferred Google Benchmark label, or a complete formal
 proof of C++ and the processor.
@@ -12,7 +12,7 @@ proof of C++ and the processor.
 | --- | --- | --- |
 | Does KKT support repeated weights? | Yes. The published paper numbers edges and consistently breaks ties. The scalar implementation has a tested opt-in rank adapter. | The raw API still requires distinct numeric costs. A persistent pair-key implementation has not been integrated or benchmarked. |
 | Can this implementation do superlinear work? | Exact output-collision and unrefined-tie witnesses identify two mechanisms. Earlier root-ID bookkeeping and median-table construction also needed repairs. | Neither witness explains the distinct-weight, dense-ID curves. The Lean recurrence still assumes the sampling and fully charged local-work premises. |
-| Can linear work become more expensive per item? | Fixed-work address interventions and controls establish substantial locality sensitivity. Whole-solver instructions per item were nearly flat while cycles per instruction rose on the inspected selected build. | The earlier instruction campaign and newer vector/map-width campaigns are different captures/configurations; do not combine them into a single per-cycle attribution. |
+| Can linear work become more expensive per item? | Fixed-work address interventions establish locality sensitivity. The current-vector refresh finds instructions/item up 0.8–2.2%, CPI up 49.9–59.0% and CPU/item up 52.2–60.2% from 16K to 1M, independently replayed on one configuration. | Different historical configurations remain separate. The current accounting does not assign the increase among cache/TLB levels, instruction mix or individual solver phases. |
 | Do the interventions improve the complete solver? | Full-cost degree packing loses. Narrow maps show a modest 32K benefit that fades at large sizes; all losses and forced-wide controls remain. | A fast isolated loop is not an end-to-end result. Any new policy must pay its complete construction, allocation and teardown costs. |
 | Is one cache or TLB responsible? | Access layout is causal under the measured protocols. Capacity-only explanations are inadequate. | No trustworthy cache/TLB event counts were captured. Exact miss-level or stall-percentage claims remain unsupported. |
 | Where is KKT practically useful? | Historical structured-weight families beat a shared-kernel retained-edge Boruvka; shuffled twins and Kruskal wins remain in the report. | Those are specific implementations and largely synthetic fixtures on one M3 Max, not universal conclusions about application graphs or hardware. |
@@ -23,13 +23,17 @@ settles the first row. [Current representation experiments](RESULTS.md),
 [dependency interventions](../causal-scaling/DEPENDENCY_RESULTS.md), and the
 [checked proof boundary](../complexity-proof/LEAN_RESULTS.md) support the rest.
 
-## Smallest useful remaining bridge
+## The completed bridge
 
-Before another optimization search, take one frozen solver revision and output
-contract and measure its work and execution costs on the same inputs. The
-existing counters and phase instrumentation are starting points; their scopes
-must be audited rather than assumed interchangeable. This proposed campaign
-has not run.
+The [November 9 refresh](../hardware-refresh/RESULTS.md) freezes one solver revision
+and output contract and measures work and execution costs on the same inputs.
+Both native campaigns close with all 672 recorded solves and 96 no-op observations
+passing. The separate 24-input work run exactly matches the historical baseline's
+65 fields on each input. The [independent replay](../hardware-refresh/CHECKS.json)
+checks counter/timer scope, schedules, source identities and exact arithmetic.
+
+The following scope was declared before collection; the cache/TLB extension in
+item 5 remains conditional on a trustworthy collection method.
 
 1. Freeze the current selected vector baseline, flags, compiler, native
    architecture, library, input representation and result-destruction policy.
@@ -87,6 +91,13 @@ from a fitted curve label.
   the conclusion is explicitly about this host. A complete C++/Lean refinement
   is a separate proof project, not an implication of finishing the empirical study.
 
-The experimental bridge above remains open. This checklist closes the paper's
-tie-support question and defines what evidence is still needed without treating
-an endless search for larger crossovers as the finish line.
+The experimental bridge is closed for this configuration. No family/seed pair
+triggers the declared repeated 5% instruction-growth follow-up. Plain-call controls
+reproduce the timing bend, while observed/plain CPU ratios stay within about 1.2%
+of one. The principal measured change is execution cost per instruction.
+
+The paper's tie support is settled, removable work defects have explicit repairs
+or contract boundaries, and current whole-solver accounting is independently
+replayed. Exact cache/TLB attribution, application-derived inputs, other machines
+and a full C++ refinement proof remain separate extensions. Completion does not
+require turning this finite-range timing curve into a preferred fit label.

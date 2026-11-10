@@ -348,7 +348,23 @@ refinement proof.
 [published production branches](PUBLICATION.json) keep the experiment separate
 from the focused API/ranking repairs.
 
-The [completion criteria](COMPLETION_CRITERIA.md) separate this established
-evidence from the remaining whole-solver attribution, input and hardware
-coverage, and formal proof obligations. The proposed remaining measurements
-have not been run.
+## The current-vector hardware refresh is complete
+
+The bounded November 9 [whole-solver study](../hardware-refresh/RESULTS.md)
+uses this baseline's production sources and vector return contract. Its 24 inputs
+cover the same three dense families at 16K, 64K, 256K and 1M vertices, with both
+graph seeds. Two opposite native campaign orders produce 672 recorded solves,
+all correct, plus 96 same-envelope no-op observations. A separate work run
+exactly matches all 1,560 baseline counter values on the corresponding inputs.
+
+From 16K to 1M, instructions/item rise **0.8–2.2%**, cycles/instruction rise
+**49.9–59.0%**, and CPU time/item rises **52.2–60.2%**. Coherent sums from the
+same calls give an exact accounting identity; no independently selected medians
+are multiplied. Plain calls reproduce the timing growth. Across all cases,
+observed/plain CPU ratios are 0.9886–1.0116. The repeated 5% instruction-growth
+screen triggers on no family/seed pair.
+
+This closes the empirical bridge in the [completion criteria](COMPLETION_CRITERIA.md).
+It localizes the finite-range bend mainly to execution cost while keeping exact
+cache/TLB attribution, broader input/hardware coverage and the full C++ proof
+explicitly open. No new optimization or Google Benchmark fit was substituted.

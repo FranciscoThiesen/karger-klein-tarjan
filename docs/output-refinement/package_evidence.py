@@ -18,6 +18,7 @@ def sha(path):
 def main():
     for name in ('LOCALITY_CHECKS.json','MAP_WIDTH_CHECKS.json'):
         assert json.loads((HERE/name).read_text())['status']=='pass'
+    assert json.loads((ROOT/'docs/hardware-refresh/CHECKS.json').read_text())['status']=='pass'
     for order in ('forward','reverse'):
         capture=ROOT/f'benchmark/results/map-width-2026-11-07/capture-{order}01/CAPTURE.json'
         assert json.loads(capture.read_text())['status']=='pass'
@@ -28,11 +29,17 @@ def main():
             for extension in ('.svg','.png'):
                 source=HERE/'figures'/(name+variant+extension)
                 shutil.copy2(source,assets/source.name)
+    for variant in ('','-mobile'):
+        for extension in ('.svg','.png'):
+            source=ROOT/'docs/hardware-refresh/figures'/('hardware-accounting'+variant+extension)
+            shutil.copy2(source,assets/source.name)
     directories=[
         'benchmark/output_contract','benchmark/results/output-contract-2026-11-07',
         'benchmark/tied_weight_regime',
         'benchmark/output_locality','benchmark/results/output-locality-2026-11-07',
         'benchmark/map_width','benchmark/results/map-width-2026-11-07',
+        'benchmark/hardware_refresh','benchmark/results/hardware-refresh-2026-11-09',
+        'docs/hardware-refresh',
         'docs/output-api','docs/output-refinement',
     ]
     files={p for directory in directories for p in (ROOT/directory).rglob('*')
@@ -44,7 +51,7 @@ def main():
     # The archive manifests the data needed to replay arithmetic/plots. Absolute
     # build paths in historical receipts are evidence, not portable executable paths.
     manifest={str(p.relative_to(ROOT)):sha(p) for p in sorted(files)}
-    readme='''# November 7 output and representation experiments
+    readme='''# November output, representation and whole-solver accounting experiments
 
 Start with `docs/output-refinement/RESULTS.md`. Raw observations, failed attempts,
 separate controls, exact source/build bindings, arithmetic checks and plot sources
@@ -54,6 +61,12 @@ From the extracted root, run the independent checkers with Python 3:
 
     python3 docs/output-refinement/check_locality.py
     python3 docs/output-refinement/check_map_width.py
+    python3 benchmark/hardware_refresh/check.py --output /tmp/kkt-hardware-checks.json
+
+The November 9 current-vector refresh is described in
+`docs/hardware-refresh/RESULTS.md`. Its raw task-counter snapshots, opposite
+campaign orders, separate logical-work capture and exact rational decomposition
+are included. The checker reconstructs them without running a native benchmark.
 
 The plotting script uses Matplotlib 3.10.7. It reads the retained analyses without
 refitting observations. It generates desktop/mobile SVG and PNG figures.

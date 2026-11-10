@@ -1,6 +1,6 @@
 # Removing assumptions without hiding their costs
 
-7 November 2026. A follow-up to “Maybe KKT is not galactic after all.”
+Updated 9 November 2026. A follow-up to “Maybe KKT is not galactic after all.”
 
 The [evidence archive](output-refinement-data.zip) contains the complete report,
 raw records, rejected attempts, controls, protocols, source bindings, independent
@@ -106,6 +106,42 @@ Stars return before map conversion but still show timing variation, including
 a retained large-input loss. This negative control prevents attributing every
 ratio to narrowing. The independent native checker replays 10,476 numerical
 exports, schedules and clock/oracle records. The policy remains experimental.
+
+## Current-vector whole-solver refresh
+
+The November 9 study freezes revision 5e0f0091, the selected vector solver and
+solver seed 42. Three synthetic families—hierarchy, shuffled twin and random—use
+m=32n, four sizes from 16K to 1M vertices and two graph seeds. Two opposite-order
+native campaigns retain 672 recorded solves and 96 no-op observations, all passing
+exact-result and measurement gates. A separate 24-input work run exactly matches
+all 65 baseline counters per input. No production code changed for this refresh.
+
+From 16K to 1M, instructions/item rise 0.8–2.2%, cycles/instruction rise 49.9–59.0%,
+and CPU time/item rises 52.2–60.2%. The factors use the same six observed calls,
+with exact rational exports. Plain calls reproduce the large timing rise;
+observed/plain CPU ratios span 0.9886–1.0116. No family/seed pair crosses the
+predeclared repeated 5% instruction-growth threshold. No extra optimization
+campaign was triggered to obtain a preferred curve.
+
+This distinguishes modest instruction-volume growth from a much larger
+execution-cost increase. It does not allocate that cost among cache/TLB levels,
+instruction mix, dependencies, branch prediction or host interference. The
+task counters include counted kernel work; their performance-core subsets and
+counted cycle rates do not establish affinity, exclusive cache use or physical
+frequency. No-op costs are retained without subtraction. Background load is
+recorded; the machine is not certified idle.
+
+After extracting the archive, read `docs/hardware-refresh/RESULTS.md`. Replay
+the independent arithmetic without a native binary:
+
+```sh
+python3 benchmark/hardware_refresh/check.py --output /tmp/kkt-hardware-checks.json
+```
+
+The checker reconstructs raw snapshots and all schedules, 15,708 JSON numeric
+values, 3,996 exact fractions and 4,896 CSV values. It also verifies the matching
+historical work records included in the archive. The main plot and supplemental
+factor/observer-control plots are under `docs/hardware-refresh/figures`.
 
 ## What this establishes
 
