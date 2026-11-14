@@ -101,3 +101,12 @@ or contract boundaries, and current whole-solver accounting is independently
 replayed. Exact cache/TLB attribution, application-derived inputs, other machines
 and a full C++ refinement proof remain separate extensions. Completion does not
 require turning this finite-range timing curve into a preferred fit label.
+
+**13 November extension, explicitly requested:** the
+[locality-preserving family experiment](../unit-cost-regimes/RESULTS.md) finds one
+nontrivial near-flat regime among four predeclared layouts. Contiguous fixed-size
+tiles pass the instruction/CPI/CPU screen; the grids and permuted tiles do not.
+All work and correctness gates pass, including substantial sampling/filtering.
+This closes that bounded control study without expanding the general proof claim:
+bounded component size makes it a restricted family, not a test of every growing
+connected graph.

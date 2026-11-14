@@ -368,3 +368,17 @@ This closes the empirical bridge in the [completion criteria](COMPLETION_CRITERI
 It localizes the finite-range bend mainly to execution cost while keeping exact
 cache/TLB attribution, broader input/hardware coverage and the full C++ proof
 explicitly open. No new optimization or Google Benchmark fit was substituted.
+
+## A restricted family with nearly constant execution cost
+
+The November 13 [locality-preserving control](../unit-cost-regimes/RESULTS.md)
+uses the same solver on local/permuted grids and fixed-size dense tiled forests.
+All 896 recorded solves pass. Only contiguous 256-vertex tiles meet the declared
+full-range instruction/CPI/CPU flatness screen in both seeds and orders: endpoint
+CPI rises 4.1–7.2% and CPU/item rises 3.0–6.2% over 64-fold growth. Sampling and
+heavy filtering remain substantial in one whole-forest call.
+
+The connected grids and permuted tiles remain in the report as failing controls.
+All 65 work fields match every layout pair. This is empirical evidence for a
+favorable restricted regime, not a general complexity proof: fixed component size
+bounds recursion depth independently of total input size.

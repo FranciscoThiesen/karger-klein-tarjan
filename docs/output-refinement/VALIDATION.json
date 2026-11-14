@@ -1,16 +1,16 @@
 {
   "status": "pass",
-  "scope": "November 9 current-vector whole-solver hardware refresh, independent arithmetic replay, new figures and blog update; no new Lean compilation.",
-  "prior_validation_sha256": "8c7b58943088088d0e518d76c9be3fd59c8963871d27aea1147476d7cd535fd0",
-  "post_sha256": "d1f8c1892d26a02d6ceb2cc898831f1bd0dd910e8a9dcaacf83e810b3cfa5f9f",
-  "post_words": 5647,
-  "publication_zip_sha256": "d600ea55e53dbd2255729467e33417b0b6e7f02e1999e3595dccf014ac79c32a",
-  "evidence_zip_sha256": "8bb0dcf8a173208f1655c1d74c722dea3ca66ca3e6a14d567fda0fc21eec01b1",
-  "evidence_files": 1280,
+  "scope": "November 13 locality-preserving unit-cost regime controls, independent replay, new figure and blog update; no production solver changes or new Lean compilation.",
+  "prior_validation_sha256": "3c8fbaf2366ec33c6a2f67d0d342f26ceb2ed316c1247a4852fa46796d1a2055",
+  "post_sha256": "54c6965f2e0bf973244c5d4477f54c8d0dae350b4b9a920d95307ee7373b74f0",
+  "post_words": 5954,
+  "publication_zip_sha256": "3f48f1fd48353dfbdfc349ef9822a9f4f6ee1c6030d5eb64a0db628199e81c0d",
+  "evidence_zip_sha256": "3a52249eedca5e00ec2dd6a53f2b902c3fa071c8766bf9414e078764389d4677",
+  "evidence_files": 1582,
   "portable_replay": {
     "status": "pass",
-    "archive_sha256": "8bb0dcf8a173208f1655c1d74c722dea3ca66ca3e6a14d567fda0fc21eec01b1",
-    "manifest_files": 1280,
+    "archive_sha256": "3a52249eedca5e00ec2dd6a53f2b902c3fa071c8766bf9414e078764389d4677",
+    "manifest_files": 1582,
     "checks": [
       {
         "script": "docs/output-refinement/check_locality.py",
@@ -26,11 +26,16 @@
         "script": "benchmark/hardware_refresh/check.py",
         "exit_code": 0,
         "receipt_identical": true
+      },
+      {
+        "script": "benchmark/unit_cost_regimes/check.py",
+        "exit_code": 0,
+        "receipt_identical": true
       }
     ],
     "native_executables_present": false
   },
-  "new_figure_pixel_review": "Inspected desktop/mobile accounting figures and supplemental factor/observer-control PNGs; no clipping. Main accounting panels share the same vertical scale. Old figures unchanged.",
+  "new_figure_pixel_review": "Inspected desktop and mobile locality-regime figures, including all failed controls and raw-call bands; no clipping. Earlier figures verified byte-unchanged.",
   "figure_sha256": {
     "figures/degree-packing-mobile.png": "ab25743cf5468fcc2860294618c629e83183f7a6f679658068fb913728a1b5c2",
     "figures/degree-packing-mobile.svg": "3f9a6806ce8b17298d7d302181d95ba8201af2d60de9b24d5a4da3df235ccc26",
@@ -55,21 +60,26 @@
     "hardware-refresh/hardware-accounting.png": "1e9de2109f52e8f7bc3d1d74a3963d263bde043b1ae1053520a229fca2b81618",
     "hardware-refresh/hardware-observer-control.svg": "fa8756d050086c8bd3cd003fc0f13256ff7280f2aafce0cbbcd0779004261ed3",
     "hardware-refresh/hardware-observer-control.png": "2393268e6e27b53420238fc49f491532ef6cede4603323366a2e0d14532749ba",
-    "hardware-refresh/hardware-accounting.svg": "aadd77ec38dfb7a4900d3b2dad96ec1d61916e03a567df8b4c0294909ebeda7c"
+    "hardware-refresh/hardware-accounting.svg": "aadd77ec38dfb7a4900d3b2dad96ec1d61916e03a567df8b4c0294909ebeda7c",
+    "unit-cost-regimes/unit-cost-regimes-mobile.svg": "569e4e167a966136747a01576c660e5cad45bbfdd3ebcd64f0df0b756455dbca",
+    "unit-cost-regimes/unit-cost-regimes-mobile.png": "6e858aa85e7c4d0b33fa4f75b323d6224d8fe1fb06173b5cea468cefd93c8f1d",
+    "unit-cost-regimes/unit-cost-regimes.svg": "409bf1f8e5495cb77e1e89efe7d7f4c96b0d355d4efcb618b93a8c26908e3d0c",
+    "unit-cost-regimes/unit-cost-regimes.png": "c6c1d75a963f55c3ba4cc8fdeb4727f299334fab156c7d5a556d390d43a717d2"
   },
   "independent_check_sha256": {
     "LOCALITY_CHECKS.json": "f3c4f193a68ff65f1831b966db4f79c82d411806a2d31cbc0acedf0744fbf6bf",
     "MAP_WIDTH_CHECKS.json": "98570814218147aa68df33f7138b846ff9c2ef2cc1dc78ba24ea687adacfb2f7",
-    "hardware-refresh/CHECKS.json": "fcf45934a845cfa377442afcd6c868fc66da15331984be1b8481bf40bfbc37c7"
+    "hardware-refresh/CHECKS.json": "fcf45934a845cfa377442afcd6c868fc66da15331984be1b8481bf40bfbc37c7",
+    "unit-cost-regimes/CHECKS.json": "2669a6c1e2f87ff822e5fb59e54e56b64c7dda893a3a4ffee0694e40111b26bb"
   },
   "source_manifest_verified": true,
   "browser_visual_qa": "not performed; prior local-target approval rejection; no alternate route used",
   "generated_html_tracked": false,
   "blog_published": false,
-  "publication_receipt_sha256": "9b62e937bacee55fa429f578675ddd394f0aad56873979d0f2324aa22ce1efc8",
-  "publication_validation_date": "2026-11-09",
+  "publication_receipt_sha256": "ab7848567a2a7f25ce04ea25e15da12aeeb34cec214832b33ac0f1a89374860a",
+  "publication_validation_date": "2026-11-13",
   "paper_audit_sha256": "f41bab07ab616cc6f9926a9163c74092b45bc19e6cb5bff1ed02ebc015aa6438",
-  "completion_criteria_sha256": "a86cbbd7c10f13b1b3787803aecfdadb3d7bfbc8c4bea02cf2aa76ba7efeba1d",
+  "completion_criteria_sha256": "69cfcffb82f96f5fb6a585580d666666ba247e4ef0b5f0b1cf182bd15640db0e",
   "hardware_refresh": {
     "experiment_commit": "bb65f164",
     "native_cases": 48,
@@ -85,5 +95,22 @@
     "host_idle_certified": false,
     "production_modified": false
   },
-  "whitespace_validation": "Authored harness/report scripts pass git diff --check. Immutable copied headers and generated CSV/SVG retain their original formatting; staged bytes match retained files."
+  "whitespace_validation": "Authored harness/report scripts pass git diff --check. Immutable copied headers and generated CSV/SVG retain their original formatting; staged bytes match retained files.",
+  "unit_cost_regimes": {
+    "experiment_commit": "27f1dc8c078f784ff79bb1e33d38cd431fb1dae0",
+    "native_cases": 64,
+    "recorded_solves": 896,
+    "warmups": 128,
+    "noops": 128,
+    "work_cases": 32,
+    "qualified_families": [
+      "tiled_forest256"
+    ],
+    "layout_work_equalities": 1040,
+    "failed_captures": 0,
+    "retries": 0,
+    "excluded_samples": 0,
+    "host_idle_certified": false,
+    "production_modified": false
+  }
 }

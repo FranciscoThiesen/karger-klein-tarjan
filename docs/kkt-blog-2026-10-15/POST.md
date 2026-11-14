@@ -2,7 +2,7 @@
 layout: post
 title: "Maybe KKT is not galactic after all"
 date: 2026-10-15
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-13
 tags: [algorithms, graphs, performance, cpp]
 description: "Two broken work bounds, a better implementation, and a measured crossover for randomized minimum spanning trees."
 ---
@@ -228,6 +228,19 @@ CPU time/item = instructions/item × cycles/instruction ÷ cycles/CPU time
 The controls matter. Calls without surrounding counter snapshots reproduce the timing growth; observed/plain CPU ratios stay within roughly **1.2%** of one. Every one of the **672 recorded solves** returns the independently certified forest. A separate run reproduces all **65 logical-work fields** from the previous baseline on every input. Independent replay checks the raw snapshots, schedules and exact arithmetic. The [full refresh and replayable records](downloads/OUTPUT_REFINEMENT.md) retain every range and the host's background load.
 
 That localizes the measured bend mainly to the cost of executing the instructions. It does not identify a cache level: instruction mix, dependencies, branch prediction, memory access and interference can all affect cycles per instruction. The new study supplies no cache/TLB miss rates and proves no asymptotic logarithm.
+
+**A flatter control.** I then declared a new test before measuring it: row-major grids and forests of contiguous, fixed-size dense tiles, each paired with a randomly relabeled twin. Relabeling changes endpoints only; weighted edges, IDs and edge order stay fixed. The original solver processes the whole graph in one call.
+
+The tiled forest gives the useful positive result. From 16K to 1M vertices, instructions per item decline **0.6–1.2%**, CPI rises **4.1–7.2%**, and CPU time per item rises **3.0–6.2%**. It passes the declared full-range tolerances in both seeds and both campaign orders. Sampling and filtering remain substantial: depth reaches four, and aggregate heavy removals across recursion are about **0.885m**. These are edge occurrences, not a count of distinct edges removed in one round.
+
+<figure class="kkt-figure">
+<picture><source media="(max-width: 600px)" srcset="assets/output-refinement/unit-cost-regimes-mobile.svg"><img loading="lazy" src="assets/output-refinement/unit-cost-regimes.svg" alt="Local dense tiles show nearly constant instructions, cycles per instruction and CPU time per item over a 64-fold size increase. Row-major grids have a larger CPI rise, and globally permuted labels increase it further. All graph seeds and campaign orders remain visible."></picture>
+<figcaption>A predeclared control, including its failures. Columns have different scales; every line uses its own 16K baseline. All 65 logical-work fields match within each layout pair, while machine instruction counts can still differ.</figcaption>
+</figure>
+
+The connected grid fails the flat-CPI test: local labels give **14.6–16.3%** CPI growth, versus **38.3–40.2%** after permutation. Permuted tiles narrowly miss the declared 10% limit, reaching 10.2–10.9%; that threshold is a reporting rule, not a physical phase boundary. [Protocol, all results and independent replay](downloads/OUTPUT_REFINEMENT.md).
+
+This demonstrates a nontrivial regime with approximately linear execution. It cannot prove the general implementation bound: fixed-size components bound recursion depth independently of total size. Even quadratic work inside each fixed-size component would scale linearly as more components are added. The unit-cost question concerns charged operations; a favorable CPI curve is supporting hardware evidence, not its proof.
 
 Earlier experiments examined the access mechanism more directly. I replayed actual first-contraction inputs and removed pieces of the loop. The map-reading control became **3.7–3.9 times more expensive per edge** from 16K to 1M vertices, despite slightly fewer instructions per edge. No sorting, recursion, crossing test or degree update remained in that timed control.
 

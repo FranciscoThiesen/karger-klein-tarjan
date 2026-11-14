@@ -1,6 +1,6 @@
 # Removing assumptions without hiding their costs
 
-Updated 9 November 2026. A follow-up to “Maybe KKT is not galactic after all.”
+Updated 13 November 2026. A follow-up to “Maybe KKT is not galactic after all.”
 
 The [evidence archive](output-refinement-data.zip) contains the complete report,
 raw records, rejected attempts, controls, protocols, source bindings, independent
@@ -142,6 +142,43 @@ The checker reconstructs raw snapshots and all schedules, 15,708 JSON numeric
 values, 3,996 exact fractions and 4,896 CSV values. It also verifies the matching
 historical work records included in the archive. The main plot and supplemental
 factor/observer-control plots are under `docs/hardware-refresh/figures`.
+
+## A locality-preserving control
+
+The November 13 experiment keeps the solver unchanged and tests row-major grids
+and forests of contiguous 256-vertex dense hierarchy tiles. Each has a globally
+relabeled twin with the same weights, IDs and edge order. There are four sizes
+from 16K to 1M vertices, two graph seeds, opposite campaign orders and a separate
+work run. All 896 recorded solves and 128 no-op observations pass their gates.
+
+Only local tiles pass the predeclared full-range screen: at most 5% variation
+in instructions/item, 10% in CPI and 15% in CPU/item on every seed/order curve,
+with substantial sampling and filtering. Their endpoint CPI rise is 4.1–7.2%
+and CPU/item rise is 3.0–6.2%. They reach depth four and remove an aggregate
+0.885–0.888m heavy-edge occurrences across recursion. One full solver call
+processes the whole forest; no external component batching is used.
+
+Local-grid CPI still rises 14.6–16.3%; the permuted grid rises 38.3–40.2%.
+Permuted tiles narrowly miss the CPI screen at 10.2–10.9%. Every control and
+every size is retained. All 1,040 logical-field comparisons between layout twins
+match exactly, although that does not imply identical machine instructions.
+
+Read `docs/unit-cost-regimes/RESULTS.md` after extraction. Reconstruct all raw
+counter arithmetic, full-range screens, paired facts and CSV exports with:
+
+```sh
+python3 benchmark/unit_cost_regimes/check.py --output /tmp/kkt-unit-cost-checks.json
+```
+
+The independent checker covers 21,075 JSON numeric values, 5,459 exact fractions
+and 6,528 CSV numeric values. It requires no native executable. Desktop/mobile
+figures and their source are under `docs/unit-cost-regimes/figures`.
+
+This is approximately linear observed execution on a restricted, recursively
+filtered family. Fixed component size bounds depth independently of total n;
+even expensive per-component algorithms can scale linearly under that restriction.
+It does not prove general KKT linearity, discharge the Lean premises, measure
+cache/TLB miss rates or introduce a new competitiveness claim.
 
 ## What this establishes
 

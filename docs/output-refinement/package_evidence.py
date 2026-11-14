@@ -19,6 +19,7 @@ def main():
     for name in ('LOCALITY_CHECKS.json','MAP_WIDTH_CHECKS.json'):
         assert json.loads((HERE/name).read_text())['status']=='pass'
     assert json.loads((ROOT/'docs/hardware-refresh/CHECKS.json').read_text())['status']=='pass'
+    assert json.loads((ROOT/'docs/unit-cost-regimes/CHECKS.json').read_text())['status']=='pass'
     for order in ('forward','reverse'):
         capture=ROOT/f'benchmark/results/map-width-2026-11-07/capture-{order}01/CAPTURE.json'
         assert json.loads(capture.read_text())['status']=='pass'
@@ -33,6 +34,10 @@ def main():
         for extension in ('.svg','.png'):
             source=ROOT/'docs/hardware-refresh/figures'/('hardware-accounting'+variant+extension)
             shutil.copy2(source,assets/source.name)
+    for variant in ('','-mobile'):
+        for extension in ('.svg','.png'):
+            source=ROOT/'docs/unit-cost-regimes/figures'/('unit-cost-regimes'+variant+extension)
+            shutil.copy2(source,assets/source.name)
     directories=[
         'benchmark/output_contract','benchmark/results/output-contract-2026-11-07',
         'benchmark/tied_weight_regime',
@@ -40,6 +45,8 @@ def main():
         'benchmark/map_width','benchmark/results/map-width-2026-11-07',
         'benchmark/hardware_refresh','benchmark/results/hardware-refresh-2026-11-09',
         'docs/hardware-refresh',
+        'benchmark/unit_cost_regimes','benchmark/results/unit-cost-regimes-2026-11-13',
+        'docs/unit-cost-regimes',
         'docs/output-api','docs/output-refinement',
     ]
     files={p for directory in directories for p in (ROOT/directory).rglob('*')
@@ -62,11 +69,16 @@ From the extracted root, run the independent checkers with Python 3:
     python3 docs/output-refinement/check_locality.py
     python3 docs/output-refinement/check_map_width.py
     python3 benchmark/hardware_refresh/check.py --output /tmp/kkt-hardware-checks.json
+    python3 benchmark/unit_cost_regimes/check.py --output /tmp/kkt-unit-cost-checks.json
 
 The November 9 current-vector refresh is described in
 `docs/hardware-refresh/RESULTS.md`. Its raw task-counter snapshots, opposite
 campaign orders, separate logical-work capture and exact rational decomposition
 are included. The checker reconstructs them without running a native benchmark.
+
+The November 13 locality-preserving control is in `docs/unit-cost-regimes/RESULTS.md`.
+Its complete matrix, including failed flatness controls, is independently replayable.
+The restricted tiled-family result does not prove the general implementation bound.
 
 The plotting script uses Matplotlib 3.10.7. It reads the retained analyses without
 refitting observations. It generates desktop/mobile SVG and PNG figures.
