@@ -13,13 +13,13 @@ That is a memorable number. It is also much more precision than that experiment 
 
 I revisited the code, including changes made since that post. Two pieces of supposedly linear work were superlinear. Other choices made every edge unnecessarily expensive. After repairs, stronger controls, and a search across graph families, there is a much more interesting result:
 
-**KKT crosses from losing to a sustained lead over a Borůvka implementation using the same optimized contraction kernel. At about two million vertices and 34 million edges, it uses 29% less time. Shuffle the core weights on exactly the same topology, and the advantage disappears.**
+**On a connected family with ordered core weights, current KKT beats Kruskal, Prim, original Borůvka, and four contracting Borůvka controls. Fresh graph and sampling seeds confirm a loss at 4,096 vertices, a lead of at least 12% at 16,384, and at least 23% at 262,144. Shuffle the core weights, and the all-control advantage disappears in the discovery grid.**
 
-Kruskal still wins at that endpoint. That matters. The interesting discovery is a specific place where KKT's filtering earns its cost—and a reasonably clear explanation of why.
+Those margins are conservative paired medians across every control and both clocks, for each fresh seed pair. This is a specific synthetic family on one laptop. It is also an ordinary, measurable place where filtering earns its cost. The November comparison below uses the current vector API and stronger contraction controls; older experiments retain their own build labels.
 
 <figure class="kkt-figure">
-<picture><source media="(max-width: 600px)" srcset="assets/quantitative-attempt04/quant-crossover-mobile.svg"><img src="assets/quantitative-attempt04/quant-crossover.svg" alt="KKT time divided by retained-edge Borůvka time: ordered weights cross below one between 512 and 2048 vertices and reach 0.709 at two million; shuffled twins remain above one."></picture>
-<figcaption>Lower is better for KKT. Lines join measured points; they do not predict the crossover between them. Each point combines two graph instances and six repetitions per instance. Triangles show the two graph medians; vertical stems show every trial's range.</figcaption>
+<picture><source media="(max-width: 600px)" srcset="assets/current-frontier/crossover-mobile.svg"><img src="assets/current-frontier/crossover.svg" alt="Current KKT loses to at least one control on small ordered graphs, then beats all seven. Fresh confirmation loses at 4096 vertices and wins at 16384 and 262144. Shuffled discovery cases lose throughout the measured grid."></picture>
+<figcaption>Each point uses the worst paired median over all seven controls and both clocks. Filled points are discovery; hollow points are fresh graph and sampler pairs. Lines connect measured discovery points, without fitting or extrapolating a crossover.</figcaption>
 </figure>
 
 ## A sample can tell you what to discard
@@ -156,7 +156,7 @@ Shuffling the core weights preserves topology, labels, input order, and the exac
 
 That control explains more than a picture of a graph with lots of leaves ever could.
 
-## A real crossover, with the other algorithms still in view
+## The October crossover, with the other algorithms still in view
 
 At **512 vertices**, KKT takes about **14% more time** than retained Borůvka on the ordered m = 16n family. At **2,048**, it has a narrow lead. At **8,192**, every graph's median on both clocks is at least 10% lower. That stronger condition holds at every measured larger size through **2,097,152 vertices**.
 
@@ -185,6 +185,27 @@ The broader search found other useful results, but they belong to separate exper
 The bipartite result has a particularly clean explanation. A vertex cover of size **k** touches every edge. After one Borůvka round, every component contains a cover vertex, so there are at most **k** components. Deduplicating leaves at most **k(k−1)/2** quotient edges. With k = 16, contraction almost finishes the problem.
 
 That helps KKT, but it also helps a good Borůvka. In an earlier continuation ablation, compacting Borůvka won 18 of 20 cases. A family that makes KKT look good against textbook implementations need not demonstrate a benefit from random filtering.
+
+## A November comparison against every control
+
+The older near-wins warranted a fresh comparison of the current implementation. I also updated the competitors: retained Borůvka gets separate packed, composed, and fused kernels from the same helpers KKT uses. Deduplicating Borůvka returns an ID vector without a final hash conversion. Kruskal, Prim and original Borůvka keep their native tuple-vector outputs. Every algorithm receives the same tuple input; conversion, allocations and temporary cleanup are timed. Validation and returned-output destruction are outside timing. The output payloads differ, but no extra timed conversion is imposed on the classical solvers.
+
+On the distance-ranked core family, KKT leads all seven controls at all nine discovery combinations of **65K–262K vertices and m/n = 16, 24, 32**, by at least 10% in paired medians on both clocks. Every shuffled counterpart loses the all-control comparison. A smaller-size search then identifies the boundary. At m = 16n, 8,192 vertices is a near-parity discovery point. Fresh graph and sampler pairs retain the loss at **4,096** and confirm a clear lead at **16,384** and **262,144**. The independently checked bracket is **(4,096, 16,384]**, with no claim about an exact threshold or permanence at unmeasured sizes.
+
+At the largest confirmation point, KKT takes **198 ms** of process CPU time, fused retained Borůvka **257 ms**, and Kruskal **265 ms**. These are absolute medians across sixteen calls per solver; paired-ratio medians are computed separately. Every individual trial block at both winning sizes beats all seven controls on both clocks, although the 10% margin does not hold in every individual repetition.
+
+<figure class="kkt-figure">
+<picture><source media="(max-width: 600px)" srcset="assets/current-frontier/all-solvers-mobile.svg"><img loading="lazy" src="assets/current-frontier/all-solvers.svg" alt="Fresh-seed comparison at 262144 vertices and 4194304 edges: KKT has the lowest median among all eight solvers, including fused retained Boruvka and Kruskal. Whiskers retain the full observed ranges."></picture>
+<figcaption>The complete endpoint comparison. Bars are absolute medians; whiskers are full observed ranges, not confidence intervals. The shared M3 Max laptop was not certified idle, and no core affinity was enforced.</figcaption>
+</figure>
+
+An untimed operation trace helps explain the contrast. Ordered weights force retained Borůvka through **17 logical rounds**, versus **8** for the shuffled twin. Even with fusion, its summed call-input edge volume increases from **15.2 million to 33.1 million**. KKT's summed recursive input-edge volume changes much less: **4.91 million to 5.16 million**. These are distinct accounting scopes, not interchangeable total-work counters; KKT still pays for sampling and verification. Within each scope, the comparison shows why repeating contraction becomes expensive while filtering limits recursive edge volume.
+
+Across a 64-fold increase from 4,096 to 262,144 vertices, fused Borůvka's input volume per original edge rises from **5.08 to 7.89**. KKT's recursive input volume per edge stays between **1.229 and 1.232** on those same ordered inputs. This isolates algorithmic edge reprocessing from hardware latency; it still does not count every operation in the full C++ implementation.
+
+Contracting Borůvka's useful bound is **O(n + Σmᵢ)**, where mᵢ counts the surviving edges in each round. Vertex halving alone yields a general **O(n + m log n)** upper bound. Geometric edge shrinkage makes it linear, including on forests. Deduplication strengthens the bound further on dense simple graphs and planar quotients. It still does not guarantee linear work: a distinct-weight, degree-three construction forces Ω(m log n) scans even with deduplication. Fusion improves constants, not that worst-case distinction.
+
+The [full November results and complexity argument](downloads/FRONTIER_RESULTS.md) include the rejected cases, exact paired statistics, timing boundaries, source identities and reproduction archive. Across all 37 inputs, all **2,368 timed solves and 296 warmups** passed their independent correctness and clock checks. Native and sanitizer correctness gates passed separately. The expected-linear C++ proof remains conditional; these practical wins do not discharge its outstanding obligations.
 
 ## The reversal that taught me more than another win
 
@@ -310,7 +331,7 @@ The repaired expected-linear accounting assumes a linear verifier, the intended 
 
 Likewise, O(m + n) versus O(m log n) does not give a hardware crossover. These are upper bounds. A competitor can also do linear work on a favorable family: on trees, compacting Borůvka's remaining edge count shrinks geometrically; on a path, Prim's frontier stays bounded. To force an eventual crossover, we need KKT's linear upper bound and a genuinely superlinear **lower bound for the competitor on the same family**, in the same cost model. Under those conditions the asymptotic argument works. It still does not place the crossover within the machine's memory and representation limits.
 
-The logarithmic advantage also grows slowly. At **2^25 edges**, doubling the input raises **log₂(m)** only from 25 to 26: four percent. A transition to more expensive indexed accesses can overwhelm that improvement across several measured sizes without creating an asymptotic logarithm in KKT's work. The strongest current evidence is nearly constant instructions per item alongside rising execution cost—not a proof that memory makes KKT inherently nonlinear. Finding a family that beats **every** control remains an empirical target, distinct from proving expected-linear RAM work.
+The logarithmic advantage also grows slowly. At **2^25 edges**, doubling the input raises **log₂(m)** only from 25 to 26: four percent. A transition to more expensive indexed accesses can overwhelm that improvement across several measured sizes without creating an asymptotic logarithm in KKT's work. The strongest current evidence is nearly constant instructions per item alongside rising execution cost—not a proof that memory makes KKT inherently nonlinear. The November study now supplies a family that beats **every declared control** at confirmed practical sizes. That empirical result remains distinct from proving expected-linear RAM work or guaranteeing an eventual crossover for other families.
 
 I would no longer use my old implementation and its extrapolated crossover as evidence that KKT is galactic. The new result is narrower and better: filtering can pay for itself at ordinary, measurable sizes, even against a strong contraction baseline. It pays when the weights leave Borůvka repeatedly examining edges that a sampled forest can already rule out.
 

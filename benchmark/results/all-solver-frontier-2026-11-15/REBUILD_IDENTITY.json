@@ -1,0 +1,20 @@
+{
+  "reason": "Remove unsupported optional work target from timing builder; trace has its own builder. Production/harness sources unchanged.",
+  "source_differences": [
+    "benchmark/all_solver_frontier/build.py"
+  ],
+  "builds": {
+    "native": {
+      "same_binary": true,
+      "same_objects": true,
+      "build01_sha256": "a161a8cc85dc481021dbc9241372c4a063975b7be4246db34f914b50a99dd078",
+      "build02_sha256": "a161a8cc85dc481021dbc9241372c4a063975b7be4246db34f914b50a99dd078"
+    },
+    "sanitizer": {
+      "same_binary": false,
+      "same_objects": true,
+      "build01_sha256": "71939cc8cf9bbfecd27b2506cf14d001a3d58698abe5829171f2c45cfa7939d5",
+      "build02_sha256": "1b9fcd6e0354a9ccd6b1b7397c27a3f91910f3afd7022c5df8b476cb3567b06a"
+    }
+  }
+}

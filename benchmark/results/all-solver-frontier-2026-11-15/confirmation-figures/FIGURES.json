@@ -1,0 +1,107 @@
+{
+  "schema": "kkt_frontier_static_figures_v1",
+  "status": "visually_reviewed",
+  "analysis_sha256": "cc731c84d54acf323d542c27f75f32646a6e12ea4445a1f92ff2e7d8ed98432b",
+  "confirmation_analysis_sha256": null,
+  "plotter_sha256": "58e50054776663d7731c3d5d164760ef98d7b490099b3acb9fc843a430f55ea4",
+  "python": "3.11.15",
+  "matplotlib": "3.11.2",
+  "phase": "confirmation",
+  "build_id": "a161a8cc85dc481021dbc9241372c4a063975b7be4246db34f914b50a99dd078",
+  "bar_selection": [
+    "leaf_distance4:4096:16",
+    "leaf_distance4:16384:16",
+    "leaf_distance4:262144:16"
+  ],
+  "mobile_crossover": false,
+  "mobile_bar_selection": [
+    "leaf_distance4:262144:16"
+  ],
+  "selected_cases": [
+    {
+      "family": "leaf_distance4",
+      "n": 4096,
+      "m": 65536,
+      "density": 16,
+      "mode": "plain"
+    },
+    {
+      "family": "leaf_distance4",
+      "n": 16384,
+      "m": 262144,
+      "density": 16,
+      "mode": "plain"
+    },
+    {
+      "family": "leaf_distance4",
+      "n": 262144,
+      "m": 4194304,
+      "density": 16,
+      "mode": "plain"
+    }
+  ],
+  "files": [
+    {
+      "path": "worst_control_plain.svg",
+      "sha256": "cc4c7b20efc135d31e190eb856286d6923e000f1ae1f14c9c0f2d03646a2bbab"
+    },
+    {
+      "path": "worst_control_plain.png",
+      "sha256": "0bfdac2856ff71349c34a6a44d78ae2dfd125b004bbe97c3d4193d0e83c4e7b3"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n4096_d16_plain.svg",
+      "sha256": "d4b93b1172efbc54129ddd6204d8a4f5f1b75d5c7b46947393da753dc6600095"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n4096_d16_plain.png",
+      "sha256": "d19fd8ecb3e71ed10028456c813aec12998329a66eab0025a7944330899c1c37"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n16384_d16_plain.svg",
+      "sha256": "6a2776d21658ff9b38f1cd588fa62489930b6da8946d8090bd11aa0029aa19bc"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n16384_d16_plain.png",
+      "sha256": "072eba0598c9391f306000e3c8035eda66cda742ff0c220f228bb15268c7ed87"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n262144_d16_plain.svg",
+      "sha256": "ebeff7401ceefddf9c9ad3e444759a3b874281028da4ea26a06ad4ce0a0ebc60"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n262144_d16_plain.png",
+      "sha256": "010462cf2f3b4ab47a00b2d9216a45f9621729d58c97d2e4bd4aca4b48c5c1a6"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n262144_d16_plain_mobile.svg",
+      "sha256": "a1c78edf7ab3055001b25e32cea74c9c6a3291331a79acd8310c7c2b28c6dba1"
+    },
+    {
+      "path": "all_solvers_leaf_distance4_n262144_d16_plain_mobile.png",
+      "sha256": "a84b4e300e3c406f71729ff76d4eceacd86c3d99ecae4472adfb1362b21dd129"
+    }
+  ],
+  "visual_review": {
+    "reviewed_pngs": [
+      "worst_control_plain.png",
+      "all_solvers_leaf_distance4_n4096_d16_plain.png",
+      "all_solvers_leaf_distance4_n16384_d16_plain.png",
+      "all_solvers_leaf_distance4_n262144_d16_plain.png",
+      "all_solvers_leaf_distance4_n262144_d16_plain_mobile.png"
+    ],
+    "result": "pass",
+    "desktop_previous_review_retained_by_identical_sha256": true,
+    "checks": [
+      "No clipped labels or overlapping captions",
+      "Full solver names wrap on mobile timing bars",
+      "Mobile crossover stacks ordered and shuffled families with shared axes",
+      "Every SVG has a PNG fallback",
+      "Previously reviewed desktop files are byte-for-byte unchanged"
+    ],
+    "repairs": [
+      "Mobile captions wrapped to seven-inch layout",
+      "Mobile crossover axis-to-caption spacing increased"
+    ]
+  }
+}

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = 'kkt-back-on-earth'
 POST_NAME = '2026-10-15-Maybe-KKT-Is-Not-Galactic-After-All.md'
 TITLE = 'Maybe KKT is not galactic after all'
-FIGURE_COUNT = 14
+FIGURE_COUNT = 15
 
 FIGURE_CSS = '''
 .kkt-figure { margin: 2.2em 0; }
