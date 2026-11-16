@@ -81,6 +81,34 @@ These results are not pooled into one curve or multiplied together.
 
 Historical bipartite results omitted the later retained-edge control. The common-family sweep includes weighted-input aliases; its labels must not be counted as independent graph families. The small-cover mechanism primarily explains contraction, and does not by itself establish that sampling/filtering adds value.
 
+### November 15 competitive-scope audit
+
+The distance-ranked `m=32n` comparison at `n=16,384` has wall medians KKT
+20.310 ms, Kruskal 28.431 ms, retained Borůvka 27.721 ms, Prim 19.055 ms and
+original Borůvka 15.683 ms. KKT wins all twelve paired observations against
+Kruskal and retained Borůvka on both clocks. All sixty pairs over the five sizes
+1,024 through 262,144 favor KKT against Kruskal; the comparison reverses at
+1,048,576. Source: `eighth-distance-2026-10-15/analysis/{summary,comparisons,graph_comparisons}.csv`.
+
+An audit of eleven canonical six-solver comparison tables counted 172
+case/variant configurations and zero cases whose ten pooled paired medians
+(five controls, two clocks) are all below one. Those are not 172 independent
+families. Two individual graph instances narrowly beat all controls, but their
+companion instances lose. The method, table inventory and exact rows are
+recorded in `docs/complexity-proof/COMPETITIVE_SCOPE_2026_11_15.md` in the research
+checkout. This was a read-only audit of October data, not a new timing campaign.
+
+### November 15 formalization
+
+[lean-implementation-proof.zip](lean-implementation-proof.zip) contains the
+pinned six-module proof project, historical and new compiler receipts, focused
+proof explanations, and the three C++ files referenced by the new receipt.
+The C++ files are source references, not a complete native build environment.
+The new successful build reports 43 declarations with only standard Lean
+axioms and no admissions or warnings. Historical failed elaboration logs are
+retained and clearly identified. See [LEAN_CHECKED.md](LEAN_CHECKED.md) for the
+new median-table, full-branching and path-search results and remaining scope.
+
 ## Failure chronology and repair map
 
 The audited baseline `693c6a5f0945982ef3460e27632687e55cfb8de9` is dated January 11, 2026. It introduced root-ID-sized bitmaps. The 2022 code used sets, so this later regression cannot explain the old post's timings.

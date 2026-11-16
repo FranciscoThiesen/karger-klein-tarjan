@@ -2,7 +2,7 @@
 layout: post
 title: "Maybe KKT is not galactic after all"
 date: 2026-10-15
-last_modified_at: 2026-11-13
+last_modified_at: 2026-11-15
 tags: [algorithms, graphs, performance, cpp]
 description: "Two broken work bounds, a better implementation, and a measured crossover for randomized minimum spanning trees."
 ---
@@ -173,6 +173,8 @@ The full comparison is less triumphant and more useful:
 
 At the headline endpoint, KKT takes roughly **2.83 seconds**, retained Borůvka **3.98 seconds**, and Kruskal **2.33 seconds**. KKT also beats Prim and the original Borůvka there. Kruskal wins all twelve paired trials at each of these four endpoints. There is no case-level winner over all five alternatives in this study.
 
+KKT does beat Kruskal elsewhere. On the connected distance-ranked family at **m = 32n, n = 16,384**, KKT takes **20.31 ms**, versus **28.43 ms** for Kruskal and **27.72 ms** for retained Borůvka. Every paired trial across five sizes from 1,024 through 262,144 vertices favors KKT over Kruskal, on both clocks. At one million vertices, that comparison reverses. Prim and the original Borůvka remain faster at the 16K point. Across eleven archived six-solver studies, no family/size case beats all five controls by pooled paired medians on both clocks. Some individual graph instances do, narrowly; their companion instances lose. These remain October build results, not a fresh comparison of the later vector API.
+
 The broader search found other useful results, but they belong to separate experiments:
 
 | Family | What the experiment supports |
@@ -269,6 +271,10 @@ At one million vertices, those dense-family ratios are back near parity: **0.991
 </figure>
 
 Lean sharpened this distinction. A pinned project now checks the **full recursive expected-cost argument for an abstract model**, conditional on the child-size and local-work bounds, plus the original recurrence lemmas. It also checks a useful fact: operations need not have identical latency to preserve linear complexity. A **uniform upper bound** on their costs is enough. A cache transition can spoil a finite-range linear timing fit without proving an asymptotic logarithm. [Checked sources and proof boundaries]({{ site.baseurl }}/assets/downloads/kkt-back-on-earth/LEAN_CHECKED.md).
+
+The next formalization reaches a concrete repair. Lean now verifies an ascending, preallocated-array model of the median table: the actual bit expression removes the extreme bits, every lookup reads an earlier correct entry, and each nonzero mask takes one iteration. The set-bit lists used to specify the answer are absent from the modeled loop. For a full-branching tree with all leaves at depth **h**, Lean derives **2^h ≤ L**, so its **2^(h+1)** table entries number at most **2L**. Initialization and the loop therefore have a linear word-RAM budget. Fixed setup, allocation and the C++ machine-integer correspondence still need separate accounting.
+
+A second checked result explains why the verifier's binary searches need not introduce a logarithm overall. At height **i** above the leaves there are at most **L/2^i** vertices, and the proposed request invariant limits their total candidate mass to **R**. Summing the halving-search bounds over levels gives at most **2L + 2R** loop iterations; a further theorem includes fixed work per vertex. The actual request propagation and bit-mask searches still need to be connected to those premises. This narrows the remaining proof obligation without declaring the whole implementation verified. All 43 reported declarations in the expanded build pass without admitted proofs. [Proof project, source references and compiler receipts]({{ site.baseurl }}/assets/downloads/kkt-back-on-earth/lean-implementation-proof.zip).
 
 Stricter cost accounting did expose a separate implementation trap. The original public API converts its selected-ID vector into `unordered_set<int>`. On the inspected library, an 8,192-edge star with deliberately colliding IDs causes **33,550,336 bucket-node visits** during that conversion; the dense-ID twin causes zero. The contraction itself still visits just 8,192 edges, and both return the exact MST. Instrumentation counts the actual library loop; Lean checks its **k(k−1)/2** formula. The API already qualifies its bound with constant-time hashing. This example violates that extra assumption. It cannot explain our dense-ID benchmark curves. [Exact witness and measured counts]({{ site.baseurl }}/assets/downloads/kkt-back-on-earth/COMPLEXITY_FINDINGS.md).
 

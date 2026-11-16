@@ -1,17 +1,23 @@
 # Maybe KKT is not galactic after all
 
-A focused article for chico.dev, with twelve figures and separately composed mobile versions. The eight original figures retain their historical data. The follow-ups show repeated hot-entry placement, actual Google Benchmark output-contract fits, a tied-weight work-count witness, and full-cost component-map narrowing. The text distinguishes checked conditional Lean theorems, implementation defects, input assumptions and locality transitions.
+A focused article for chico.dev, with fourteen figures and separately composed mobile versions. The eight original figures retain their historical data. The follow-ups show repeated hot-entry placement, actual Google Benchmark output-contract fits, a tied-weight work-count witness, full-cost component-map narrowing, current instruction/cycle measurements and a locality-preserving scaling regime. The text distinguishes checked conditional Lean theorems, implementation defects, input assumptions and locality transitions.
 
 The November 9 clarification checks the published paper's explicit support for
 equal weights through consistent edge-number tie-breaking. The tied-weight
 witness concerns the scalar implementation's omitted ordering, not a limitation
 of KKT. Radix ranking is an implementation choice, not a theoretical requirement.
 
+The November 15 extension verifies the median-table algorithm model and its
+linear word-RAM ledger, derives a conditional linear aggregate search budget,
+and clarifies which recorded families beat Kruskal. All 43 reported declarations
+pass the pinned Lean build. The C++ and sampling correspondence remain open.
+
 - [Read the Markdown](POST.md).
 - [Build the offline HTML preview locally](#rebuild-the-article-package). Generated HTML is excluded from Git. It follows the site's narrow monospace layout and dark/light color palettes; color scheme follows the reader's system setting.
 - [Copy-ready Jekyll package](chico-dev-kkt-post.zip), containing `_posts/` and `assets/`. Extract into a separate directory, then copy those two directories into the blog repository. The date is October 15, 2026; adjust it if publishing later.
 - [Publication source](publish/_posts/2026-10-15-Maybe-KKT-Is-Not-Galactic-After-All.md).
 - [November causal follow-up](downloads/CAUSAL_FOLLOWUP.md) and [checked Lean model](downloads/LEAN_CHECKED.md).
+- [Expanded Lean project, source references and compiler receipts](downloads/lean-implementation-proof.zip).
 - [Exact complexity findings](downloads/COMPLEXITY_FINDINGS.md), including the hash-table witness and repeated placement experiment.
 - [Output and representation follow-up](downloads/OUTPUT_REFINEMENT.md) and [raw evidence, independent checks and plot sources](downloads/output-refinement-data.zip). Rejected degree packing and forced-wide controls remain included.
 - [Evidence and methods](downloads/EVIDENCE.md), [quantitative chart reproduction](downloads/kkt-blog-data.zip), and [checked concept diagrams](downloads/kkt-concepts.zip).
@@ -31,7 +37,7 @@ the new evidence ZIP retains raw measurements, not only the exported chart data.
 The earlier 16-PNG regeneration claim applies to the original eight figures,
 not to the newly added layouts or a new native benchmark campaign.
 
-The Markdown was rendered with Kramdown 2.5.2 and its GFM parser. The builder checks twelve figures, twelve responsive sources, nonempty alt text, two tables, unique anchors, local links, publication-path rewrites, and ZIP hashes. The publication kit contains only accepted figures, scoped CSS, the post, and its evidence downloads; rejected figure layouts stay outside it.
+The Markdown was rendered with Kramdown 2.5.2 and its GFM parser. The builder checks fourteen figures, fourteen responsive sources, nonempty alt text, two tables, unique anchors, local links, publication-path rewrites, and ZIP hashes. The publication kit contains only accepted figures, scoped CSS, the post, and its evidence downloads; rejected figure layouts stay outside it.
 
 The full HTML page has **not** received browser visual QA. Earlier local-file browser navigation was rejected by automatic approval review. No localhost, remote upload, alternate browser, or headless-browser workaround was used. The static page, generated figure pixels, and package structure were checked; those are distinct from a live Jekyll browser review.
 
