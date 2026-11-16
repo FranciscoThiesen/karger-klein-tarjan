@@ -1,5 +1,23 @@
 # What the Lean verification establishes
 
+**15 November extension:** the project now checks the repaired median-table
+algorithm model, its actual bitwise recurrence, highest-bit maintenance,
+array-fill correctness and access bounds. A constructive full-branching-tree
+proof bounds its table size by twice the number of leaves. The declared
+initialization/loop ledger is at most `31L`, excluding fixed setup and allocation.
+This result is composed into the existing conditional expected-work theorem.
+See the [detailed proof boundary](MEDIAN_TABLE_PROOF.md) and
+[new compiler receipt](../../lean/kkt_recurrence/verification-2026-11-15/VALIDATION.json).
+
+A second checked module proves a [linear aggregate search budget](PATH_SEARCH_PROOF.md):
+at most `2L+2R` loop iterations under explicit candidate-halving and per-level
+request-mass premises, with fixed work per vertex separately included in a
+corollary. The actual `down` bit expression, request propagation and C++ traces
+have not yet been refined to those premises. Neither extension establishes
+the complete implementation's expected-linear bound.
+
+## The 5 November recurrence result
+
 On 5 November 2026 the previously prepared arithmetic source was actually run
 through Lean. The first run failed in two eighth-sampling tactic steps. The
 mathematical statements were sound; explicit normalization of rational division

@@ -1,4 +1,11 @@
-# Checked conditional KKT cost model
+# Checked KKT cost model and verifier obligations
+
+**Extended on 15 November 2026 with four checked modules.** The
+[new validation receipt](verification-2026-11-15/VALIDATION.json) binds the
+proof sources, pinned dependencies, referenced C++ source and axiom reports.
+The new results verify an executable median-table model, derive its linear
+word-RAM ledger from full branching, and prove a conditional linear total
+budget for the verifier's binary searches. The full C++ refinement remains open.
 
 **Checked on 5 November 2026 with Lean 4.24.0 and mathlib v4.24.0.**
 The [validation record](verification-2026-11-05/VALIDATION.json) binds the exact
@@ -7,7 +14,36 @@ All ten printed declarations depend only on `propext`, `Classical.choice` and
 `Quot.sound`. There are no admitted goals or custom axioms in these sources.
 This is not a verified C++ implementation or a proved KKT sampling lemma.
 
-## What was checked
+## The new implementation obligations
+
+- [`MedianTable.lean`](MedianTable.lean) proves the actual bitwise expression's
+  meaning, highest-bit maintenance, array access bounds, and correctness of the
+  complete ascending array fill. The specification's set-bit lists are never
+  enumerated by the modeled fill. There is exactly one body iteration per
+  nonzero mask. An explicit word-operation ledger costs at most 14 per body,
+  plus all initialization writes and the final guard. Fixed setup and allocation
+  are outside that ledger; this is not Lean evaluator or compiled C++ cost.
+- [`FullBranchingCost.lean`](FullBranchingCost.lean) derives `2^h ≤ leaves`,
+  `nodes < 2*leaves`, the level populations and their sum, and the linear table
+  budget from an equal-depth, arbitrary-arity full-branching tree type. The
+  correspondence with C++ tree construction is not assumed to be verified.
+- [`ImplementationWork.lean`](ImplementationWork.lean) combines the actual
+  median ledger with the structural bound: initialization and loop work are
+  at most `31*leaves` under the stated charging convention. It incorporates
+  that result into the full expected-work recurrence. Every other local cost,
+  the leaf budget and the sampling bounds remain explicit hypotheses.
+- [`PathSearchBudget.lean`](PathSearchBudget.lean) proves a halving search's
+  logarithmic iteration bound and sums those searches across tree levels to
+  get at most `2L+2R` iterations. Its tree corollary also charges fixed work per
+  vertex. Request propagation, candidate-mask semantics and actual search-trace
+  correspondence remain unproved. Levels run upward from leaves, including
+  all `H+1` levels for maximum depth `H`.
+
+See the [median proof explanation](../../docs/complexity-proof/MEDIAN_TABLE_PROOF.md)
+and [path-search explanation](../../docs/complexity-proof/PATH_SEARCH_PROOF.md).
+These are local proof advances, not a proved end-to-end C++ complexity theorem.
+
+## The original recurrence verification
 
 [`KKTRecurrence.lean`](KKTRecurrence.lean) checks the affine arithmetic step and
 its half- and eighth-sampling specializations. The original prepared file did
@@ -56,6 +92,18 @@ cd lean/kkt_recurrence
 lake exe cache get
 lake build
 ```
+
+To retain a machine-readable receipt as well, choose a new output directory:
+
+```sh
+python3 check_proofs.py --output /tmp/kkt-lean-validation
+```
+
+The checker runs the complete build, checks every printed transitive axiom
+report against the standard Lean axioms, rejects warnings/admissions, verifies
+dependency revisions and source stability, and writes source/log hashes. An
+optional `--build-dir` keeps dependencies in a separate project directory;
+`--lake` selects the pinned Lake executable when it is not on PATH.
 
 `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` pin the compiler,
 mathlib commit and transitive dependency commits. Dependencies and compiled
