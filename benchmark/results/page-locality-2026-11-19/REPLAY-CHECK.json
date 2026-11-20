@@ -1,0 +1,37 @@
+{
+  "audit_cmd": [
+    "/usr/bin/arch",
+    "-arm64",
+    "/opt/homebrew/opt/llvm/bin/clang++",
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-fno-omit-frame-pointer",
+    "-UNDEBUG",
+    "-isysroot",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib",
+    "benchmark/page_locality/audit_layout.cpp",
+    "benchmark/contraction_address_replay/kernel.cpp",
+    "-o",
+    ".build/page-locality-2026-11-19-02/sanitize-audit"
+  ],
+  "sanitizer": "ASan+UBSan non-recovering",
+  "status": "pass",
+  "audit_source_sha256": "d48e8afad08eec5023e61705925e8696a92cd4fa61b0389e8e3d60c82c1f501e",
+  "checked_stdout_sha256": "295fa6107bdb9b330c59b9c404730f0669928394a040299a5a530c26fedd2599",
+  "audit_cases": 2,
+  "capture02_verified": [
+    "forward-19000013.jsonl",
+    "reverse-19000013.jsonl",
+    "forward-19000043.jsonl",
+    "reverse-19000043.jsonl"
+  ],
+  "codegen": {
+    "map_symbol": "__ZN22contraction_dependency12map_checksumEPK4EdgemPKiPi",
+    "stream_symbol": "__ZN18contraction_stream15stream_checksumEPK4EdgemPKiPi",
+    "separate_translation_units": true
+  }
+}
