@@ -1,6 +1,6 @@
 name = "kkt_complexity"
 version = "0.1.0"
-defaultTargets = ["KKTRecurrence", "ExpectedWork", "MedianTable", "FullBranchingCost", "ImplementationWork", "PathSearchBudget"]
+defaultTargets = ["KKTRecurrence", "ExpectedWork", "MedianTable", "FullBranchingCost", "ImplementationWork", "PathSearchBudget", "Sampling", "SamplingMinimality", "SearchRefinement", "SampledRecurrence", "DownRefinement", "PropagationCost", "VerifierRecurrence"]
 
 [[require]]
 name = "mathlib"
@@ -24,3 +24,24 @@ name = "ImplementationWork"
 
 [[lean_lib]]
 name = "PathSearchBudget"
+
+[[lean_lib]]
+name = "Sampling"
+
+[[lean_lib]]
+name = "SearchRefinement"
+
+[[lean_lib]]
+name = "SampledRecurrence"
+
+[[lean_lib]]
+name = "DownRefinement"
+
+[[lean_lib]]
+name = "PropagationCost"
+
+[[lean_lib]]
+name = "VerifierRecurrence"
+
+[[lean_lib]]
+name = "SamplingMinimality"

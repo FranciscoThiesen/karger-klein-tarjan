@@ -82,7 +82,8 @@ def main():
             raise RuntimeError(f'dependency revision mismatch: {package["name"]}')
         dependencies[package['name']] = revision
     cpp = ['verifier/median_table.hpp', 'verifier/verifier_v2.cpp',
-           'verifier/experimental_compressed_queries.hpp']
+           'verifier/experimental_compressed_queries.hpp', 'kkt/kkt.cpp',
+           'kkt/experimental_multigraph_contraction.hpp', 'kkt/experimental_eighth_sampling.hpp']
     result = {
         'schema': 'kkt_lean_checked_local_obligation_v1',
         'status': 'pass',
@@ -95,7 +96,7 @@ def main():
         'admitted_or_custom_axioms_in_reported_dependencies': False,
         'logs': {p.name: digest(p) for p in sorted(output.iterdir()) if p.is_file()},
         'trust': 'Lean default kernel/import trust; official cached dependency oleans',
-        'scope': 'Checked RAM-level median algorithm, structural table budget and conditional recurrence composition; not a C++ refinement, sampling proof, or whole-verifier bound.',
+        'scope': 'Ideal finite sampling scan, recursive cost composition, median-table and verifier search models. Full C++ refinement, its seeded sampler law, remaining local operations and hardware timing require separate arguments.',
     }
     (output / 'VALIDATION.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'status': 'pass', 'printed_declarations': len(reports),

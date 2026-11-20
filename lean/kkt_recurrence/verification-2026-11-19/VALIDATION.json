@@ -1,0 +1,440 @@
+{
+  "schema": "kkt_lean_checked_local_obligation_v1",
+  "status": "pass",
+  "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "command": [
+    "/Users/random_person/.cache/kkt-lean-4.24.0/lean-4.24.0-darwin_aarch64/bin/lake",
+    "build"
+  ],
+  "sources": {
+    "DownRefinement.lean": "2a6aa5527b47991b35a4474931ba8d174d1e92c4496ace556fd82ba644c10fac",
+    "ExpectedWork.lean": "fe04821072d5f43db7f5596dda07823c95c2ded2f05e5f5baa78964aff138246",
+    "FullBranchingCost.lean": "69852ec106fc680828722a83d04183d75bfa702a3f5e2bc423470229a695327d",
+    "ImplementationWork.lean": "ee5bdb45f33de067a668578b75314e0a6035553b13cde9a43b3604c18bae0dd1",
+    "KKTRecurrence.lean": "8b04fa1eaa4e44d712fe4322997fbd3f41213e05e2126d646384428e990f2437",
+    "MedianTable.lean": "ee246ae61d51ac7b3bc9df7046d3899831c18d6d25449af06f74f3b9447bea73",
+    "PathSearchBudget.lean": "aadb87ceb2fc3712e4b9e0bf756bac4079632acdd9464d41e28fe2e5d3ff5030",
+    "PropagationCost.lean": "735f4c7263861896aff353e6f7d2b9b9b0b247119b3a31212cf3a9e82bc91fd0",
+    "SampledRecurrence.lean": "eb896d9d9cf41d5fc997bf0186822b67f096b6ec94c6a784f95c5d6d1d39a514",
+    "Sampling.lean": "27cc301915e3a5130cd5db7ae74f8aece0529e898436454b29880817bd2e9ee2",
+    "SamplingMinimality.lean": "329332855e346dfd23856a4311b0a8e90bd4aa997cb36077a6d0ed02d48aaf33",
+    "SearchRefinement.lean": "4eb562af768e8f38cead0fd3f7d91f9459422fa902691cf2a586cd393ed0eed9",
+    "VerifierRecurrence.lean": "4cdcda6d347c80a1a52969d309fddb729de7cde7d59d8724cbce405487830acd",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "lakefile.toml": "e75c593a29e0fe1b1ba402fe7141ffff173807c7e7988ad9d93d0a345f2e5b00",
+    "lake-manifest.json": "4d6d2e91c1755de414db09915eb980c47389ace52ed8ec6d05c045b10ae5056e"
+  },
+  "dependencies": {
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "source_reference_cpp_sha256": {
+    "verifier/median_table.hpp": "9aeb79481afe0e949347eb29045ad9f5dc6017d114fa7ce813e348adadfb382a",
+    "verifier/verifier_v2.cpp": "a0c400e450c440cc88e519640b1ab028f5dcdaff0502de938ce2ab77c68e9eb6",
+    "verifier/experimental_compressed_queries.hpp": "6de4b8e32e98883e95ab8deaee3daf83803a993ff96268680edaea241ca3812f",
+    "kkt/kkt.cpp": "8bfa96b0aa08b14527779f1663f5ebfa083cf11896fa67774797574a0ab56097",
+    "kkt/experimental_multigraph_contraction.hpp": "2553eda2fa0f84a6a9eb1fce59c3d5bbadbe225eab9cc96eaa1fb26f118765dd",
+    "kkt/experimental_eighth_sampling.hpp": "dc58872c0f6c8542ce67d8c9f3a1c5c5c4fd9f2b1e5ae9c1bb65b5e6c70293bd"
+  },
+  "axiom_reports": {
+    "KKTRecurrence.affine_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTRecurrence.half_sample_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTRecurrence.eighth_sample_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.expectedWork_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.affine_expected_work_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.collision_chain_traversals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.collision_work_not_uniform_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.bounded_operation_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.sum_cost_le_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTExpectedWork.no_full_33_bit_support_from_32_bit_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.inner_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.clear_lowest_positions": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.inner_positions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.upperMedian_remove_extremes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.entry_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.next_bounds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.fill_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.fill_iterations": [
+      "propext"
+    ],
+    "KKTMedianTable.fill_accesses_in_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.full_table_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.fill_wordOps_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTMedianTable.fullWordCost_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.pow_height_le_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.nodes_add_one_le_twice_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.level_nodes_mul_pow_le_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.level_nodes_le_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.sum_level_nodes_eq_nodes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.table_entries_le_twice_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.table_work_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTFullBranching.forest_table_work_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTImplementationWork.table_forest_work_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTImplementationWork.median_ledger_le_table_work": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTImplementationWork.median_ledger_le_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTImplementationWork.forest_median_ledger_le_work": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTImplementationWork.local_work_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTImplementationWork.eighth_expected_work_with_median_ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.halving_search_steps_le_clog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.clog_le_level_plus_quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.level_search_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.dyadic_level_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.total_search_steps_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.tree_search_steps_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPathSearch.tree_search_work_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.expected_sample_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.labels_merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.merge_spends_one_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.sampling_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.expected_prefix_crossings_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.insert_represents": [
+      "propext"
+    ],
+    "KKTSampling.scan_counts_light": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.expected_light_edges_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.forest_spans_each_prefix": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.forest_cycle_free": [
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.triangle_eighth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSearchRefinement.update_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSearchRefinement.finished_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSearchRefinement.realizes_halving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSearchRefinement.iterations_le_clog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSearchRefinement.tree_iterations_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTDownRefinement.down_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTDownRefinement.pending_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTDownRefinement.prefix_payment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTDownRefinement.down_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTDownRefinement.tree_down_search_steps_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPropagationCost.propagated_le_requests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPropagationCost.level_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPropagationCost.total_loops_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPropagationCost.levels_count_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTPropagationCost.traversal_loops_le_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.sampled_forest_prefix_dominance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.sampled_forest_minimum_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.forest_is_submask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.sampled_forest_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.canonical_is_msf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampling.expected_light_edges_of_msf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampledRecurrence.mean_mono_on_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTSampledRecurrence.expected_work_with_ideal_scan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTVerifierRecurrence.forest_loop_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KKTVerifierRecurrence.expected_work_with_verifier_ledgers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "admitted_or_custom_axioms_in_reported_dependencies": false,
+  "logs": {
+    "lean-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lean-version.stdout": "dff5e8d9150e29e6cd2f9e63bc2fece06649b14c4adf43d7538c4afe1ad9036a",
+    "project-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project-build.stdout": "1e99697d9db0a4617859b3adec182c4ff28eb75e5c8b6176d2402de83bf37178"
+  },
+  "trust": "Lean default kernel/import trust; official cached dependency oleans",
+  "scope": "Ideal finite sampling scan, recursive cost composition, median-table and verifier search models. Full C++ refinement, its seeded sampler law, remaining local operations and hardware timing require separate arguments."
+}
