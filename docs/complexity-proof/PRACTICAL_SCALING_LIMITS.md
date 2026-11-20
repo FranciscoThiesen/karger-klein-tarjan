@@ -1,5 +1,7 @@
 # Why linear KKT work does not guarantee a practical win
 
+**Historical scope.** This note predates the [fresh-seed eight-solver confirmation](../../benchmark/results/all-solver-frontier-2026-11-15/README.md). See the [current proof and hardware synthesis](../kkt-blog-2026-11-19/POST.md) for the subsequent results.
+
 15 November 2026. This analysis reconciles existing measurements, current
 source, and the proof boundary. It adds no timing observations or new curve fit.
 

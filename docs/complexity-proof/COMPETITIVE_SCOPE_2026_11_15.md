@@ -1,5 +1,7 @@
 # What the competitive results establish
 
+**Historical scope.** This note predates the [fresh-seed eight-solver confirmation](../../benchmark/results/all-solver-frontier-2026-11-15/README.md). See the [current proof and hardware synthesis](../kkt-blog-2026-11-19/POST.md) for the subsequent results.
+
 Read-only evidence audit, 15 November 2026. No solver was rerun for this note.
 
 **Yes, KKT has repeatable wins over Kruskal. Older experiments also found families where it beats all three classical repository implementations. The stronger six-solver studies have not established a family/size case whose pooled paired medians beat all five controls on both clocks.** These statements answer different questions; neither should replace the other.

@@ -1,5 +1,7 @@
 # Maybe KKT is not galactic after all
 
+**Current reading draft.** [The November 19 article](../kkt-blog-2026-11-19/POST.md) follows one example from the sampling lemma to the verified work bound and the measured crossover. This directory preserves the longer prior edition and its evidence.
+
 A focused article for chico.dev, with fourteen figures and separately composed mobile versions. The eight original figures retain their historical data. The follow-ups show repeated hot-entry placement, actual Google Benchmark output-contract fits, a tied-weight work-count witness, full-cost component-map narrowing, current instruction/cycle measurements and a locality-preserving scaling regime. The text distinguishes checked conditional Lean theorems, implementation defects, input assumptions and locality transitions.
 
 The November 9 clarification checks the published paper's explicit support for
