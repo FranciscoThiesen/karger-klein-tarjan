@@ -1,17 +1,14 @@
-"""Build a local reading copy with embedded figures and offline MathML."""
-from pathlib import Path
+"""Build offline reading copies of the post and its two technical appendices."""
 import base64
 from html import escape
+from pathlib import Path
 import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-MOBILE = {
-    "concept-id-budget.svg": "concept-id-budget-mobile.svg",
-    "concept-weight-order.svg": "concept-weight-order-mobile.svg",
-    "crossover.svg": "crossover-mobile.svg",
-    "hardware-accounting.svg": "hardware-accounting-mobile.svg",
-}
+PAGES = {"POST.md": "preview.html", "PROOF.md": "preview-proof.html",
+         "DYADIC_VOLUME.md": "preview-chords.html"}
+MOBILE = {"crossover.svg": "crossover-mobile.svg"}
 
 
 def svg_url(path):
@@ -29,25 +26,31 @@ def figure(match):
             f'src="{svg_url(path)}"></picture><figcaption>{escape(alt)}</figcaption></figure>')
 
 
-def main():
-    post = (HERE / "POST.md").read_text()
-    for link in re.findall(r'\]\(([^)]+)\)', post):
+def render_page(filename, output, style):
+    markdown = (HERE / filename).read_text()
+    title = markdown.splitlines()[0].removeprefix('# ')
+    for link in re.findall(r'\]\(([^)]+)\)', markdown):
         if not link.startswith(('https://', '#')):
             assert (HERE / link.split('#')[0]).exists(), link
-    source = re.sub(r'!\[([^\]]+)\]\(([^)]+)\)', figure, post)
+    source = re.sub(r'!\[([^\]]+)\]\(([^)]+)\)', figure, markdown)
+    for sibling, preview in PAGES.items():
+        source = source.replace(f']({sibling})', f']({preview})')
     fragment = subprocess.run(
-        ["pandoc", "-f", "markdown+tex_math_dollars", "-t", "html5", "--mathml"],
+        ["pandoc", "-f", "markdown+tex_math_dollars", "-t", "html5", "--mathml",
+         "--no-highlight"],
         input=source, text=True, check=True, capture_output=True
     ).stdout
-    assert fragment.count('<math ') == post.count('$$') // 2
-    assert fragment.count('<picture>') == post.count('![')
-    style = (HERE / 'reader.css').read_text()
+    assert fragment.count('<math ') == markdown.count('$$') // 2
+    assert fragment.count('<picture>') == markdown.count('![')
+    back = '' if filename == 'POST.md' else '<nav><a href="preview.html">← Back to the article</a></nav>'
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maybe KKT is not galactic after all</title><style>{style}</style></head>
-<body><main>{fragment}</main></body></html>'''
-    (HERE / 'preview.html').write_text(html)
+<title>{escape(title)}</title><style>{style}</style></head>
+<body>{back}<main>{fragment}</main></body></html>'''
+    (HERE / output).write_text(html)
 
 
 if __name__ == '__main__':
-    main()
+    stylesheet = (HERE / 'reader.css').read_text()
+    for name, destination in PAGES.items():
+        render_page(name, destination, stylesheet)

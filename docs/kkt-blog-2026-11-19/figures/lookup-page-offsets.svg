@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="500" height="290" viewBox="0 0 500 290" role="img" aria-labelledby="title desc">
+  <title id="title">Move one frequently read line within each page</title>
+  <desc id="desc">Each row shows a toy page with eight cache lines. Initially the first line is hot on each page. Rotating each page left by a successive quarter page moves those same hot lines to positions zero, six, four and two. The real replay used 128 lines per page. Its median CPU time for four million lookups went from 2.12 milliseconds to 0.76 milliseconds on one graph.</desc>
+  <defs>
+    <g id="page">
+      <rect x="0.5" y="0.5" width="143" height="19" rx="2" fill="#f2f2ed" stroke="#a2ada8"/>
+      <path d="M18 1v18 M36 1v18 M54 1v18 M72 1v18 M90 1v18 M108 1v18 M126 1v18" stroke="#b7c1bb"/>
+    </g>
+    <rect id="hot" x="1" y="1" width="16" height="18" rx="1" fill="#096b63"/>
+  </defs>
+  <rect width="500" height="290" rx="10" fill="#f7f7f1"/>
+  <g font-family="system-ui, sans-serif" fill="#203735">
+    <rect x="20" y="18" width="13" height="13" rx="1" fill="#096b63"/>
+    <text x="41" y="30" font-size="16">One frequently read line per toy page</text>
+    <g font-size="17" font-weight="650">
+      <text x="100" y="68">Packed</text>
+      <text x="314" y="68">Rotated</text>
+    </g>
+    <g font-size="15.5">
+      <text x="20" y="98">Page 0</text>
+      <text x="20" y="125">Page 1</text>
+      <text x="20" y="152">Page 2</text>
+      <text x="20" y="179">Page 3</text>
+    </g>
+    <g transform="translate(100,83)">
+      <use xlink:href="#page"/><use xlink:href="#hot"/>
+      <g transform="translate(0,27)"><use xlink:href="#page"/><use xlink:href="#hot"/></g>
+      <g transform="translate(0,54)"><use xlink:href="#page"/><use xlink:href="#hot"/></g>
+      <g transform="translate(0,81)"><use xlink:href="#page"/><use xlink:href="#hot"/></g>
+    </g>
+    <path d="M264 133.5h26m-7-7 7 7-7 7" stroke="#6b7c75" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    <g transform="translate(314,83)">
+      <use xlink:href="#page"/><use xlink:href="#hot"/>
+      <g transform="translate(0,27)"><use xlink:href="#page"/><use xlink:href="#hot" x="108"/></g>
+      <g transform="translate(0,54)"><use xlink:href="#page"/><use xlink:href="#hot" x="72"/></g>
+      <g transform="translate(0,81)"><use xlink:href="#page"/><use xlink:href="#hot" x="36"/></g>
+    </g>
+    <path d="M20 204h460" stroke="#cad1c7"/>
+    <text x="20" y="231" font-size="16">Measured CPU time for 4,194,304 lookups</text>
+    <g font-family="Georgia, serif" font-size="35">
+      <text x="100" y="273">2.12 ms</text>
+      <text x="314" y="273" fill="#096b63">0.76 ms</text>
+    </g>
+  </g>
+</svg>
