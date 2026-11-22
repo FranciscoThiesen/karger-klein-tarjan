@@ -1,6 +1,8 @@
 # Checked KKT cost model and verifier obligations
 
-**19 November 2026.** The current build checks 79 printed declarations. The ideal finite sampling bound now holds for any correct sampled MSF with strict weights. A combined theorem charges the median table and the modeled verifier traversal, then derives the expected cost of the recursive model. The C++ correspondence, residual cost and randomness premises are listed in the [proof map](../../docs/kkt-blog-2026-11-19/PROOF.md). See the [current validation receipt](verification-2026-11-19/VALIDATION.json). The entries below describe earlier editions.
+**21 November 2026.** The [registration model](Registration.lean) checks the exact logical request count and its correspondence to per-vertex depth rows. The [build receipt](verification-2026-11-21/VALIDATION.json) covers 86 declarations. The [proof map](../../docs/kkt-blog-2026-11-19/PROOF.md) includes the finite cross-check against the C++ verifier and reproduction commands.
+
+**19 November 2026.** This build checks 79 printed declarations. The ideal finite sampling bound now holds for any correct sampled MSF with strict weights. A combined theorem charges the median table and the modeled verifier traversal, then derives the expected cost of the recursive model. The C++ correspondence, residual cost and randomness premises are listed in the [proof map](../../docs/kkt-blog-2026-11-19/PROOF.md). See the [November 19 validation receipt](verification-2026-11-19/VALIDATION.json). The entries below describe earlier editions.
 
 **Extended on 15 November 2026 with four checked modules.** The
 [new validation receipt](verification-2026-11-15/VALIDATION.json) binds the
