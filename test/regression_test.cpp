@@ -348,6 +348,13 @@ void check_heavy_marks(const Graph& graph, const Graph& forest, int n,
     const Graph original_graph = graph, original_forest = forest;
     const auto expected = slow_heavy_edges(graph, forest, n);
     const auto marks = verifier_detail::heavy_edge_marks(graph, forest, n);
+    std::vector<Edge> edge_graph, edge_forest;
+    edge_graph.reserve(graph.size());
+    edge_forest.reserve(forest.size());
+    for (const auto& e : graph) edge_graph.emplace_back(e);
+    for (const auto& e : forest) edge_forest.emplace_back(e);
+    const auto edge_marks = verifier_detail::heavy_edge_marks(edge_graph, edge_forest, n);
+    require(edge_marks == marks, context + ": Edge overload disagreed with tuple overload");
     require(marks.size() == graph.size(), context + ": wrong mark count");
     for (std::size_t i = 0; i < graph.size(); ++i) {
         require(marks[i] <= 1, context + ": mark is not a boolean byte");

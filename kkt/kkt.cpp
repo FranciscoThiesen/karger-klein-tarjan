@@ -636,26 +636,17 @@ static void kkt_internal(const problem& P, std::mt19937& rng, vector<int>& resul
     // Recover the sampled forest directly in G's vertex/ID namespace.
     // H may renumber vertices, but its returned IDs still index G. Nested
     // samples use their own positions only to construct their own verifiers.
-    vector<tuple<int, int, int, int>> H_MSF;
+    vector<Edge> H_MSF;
     H_MSF.reserve(kkt_h_result.size());
     KKT_WORK_ADD(kkt_edge_visits, kkt_h_result.size());
     for (int position : kkt_h_result) {
         assert(position >= 0 && static_cast<size_t>(position) < G.graph_edges.size());
-        const Edge& e = G.graph_edges[static_cast<size_t>(position)];
-        H_MSF.emplace_back(e.from, e.to, e.cost, e.id);
+        H_MSF.push_back(G.graph_edges[static_cast<size_t>(position)]);
     }
     KKT_WORK_ADD(edge_materializations, H_MSF.size());
 
-    // Find F-heavy edges
-    vector<tuple<int, int, int, int>> G_tuples;
-    G_tuples.reserve(G.graph_edges.size());
-    KKT_WORK_ADD(kkt_edge_visits, G.graph_edges.size());
-    KKT_WORK_ADD(edge_materializations, G.graph_edges.size());
-    for (const Edge& e : G.graph_edges) {
-        G_tuples.emplace_back(e.from, e.to, e.cost, e.id);
-    }
-
-    const auto heavy_marks = verifier_detail::heavy_edge_marks(G_tuples, H_MSF, G.num_vertices);
+    // Find F-heavy edges directly from G.graph_edges without tuple copying.
+    const auto heavy_marks = verifier_detail::heavy_edge_marks(G.graph_edges, H_MSF, G.num_vertices);
 
     // Filter out heavy edges
     vector<Edge> relevant_edges;

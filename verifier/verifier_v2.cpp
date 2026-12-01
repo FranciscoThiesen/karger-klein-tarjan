@@ -59,19 +59,46 @@ std::ostream& operator<<(std::ostream& os, const std::tuple<T...>& tup)
 }
 // End of debugging macros and functions
 
+namespace {
+
+struct VerifierEdge {
+	int from;
+	int to;
+	int cost;
+};
+
+inline int edge_from(const tuple<int, int, int, int>& e) { return get<0>(e); }
+inline int edge_to(const tuple<int, int, int, int>& e) { return get<1>(e); }
+inline int edge_cost(const tuple<int, int, int, int>& e) { return get<2>(e); }
+
+inline int edge_from(const Edge& e) { return e.from; }
+inline int edge_to(const Edge& e) { return e.to; }
+inline int edge_cost(const Edge& e) { return e.cost; }
+
+inline int edge_from(const VerifierEdge& e) { return e.from; }
+inline int edge_to(const VerifierEdge& e) { return e.to; }
+inline int edge_cost(const VerifierEdge& e) { return e.cost; }
+
+}  // namespace
+
 // This function reduces any tree graph to a full branching tree version of it.
 // Such reduction is made performing a strategy similar to the Boruvka
 // algorithm. It is guaranteed that the size of the generated full branching
 // tree has at most O(2 * n) vertices. Assumptions: We receive the edges of a
 // proper Spanning Tree Complexity: O(n)
-vector<tuple<int, int, int, int>>
-	fbt_reduction(const vector<tuple<int, int, int, int>>& edges,
+template <typename TreeEdge>
+vector<VerifierEdge>
+	fbt_reduction(const vector<TreeEdge>& edges,
 				  int total_nodes)
 {
 	KKT_WORK_ADD(fbt_calls, 1);
 	KKT_WORK_ADD(fbt_input_vertices, total_nodes);
 	KKT_WORK_ADD(edge_materializations, edges.size());
-	vector<tuple<int, int, int, int>> active_edges = edges;
+	vector<VerifierEdge> active_edges;
+	active_edges.reserve(edges.size());
+	for (const auto& e : edges) {
+		active_edges.push_back(VerifierEdge{edge_from(e), edge_to(e), edge_cost(e)});
+	}
 	vector<int> component_list(total_nodes);
 	KKT_WORK_ADD(initialized_slots, total_nodes);
 	KKT_WORK_ADD(fbt_vertex_visits, total_nodes);
@@ -86,7 +113,7 @@ vector<tuple<int, int, int, int>>
 	vector<vector<int>> current_graph(capacity);
 	KKT_WORK_ADD(initialized_slots, 3 * capacity);
 	vector<int> dfs_stack;
-	vector<tuple<int, int, int, int>> new_edges;
+	vector<VerifierEdge> new_edges;
 	new_edges.reserve(capacity);
 	int prox_node_id = total_nodes;
 
@@ -99,22 +126,22 @@ vector<tuple<int, int, int, int>>
 		KKT_WORK_ADD(fbt_vertex_visits, 3 * component_list.size());
 		for (int i = 0; i < static_cast<int>(active_edges.size()); ++i)
 		{
-			int from, to, cost;
-			tie(from, to, cost, ignore) = active_edges[i];
+			const int from = active_edges[i].from;
+			const int to = active_edges[i].to;
+			const int cost = active_edges[i].cost;
 			if (cheapest_edge[from] == -1 ||
-				cost < get<2>(active_edges[cheapest_edge[from]]))
+				cost < active_edges[cheapest_edge[from]].cost)
 				cheapest_edge[from] = i;
 			if (cheapest_edge[to] == -1 ||
-				cost < get<2>(active_edges[cheapest_edge[to]]))
+				cost < active_edges[cheapest_edge[to]].cost)
 				cheapest_edge[to] = i;
 		}
 
 		for (int node: component_list)
 		{
-			const auto& edge = active_edges[cheapest_edge[node]];
-			int from = get<0>(edge), to = get<1>(edge);
-			current_graph[from].push_back(to);
-			current_graph[to].push_back(from);
+			const VerifierEdge& edge = active_edges[cheapest_edge[node]];
+			current_graph[edge.from].push_back(edge.to);
+			current_graph[edge.to].push_back(edge.from);
 		}
 
 		vector<int> new_component_ids;
@@ -143,22 +170,19 @@ vector<tuple<int, int, int, int>>
 
 		for (int node: component_list)
 		{
-			const auto& edge = active_edges[cheapest_edge[node]];
-			new_edges.emplace_back(node, super_node_id[node],
-								   get<2>(edge), get<3>(edge));
+			const VerifierEdge& edge = active_edges[cheapest_edge[node]];
+			new_edges.push_back(VerifierEdge{node, super_node_id[node], edge.cost});
 			KKT_WORK_ADD(edge_materializations, 1);
 		}
 
-		vector<tuple<int, int, int, int>> relevant_edges;
+		vector<VerifierEdge> relevant_edges;
 		relevant_edges.reserve(new_component_ids.size() - 1);
-		for (const auto& e: active_edges)
+		for (const VerifierEdge& e: active_edges)
 		{
-			int from, to, cost, id;
-			tie(from, to, cost, id) = e;
-			if (super_node_id[from] != super_node_id[to])
+			if (super_node_id[e.from] != super_node_id[e.to])
 			{
-				relevant_edges.emplace_back(super_node_id[to],
-											 super_node_id[from], cost, id);
+				relevant_edges.push_back(
+					VerifierEdge{super_node_id[e.to], super_node_id[e.from], e.cost});
 				KKT_WORK_ADD(edge_materializations, 1);
 			}
 		}
@@ -279,6 +303,7 @@ struct tree_path_maxima
 // It returns whether that spanning tree is a minimum spanning tree or not.
 //
 // Complexity: O(n + m)
+template <typename QueryEdge>
 struct test_graph
 {
 	// vamos transformar o conjunto de arestas no formato necessario para rodar
@@ -297,30 +322,32 @@ struct test_graph
 	// 6 - Vetor de arestas do grafo original
 	int root, total_nodes;
 	vector<int> child, sibling, weight;
-	const vector<tuple<int, int, int, int>>& G;
+	const vector<QueryEdge>& G;
 	LCA lca;
 
-	test_graph(const vector<tuple<int, int, int, int>>& edges,
-			   const vector<tuple<int, int, int, int>>& spanning_tree,
+	template <typename TreeEdge>
+	test_graph(const vector<QueryEdge>& edges,
+			   const vector<TreeEdge>& spanning_tree,
 			   const int n) : G(edges)
 	{
 		auto fbt_mst = fbt_reduction(spanning_tree, n);
 		KKT_WORK_ADD(verifier_edge_visits, 2 * fbt_mst.size());
-		// Each tuple already records child -> parent, and fresh parent IDs
+		// Each edge already records child -> parent, and fresh parent IDs
 		// increase monotonically. The last parent is therefore the root.
 		total_nodes = n;
-		for (const auto& e: fbt_mst)
-			total_nodes = max(total_nodes, get<1>(e) + 1);
+		for (const VerifierEdge& e: fbt_mst)
+			total_nodes = max(total_nodes, e.to + 1);
 		root = total_nodes - 1;
 		child.assign(total_nodes, -1);
 		sibling.assign(total_nodes, -1);
 		weight.assign(total_nodes, -1);
 		vector<vector<int>> adj(total_nodes);
 		KKT_WORK_ADD(initialized_slots, 4ULL * total_nodes);
-		for (const auto& e: fbt_mst)
+		for (const VerifierEdge& e: fbt_mst)
 		{
-			int node, parent, cost;
-			tie(node, parent, cost, ignore) = e;
+			const int node = e.from;
+			const int parent = e.to;
+			const int cost = e.cost;
 			sibling[node] = child[parent];
 			child[parent] = node;
 			weight[node] = cost;
@@ -345,7 +372,7 @@ struct test_graph
 			KKT_WORK_ADD(initialized_slots, ancestors.size());
 			KKT_WORK_ADD(verifier_edge_visits, G.size());
 			for (int i = 0; i < M; ++i) {
-				const int from = get<0>(G[i]), to = get<1>(G[i]);
+				const int from = edge_from(G[i]), to = edge_to(G[i]);
 				const int ancestor = ancestors[i] = lca.query(from, to);
 				if (ancestor != from) {
 					++query_offsets[from + 1];
@@ -365,7 +392,7 @@ struct test_graph
 			KKT_WORK_ADD(initialized_slots, next_query.size());
 			KKT_WORK_ADD(verifier_edge_visits, G.size());
 			for (int i = 0; i < M; ++i) {
-				const int from = get<0>(G[i]), to = get<1>(G[i]);
+				const int from = edge_from(G[i]), to = edge_to(G[i]);
 				const int ancestor = ancestors[i];
 				if (ancestor != from) {
 					queries[next_query[from]++] = {ancestor, i};
@@ -390,7 +417,7 @@ struct test_graph
 		{
 			// A self-loop produced no ancestor query in the previous layout;
 			// preserve its unmarked result instead of reading an empty path.
-			if (get<0>(G[i]) != get<1>(G[i]) && sol[i] < get<2>(G[i]))
+			if (edge_from(G[i]) != edge_to(G[i]) && sol[i] < edge_cost(G[i]))
 				heavy_marks[i] = 1;
 		}
 		return heavy_marks;
@@ -414,9 +441,10 @@ struct alignas(32) CentroidInfo {
 	int comp[kCentroidLevels];
 };
 
+template <typename QueryEdge, typename TreeEdge>
 vector<unsigned char>
-	verify_tree_marks(const vector<tuple<int, int, int, int>>& graph,
-					  const vector<tuple<int, int, int, int>>& spanning_tree,
+	verify_tree_marks(const vector<QueryEdge>& graph,
+					  const vector<TreeEdge>& spanning_tree,
 					  const int n)
 {
 	if (n == 0 || graph.empty() || spanning_tree.empty()) {
@@ -432,7 +460,7 @@ vector<unsigned char>
 	if (n < 64 || static_cast<int>(spanning_tree.size()) != n - 1 ||
 		graph.size() < 4ULL * static_cast<size_t>(n))
 	{
-		auto verifier = test_graph(graph, spanning_tree, n);
+		test_graph<QueryEdge> verifier(graph, spanning_tree, n);
 		return verifier.compute_heavy_marks();
 	}
 
@@ -441,8 +469,8 @@ vector<unsigned char>
 	KKT_WORK_ADD(initialized_slots, head.size());
 	KKT_WORK_ADD(verifier_edge_visits, spanning_tree.size());
 	for (const auto& e : spanning_tree) {
-		++head[static_cast<size_t>(get<0>(e)) + 1];
-		++head[static_cast<size_t>(get<1>(e)) + 1];
+		++head[static_cast<size_t>(edge_from(e)) + 1];
+		++head[static_cast<size_t>(edge_to(e)) + 1];
 	}
 	for (int i = 1; i <= n; ++i) head[static_cast<size_t>(i)] += head[static_cast<size_t>(i - 1)];
 	vector<int> cursor = head;
@@ -452,7 +480,7 @@ vector<unsigned char>
 	KKT_WORK_ADD(initialized_slots, cursor.size() + 2ULL * two_tree_edges);
 	KKT_WORK_ADD(verifier_edge_visits, spanning_tree.size());
 	for (const auto& e : spanning_tree) {
-		const int u = get<0>(e), v = get<1>(e), w = get<2>(e);
+		const int u = edge_from(e), v = edge_to(e), w = edge_cost(e);
 		const int pu = cursor[static_cast<size_t>(u)]++;
 		adj_to[static_cast<size_t>(pu)] = v;
 		adj_w[static_cast<size_t>(pu)] = w;
@@ -561,7 +589,7 @@ vector<unsigned char>
 
 	const size_t m = graph.size();
 	vector<unsigned char> heavy_marks(m, 0);
-	vector<tuple<int, int, int, int>> unresolved;
+	vector<VerifierEdge> unresolved;
 	vector<size_t> unresolved_pos;
 	KKT_WORK_ADD(initialized_slots, m);
 	KKT_WORK_ADD(verifier_edge_visits, m);
@@ -569,13 +597,13 @@ vector<unsigned char>
 	constexpr size_t kPrefetchDist = 16;
 	for (size_t i = 0; i < m; ++i) {
 		if (i + kPrefetchDist < m) {
-			__builtin_prefetch(&info[static_cast<size_t>(get<0>(graph[i + kPrefetchDist]))]);
-			__builtin_prefetch(&info[static_cast<size_t>(get<1>(graph[i + kPrefetchDist]))]);
+			__builtin_prefetch(&info[static_cast<size_t>(edge_from(graph[i + kPrefetchDist]))]);
+			__builtin_prefetch(&info[static_cast<size_t>(edge_to(graph[i + kPrefetchDist]))]);
 		}
-		const int u = get<0>(graph[i]);
-		const int v = get<1>(graph[i]);
+		const int u = edge_from(graph[i]);
+		const int v = edge_to(graph[i]);
 		if (u == v) continue;
-		const int w = get<2>(graph[i]);
+		const int w = edge_cost(graph[i]);
 		const CentroidInfo& iu = info[static_cast<size_t>(u)];
 		const CentroidInfo& iv = info[static_cast<size_t>(v)];
 		bool resolved = false;
@@ -594,14 +622,14 @@ vector<unsigned char>
 			}
 		}
 		if (!resolved) {
-			unresolved.emplace_back(u, v, w, 0);
+			unresolved.push_back(VerifierEdge{u, v, w});
 			unresolved_pos.push_back(i);
 			KKT_WORK_ADD(edge_materializations, 1);
 		}
 	}
 
 	if (!unresolved.empty()) {
-		auto verifier = test_graph(unresolved, spanning_tree, n);
+		test_graph<VerifierEdge> verifier(unresolved, spanning_tree, n);
 		const auto sub_marks = verifier.compute_heavy_marks();
 		KKT_WORK_ADD(verifier_edge_visits, sub_marks.size());
 		for (size_t j = 0; j < sub_marks.size(); ++j) {
@@ -635,10 +663,11 @@ unordered_set<int>
 	return heavy_edge_ids(graph, verify_tree_marks(graph, spanning_tree, n));
 }
 
+template <typename QueryEdge, typename ForestEdge>
 vector<unsigned char>
-	verifier_detail::heavy_edge_marks(const vector<tuple<int, int, int, int>>& graph,
-									 const vector<tuple<int, int, int, int>>& general_graph,
-									 const int n)
+	heavy_edge_marks_impl(const vector<QueryEdge>& graph,
+						  const vector<ForestEdge>& general_graph,
+						  const int n)
 {
 	KKT_WORK_ADD(verifier_calls, 1);
 	KKT_WORK_ADD(verifier_vertices, n);
@@ -670,8 +699,8 @@ vector<unsigned char>
 	KKT_WORK_ADD(initialized_slots, adj_head.size());
 	KKT_WORK_ADD(verifier_edge_visits, general_graph.size());
 	for (const auto& edg : general_graph) {
-		++adj_head[static_cast<size_t>(get<0>(edg)) + 1];
-		++adj_head[static_cast<size_t>(get<1>(edg)) + 1];
+		++adj_head[static_cast<size_t>(edge_from(edg)) + 1];
+		++adj_head[static_cast<size_t>(edge_to(edg)) + 1];
 	}
 	for (int i = 1; i <= n; ++i) {
 		adj_head[static_cast<size_t>(i)] += adj_head[static_cast<size_t>(i - 1)];
@@ -683,7 +712,7 @@ vector<unsigned char>
 	KKT_WORK_ADD(initialized_slots, adj_cursor.size() + 2ULL * two_forest_edges);
 	KKT_WORK_ADD(verifier_edge_visits, general_graph.size());
 	for (const auto& edg : general_graph) {
-		const int u = get<0>(edg), v = get<1>(edg), w = get<2>(edg);
+		const int u = edge_from(edg), v = edge_to(edg), w = edge_cost(edg);
 		const int pu = adj_cursor[static_cast<size_t>(u)]++;
 		adj_to[static_cast<size_t>(pu)] = v;
 		adj_w[static_cast<size_t>(pu)] = w;
@@ -707,7 +736,7 @@ vector<unsigned char>
 	vector<int> comp_deep_id;
 	vector<int> deep_comp_n;
 	vector<size_t> deep_tree_off;
-	vector<tuple<int, int, int, int>> deep_tree_edges;
+	vector<VerifierEdge> deep_tree_edges;
 	vector<int> node_mapping;
 	vector<int> bfs_queue;
 
@@ -762,8 +791,8 @@ vector<unsigned char>
 			for (int local = 1; local < sz; ++local) {
 				const int v = bfs_queue[static_cast<size_t>(local)];
 				const ForestNode& fn = fnode[static_cast<size_t>(v)];
-				deep_tree_edges.emplace_back(
-					local, node_mapping[static_cast<size_t>(fn.parent)], fn.pw, 0);
+				deep_tree_edges.push_back(
+					VerifierEdge{local, node_mapping[static_cast<size_t>(fn.parent)], fn.pw});
 				KKT_WORK_ADD(edge_materializations, 1);
 			}
 			deep_tree_off.push_back(deep_tree_edges.size());
@@ -808,17 +837,17 @@ vector<unsigned char>
 		for (size_t pos = 0; pos < m; ++pos) {
 			if (pos + kPrefetchDist < m) {
 				__builtin_prefetch(
-					&fnode[static_cast<size_t>(get<0>(graph[pos + kPrefetchDist]))]);
+					&fnode[static_cast<size_t>(edge_from(graph[pos + kPrefetchDist]))]);
 				__builtin_prefetch(
-					&fnode[static_cast<size_t>(get<1>(graph[pos + kPrefetchDist]))]);
+					&fnode[static_cast<size_t>(edge_to(graph[pos + kPrefetchDist]))]);
 			}
-			const int u = get<0>(graph[pos]);
-			const int v = get<1>(graph[pos]);
+			const int u = edge_from(graph[pos]);
+			const int v = edge_to(graph[pos]);
 			const int cu = fnode[static_cast<size_t>(u)].comp_id;
 			if (cu < 0 || cu != fnode[static_cast<size_t>(v)].comp_id || u == v) {
 				continue;
 			}
-			if (is_heavy_inline(u, v, get<2>(graph[pos]))) {
+			if (is_heavy_inline(u, v, edge_cost(graph[pos]))) {
 				heavy_marks[pos] = 1;
 			}
 		}
@@ -826,28 +855,28 @@ vector<unsigned char>
 	}
 
 	if (num_deep == 1) {
-		vector<tuple<int, int, int, int>> deep_queries;
+		vector<VerifierEdge> deep_queries;
 		vector<size_t> deep_qpos;
 		for (size_t pos = 0; pos < m; ++pos) {
 			if (pos + kPrefetchDist < m) {
 				__builtin_prefetch(
-					&fnode[static_cast<size_t>(get<0>(graph[pos + kPrefetchDist]))]);
+					&fnode[static_cast<size_t>(edge_from(graph[pos + kPrefetchDist]))]);
 				__builtin_prefetch(
-					&fnode[static_cast<size_t>(get<1>(graph[pos + kPrefetchDist]))]);
+					&fnode[static_cast<size_t>(edge_to(graph[pos + kPrefetchDist]))]);
 			}
-			const int u = get<0>(graph[pos]);
-			const int v = get<1>(graph[pos]);
+			const int u = edge_from(graph[pos]);
+			const int v = edge_to(graph[pos]);
 			const int cu = fnode[static_cast<size_t>(u)].comp_id;
 			if (cu < 0 || cu != fnode[static_cast<size_t>(v)].comp_id || u == v) {
 				continue;
 			}
-			const int w = get<2>(graph[pos]);
+			const int w = edge_cost(graph[pos]);
 			if (comp_deep_id[static_cast<size_t>(cu)] < 0) {
 				if (is_heavy_inline(u, v, w)) heavy_marks[pos] = 1;
 			} else {
-				deep_queries.emplace_back(node_mapping[static_cast<size_t>(u)],
-										  node_mapping[static_cast<size_t>(v)],
-										  w, 0);
+				deep_queries.push_back(
+					VerifierEdge{node_mapping[static_cast<size_t>(u)],
+								 node_mapping[static_cast<size_t>(v)], w});
 				deep_qpos.push_back(pos);
 				KKT_WORK_ADD(edge_materializations, 1);
 			}
@@ -876,17 +905,17 @@ vector<unsigned char>
 	for (size_t pos = 0; pos < m; ++pos) {
 		if (pos + kPrefetchDist < m) {
 			__builtin_prefetch(
-				&fnode[static_cast<size_t>(get<0>(graph[pos + kPrefetchDist]))]);
+				&fnode[static_cast<size_t>(edge_from(graph[pos + kPrefetchDist]))]);
 			__builtin_prefetch(
-				&fnode[static_cast<size_t>(get<1>(graph[pos + kPrefetchDist]))]);
+				&fnode[static_cast<size_t>(edge_to(graph[pos + kPrefetchDist]))]);
 		}
-		const int u = get<0>(graph[pos]);
-		const int v = get<1>(graph[pos]);
+		const int u = edge_from(graph[pos]);
+		const int v = edge_to(graph[pos]);
 		const int cu = fnode[static_cast<size_t>(u)].comp_id;
 		if (cu < 0 || cu != fnode[static_cast<size_t>(v)].comp_id || u == v) {
 			continue;
 		}
-		const int w = get<2>(graph[pos]);
+		const int w = edge_cost(graph[pos]);
 		const int did = comp_deep_id[static_cast<size_t>(cu)];
 		if (did < 0) {
 			if (is_heavy_inline(u, v, w)) heavy_marks[pos] = 1;
@@ -905,17 +934,17 @@ vector<unsigned char>
 		qoff[static_cast<size_t>(d)] += qoff[static_cast<size_t>(d - 1)];
 	}
 	vector<size_t> qcur = qoff;
-	vector<tuple<int, int, int, int>> qflat(staged.size());
+	vector<VerifierEdge> qflat(staged.size());
 	vector<size_t> qpos_flat(staged.size());
 	KKT_WORK_ADD(initialized_slots, qcur.size() + 2ULL * staged.size());
 	for (const auto& sq : staged) {
 		const size_t idx = qcur[static_cast<size_t>(sq.did)]++;
-		qflat[idx] = make_tuple(sq.u, sq.v, sq.w, 0);
+		qflat[idx] = VerifierEdge{sq.u, sq.v, sq.w};
 		qpos_flat[idx] = sq.pos;
 	}
 
-	vector<tuple<int, int, int, int>> comp_tree;
-	vector<tuple<int, int, int, int>> comp_queries;
+	vector<VerifierEdge> comp_tree;
+	vector<VerifierEdge> comp_queries;
 	KKT_WORK_ADD(verifier_vertex_visits, static_cast<size_t>(num_deep));
 	for (int did = 0; did < num_deep; ++did) {
 		const size_t qb = qoff[static_cast<size_t>(did)];
@@ -936,6 +965,22 @@ vector<unsigned char>
 	}
 
 	return heavy_marks;
+}
+
+vector<unsigned char>
+	verifier_detail::heavy_edge_marks(const vector<tuple<int, int, int, int>>& graph,
+									 const vector<tuple<int, int, int, int>>& general_graph,
+									 const int n)
+{
+	return heavy_edge_marks_impl(graph, general_graph, n);
+}
+
+vector<unsigned char>
+	verifier_detail::heavy_edge_marks(const vector<Edge>& graph,
+									 const vector<Edge>& general_graph,
+									 const int n)
+{
+	return heavy_edge_marks_impl(graph, general_graph, n);
 }
 
 unordered_set<int>

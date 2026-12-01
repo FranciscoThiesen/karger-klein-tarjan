@@ -27,6 +27,7 @@ cc_library(
     ],
     deps = [
         "//lca:lca",
+        "//common:edge",
         "//common:work_stats",
     ],
     visibility = ["//visibility:public"],
@@ -38,6 +39,6 @@ cc_library(
     hdrs = ["verifier_v2.hpp", "median_table.hpp"],
     copts = ["-std=c++17"],
     defines = ["KKT_ENABLE_WORK_STATS"],
-    deps = ["//lca:lca_work_stats", "//common:work_stats"],
+    deps = ["//lca:lca_work_stats", "//common:edge", "//common:work_stats"],
     visibility = ["//visibility:public"],
 )

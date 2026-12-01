@@ -4,6 +4,7 @@
 #include <tuple>
 #include <vector>
 #include <unordered_set>
+#include "../common/edge.hpp"
 
 using namespace std;
 
@@ -15,6 +16,10 @@ namespace verifier_detail {
 vector<unsigned char> heavy_edge_marks(
     const vector<tuple<int, int, int, int>>& graph,
     const vector<tuple<int, int, int, int>>& forest, int n);
+
+vector<unsigned char> heavy_edge_marks(
+    const vector<Edge>& graph,
+    const vector<Edge>& forest, int n);
 
 }  // namespace verifier_detail
 
