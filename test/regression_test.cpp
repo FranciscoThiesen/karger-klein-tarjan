@@ -474,6 +474,63 @@ void test_verifier_query_layout() {
             "self-loop-only public tree adapter");
 }
 
+void test_verifier_centroid_prefilter() {
+    std::mt19937 rng(20261201u);
+    const int lowest = std::numeric_limits<int>::lowest();
+    const int highest = std::numeric_limits<int>::max();
+    for (int trial = 0; trial < 25; ++trial) {
+        const int n = 64 + static_cast<int>(rng() % 128);
+        const int shape = trial % 5;  // random, path, star, binary, caterpillar
+        const bool ties = (trial % 3 == 0);
+        const bool extremes = (trial % 4 == 0);
+        Graph tree;
+        tree.reserve(static_cast<std::size_t>(n - 1));
+        for (int v = 1; v < n; ++v) {
+            int p = 0;
+            if (shape == 0) p = static_cast<int>(rng() % v);
+            else if (shape == 1) p = v - 1;
+            else if (shape == 2) p = 0;
+            else if (shape == 3) p = (v - 1) / 2;
+            else p = (v < n / 2) ? (v - 1) : static_cast<int>(rng() % (n / 2));
+            int w;
+            if (extremes && v % 11 == 0) w = lowest;
+            else if (extremes && v % 13 == 0) w = highest;
+            else if (ties) w = static_cast<int>(rng() % 7) - 3;
+            else w = static_cast<int>(rng() % 100000) - 50000;
+            tree.emplace_back(p, v, w, v - 1);
+        }
+        const int m = n * 5;
+        Graph queries;
+        queries.reserve(static_cast<std::size_t>(m));
+        for (int i = 0; i < m; ++i) {
+            const int u = static_cast<int>(rng() % n);
+            int v = static_cast<int>(rng() % (n - 1));
+            if (v >= u) ++v;
+            int w;
+            if (extremes && i % 17 == 0) w = lowest;
+            else if (extremes && i % 23 == 0) w = highest;
+            else if (ties) w = static_cast<int>(rng() % 9) - 4;
+            else w = static_cast<int>(rng() % 100000) - 50000;
+            queries.emplace_back(u, v, w, i);
+        }
+        check_heavy_marks(queries, tree, n,
+                          "centroid pre-filter trial " + std::to_string(trial));
+        // Also check self-loops remain unmarked under the centroid pre-filter.
+        Graph mixed = queries;
+        for (int s = 0; s < 8; ++s) {
+            mixed.emplace_back(s, s, s == 0 ? lowest : (s == 1 ? highest : s * 100), m + s);
+        }
+        const auto mixed_marks = verifier_detail::heavy_edge_marks(mixed, tree, n);
+        const auto base_marks = verifier_detail::heavy_edge_marks(queries, tree, n);
+        require(mixed_marks.size() == mixed.size(), "centroid self-loop count");
+        require(std::equal(base_marks.begin(), base_marks.end(), mixed_marks.begin()),
+                "centroid self-loops changed non-loop answers");
+        require(std::all_of(mixed_marks.begin() + m, mixed_marks.end(),
+                            [](unsigned char mark) { return mark == 0; }),
+                "centroid self-loops should remain unmarked");
+    }
+}
+
 void test_verifier_empty_components() {
     for (int n : {0, 1}) {
         require(verify_mst({}, {}, n).empty(), "empty or singleton tree verification");
@@ -666,6 +723,7 @@ int main() {
     run("forest heavy edges against direct path searches", test_forest_heavy_edges);
     run("heavy-edge positions preserve IDs and component mappings", test_heavy_edge_positions);
     run("contiguous queries preserve negative, equal, and empty paths", test_verifier_query_layout);
+    run("centroid pre-filter matches direct path maxima on larger trees", test_verifier_centroid_prefilter);
     run("verifier empty inputs and components without queries", test_verifier_empty_components);
     run("LCA queries outlive input adjacency", test_lca_adjacency_lifetime);
     run("isolate compaction preserves inputs and handles empty samples", test_isolated_vertex_compaction);
