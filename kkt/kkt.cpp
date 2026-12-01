@@ -4,6 +4,8 @@
 #include "../verifier/verifier_v2.hpp"
 #include <algorithm>
 #include <cassert>
+#include <cstdint>
+#include <limits>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -14,31 +16,47 @@ using namespace std;
 #define TRACE(x)
 #define WATCH(x) TRACE(cout << #x " = " << x << endl)
 
+namespace {
+
+inline constexpr std::uint64_t pack_min_edge(int cost, int index) noexcept
+{
+    return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(cost) ^ 0x80000000u) << 32) |
+           static_cast<std::uint32_t>(index);
+}
+
+inline constexpr int unpack_min_edge(std::uint64_t packed) noexcept
+{
+    return packed == UINT64_MAX ? -1 : static_cast<int>(static_cast<std::uint32_t>(packed));
+}
+
+}  // namespace
+
 // Boruvka Step: reduces the number of vertices by at least half
 // Returns: (selected edge IDs, reduced problem)
 // Complexity: O(n + m)
 pair<vector<int>, problem> boruvka_step(const problem& P)
 {
     int n = P.num_vertices;
-    vector<int> smallest_incident_edge(n, -1);
+    vector<std::uint64_t> smallest_incident_edge(n, UINT64_MAX);
     int total_edges = static_cast<int>(P.graph_edges.size());
     KKT_WORK_ADD(contraction_calls, 1);
     KKT_WORK_ADD(contraction_vertices, n);
     KKT_WORK_ADD(contraction_edges, total_edges);
     KKT_WORK_ADD(initialized_slots, n);
 
-    // Find minimum incident edge for each vertex
+    // Find minimum incident edge for each vertex without dereferencing back
+    // into P.graph_edges on every comparison.
+    constexpr int kMinPrefetchDist = 16;
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
     for (int i = 0; i < total_edges; ++i) {
+        if (i + kMinPrefetchDist < total_edges) {
+            __builtin_prefetch(&smallest_incident_edge[P.graph_edges[i + kMinPrefetchDist].from]);
+            __builtin_prefetch(&smallest_incident_edge[P.graph_edges[i + kMinPrefetchDist].to]);
+        }
         const Edge& e = P.graph_edges[i];
-        if (smallest_incident_edge[e.from] == -1 ||
-            e.cost < P.graph_edges[smallest_incident_edge[e.from]].cost) {
-            smallest_incident_edge[e.from] = i;
-        }
-        if (smallest_incident_edge[e.to] == -1 ||
-            e.cost < P.graph_edges[smallest_incident_edge[e.to]].cost) {
-            smallest_incident_edge[e.to] = i;
-        }
+        const std::uint64_t key = pack_min_edge(e.cost, i);
+        if (key < smallest_incident_edge[e.from]) smallest_incident_edge[e.from] = key;
+        if (key < smallest_incident_edge[e.to]) smallest_incident_edge[e.to] = key;
     }
 
     vector<int> selected_edges;
@@ -49,11 +67,11 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
     // This preserves selected-ID order without an m-sized duplicate bitmap.
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int vertex = 0; vertex < n; ++vertex) {
-        const int edge_index = smallest_incident_edge[vertex];
+        const int edge_index = unpack_min_edge(smallest_incident_edge[vertex]);
         if (edge_index == -1) continue;
         const Edge& edge = P.graph_edges[edge_index];
         const int other = edge.from == vertex ? edge.to : edge.from;
-        if (vertex <= other || smallest_incident_edge[other] != edge_index) {
+        if (vertex <= other || unpack_min_edge(smallest_incident_edge[other]) != edge_index) {
             selected_edges.push_back(edge.id);
         }
     }
@@ -70,14 +88,14 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
     vector<int> super_node_id(n, unassigned);
     KKT_WORK_ADD(initialized_slots, n);
     const auto successor = [&](int vertex) {
-        const Edge& edge = P.graph_edges[smallest_incident_edge[vertex]];
+        const Edge& edge = P.graph_edges[unpack_min_edge(smallest_incident_edge[vertex])];
         return edge.from == vertex ? edge.to : edge.from;
     };
     int next_component_id = 0;
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int start = 0; start < n; ++start) {
         if (super_node_id[start] != unassigned) continue;
-        if (smallest_incident_edge[start] == -1) {
+        if (smallest_incident_edge[start] == UINT64_MAX) {
             super_node_id[start] = next_component_id++;
             continue;
         }
