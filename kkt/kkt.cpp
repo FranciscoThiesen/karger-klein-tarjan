@@ -109,58 +109,92 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
         return {std::move(selected_edges), problem(0, vector<Edge>{}, P.max_edge_id)};
     }
 
-    // Count degrees of super-nodes to remove isolated ones
-    vector<int> super_node_degree(next_component_id, 0);
+    // Count active super-nodes and per-bucket crossing edges in a single pass.
+    // comp_state[c] == -1 means isolated; >= 0 means active and stores how many
+    // crossing edges have c as their smaller component endpoint.
+    vector<int> comp_state(next_component_id, -1);
     KKT_WORK_ADD(initialized_slots, next_component_id);
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
+    int crossing_edges = 0;
     for (int i = 0; i < total_edges; ++i) {
         const Edge& e = P.graph_edges[i];
-        if (super_node_id[e.from] != super_node_id[e.to]) {
-            super_node_degree[super_node_id[e.from]]++;
-            super_node_degree[super_node_id[e.to]]++;
+        const int a = super_node_id[e.from];
+        const int b = super_node_id[e.to];
+        if (a != b) {
+            const int lo = a < b ? a : b;
+            const int hi = a < b ? b : a;
+            comp_state[lo] = comp_state[lo] < 0 ? 1 : comp_state[lo] + 1;
+            if (comp_state[hi] < 0) comp_state[hi] = 0;
+            ++crossing_edges;
         }
     }
 
-    // Renumber non-isolated super-nodes
-    vector<int> super_node_new_id(next_component_id, 0);
-    KKT_WORK_ADD(initialized_slots, next_component_id);
+    if (crossing_edges == 0) {
+        return {std::move(selected_edges), problem(0, vector<Edge>{}, P.max_edge_id)};
+    }
+
+    // Renumber active super-nodes in-place while building exact CSR bucket
+    // offsets. Renumbering is strictly monotone on active components, so
+    // min/max order of component IDs is preserved.
+    vector<int> bucket_start;
+    bucket_start.reserve(static_cast<size_t>(next_component_id) + 1);
+    bucket_start.push_back(0);
     int next_non_isolated_id = 0;
     KKT_WORK_ADD(contraction_vertex_visits, next_component_id);
     for (int i = 0; i < next_component_id; ++i) {
-        if (super_node_degree[i] > 0) {
-            super_node_new_id[i] = next_non_isolated_id++;
+        if (comp_state[i] >= 0) {
+            bucket_start.push_back(bucket_start.back() + comp_state[i]);
+            comp_state[i] = next_non_isolated_id++;
         }
     }
+    KKT_WORK_ADD(initialized_slots, bucket_start.size());
 
-    // Bucket crossing edges by their smaller endpoint. Stamping destinations
-    // within each bucket keeps only its cheapest edge in deterministic O(n+m)
-    // work, without hashing or clearing an n-sized array for every bucket.
-    vector<int> bucket_head(next_non_isolated_id, -1);
-    vector<int> bucket_next(total_edges, -1);
-    KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(next_non_isolated_id) + total_edges);
+    // Bucket crossing edges by smaller endpoint into contiguous CSR storage
+    // (filled backwards per bucket to preserve exact LIFO tie-breaking).
+    // Stamping destinations within each bucket keeps only its cheapest edge in
+    // deterministic O(n+m) work, without linked-list pointer chasing or random
+    // reads back into P.graph_edges during deduplication.
+    struct BucketEdge { int to; int cost; int id; };
+    vector<BucketEdge> bucket_edges(crossing_edges);
+    vector<int> bucket_fill(bucket_start.begin() + 1, bucket_start.end());
+    KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(crossing_edges));
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
+    constexpr int kPrefetchDist = 16;
     for (int i = 0; i < total_edges; ++i) {
+        if (i + kPrefetchDist < total_edges) {
+            __builtin_prefetch(&super_node_id[P.graph_edges[i + kPrefetchDist].from]);
+            __builtin_prefetch(&super_node_id[P.graph_edges[i + kPrefetchDist].to]);
+        }
         const Edge& e = P.graph_edges[i];
-        if (super_node_id[e.from] == super_node_id[e.to]) continue;
-        const int from = min(super_node_new_id[super_node_id[e.from]],
-                             super_node_new_id[super_node_id[e.to]]);
-        bucket_next[i] = bucket_head[from];
-        bucket_head[from] = i;
+        const int raw_a = super_node_id[e.from];
+        const int raw_b = super_node_id[e.to];
+        if (raw_a == raw_b) continue;
+        const int a = comp_state[raw_a];
+        const int b = comp_state[raw_b];
+        const int from = a < b ? a : b;
+        const int to = a < b ? b : a;
+        bucket_edges[--bucket_fill[from]] = BucketEdge{to, e.cost, e.id};
     }
 
     vector<int> seen_from(next_non_isolated_id, -1);
     vector<int> output_index(next_non_isolated_id, -1);
-    KKT_WORK_ADD(initialized_slots, 2ULL * next_non_isolated_id);
+    KKT_WORK_ADD(initialized_slots, 2ULL * static_cast<size_t>(next_non_isolated_id));
     vector<Edge> remaining_edges;
     const long long max_pairs = 1LL * next_non_isolated_id * (next_non_isolated_id - 1) / 2;
-    remaining_edges.reserve(static_cast<size_t>(min<long long>(total_edges, max_pairs)));
+    remaining_edges.reserve(static_cast<size_t>(min<long long>(crossing_edges, max_pairs)));
     KKT_WORK_ADD(contraction_vertex_visits, next_non_isolated_id);
     for (int from = 0; from < next_non_isolated_id; ++from) {
-        for (int i = bucket_head[from]; i != -1; i = bucket_next[i]) {
+        const int begin = bucket_start[from];
+        const int end = bucket_start[from + 1];
+        for (int k = begin; k < end; ++k) {
+            if (k + kPrefetchDist < end) {
+                const int next_to = bucket_edges[k + kPrefetchDist].to;
+                __builtin_prefetch(&seen_from[next_to]);
+                __builtin_prefetch(&output_index[next_to]);
+            }
             KKT_WORK_ADD(contraction_edge_visits, 1);
-            const Edge& e = P.graph_edges[i];
-            const int to = max(super_node_new_id[super_node_id[e.from]],
-                               super_node_new_id[super_node_id[e.to]]);
+            const BucketEdge& e = bucket_edges[k];
+            const int to = e.to;
             if (seen_from[to] != from) {
                 seen_from[to] = from;
                 output_index[to] = static_cast<int>(remaining_edges.size());
