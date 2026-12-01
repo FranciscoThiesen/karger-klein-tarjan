@@ -301,47 +301,40 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
                 problem(final_vertex_count, std::move(remaining_edges), P.max_edge_id), true};
     }
 
-    vector<int> degree2(second_component_count, 0);
-    KKT_WORK_ADD(initialized_slots, second_component_count);
-    KKT_WORK_ADD(contraction_edge_visits, total_edges);
-    size_t second_crossing_edges = 0;
-    for (const Edge& edge : P.graph_edges) {
-        const int first = first_component[edge.from];
-        const int second = first_component[edge.to];
-        if (first == second) continue;
-        const int from = second_component[first];
-        const int to = second_component[second];
-        if (from != to) {
-            ++degree2[from];
-            ++degree2[to];
-            ++second_crossing_edges;
-        }
-    }
-
-    vector<int> compact2(second_component_count, -1);
-    KKT_WORK_ADD(initialized_slots, second_component_count);
-    KKT_WORK_ADD(contraction_vertex_visits, second_component_count);
-    int final_vertex_count = 0;
-    for (int component = 0; component < second_component_count; ++component) {
-        if (degree2[component] > 0) compact2[component] = final_vertex_count++;
-    }
-
-    vector<Edge> remaining_edges;
-    remaining_edges.reserve(second_crossing_edges);
+    // Compose round-1 and round-2 component maps in place, then emit crossing
+    // edges and compact active round-2 components on the fly in a single pass.
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int vertex = 0; vertex < n; ++vertex) {
         const int first = first_component[vertex];
         first_component[vertex] = second_edge_index(first) == -1
-            ? -1 : compact2[second_component[first]];
+            ? -1 : second_component[first];
     }
+
+    vector<int> compact2(second_component_count, -1);
+    KKT_WORK_ADD(initialized_slots, second_component_count);
+    vector<Edge> remaining_edges;
+    remaining_edges.reserve(first_crossing_edges);
+    int final_vertex_count = 0;
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
     for (const Edge& edge : P.graph_edges) {
-        const int from = first_component[edge.from];
-        const int to = first_component[edge.to];
-        if (from == to) continue;
-        assert(from >= 0 && from < final_vertex_count);
-        assert(to >= 0 && to < final_vertex_count);
-        remaining_edges.emplace_back(min(from, to), max(from, to), edge.cost, edge.id);
+        const int raw_from = first_component[edge.from];
+        const int raw_to = first_component[edge.to];
+        if (raw_from == raw_to) continue;
+        assert(raw_from >= 0 && raw_from < second_component_count);
+        assert(raw_to >= 0 && raw_to < second_component_count);
+        int from = compact2[raw_from];
+        if (from == -1) {
+            from = final_vertex_count++;
+            compact2[raw_from] = from;
+        }
+        int to = compact2[raw_to];
+        if (to == -1) {
+            to = final_vertex_count++;
+            compact2[raw_to] = to;
+        }
+        remaining_edges.emplace_back(from < to ? from : to,
+                                     from < to ? to : from,
+                                     edge.cost, edge.id);
         KKT_WORK_ADD(edge_materializations, 1);
     }
     KKT_WORK_ADD(contraction_output_vertices, final_vertex_count);
