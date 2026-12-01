@@ -490,6 +490,21 @@ struct test_graph
 	}
 };
 
+// Exact O(n + m) constant-depth centroid pre-filter for tree verification.
+// For any spanning tree T (including equal weights, negative weights, and
+// INT_MIN): at each level d, picking the centroid c of every active component
+// splits components to at most half their size. Any edge (u, v, w) whose
+// endpoints fall in different subtrees of c has pathmax(u, v) = max(l[u], l[v])
+// exactly; any edge in the same subtree has pathmax(u, v) <= max(l[u], l[v]),
+// with equality whenever l[u] != l[v]. Only edges that tie on both component
+// and label across all levels fall through to the full Hagerup verifier.
+constexpr int kCentroidLevels = 4;
+
+struct alignas(32) CentroidInfo {
+	int label[kCentroidLevels];
+	int comp[kCentroidLevels];
+};
+
 template <typename QueryEdge>
 vector<unsigned char>
 	verify_tree_marks(const vector<QueryEdge>& graph,
@@ -504,8 +519,192 @@ vector<unsigned char>
 	KKT_WORK_ADD(verifier_tree_calls, 1);
 	KKT_WORK_ADD(verifier_tree_vertices, n);
 	KKT_WORK_ADD(verifier_tree_edges, graph.size());
-	auto verifier = test_graph<QueryEdge>(graph, spanning_tree, n);
-	return verifier.compute_heavy_marks();
+
+	// For tiny trees or sparse query sets where linear centroid setup would
+	// not amortize against m, go straight to FBT + LCA + Hagerup.
+	if (n < 64 || static_cast<int>(spanning_tree.size()) != n - 1 ||
+		graph.size() < 4ULL * static_cast<size_t>(n))
+	{
+		auto verifier = test_graph<QueryEdge>(graph, spanning_tree, n);
+		return verifier.compute_heavy_marks();
+	}
+
+	// Build flat CSR adjacency of the spanning tree in O(n).
+	vector<int> head(static_cast<size_t>(n) + 1, 0);
+	KKT_WORK_ADD(initialized_slots, head.size());
+	KKT_WORK_ADD(verifier_edge_visits, spanning_tree.size());
+	for (const auto& e : spanning_tree) {
+		++head[static_cast<size_t>(get<0>(e)) + 1];
+		++head[static_cast<size_t>(get<1>(e)) + 1];
+	}
+	for (int i = 1; i <= n; ++i) head[static_cast<size_t>(i)] += head[static_cast<size_t>(i - 1)];
+	vector<int> cursor = head;
+	const size_t two_tree_edges = 2ULL * spanning_tree.size();
+	vector<int> adj_to(two_tree_edges);
+	vector<int> adj_w(two_tree_edges);
+	KKT_WORK_ADD(initialized_slots, cursor.size() + 2ULL * two_tree_edges);
+	KKT_WORK_ADD(verifier_edge_visits, spanning_tree.size());
+	for (const auto& e : spanning_tree) {
+		const int u = get<0>(e), v = get<1>(e), w = get<2>(e);
+		const int pu = cursor[static_cast<size_t>(u)]++;
+		adj_to[static_cast<size_t>(pu)] = v;
+		adj_w[static_cast<size_t>(pu)] = w;
+		const int pv = cursor[static_cast<size_t>(v)]++;
+		adj_to[static_cast<size_t>(pv)] = u;
+		adj_w[static_cast<size_t>(pv)] = w;
+	}
+
+	vector<CentroidInfo> info(static_cast<size_t>(n));
+	vector<unsigned char> blocked(static_cast<size_t>(n), 0);
+	vector<int> parent(static_cast<size_t>(n), -1);
+	vector<int> sub(static_cast<size_t>(n), 0);
+	vector<int> order;
+	order.reserve(static_cast<size_t>(n));
+	vector<int> seeds = {0};
+	vector<int> next_seeds;
+	KKT_WORK_ADD(initialized_slots, 4ULL * static_cast<size_t>(n));
+
+	for (int d = 0; d < kCentroidLevels && !seeds.empty(); ++d) {
+		next_seeds.clear();
+		int next_cid = 1;
+		for (int s : seeds) {
+			if (blocked[static_cast<size_t>(s)]) continue;
+			order.clear();
+			parent[static_cast<size_t>(s)] = -1;
+			order.push_back(s);
+			for (size_t idx = 0; idx < order.size(); ++idx) {
+				const int u = order[idx];
+				KKT_WORK_ADD(verifier_vertex_visits, 1);
+				for (int e = head[static_cast<size_t>(u)]; e < head[static_cast<size_t>(u) + 1]; ++e) {
+					KKT_WORK_ADD(verifier_arc_visits, 1);
+					const int nb = adj_to[static_cast<size_t>(e)];
+					if (nb == parent[static_cast<size_t>(u)] || blocked[static_cast<size_t>(nb)]) continue;
+					parent[static_cast<size_t>(nb)] = u;
+					order.push_back(nb);
+				}
+			}
+			const int sz = static_cast<int>(order.size());
+			if (sz <= 1) {
+				info[static_cast<size_t>(s)].comp[d] = 0;
+				info[static_cast<size_t>(s)].label[d] = numeric_limits<int>::lowest();
+				blocked[static_cast<size_t>(s)] = 1;
+				continue;
+			}
+			int centroid = s;
+			int best_max_part = sz;
+			for (size_t idx = order.size(); idx-- > 0;) {
+				const int u = order[idx];
+				int sz_u = 1;
+				int max_part = 0;
+				for (int e = head[static_cast<size_t>(u)]; e < head[static_cast<size_t>(u) + 1]; ++e) {
+					const int nb = adj_to[static_cast<size_t>(e)];
+					if (nb == parent[static_cast<size_t>(u)] || blocked[static_cast<size_t>(nb)]) continue;
+					const int child_sz = sub[static_cast<size_t>(nb)];
+					sz_u += child_sz;
+					if (child_sz > max_part) max_part = child_sz;
+				}
+				sub[static_cast<size_t>(u)] = sz_u;
+				const int up_part = sz - sz_u;
+				if (up_part > max_part) max_part = up_part;
+				if (max_part < best_max_part) {
+					best_max_part = max_part;
+					centroid = u;
+				}
+			}
+
+			info[static_cast<size_t>(centroid)].comp[d] = 0;
+			info[static_cast<size_t>(centroid)].label[d] = numeric_limits<int>::lowest();
+			blocked[static_cast<size_t>(centroid)] = 1;
+
+			for (int e = head[static_cast<size_t>(centroid)];
+				 e < head[static_cast<size_t>(centroid) + 1]; ++e)
+			{
+				const int nb = adj_to[static_cast<size_t>(e)];
+				if (blocked[static_cast<size_t>(nb)]) continue;
+				const int cid = next_cid++;
+				info[static_cast<size_t>(nb)].comp[d] = cid;
+				info[static_cast<size_t>(nb)].label[d] = adj_w[static_cast<size_t>(e)];
+				parent[static_cast<size_t>(nb)] = centroid;
+				order.clear();
+				order.push_back(nb);
+				for (size_t idx = 0; idx < order.size(); ++idx) {
+					const int u = order[idx];
+					const int lu = info[static_cast<size_t>(u)].label[d];
+					KKT_WORK_ADD(verifier_vertex_visits, 1);
+					for (int e2 = head[static_cast<size_t>(u)];
+						 e2 < head[static_cast<size_t>(u) + 1]; ++e2)
+					{
+						KKT_WORK_ADD(verifier_arc_visits, 1);
+						const int nx = adj_to[static_cast<size_t>(e2)];
+						if (nx == parent[static_cast<size_t>(u)] || blocked[static_cast<size_t>(nx)]) continue;
+						parent[static_cast<size_t>(nx)] = u;
+						info[static_cast<size_t>(nx)].comp[d] = cid;
+						const int ew = adj_w[static_cast<size_t>(e2)];
+						info[static_cast<size_t>(nx)].label[d] = lu > ew ? lu : ew;
+						order.push_back(nx);
+					}
+				}
+				if (order.size() >= 2 && d + 1 < kCentroidLevels) {
+					next_seeds.push_back(nb);
+				}
+			}
+		}
+		seeds.swap(next_seeds);
+	}
+
+	const size_t m = graph.size();
+	vector<unsigned char> heavy_marks(m, 0);
+	vector<QueryEdge> unresolved;
+	vector<size_t> unresolved_pos;
+	KKT_WORK_ADD(initialized_slots, m);
+	KKT_WORK_ADD(verifier_edge_visits, m);
+
+	{
+	KKT_PHASE(queries);
+	constexpr size_t kPrefetchDist = 16;
+	for (size_t i = 0; i < m; ++i) {
+		if (i + kPrefetchDist < m) {
+			__builtin_prefetch(&info[static_cast<size_t>(query_from(graph[i + kPrefetchDist]))]);
+			__builtin_prefetch(&info[static_cast<size_t>(query_to(graph[i + kPrefetchDist]))]);
+		}
+		const int u = query_from(graph[i]);
+		const int v = query_to(graph[i]);
+		if (u == v) continue;
+		const int w = query_cost(graph[i]);
+		const CentroidInfo& iu = info[static_cast<size_t>(u)];
+		const CentroidInfo& iv = info[static_cast<size_t>(v)];
+		bool resolved = false;
+		for (int d = 0; d < kCentroidLevels; ++d) {
+			const int lu = iu.label[d];
+			const int lv = iv.label[d];
+			const int mx = lu > lv ? lu : lv;
+			if (w > mx) {
+				heavy_marks[i] = 1;
+				resolved = true;
+				break;
+			}
+			if (iu.comp[d] != iv.comp[d] || lu != lv) {
+				resolved = true;
+				break;
+			}
+		}
+		if (!resolved) {
+			unresolved.push_back(graph[i]);
+			unresolved_pos.push_back(i);
+			KKT_WORK_ADD(edge_materializations, 1);
+		}
+	}
+	}
+
+	if (!unresolved.empty()) {
+		auto verifier = test_graph<QueryEdge>(unresolved, spanning_tree, n);
+		const auto sub_marks = verifier.compute_heavy_marks();
+		KKT_WORK_ADD(verifier_edge_visits, sub_marks.size());
+		for (size_t j = 0; j < sub_marks.size(); ++j) {
+			if (sub_marks[j]) heavy_marks[unresolved_pos[j]] = 1;
+		}
+	}
+	return heavy_marks;
 }
 
 unordered_set<int>
