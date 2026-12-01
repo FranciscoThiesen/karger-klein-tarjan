@@ -61,7 +61,12 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
         KKT_WORK_ADD(contraction_edges, total_edges);
         KKT_WORK_ADD(initialized_slots, n);
         KKT_WORK_ADD(contraction_edge_visits, total_edges);
+        constexpr int kPrefetchDist = 16;
         for (int i = 0; i < total_edges; ++i) {
+            if (i + kPrefetchDist < total_edges) {
+                __builtin_prefetch(&minimum[P.graph_edges[i + kPrefetchDist].from], 1);
+                __builtin_prefetch(&minimum[P.graph_edges[i + kPrefetchDist].to], 1);
+            }
             const Edge& edge = P.graph_edges[i];
             const std::uint64_t key = pack_min_edge(edge.cost, i);
             if (key < minimum[edge.from]) minimum[edge.from] = key;
@@ -134,7 +139,12 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
         }
         KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(K * (K - 1) / 2));
         KKT_WORK_ADD(contraction_edge_visits, total_edges);
+        constexpr int kPrefetchDist = 16;
         for (int i = 0; i < total_edges; ++i) {
+            if (i + kPrefetchDist < total_edges) {
+                __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].from]);
+                __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].to]);
+            }
             const Edge& edge = P.graph_edges[i];
             int a = first_component[edge.from];
             int b = first_component[edge.to];
@@ -174,7 +184,12 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
     size_t first_crossing_edges = 0;
     int first_active_count = 0;
+    constexpr int kPrefetchDist = 16;
     for (int i = 0; i < total_edges; ++i) {
+        if (i + kPrefetchDist < total_edges) {
+            __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].from]);
+            __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].to]);
+        }
         const Edge& edge = P.graph_edges[i];
         const int from = first_component[edge.from];
         const int to = first_component[edge.to];
@@ -269,6 +284,10 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
         KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(K * (K - 1) / 2));
         KKT_WORK_ADD(contraction_edge_visits, total_edges);
         for (int i = 0; i < total_edges; ++i) {
+            if (i + kPrefetchDist < total_edges) {
+                __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].from]);
+                __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].to]);
+            }
             const Edge& edge = P.graph_edges[i];
             int a = first_component[edge.from];
             int b = first_component[edge.to];
@@ -316,7 +335,12 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
     remaining_edges.reserve(first_crossing_edges);
     int final_vertex_count = 0;
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
-    for (const Edge& edge : P.graph_edges) {
+    for (int i = 0; i < total_edges; ++i) {
+        if (i + kPrefetchDist < total_edges) {
+            __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].from]);
+            __builtin_prefetch(&first_component[P.graph_edges[i + kPrefetchDist].to]);
+        }
+        const Edge& edge = P.graph_edges[i];
         const int raw_from = first_component[edge.from];
         const int raw_to = first_component[edge.to];
         if (raw_from == raw_to) continue;
@@ -448,7 +472,12 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
     KKT_WORK_ADD(initialized_slots, next_component_id);
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
     int crossing_edges = 0;
+    constexpr int kPrefetchDist = 16;
     for (int i = 0; i < total_edges; ++i) {
+        if (i + kPrefetchDist < total_edges) {
+            __builtin_prefetch(&super_node_id[P.graph_edges[i + kPrefetchDist].from]);
+            __builtin_prefetch(&super_node_id[P.graph_edges[i + kPrefetchDist].to]);
+        }
         const Edge& e = P.graph_edges[i];
         const int a = super_node_id[e.from];
         const int b = super_node_id[e.to];
@@ -491,7 +520,6 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
     vector<int> bucket_fill(bucket_start.begin() + 1, bucket_start.end());
     KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(crossing_edges));
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
-    constexpr int kPrefetchDist = 16;
     for (int i = 0; i < total_edges; ++i) {
         if (i + kPrefetchDist < total_edges) {
             __builtin_prefetch(&super_node_id[P.graph_edges[i + kPrefetchDist].from]);
