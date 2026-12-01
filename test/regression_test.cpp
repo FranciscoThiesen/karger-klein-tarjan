@@ -287,6 +287,59 @@ void test_parallel_edges_after_contraction() {
     check_id_layouts(graph, 36, "forced contraction parallel edges, shuffled");
 }
 
+void test_small_quotient_collapse() {
+    std::mt19937 rng(20261203u);
+    // Case 1: Round 1 collapses 512 vertices down to 16 hubs (<= 64).
+    {
+        const int hubs = 16;
+        const int n = 512;
+        Graph graph;
+        for (int v = hubs; v < n; ++v) {
+            for (int k = 0; k < 4; ++k) {
+                const int h = (v + k * 3) % hubs;
+                graph.emplace_back(h, v, 0, 0);
+            }
+        }
+        assign_unique_weights(graph, rng);
+        check_id_layouts(graph, n, "round-1 small quotient collapse (16 hubs)");
+    }
+    // Case 2: Round 1 yields ~90 components (> 64), Round 2 collapses to ~22 (<= 64),
+    // alongside an isolated small component that terminates in Round 1.
+    {
+        const int n = 420;
+        Graph graph;
+        // 80 5-vertex stars -> 80 round-1 components; group into 20 4-star clusters
+        // with dense cross-edges so m >= 4n.
+        for (int g = 0; g < 80; ++g) {
+            const int base = g * 5;
+            for (int k = 1; k < 5; ++k) {
+                graph.emplace_back(base, base + k, 1 + g * 4 + k, 0);
+            }
+        }
+        int next_w = 1000;
+        for (int g = 0; g < 80; ++g) {
+            const int leader = (g / 4) * 4;
+            if (g != leader) {
+                graph.emplace_back(leader * 5, g * 5, next_w++, 0);
+            }
+        }
+        for (int i = 0; i < 1600; ++i) {
+            const int u = static_cast<int>(rng() % 400);
+            int v = static_cast<int>(rng() % 399);
+            if (v >= u) ++v;
+            graph.emplace_back(u, v, next_w++, 0);
+        }
+        // Plus disconnected 10-vertex clique at 400..409 and 10 isolated vertices 410..419.
+        for (int u = 400; u < 410; ++u) {
+            for (int v = u + 1; v < 410; ++v) {
+                graph.emplace_back(u, v, next_w++, 0);
+            }
+        }
+        std::shuffle(graph.begin(), graph.end(), rng);
+        check_id_layouts(graph, n, "round-2 small quotient collapse with isolates");
+    }
+}
+
 void test_median_tables() {
     for (int height = 0; height <= 20; ++height) {
         const auto table = verifier_detail::median_table(height);
@@ -829,6 +882,7 @@ int main() {
     run("negative and signed boundary weights through both output APIs", test_signed_weights);
     run("disconnected minimum spanning forests", test_disconnected_graphs);
     run("parallel edges after forced contractions", test_parallel_edges_after_contraction);
+    run("small-quotient collapse in fused contraction", test_small_quotient_collapse);
     run("exhaustive upper-median tables through height 20", test_median_tables);
     run("forest heavy edges against direct path searches", test_forest_heavy_edges);
     run("heavy-edge positions preserve IDs and component mappings", test_heavy_edge_positions);

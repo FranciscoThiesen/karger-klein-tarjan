@@ -12,6 +12,8 @@
 
 using namespace std;
 
+pair<vector<int>, problem> boruvka_step(const problem& P);
+
 // Debugging macros
 #define TRACE(x)
 #define WATCH(x) TRACE(cout << #x " = " << x << endl)
@@ -117,6 +119,56 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
         return {std::move(edges1), {}, problem(0, vector<Edge>{}, P.max_edge_id), false};
     }
 
+    // If round 1 collapsed the graph to at most 64 components (e.g., dense
+    // hub/bipartite graphs), deduplicate crossing edges into an L1-resident
+    // upper-triangular matrix in one pass and run round 2 on the tiny simple
+    // quotient instead of carrying parallel edges across rounds.
+    constexpr int kSmallQuotientLimit = 64;
+    if (first_component_count <= kSmallQuotientLimit) {
+        const int K = first_component_count;
+        std::uint64_t best[kSmallQuotientLimit * kSmallQuotientLimit];
+        for (int a = 0; a < K; ++a) {
+            for (int b = a + 1; b < K; ++b) {
+                best[a * K + b] = UINT64_MAX;
+            }
+        }
+        KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(K * (K - 1) / 2));
+        KKT_WORK_ADD(contraction_edge_visits, total_edges);
+        for (int i = 0; i < total_edges; ++i) {
+            const Edge& edge = P.graph_edges[i];
+            int a = first_component[edge.from];
+            int b = first_component[edge.to];
+            if (a == b) continue;
+            if (a > b) std::swap(a, b);
+            const std::uint64_t key = pack_min_edge(edge.cost, i);
+            std::uint64_t& slot = best[a * K + b];
+            if (key < slot) slot = key;
+        }
+        int compact[kSmallQuotientLimit];
+        for (int a = 0; a < K; ++a) compact[a] = -1;
+        int active_k = 0;
+        vector<Edge> dedup1;
+        dedup1.reserve(static_cast<size_t>(K * (K - 1) / 2));
+        for (int a = 0; a < K; ++a) {
+            for (int b = a + 1; b < K; ++b) {
+                const std::uint64_t slot = best[a * K + b];
+                if (slot == UINT64_MAX) continue;
+                if (compact[a] == -1) compact[a] = active_k++;
+                if (compact[b] == -1) compact[b] = active_k++;
+                const Edge& orig = P.graph_edges[unpack_min_edge(slot)];
+                dedup1.emplace_back(compact[a], compact[b], orig.cost, orig.id);
+                KKT_WORK_ADD(edge_materializations, 1);
+            }
+        }
+        KKT_WORK_ADD(contraction_output_vertices, active_k);
+        KKT_WORK_ADD(contraction_output_edges, dedup1.size());
+        if (dedup1.empty()) {
+            return {std::move(edges1), {}, problem(0, vector<Edge>{}, P.max_edge_id), false};
+        }
+        auto [edges2, reduced2] = boruvka_step(problem(active_k, std::move(dedup1), P.max_edge_id));
+        return {std::move(edges1), std::move(edges2), std::move(reduced2), true};
+    }
+
     vector<std::uint64_t> minimum2(first_component_count, UINT64_MAX);
     KKT_WORK_ADD(initialized_slots, first_component_count);
     KKT_WORK_ADD(contraction_edge_visits, total_edges);
@@ -198,6 +250,55 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
     if (second_component_count <= 1) {
         return {std::move(edges1), std::move(edges2),
                 problem(0, vector<Edge>{}, P.max_edge_id), true};
+    }
+
+    if (second_component_count <= kSmallQuotientLimit) {
+        const int K = second_component_count;
+        KKT_WORK_ADD(contraction_vertex_visits, n);
+        for (int vertex = 0; vertex < n; ++vertex) {
+            const int first = first_component[vertex];
+            first_component[vertex] = second_edge_index(first) == -1
+                ? -1 : second_component[first];
+        }
+        std::uint64_t best[kSmallQuotientLimit * kSmallQuotientLimit];
+        for (int a = 0; a < K; ++a) {
+            for (int b = a + 1; b < K; ++b) {
+                best[a * K + b] = UINT64_MAX;
+            }
+        }
+        KKT_WORK_ADD(initialized_slots, static_cast<std::uint64_t>(K * (K - 1) / 2));
+        KKT_WORK_ADD(contraction_edge_visits, total_edges);
+        for (int i = 0; i < total_edges; ++i) {
+            const Edge& edge = P.graph_edges[i];
+            int a = first_component[edge.from];
+            int b = first_component[edge.to];
+            if (a == b) continue;
+            assert(a >= 0 && a < K && b >= 0 && b < K);
+            if (a > b) std::swap(a, b);
+            const std::uint64_t key = pack_min_edge(edge.cost, i);
+            std::uint64_t& slot = best[a * K + b];
+            if (key < slot) slot = key;
+        }
+        int compact[kSmallQuotientLimit];
+        for (int a = 0; a < K; ++a) compact[a] = -1;
+        int final_vertex_count = 0;
+        vector<Edge> remaining_edges;
+        remaining_edges.reserve(static_cast<size_t>(K * (K - 1) / 2));
+        for (int a = 0; a < K; ++a) {
+            for (int b = a + 1; b < K; ++b) {
+                const std::uint64_t slot = best[a * K + b];
+                if (slot == UINT64_MAX) continue;
+                if (compact[a] == -1) compact[a] = final_vertex_count++;
+                if (compact[b] == -1) compact[b] = final_vertex_count++;
+                const Edge& orig = P.graph_edges[unpack_min_edge(slot)];
+                remaining_edges.emplace_back(compact[a], compact[b], orig.cost, orig.id);
+                KKT_WORK_ADD(edge_materializations, 1);
+            }
+        }
+        KKT_WORK_ADD(contraction_output_vertices, final_vertex_count);
+        KKT_WORK_ADD(contraction_output_edges, remaining_edges.size());
+        return {std::move(edges1), std::move(edges2),
+                problem(final_vertex_count, std::move(remaining_edges), P.max_edge_id), true};
     }
 
     vector<int> degree2(second_component_count, 0);
@@ -589,14 +690,14 @@ static void kkt_internal(const problem& P, std::mt19937& rng, vector<int>& resul
         return;
     }
 
-    // Apply two Boruvka contraction rounds. On dense graphs (m > 4n), fuse
-    // both rounds while retaining crossing parallel edges to skip CSR
-    // deduplication and first-quotient materialization; on sparse graphs
-    // (m <= 4n), simple-quotient boruvka_step collapses planar/sparse parallel
-    // edges cheaply. Both paths perform O(n + m) work and shrink vertices by
-    // at least 4x.
+    // Apply two Boruvka contraction rounds. On moderately dense and dense
+    // graphs (m >= 3.5n), fuse both rounds while retaining crossing parallel
+    // edges to skip CSR deduplication and first-quotient materialization; on
+    // sparse graphs (m < 3.5n, e.g. 2D/3D grids and sparse trees), simple-
+    // quotient boruvka_step collapses planar/sparse parallel edges cheaply.
+    // Both paths perform O(n + m) work and shrink vertices by at least 4x.
     problem G;
-    if (P.graph_edges.size() > 4ULL * static_cast<size_t>(P.num_vertices)) {
+    if (2ULL * P.graph_edges.size() >= 7ULL * static_cast<size_t>(P.num_vertices)) {
         auto contracted = fused_two_step_contraction(P);
         result.insert(result.end(), contracted.edges1.begin(), contracted.edges1.end());
         if (!contracted.ran_second) {
