@@ -531,6 +531,109 @@ void test_verifier_centroid_prefilter() {
     }
 }
 
+void test_verifier_mixed_forests() {
+    std::mt19937 rng(20261202u);
+    const int lowest = std::numeric_limits<int>::lowest();
+    const int highest = std::numeric_limits<int>::max();
+    // Mode 0: all inline components (num_deep == 0)
+    // Mode 1: 1 deep component + many inline components + isolated vertices (num_deep == 1)
+    // Mode 2: 3 deep components + inline components + empty-query deep component (num_deep > 1)
+    for (int mode = 0; mode < 3; ++mode) {
+        Graph forest;
+        int next_v = 0;
+        int next_eid = 0;
+        auto pick_w = [&](int idx) -> int {
+            if (idx % 19 == 0) return lowest;
+            if (idx % 23 == 0) return highest;
+            if (mode == 1) return static_cast<int>(rng() % 7) - 3;  // heavy ties
+            return static_cast<int>(rng() % 2000) - 1000;
+        };
+        auto add_tree = [&](int sz, int shape) {
+            const int base = next_v;
+            next_v += sz;
+            for (int v = 1; v < sz; ++v) {
+                int p = 0;
+                if (shape == 0) p = v - 1;                       // path (deep)
+                else if (shape == 1) p = 0;                      // star (depth 1)
+                else if (shape == 2) p = (v <= 4) ? 0 : 1 + (v % 4);  // depth 2
+                else if (shape == 3) p = (v - 1) / 2;            // binary (shallow)
+                else p = static_cast<int>(rng() % v);            // random
+                forest.emplace_back(base + p, base + v, pick_w(next_eid), next_eid);
+                ++next_eid;
+            }
+        };
+
+        // Isolated vertices
+        next_v += 4;
+        // Tiny components: size 2, 5, 16, 32 (paths & random)
+        add_tree(2, 0);
+        add_tree(5, 4);
+        add_tree(16, 0);
+        add_tree(32, 0);
+        // Large shallow trees (depth 1 star of 80, depth 2 of 90, binary of 100)
+        add_tree(80, 1);
+        add_tree(90, 2);
+        add_tree(100, 3);
+        if (mode >= 1) {
+            // Deep component (>32 path, and >128 random tree)
+            add_tree(70, 0);
+        }
+        int empty_deep_base = -1;
+        int empty_deep_sz = 0;
+        if (mode == 2) {
+            add_tree(150, 4);
+            empty_deep_base = next_v;
+            empty_deep_sz = 65;
+            add_tree(empty_deep_sz, 0);  // keep queryless to test empty deep slice
+        }
+        const int n = next_v;
+        // Permute vertex labels so components are interleaved in memory.
+        std::vector<int> perm(static_cast<std::size_t>(n));
+        std::iota(perm.begin(), perm.end(), 0);
+        std::shuffle(perm.begin(), perm.end(), rng);
+        for (auto& e : forest) {
+            std::get<0>(e) = perm[static_cast<std::size_t>(std::get<0>(e))];
+            std::get<1>(e) = perm[static_cast<std::size_t>(std::get<1>(e))];
+        }
+        std::shuffle(forest.begin(), forest.end(), rng);
+
+        // Generate dense within-component + cross-component queries (excluding empty_deep).
+        Graph queries;
+        for (int i = 0; i < n * 6; ++i) {
+            int u = static_cast<int>(rng() % n);
+            int v = static_cast<int>(rng() % (n - 1));
+            if (v >= u) ++v;
+            if (empty_deep_base >= 0) {
+                if ((u >= empty_deep_base && u < empty_deep_base + empty_deep_sz) ||
+                    (v >= empty_deep_base && v < empty_deep_base + empty_deep_sz)) {
+                    continue;
+                }
+            }
+            queries.emplace_back(perm[static_cast<std::size_t>(u)],
+                                 perm[static_cast<std::size_t>(v)],
+                                 pick_w(i + 7), i);
+        }
+        check_heavy_marks(queries, forest, n,
+                          "mixed forest verifier mode " + std::to_string(mode));
+
+        // Verify self-loops stay unmarked alongside mixed forest queries.
+        Graph mixed = queries;
+        for (int s = 0; s < 10; ++s) {
+            const int v = perm[static_cast<std::size_t>((s * 17) % n)];
+            mixed.emplace_back(v, v, s == 0 ? lowest : (s == 1 ? highest : s * 11),
+                               static_cast<int>(queries.size()) + s);
+        }
+        const auto mixed_marks = verifier_detail::heavy_edge_marks(mixed, forest, n);
+        const auto base_marks = verifier_detail::heavy_edge_marks(queries, forest, n);
+        require(std::equal(base_marks.begin(), base_marks.end(), mixed_marks.begin()),
+                "mixed forest self-loops changed non-loop answers");
+        require(std::all_of(mixed_marks.begin() + static_cast<std::ptrdiff_t>(queries.size()),
+                            mixed_marks.end(),
+                            [](unsigned char mark) { return mark == 0; }),
+                "mixed forest self-loops must remain unmarked");
+    }
+}
+
 void test_verifier_empty_components() {
     for (int n : {0, 1}) {
         require(verify_mst({}, {}, n).empty(), "empty or singleton tree verification");
@@ -724,6 +827,7 @@ int main() {
     run("heavy-edge positions preserve IDs and component mappings", test_heavy_edge_positions);
     run("contiguous queries preserve negative, equal, and empty paths", test_verifier_query_layout);
     run("centroid pre-filter matches direct path maxima on larger trees", test_verifier_centroid_prefilter);
+    run("mixed shallow and deep forests match direct path maxima", test_verifier_mixed_forests);
     run("verifier empty inputs and components without queries", test_verifier_empty_components);
     run("LCA queries outlive input adjacency", test_lca_adjacency_lifetime);
     run("isolate compaction preserves inputs and handles empty samples", test_isolated_vertex_compaction);

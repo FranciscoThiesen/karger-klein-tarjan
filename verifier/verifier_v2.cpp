@@ -661,116 +661,277 @@ vector<unsigned char>
 	}
 
 	// Given that the general graph is a forest of the graph, we will break it
-	// into several trees and perform the verification in each one of them.
-	int next_id = 0;
-	vector<int> connected_component_id(n, -1);
-
-	vector<vector<int>> gg_adj_list(n);
-	KKT_WORK_ADD(initialized_slots, 2ULL * n);
+	// into its tree components. Shallow or tiny trees (bounded depth <= 32)
+	// are verified in-place via parent climbing during the single edge scan,
+	// avoiding per-component heap allocations and FBT/LCA setup while staying
+	// strictly O(1) per query. Larger deep trees are compacted into flat CSR
+	// slices and verified via verify_tree_marks.
+	vector<int> adj_head(static_cast<size_t>(n) + 1, 0);
+	KKT_WORK_ADD(initialized_slots, adj_head.size());
 	KKT_WORK_ADD(verifier_edge_visits, general_graph.size());
-	for (const auto& edg: general_graph)
-	{
-		int from, to;
-		tie(from, to, ignore, ignore) = edg;
-		gg_adj_list[from].push_back(to);
-		gg_adj_list[to].push_back(from);
+	for (const auto& edg : general_graph) {
+		++adj_head[static_cast<size_t>(get<0>(edg)) + 1];
+		++adj_head[static_cast<size_t>(get<1>(edg)) + 1];
+	}
+	for (int i = 1; i <= n; ++i) {
+		adj_head[static_cast<size_t>(i)] += adj_head[static_cast<size_t>(i - 1)];
+	}
+	vector<int> adj_cursor = adj_head;
+	const size_t two_forest_edges = 2ULL * general_graph.size();
+	vector<int> adj_to(two_forest_edges);
+	vector<int> adj_w(two_forest_edges);
+	KKT_WORK_ADD(initialized_slots, adj_cursor.size() + 2ULL * two_forest_edges);
+	KKT_WORK_ADD(verifier_edge_visits, general_graph.size());
+	for (const auto& edg : general_graph) {
+		const int u = get<0>(edg), v = get<1>(edg), w = get<2>(edg);
+		const int pu = adj_cursor[static_cast<size_t>(u)]++;
+		adj_to[static_cast<size_t>(pu)] = v;
+		adj_w[static_cast<size_t>(pu)] = w;
+		const int pv = adj_cursor[static_cast<size_t>(v)]++;
+		adj_to[static_cast<size_t>(pv)] = u;
+		adj_w[static_cast<size_t>(pv)] = w;
 	}
 
-	// Iterative DFS for connected components (avoids std::function overhead)
-	vector<pair<int, size_t>> dfs_stack;  // (node, neighbor_index)
+	struct alignas(16) ForestNode {
+		int comp_id;
+		int parent;
+		int pw;
+		int depth;
+	};
+	vector<ForestNode> fnode(static_cast<size_t>(n), ForestNode{-1, -1, 0, 0});
+	KKT_WORK_ADD(initialized_slots, static_cast<size_t>(n));
+
+	int next_comp_id = 0;
+	int isolated_count = 0;
+	int num_deep = 0;
+	vector<int> comp_deep_id;
+	vector<int> deep_comp_n;
+	vector<size_t> deep_tree_off;
+	vector<tuple<int, int, int, int>> deep_tree_edges;
+	vector<int> node_mapping;
+	vector<int> bfs_queue;
 
 	KKT_WORK_ADD(verifier_vertex_visits, n);
-	for (int start = 0; start < n; ++start)
-	{
-		if (connected_component_id[start] != -1) continue;
-
-		connected_component_id[start] = next_id++;
-		dfs_stack.emplace_back(start, 0);
-
-		while (!dfs_stack.empty())
+	for (int start = 0; start < n; ++start) {
+		if (fnode[static_cast<size_t>(start)].comp_id != -1) continue;
+		if (adj_head[static_cast<size_t>(start)] ==
+			adj_head[static_cast<size_t>(start) + 1])
 		{
-			auto& [node, idx] = dfs_stack.back();
-			const auto& neighbors = gg_adj_list[node];
-
-			// Find next unvisited neighbor
-			while (idx < neighbors.size() && connected_component_id[neighbors[idx]] != -1)
+			++isolated_count;
+			continue;
+		}
+		const int cid = next_comp_id++;
+		fnode[static_cast<size_t>(start)] = ForestNode{cid, -1, 0, 0};
+		bfs_queue.clear();
+		bfs_queue.push_back(start);
+		for (size_t qidx = 0; qidx < bfs_queue.size(); ++qidx) {
+			const int u = bfs_queue[qidx];
+			const int next_depth = fnode[static_cast<size_t>(u)].depth + 1;
+			for (int e = adj_head[static_cast<size_t>(u)];
+				 e < adj_head[static_cast<size_t>(u) + 1]; ++e)
 			{
 				KKT_WORK_ADD(verifier_arc_visits, 1);
-				++idx;
-			}
-
-			if (idx < neighbors.size())
-			{
-				KKT_WORK_ADD(verifier_arc_visits, 1);
-				int next = neighbors[idx];
-				++idx;
-				connected_component_id[next] = connected_component_id[node];
-				dfs_stack.emplace_back(next, 0);
-			}
-			else
-			{
-				dfs_stack.pop_back();
+				const int nb = adj_to[static_cast<size_t>(e)];
+				if (fnode[static_cast<size_t>(nb)].comp_id != -1) continue;
+				fnode[static_cast<size_t>(nb)] =
+					ForestNode{cid, u, adj_w[static_cast<size_t>(e)], next_depth};
+				bfs_queue.push_back(nb);
 			}
 		}
+
+		const int sz = static_cast<int>(bfs_queue.size());
+		const int max_depth = fnode[static_cast<size_t>(bfs_queue.back())].depth;
+		const bool is_inline =
+			(max_depth <= 2) || (sz <= 32) || (sz <= 128 && max_depth <= 16);
+		if (is_inline) {
+			comp_deep_id.push_back(-1);
+		} else {
+			if (num_deep == 0) {
+				node_mapping.resize(static_cast<size_t>(n));
+				KKT_WORK_ADD(initialized_slots, static_cast<size_t>(n));
+				deep_tree_off.push_back(0);
+			}
+			const int did = num_deep++;
+			comp_deep_id.push_back(did);
+			deep_comp_n.push_back(sz);
+			KKT_WORK_ADD(verifier_vertex_visits, static_cast<size_t>(sz));
+			for (int local = 0; local < sz; ++local) {
+				node_mapping[static_cast<size_t>(bfs_queue[static_cast<size_t>(local)])] =
+					local;
+			}
+			for (int local = 1; local < sz; ++local) {
+				const int v = bfs_queue[static_cast<size_t>(local)];
+				const ForestNode& fn = fnode[static_cast<size_t>(v)];
+				deep_tree_edges.emplace_back(
+					local, node_mapping[static_cast<size_t>(fn.parent)], fn.pw, 0);
+				KKT_WORK_ADD(edge_materializations, 1);
+			}
+			deep_tree_off.push_back(deep_tree_edges.size());
+		}
+	}
+	(void)isolated_count;
+	KKT_WORK_ADD(verifier_components,
+				 static_cast<uint64_t>(next_comp_id + isolated_count));
+
+	const size_t m = graph.size();
+	vector<unsigned char> heavy_marks(m, 0);
+	KKT_WORK_ADD(initialized_slots, m);
+	KKT_WORK_ADD(verifier_edge_visits, m);
+
+	auto is_heavy_inline = [&](int a, int b, int w) -> bool {
+		int da = fnode[static_cast<size_t>(a)].depth;
+		int db = fnode[static_cast<size_t>(b)].depth;
+		while (da > db) {
+			const ForestNode& na = fnode[static_cast<size_t>(a)];
+			if (na.pw >= w) return false;
+			a = na.parent;
+			--da;
+		}
+		while (db > da) {
+			const ForestNode& nb = fnode[static_cast<size_t>(b)];
+			if (nb.pw >= w) return false;
+			b = nb.parent;
+			--db;
+		}
+		while (a != b) {
+			const ForestNode& na = fnode[static_cast<size_t>(a)];
+			const ForestNode& nb = fnode[static_cast<size_t>(b)];
+			if (na.pw >= w || nb.pw >= w) return false;
+			a = na.parent;
+			b = nb.parent;
+		}
+		return true;
+	};
+
+	constexpr size_t kPrefetchDist = 16;
+	if (num_deep == 0) {
+		for (size_t pos = 0; pos < m; ++pos) {
+			if (pos + kPrefetchDist < m) {
+				__builtin_prefetch(
+					&fnode[static_cast<size_t>(get<0>(graph[pos + kPrefetchDist]))]);
+				__builtin_prefetch(
+					&fnode[static_cast<size_t>(get<1>(graph[pos + kPrefetchDist]))]);
+			}
+			const int u = get<0>(graph[pos]);
+			const int v = get<1>(graph[pos]);
+			const int cu = fnode[static_cast<size_t>(u)].comp_id;
+			if (cu < 0 || cu != fnode[static_cast<size_t>(v)].comp_id || u == v) {
+				continue;
+			}
+			if (is_heavy_inline(u, v, get<2>(graph[pos]))) {
+				heavy_marks[pos] = 1;
+			}
+		}
+		return heavy_marks;
 	}
 
-	vector<int> next_id_by_component(next_id, 0);
-	vector<vector<tuple<int, int, int, int>>> spanning_tree(next_id);
-	vector<vector<tuple<int, int, int, int>>> subgraph(next_id);
-	vector<int> node_mapping(n);
-	KKT_WORK_ADD(initialized_slots, 3ULL * next_id + n);
-	KKT_WORK_ADD(verifier_components, next_id);
-
-	KKT_WORK_ADD(verifier_vertex_visits, n);
-	for (int i = 0; i < n; ++i)
-	{
-		int new_id = next_id_by_component[connected_component_id[i]]++;
-		node_mapping[i] = new_id;
+	if (num_deep == 1) {
+		vector<tuple<int, int, int, int>> deep_queries;
+		vector<size_t> deep_qpos;
+		for (size_t pos = 0; pos < m; ++pos) {
+			if (pos + kPrefetchDist < m) {
+				__builtin_prefetch(
+					&fnode[static_cast<size_t>(get<0>(graph[pos + kPrefetchDist]))]);
+				__builtin_prefetch(
+					&fnode[static_cast<size_t>(get<1>(graph[pos + kPrefetchDist]))]);
+			}
+			const int u = get<0>(graph[pos]);
+			const int v = get<1>(graph[pos]);
+			const int cu = fnode[static_cast<size_t>(u)].comp_id;
+			if (cu < 0 || cu != fnode[static_cast<size_t>(v)].comp_id || u == v) {
+				continue;
+			}
+			const int w = get<2>(graph[pos]);
+			if (comp_deep_id[static_cast<size_t>(cu)] < 0) {
+				if (is_heavy_inline(u, v, w)) heavy_marks[pos] = 1;
+			} else {
+				deep_queries.emplace_back(node_mapping[static_cast<size_t>(u)],
+										  node_mapping[static_cast<size_t>(v)],
+										  w, 0);
+				deep_qpos.push_back(pos);
+				KKT_WORK_ADD(edge_materializations, 1);
+			}
+		}
+		if (!deep_queries.empty()) {
+			const auto component_marks =
+				verify_tree_marks(deep_queries, deep_tree_edges, deep_comp_n[0]);
+			KKT_WORK_ADD(verifier_edge_visits, component_marks.size());
+			for (size_t j = 0; j < component_marks.size(); ++j) {
+				if (component_marks[j]) heavy_marks[deep_qpos[j]] = 1;
+			}
+		}
+		return heavy_marks;
 	}
 
-	KKT_WORK_ADD(verifier_edge_visits, general_graph.size());
-	for (const auto& edg: general_graph)
-	{
-		int from, to, cost, id;
-		tie(from, to, cost, id) = edg;
-
-		if (connected_component_id[from] == connected_component_id[to])
-		{
-			spanning_tree[connected_component_id[from]].emplace_back(
-				node_mapping[from], node_mapping[to], cost, id);
+	struct StagedQuery {
+		int u;
+		int v;
+		int w;
+		int did;
+		size_t pos;
+	};
+	vector<StagedQuery> staged;
+	vector<size_t> qoff(static_cast<size_t>(num_deep) + 1, 0);
+	KKT_WORK_ADD(initialized_slots, qoff.size());
+	for (size_t pos = 0; pos < m; ++pos) {
+		if (pos + kPrefetchDist < m) {
+			__builtin_prefetch(
+				&fnode[static_cast<size_t>(get<0>(graph[pos + kPrefetchDist]))]);
+			__builtin_prefetch(
+				&fnode[static_cast<size_t>(get<1>(graph[pos + kPrefetchDist]))]);
+		}
+		const int u = get<0>(graph[pos]);
+		const int v = get<1>(graph[pos]);
+		const int cu = fnode[static_cast<size_t>(u)].comp_id;
+		if (cu < 0 || cu != fnode[static_cast<size_t>(v)].comp_id || u == v) {
+			continue;
+		}
+		const int w = get<2>(graph[pos]);
+		const int did = comp_deep_id[static_cast<size_t>(cu)];
+		if (did < 0) {
+			if (is_heavy_inline(u, v, w)) heavy_marks[pos] = 1;
+		} else {
+			staged.push_back(StagedQuery{node_mapping[static_cast<size_t>(u)],
+										 node_mapping[static_cast<size_t>(v)],
+										 w, did, pos});
+			++qoff[static_cast<size_t>(did) + 1];
 			KKT_WORK_ADD(edge_materializations, 1);
 		}
 	}
 
-	KKT_WORK_ADD(verifier_edge_visits, graph.size());
-	for (size_t position = 0; position < graph.size(); ++position)
-	{
-		int from, to, cost;
-		tie(from, to, cost, ignore) = graph[position];
+	if (staged.empty()) return heavy_marks;
 
-		if (connected_component_id[from] == connected_component_id[to])
-		{
-			// Component queries carry their parent graph position in the ID
-			// slot. The tree verifier only reads endpoints/weights when
-			// classifying an edge; the caller's original IDs remain in graph.
-			subgraph[connected_component_id[from]].emplace_back(
-				node_mapping[from], node_mapping[to], cost, static_cast<int>(position));
-			KKT_WORK_ADD(edge_materializations, 1);
-		}
+	for (int d = 1; d <= num_deep; ++d) {
+		qoff[static_cast<size_t>(d)] += qoff[static_cast<size_t>(d - 1)];
+	}
+	vector<size_t> qcur = qoff;
+	vector<tuple<int, int, int, int>> qflat(staged.size());
+	vector<size_t> qpos_flat(staged.size());
+	KKT_WORK_ADD(initialized_slots, qcur.size() + 2ULL * staged.size());
+	for (const auto& sq : staged) {
+		const size_t idx = qcur[static_cast<size_t>(sq.did)]++;
+		qflat[idx] = make_tuple(sq.u, sq.v, sq.w, 0);
+		qpos_flat[idx] = sq.pos;
 	}
 
-	vector<unsigned char> heavy_marks(graph.size(), 0);
-	KKT_WORK_ADD(initialized_slots, heavy_marks.size());
-
-	KKT_WORK_ADD(verifier_vertex_visits, next_id);
-	for (int i = 0; i < next_id; ++i)
-	{
-		if (subgraph[i].empty() || spanning_tree[i].empty()) continue;
+	vector<tuple<int, int, int, int>> comp_tree;
+	vector<tuple<int, int, int, int>> comp_queries;
+	KKT_WORK_ADD(verifier_vertex_visits, static_cast<size_t>(num_deep));
+	for (int did = 0; did < num_deep; ++did) {
+		const size_t qb = qoff[static_cast<size_t>(did)];
+		const size_t qe = qoff[static_cast<size_t>(did) + 1];
+		if (qb == qe) continue;
+		const size_t tb = deep_tree_off[static_cast<size_t>(did)];
+		const size_t te = deep_tree_off[static_cast<size_t>(did) + 1];
+		comp_queries.assign(qflat.begin() + static_cast<ptrdiff_t>(qb),
+							qflat.begin() + static_cast<ptrdiff_t>(qe));
+		comp_tree.assign(deep_tree_edges.begin() + static_cast<ptrdiff_t>(tb),
+						 deep_tree_edges.begin() + static_cast<ptrdiff_t>(te));
 		const auto component_marks =
-			verify_tree_marks(subgraph[i], spanning_tree[i], next_id_by_component[i]);
+			verify_tree_marks(comp_queries, comp_tree, deep_comp_n[static_cast<size_t>(did)]);
 		KKT_WORK_ADD(verifier_edge_visits, component_marks.size());
 		for (size_t j = 0; j < component_marks.size(); ++j) {
-			if (component_marks[j]) heavy_marks[get<3>(subgraph[i][j])] = 1;
+			if (component_marks[j]) heavy_marks[qpos_flat[qb + j]] = 1;
 		}
 	}
 
