@@ -510,20 +510,34 @@ static problem remove_isolated_vertices(problem&& P)
 
 // Random sampling consumes one draw per edge, preserving input order.
 // Only a temporary recursive sample substitutes parent-graph positions for IDs;
-// the public sampling wrapper retains its caller's IDs and legacy metadata.
+// dense recursive subproblems (m > 4n) sample with probability 1/8 (improving
+// the expected leading constant on m while preserving O(n + m) via a single
+// universal potential), while sparse subproblems and the public wrapper use 1/2.
 template <bool use_parent_positions>
 static problem sample_edges(const problem& P, std::mt19937& rng)
 {
+    const bool use_eighth =
+        use_parent_positions &&
+        P.graph_edges.size() > 4ULL * static_cast<size_t>(P.num_vertices);
     vector<Edge> H;
-    H.reserve(P.graph_edges.size() / 2);
+    H.reserve(P.graph_edges.size() / (use_eighth ? 8u : 2u));
     KKT_WORK_ADD(sampling_calls, 1);
     KKT_WORK_ADD(sampling_edge_visits, P.graph_edges.size());
 
-    for (size_t position = 0; position < P.graph_edges.size(); ++position) {
-        if (rng() & 1u) {
-            const Edge& e = P.graph_edges[position];
-            const int id = use_parent_positions ? static_cast<int>(position) : e.id;
-            H.emplace_back(e.from, e.to, e.cost, id);
+    if (use_eighth) {
+        for (size_t position = 0; position < P.graph_edges.size(); ++position) {
+            if ((rng() & 7u) == 0u) {
+                const Edge& e = P.graph_edges[position];
+                H.emplace_back(e.from, e.to, e.cost, static_cast<int>(position));
+            }
+        }
+    } else {
+        for (size_t position = 0; position < P.graph_edges.size(); ++position) {
+            if (rng() & 1u) {
+                const Edge& e = P.graph_edges[position];
+                const int id = use_parent_positions ? static_cast<int>(position) : e.id;
+                H.emplace_back(e.from, e.to, e.cost, id);
+            }
         }
     }
 
