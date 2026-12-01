@@ -29,6 +29,226 @@ inline constexpr int unpack_min_edge(std::uint64_t packed) noexcept
     return packed == UINT64_MAX ? -1 : static_cast<int>(static_cast<std::uint32_t>(packed));
 }
 
+struct FusedContractionResult {
+    vector<int> edges1;
+    vector<int> edges2;
+    problem reduced;
+    bool ran_second = false;
+};
+
+// Two fused Boruvka contraction rounds that retain crossing parallel edges.
+// KKT's sampling lemma and verifier accept multigraphs with distinct weights,
+// so skipping simple-quotient deduplication and first-quotient materialization
+// preserves expected O(n + m) complexity while avoiding extra edge passes.
+FusedContractionResult fused_two_step_contraction(const problem& P)
+{
+    const int n = P.num_vertices;
+    assert(P.graph_edges.size() <= static_cast<size_t>(numeric_limits<int>::max()));
+    const int total_edges = static_cast<int>(P.graph_edges.size());
+    vector<int> edges1;
+    vector<int> first_component;
+    int first_component_count = 0;
+
+    {
+        vector<std::uint64_t> minimum(n, UINT64_MAX);
+        const auto edge_index = [&](int vertex) {
+            return unpack_min_edge(minimum[vertex]);
+        };
+        KKT_WORK_ADD(contraction_calls, 1);
+        KKT_WORK_ADD(contraction_vertices, n);
+        KKT_WORK_ADD(contraction_edges, total_edges);
+        KKT_WORK_ADD(initialized_slots, n);
+        KKT_WORK_ADD(contraction_edge_visits, total_edges);
+        for (int i = 0; i < total_edges; ++i) {
+            const Edge& edge = P.graph_edges[i];
+            const std::uint64_t key = pack_min_edge(edge.cost, i);
+            if (key < minimum[edge.from]) minimum[edge.from] = key;
+            if (key < minimum[edge.to]) minimum[edge.to] = key;
+        }
+
+        edges1.reserve(min(n, total_edges));
+        KKT_WORK_ADD(contraction_vertex_visits, n);
+        for (int vertex = 0; vertex < n; ++vertex) {
+            const int selected_index = edge_index(vertex);
+            if (selected_index == -1) continue;
+            const Edge& edge = P.graph_edges[selected_index];
+            const int other = edge.from == vertex ? edge.to : edge.from;
+            if (vertex <= other || edge_index(other) != selected_index) {
+                edges1.push_back(edge.id);
+            }
+        }
+
+        const int unassigned = -n - 1;
+        first_component.assign(n, unassigned);
+        KKT_WORK_ADD(initialized_slots, n);
+        const auto successor = [&](int vertex) {
+            const Edge& edge = P.graph_edges[edge_index(vertex)];
+            return edge.from == vertex ? edge.to : edge.from;
+        };
+        KKT_WORK_ADD(contraction_vertex_visits, n);
+        for (int start = 0; start < n; ++start) {
+            if (first_component[start] != unassigned) continue;
+            if (edge_index(start) == -1) {
+                first_component[start] = first_component_count++;
+                continue;
+            }
+            const int marker = -start - 1;
+            int vertex = start;
+            while (first_component[vertex] == unassigned) {
+                KKT_WORK_ADD(contraction_vertex_visits, 1);
+                KKT_WORK_ADD(contraction_arc_visits, 1);
+                first_component[vertex] = marker;
+                vertex = successor(vertex);
+            }
+            assert(first_component[vertex] >= 0 || first_component[vertex] == marker);
+            const int component = first_component[vertex] >= 0
+                ? first_component[vertex] : first_component_count++;
+            vertex = start;
+            while (first_component[vertex] == marker) {
+                KKT_WORK_ADD(contraction_vertex_visits, 1);
+                KKT_WORK_ADD(contraction_arc_visits, 1);
+                first_component[vertex] = component;
+                vertex = successor(vertex);
+            }
+        }
+    }
+
+    if (first_component_count <= 1) {
+        return {std::move(edges1), {}, problem(0, vector<Edge>{}, P.max_edge_id), false};
+    }
+
+    vector<std::uint64_t> minimum2(first_component_count, UINT64_MAX);
+    KKT_WORK_ADD(initialized_slots, first_component_count);
+    KKT_WORK_ADD(contraction_edge_visits, total_edges);
+    size_t first_crossing_edges = 0;
+    int first_active_count = 0;
+    for (int i = 0; i < total_edges; ++i) {
+        const Edge& edge = P.graph_edges[i];
+        const int from = first_component[edge.from];
+        const int to = first_component[edge.to];
+        if (from == to) continue;
+        ++first_crossing_edges;
+        const std::uint64_t key = pack_min_edge(edge.cost, i);
+        if (minimum2[from] == UINT64_MAX) ++first_active_count;
+        if (minimum2[to] == UINT64_MAX) ++first_active_count;
+        if (key < minimum2[from]) minimum2[from] = key;
+        if (key < minimum2[to]) minimum2[to] = key;
+    }
+
+    KKT_WORK_ADD(contraction_output_vertices, first_active_count);
+    KKT_WORK_ADD(contraction_output_edges, first_crossing_edges);
+    if (first_crossing_edges == 0) {
+        return {std::move(edges1), {}, problem(0, vector<Edge>{}, P.max_edge_id), false};
+    }
+
+    KKT_WORK_ADD(contraction_calls, 1);
+    KKT_WORK_ADD(contraction_vertices, first_active_count);
+    KKT_WORK_ADD(contraction_edges, first_crossing_edges);
+    const auto second_edge_index = [&](int component) {
+        return unpack_min_edge(minimum2[component]);
+    };
+    vector<int> edges2;
+    edges2.reserve(min(static_cast<size_t>(first_active_count), first_crossing_edges));
+    KKT_WORK_ADD(contraction_vertex_visits, first_component_count);
+    for (int component = 0; component < first_component_count; ++component) {
+        const int selected_index = second_edge_index(component);
+        if (selected_index == -1) continue;
+        const Edge& edge = P.graph_edges[selected_index];
+        const int from = first_component[edge.from];
+        const int to = first_component[edge.to];
+        const int other = from == component ? to : from;
+        if (component <= other || second_edge_index(other) != selected_index) {
+            edges2.push_back(edge.id);
+        }
+    }
+
+    const int unassigned = -first_component_count - 1;
+    vector<int> second_component(first_component_count, unassigned);
+    KKT_WORK_ADD(initialized_slots, first_component_count);
+    const auto second_successor = [&](int component) {
+        const Edge& edge = P.graph_edges[second_edge_index(component)];
+        const int from = first_component[edge.from];
+        const int to = first_component[edge.to];
+        return from == component ? to : from;
+    };
+    int second_component_count = 0;
+    KKT_WORK_ADD(contraction_vertex_visits, first_component_count);
+    for (int start = 0; start < first_component_count; ++start) {
+        if (second_edge_index(start) == -1 || second_component[start] != unassigned) continue;
+        const int marker = -start - 1;
+        int component = start;
+        while (second_component[component] == unassigned) {
+            KKT_WORK_ADD(contraction_vertex_visits, 1);
+            KKT_WORK_ADD(contraction_arc_visits, 1);
+            second_component[component] = marker;
+            component = second_successor(component);
+        }
+        assert(second_component[component] >= 0 || second_component[component] == marker);
+        const int assigned = second_component[component] >= 0
+            ? second_component[component] : second_component_count++;
+        component = start;
+        while (second_component[component] == marker) {
+            KKT_WORK_ADD(contraction_vertex_visits, 1);
+            KKT_WORK_ADD(contraction_arc_visits, 1);
+            second_component[component] = assigned;
+            component = second_successor(component);
+        }
+    }
+
+    if (second_component_count <= 1) {
+        return {std::move(edges1), std::move(edges2),
+                problem(0, vector<Edge>{}, P.max_edge_id), true};
+    }
+
+    vector<int> degree2(second_component_count, 0);
+    KKT_WORK_ADD(initialized_slots, second_component_count);
+    KKT_WORK_ADD(contraction_edge_visits, total_edges);
+    size_t second_crossing_edges = 0;
+    for (const Edge& edge : P.graph_edges) {
+        const int first = first_component[edge.from];
+        const int second = first_component[edge.to];
+        if (first == second) continue;
+        const int from = second_component[first];
+        const int to = second_component[second];
+        if (from != to) {
+            ++degree2[from];
+            ++degree2[to];
+            ++second_crossing_edges;
+        }
+    }
+
+    vector<int> compact2(second_component_count, -1);
+    KKT_WORK_ADD(initialized_slots, second_component_count);
+    KKT_WORK_ADD(contraction_vertex_visits, second_component_count);
+    int final_vertex_count = 0;
+    for (int component = 0; component < second_component_count; ++component) {
+        if (degree2[component] > 0) compact2[component] = final_vertex_count++;
+    }
+
+    vector<Edge> remaining_edges;
+    remaining_edges.reserve(second_crossing_edges);
+    KKT_WORK_ADD(contraction_vertex_visits, n);
+    for (int vertex = 0; vertex < n; ++vertex) {
+        const int first = first_component[vertex];
+        first_component[vertex] = second_edge_index(first) == -1
+            ? -1 : compact2[second_component[first]];
+    }
+    KKT_WORK_ADD(contraction_edge_visits, total_edges);
+    for (const Edge& edge : P.graph_edges) {
+        const int from = first_component[edge.from];
+        const int to = first_component[edge.to];
+        if (from == to) continue;
+        assert(from >= 0 && from < final_vertex_count);
+        assert(to >= 0 && to < final_vertex_count);
+        remaining_edges.emplace_back(min(from, to), max(from, to), edge.cost, edge.id);
+        KKT_WORK_ADD(edge_materializations, 1);
+    }
+    KKT_WORK_ADD(contraction_output_vertices, final_vertex_count);
+    KKT_WORK_ADD(contraction_output_edges, remaining_edges.size());
+    return {std::move(edges1), std::move(edges2),
+            problem(final_vertex_count, std::move(remaining_edges), P.max_edge_id), true};
+}
+
 }  // namespace
 
 // Boruvka Step: reduces the number of vertices by at least half
@@ -355,24 +575,41 @@ static void kkt_internal(const problem& P, std::mt19937& rng, vector<int>& resul
         return;
     }
 
-    // Apply Boruvka Step twice
-    auto [edges1, reduced1] = boruvka_step(P);
-    result.insert(result.end(), edges1.begin(), edges1.end());
-
-    if (reduced1.graph_edges.empty() || reduced1.num_vertices == 0) {
-        return;
+    // Apply two Boruvka contraction rounds. On dense graphs (m > 4n), fuse
+    // both rounds while retaining crossing parallel edges to skip CSR
+    // deduplication and first-quotient materialization; on sparse graphs
+    // (m <= 4n), simple-quotient boruvka_step collapses planar/sparse parallel
+    // edges cheaply. Both paths perform O(n + m) work and shrink vertices by
+    // at least 4x.
+    problem G;
+    if (P.graph_edges.size() > 4ULL * static_cast<size_t>(P.num_vertices)) {
+        auto contracted = fused_two_step_contraction(P);
+        result.insert(result.end(), contracted.edges1.begin(), contracted.edges1.end());
+        if (!contracted.ran_second) {
+            return;
+        }
+        result.insert(result.end(), contracted.edges2.begin(), contracted.edges2.end());
+        KKT_WORK_ROOT_SET(root_after_two_vertices, contracted.reduced.num_vertices);
+        KKT_WORK_ROOT_SET(root_after_two_edges, contracted.reduced.graph_edges.size());
+        if (contracted.reduced.num_vertices == 0 || contracted.reduced.graph_edges.empty()) {
+            return;
+        }
+        G = std::move(contracted.reduced);
+    } else {
+        auto [edges1, reduced1] = boruvka_step(P);
+        result.insert(result.end(), edges1.begin(), edges1.end());
+        if (reduced1.graph_edges.empty() || reduced1.num_vertices == 0) {
+            return;
+        }
+        auto [edges2, reduced2] = boruvka_step(reduced1);
+        result.insert(result.end(), edges2.begin(), edges2.end());
+        KKT_WORK_ROOT_SET(root_after_two_vertices, reduced2.num_vertices);
+        KKT_WORK_ROOT_SET(root_after_two_edges, reduced2.graph_edges.size());
+        if (reduced2.num_vertices == 0 || reduced2.graph_edges.empty()) {
+            return;
+        }
+        G = std::move(reduced2);
     }
-
-    auto [edges2, reduced2] = boruvka_step(reduced1);
-    result.insert(result.end(), edges2.begin(), edges2.end());
-    KKT_WORK_ROOT_SET(root_after_two_vertices, reduced2.num_vertices);
-    KKT_WORK_ROOT_SET(root_after_two_edges, reduced2.graph_edges.size());
-
-    if (reduced2.num_vertices == 0 || reduced2.graph_edges.empty()) {
-        return;
-    }
-
-    problem G = std::move(reduced2);
 
     // Temporary sample IDs are positions in this unchanged parent graph.
     // Recursive contraction/filtering preserves its input ID namespace.
