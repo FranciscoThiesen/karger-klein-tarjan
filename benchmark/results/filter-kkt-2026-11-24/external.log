@@ -1,0 +1,54 @@
+gnm_r2_u24  n=1000000 m=2000000 m/n=2 weights=u24 order=shuffled forest_edges=980843 (generated in 0.0418595 s)
+  fkkt                   median     19.152 ms   min     18.956 ms       9.58 ns/edge
+  kruskal_radix          median     26.089 ms   min     26.012 ms      13.04 ns/edge     1.36x fkkt
+  pbbs_serial            median    126.531 ms   min    126.193 ms      63.27 ns/edge     6.61x fkkt
+  parlay_filter          median    322.979 ms   min    320.079 ms     161.49 ns/edge    16.86x fkkt
+  filter_kruskal         median     99.465 ms   min     99.398 ms      49.73 ns/edge     5.19x fkkt
+  kruskal_std            median    118.454 ms   min    118.340 ms      59.23 ns/edge     6.19x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=2000000 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+gnm_r8_u24  n=1000000 m=8000000 m/n=8 weights=u24 order=shuffled forest_edges=999999 (generated in 0.0748693 s)
+  fkkt                   median     37.585 ms   min     36.475 ms       4.70 ns/edge
+  kruskal_radix          median     58.752 ms   min     58.693 ms       7.34 ns/edge     1.56x fkkt
+  pbbs_serial            median    260.812 ms   min    260.293 ms      32.60 ns/edge     6.94x fkkt
+  parlay_filter          median    431.954 ms   min    429.471 ms      53.99 ns/edge    11.49x fkkt
+  filter_kruskal         median    157.954 ms   min    157.176 ms      19.74 ns/edge     4.20x fkkt
+  kruskal_std            median    465.021 ms   min    464.748 ms      58.13 ns/edge    12.37x fkkt
+  fkkt stats: calls=3 filter_rounds=2 depth=2 light=2263614 reserve=0 (kept 0, finished 0) core_edges=12643 heavy=5872159 giant_hits=5723743 component_hits=0 label_hits=0 survivors=148416 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.34 select 4.93 core 18.36 reserve 0.00 label 1.45 sample 0.00 filter 10.76 residual 0.63
+gnm_r32_u24  n=1000000 m=32000000 m/n=32 weights=u24 order=shuffled forest_edges=999999 (generated in 0.340716 s)
+  fkkt                   median     61.240 ms   min     61.178 ms       1.91 ns/edge
+  kruskal_radix          median    141.699 ms   min    141.495 ms       4.43 ns/edge     2.31x fkkt
+  pbbs_serial            median    783.980 ms   min    783.492 ms      24.50 ns/edge    12.80x fkkt
+  parlay_filter          median    796.780 ms   min    793.539 ms      24.90 ns/edge    13.01x fkkt
+  filter_kruskal         median    335.098 ms   min    334.464 ms      10.47 ns/edge     5.47x fkkt
+  kruskal_std            median   1901.726 ms   min   1900.265 ms      59.43 ns/edge    31.05x fkkt
+  fkkt stats: calls=1 filter_rounds=1 depth=0 light=2211875 reserve=6698143 (kept 167128, finished 1) core_edges=0 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.37 select 27.27 core 18.18 reserve 15.32 label 0.00 sample 0.00 filter 0.00 residual 0.00
+rmat_r16_u24  n=1048576 m=16777216 m/n=16 weights=u24 order=shuffled forest_edges=645702 (generated in 2.9691 s)
+  fkkt                   median     64.257 ms   min     61.519 ms       3.83 ns/edge
+  kruskal_radix          median     94.983 ms   min     94.060 ms       5.66 ns/edge     1.48x fkkt
+  pbbs_serial            median    338.493 ms   min    338.327 ms      20.18 ns/edge     5.27x fkkt
+  parlay_filter          median    514.304 ms   min    512.923 ms      30.65 ns/edge     8.00x fkkt
+  filter_kruskal         median    175.744 ms   min    175.125 ms      10.48 ns/edge     2.74x fkkt
+  kruskal_std            median    975.215 ms   min    974.929 ms      58.13 ns/edge    15.18x fkkt
+  fkkt stats: calls=2 filter_rounds=1 depth=1 light=2399623 reserve=0 (kept 0, finished 0) core_edges=811434 heavy=14377593 giant_hits=13566159 component_hits=0 label_hits=0 survivors=811434 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.37 select 10.33 core 14.22 reserve 0.00 label 5.34 sample 0.00 filter 23.30 residual 7.87
+grid4_u24  n=1000000 m=1998000 m/n=1.998 weights=u24 order=shuffled forest_edges=999999 (generated in 0.0152506 s)
+  fkkt                   median     19.081 ms   min     19.050 ms       9.55 ns/edge
+  kruskal_radix          median     28.492 ms   min     28.390 ms      14.26 ns/edge     1.49x fkkt
+  pbbs_serial            median    128.131 ms   min    128.082 ms      64.13 ns/edge     6.72x fkkt
+  parlay_filter          median    293.051 ms   min    292.777 ms     146.67 ns/edge    15.36x fkkt
+  filter_kruskal         median    101.636 ms   min    101.231 ms      50.87 ns/edge     5.33x fkkt
+  kruskal_std            median    119.910 ms   min    119.568 ms      60.01 ns/edge     6.28x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=1998000 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+knn16_u24  n=1000000 m=8878767 m/n=8.87877 weights=u24 order=shuffled forest_edges=999999 (generated in 1.46096 s)
+  fkkt                   median     38.861 ms   min     38.546 ms       4.38 ns/edge
+  kruskal_radix          median     60.718 ms   min     60.443 ms       6.84 ns/edge     1.56x fkkt
+  pbbs_serial            median    276.758 ms   min    276.347 ms      31.17 ns/edge     7.12x fkkt
+  parlay_filter          median    416.771 ms   min    414.592 ms      46.94 ns/edge    10.72x fkkt
+  filter_kruskal         median    168.419 ms   min    168.350 ms      18.97 ns/edge     4.33x fkkt
+  kruskal_std            median    516.879 ms   min    516.157 ms      58.22 ns/edge    13.30x fkkt
+  fkkt stats: calls=3 filter_rounds=2 depth=2 light=2269585 reserve=26373 (kept 0, finished 0) core_edges=10398 heavy=6716758 giant_hits=6598779 component_hits=5 label_hits=0 survivors=117974 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.34 select 5.47 core 19.17 reserve 0.00 label 1.40 sample 0.00 filter 11.73 residual 0.41

@@ -1,0 +1,115 @@
+{
+  "started": "2026-11-24T20:14:24-08:00",
+  "revision": "4fe3b5aae7608c6e7c1eaa58b86ac513c1c7deff",
+  "working_tree_dirty": true,
+  "machine": "Apple M3 Max",
+  "memory_bytes": "137438953472",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "compiler": [
+    "Apple clang version 15.0.0 (clang-1500.3.9.4)"
+  ],
+  "flags": "-std=c++17 -O3 -march=native (Makefile CXXFLAGS)",
+  "suites": {
+    "families": {
+      "binary": "fkkt_bench",
+      "repetitions": 7,
+      "seconds": 397.8,
+      "commands": [
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 2 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r2 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 4 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r4 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 8 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r8 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 32 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r32 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 64 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r64 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family rmat --n 1000000 --ratio 8 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label rmat_r8 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family rmat --n 1000000 --ratio 16 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label rmat_r16 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family rmat --n 1000000 --ratio 32 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label rmat_r32 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family grid --n 1000000 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label grid4 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family grid --n 1000000 --weights u31 --no-relabel --order asis --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label grid4_natural_order --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family grid8 --n 1000000 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label grid8 --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family knn --n 1000000 --k 10 --clusters 0 --weights distance --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label knn10_distance --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family knn --n 1000000 --k 32 --clusters 0 --weights distance --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label knn32_distance --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family knn --n 1000000 --k 16 --clusters 200 --weights distance --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label knn16_clustered_distance --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 8 --weights perm --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r8_permutation_weights --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights small --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16_tied_weights --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights exp --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16_heavy_tailed_weights --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights vertexmax --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16_vertexmax_weights --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights u31 --order byweight --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16_sorted_by_weight --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights u31 --order byweightdesc --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16_sorted_by_weight_descending --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights u31 --order bysource --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 7 --label gnm_r16_sorted_by_source --csv benchmark/results/filter-kkt-2026-11-24/families.csv --stats"
+      ]
+    },
+    "scale": {
+      "binary": "fkkt_bench",
+      "repetitions": 5,
+      "seconds": 312.3,
+      "commands": [
+        "bin/fkkt_bench --family gnm --n 16000000 --ratio 2 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,boruvka --reps 5 --label gnm_n16M_r2 --csv benchmark/results/filter-kkt-2026-11-24/scale.csv --stats",
+        "bin/fkkt_bench --family gnm --n 16000000 --ratio 8 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,boruvka --reps 5 --label gnm_n16M_r8 --csv benchmark/results/filter-kkt-2026-11-24/scale.csv --stats",
+        "bin/fkkt_bench --family gnm --n 4000000 --ratio 32 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,boruvka --reps 5 --label gnm_n4M_r32 --csv benchmark/results/filter-kkt-2026-11-24/scale.csv --stats",
+        "bin/fkkt_bench --family rmat --n 16000000 --ratio 8 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,boruvka --reps 5 --label rmat_n16M_r8 --csv benchmark/results/filter-kkt-2026-11-24/scale.csv --stats",
+        "bin/fkkt_bench --family grid --n 16000000 --weights u31 --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,boruvka --reps 5 --label grid4_n16M --csv benchmark/results/filter-kkt-2026-11-24/scale.csv --stats"
+      ]
+    },
+    "small": {
+      "binary": "fkkt_bench",
+      "repetitions": 15,
+      "seconds": 18.1,
+      "commands": [
+        "bin/fkkt_bench --family gnm --n 10000 --ratio 8 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 15 --label gnm_n10K_r8 --csv benchmark/results/filter-kkt-2026-11-24/small.csv --stats",
+        "bin/fkkt_bench --family gnm --n 100000 --ratio 8 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 15 --label gnm_n100K_r8 --csv benchmark/results/filter-kkt-2026-11-24/small.csv --stats",
+        "bin/fkkt_bench --family gnm --n 250000 --ratio 32 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 15 --label gnm_n250K_r32 --csv benchmark/results/filter-kkt-2026-11-24/small.csv --stats",
+        "bin/fkkt_bench --family gnm --n 100000 --ratio 2 --weights u31 --order shuffled --algos fkkt,fkkt_core,kruskal_radix,filter_kruskal_radix,filter_kruskal,kruskal_std,prim,boruvka --reps 15 --label gnm_n100K_r2 --csv benchmark/results/filter-kkt-2026-11-24/small.csv --stats"
+      ]
+    },
+    "external": {
+      "binary": "fkkt_bench_ext",
+      "repetitions": 5,
+      "seconds": 62.1,
+      "commands": [
+        "bin/fkkt_bench_ext --family gnm --n 1000000 --ratio 2 --weights u24 --order shuffled --algos fkkt,kruskal_radix,pbbs_serial,parlay_filter,filter_kruskal,kruskal_std --reps 5 --label gnm_r2_u24 --csv benchmark/results/filter-kkt-2026-11-24/external.csv --stats",
+        "bin/fkkt_bench_ext --family gnm --n 1000000 --ratio 8 --weights u24 --order shuffled --algos fkkt,kruskal_radix,pbbs_serial,parlay_filter,filter_kruskal,kruskal_std --reps 5 --label gnm_r8_u24 --csv benchmark/results/filter-kkt-2026-11-24/external.csv --stats",
+        "bin/fkkt_bench_ext --family gnm --n 1000000 --ratio 32 --weights u24 --order shuffled --algos fkkt,kruskal_radix,pbbs_serial,parlay_filter,filter_kruskal,kruskal_std --reps 5 --label gnm_r32_u24 --csv benchmark/results/filter-kkt-2026-11-24/external.csv --stats",
+        "bin/fkkt_bench_ext --family rmat --n 1000000 --ratio 16 --weights u24 --algos fkkt,kruskal_radix,pbbs_serial,parlay_filter,filter_kruskal,kruskal_std --reps 5 --label rmat_r16_u24 --csv benchmark/results/filter-kkt-2026-11-24/external.csv --stats",
+        "bin/fkkt_bench_ext --family grid --n 1000000 --weights u24 --algos fkkt,kruskal_radix,pbbs_serial,parlay_filter,filter_kruskal,kruskal_std --reps 5 --label grid4_u24 --csv benchmark/results/filter-kkt-2026-11-24/external.csv --stats",
+        "bin/fkkt_bench_ext --family knn --n 1000000 --k 16 --clusters 0 --weights u24 --algos fkkt,kruskal_radix,pbbs_serial,parlay_filter,filter_kruskal,kruskal_std --reps 5 --label knn16_u24 --csv benchmark/results/filter-kkt-2026-11-24/external.csv --stats"
+      ]
+    },
+    "repo": {
+      "binary": "fkkt_bench",
+      "repetitions": 5,
+      "seconds": 59.7,
+      "commands": [
+        "bin/fkkt_bench --family fixture --fixture random_4 --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label random_4 --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture random_32 --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label random_32 --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture random_128 --n 65536 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label random_128 --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture hub --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label hub --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture grid --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label grid --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture geometric_grid --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label geometric_grid --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture clustered --n 65536 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label clustered --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture complete --n 4096 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label complete --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture planted_tree --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label planted_tree --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture preferential_attachment --n 65536 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label preferential_attachment --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture small_world --n 65536 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim,repo_boruvka --reps 5 --label small_world --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture random_tree --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim --reps 5 --label random_tree --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats",
+        "bin/fkkt_bench --family fixture --fixture hierarchical_path --n 262144 --algos fkkt,kruskal_radix,repo_kkt,repo_kruskal,repo_prim --reps 5 --label hierarchical_path --csv benchmark/results/filter-kkt-2026-11-24/repo.csv --stats"
+      ]
+    },
+    "ablation": {
+      "binary": "fkkt_bench",
+      "repetitions": 7,
+      "seconds": 64.7,
+      "commands": [
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 8 --weights u31 --order shuffled --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label gnm_r8 --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 32 --weights u31 --order shuffled --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label gnm_r32 --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family gnm --n 250000 --ratio 128 --weights u31 --order shuffled --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label gnm_r128_n250K --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family rmat --n 1000000 --ratio 32 --weights u31 --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label rmat_r32 --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family knn --n 1000000 --k 16 --clusters 200 --weights distance --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label knn16_clustered_distance --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family knn --n 500000 --k 64 --clusters 100 --weights distance --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label knn64_clustered_distance_n500K --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family gnm --n 1000000 --ratio 16 --weights vertexmax --order shuffled --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label gnm_r16_vertexmax_weights --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats",
+        "bin/fkkt_bench --family gnm --n 250000 --ratio 256 --weights vertexmax --order shuffled --algos fkkt,fkkt_core,fkkt_noreserve,fkkt_sampling,kruskal_radix --reps 7 --label gnm_r256_vertexmax_weights_n250K --csv benchmark/results/filter-kkt-2026-11-24/ablation.csv --stats"
+      ]
+    }
+  },
+  "finished": "2026-11-24T20:29:39-08:00"
+}

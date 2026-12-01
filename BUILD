@@ -21,6 +21,17 @@ cc_test(
 )
 
 cc_test(
+    name = "filter_kkt_test",
+    srcs = ["test/filter_kkt_test.cpp"],
+    copts = ["-std=c++17"],
+    deps = [
+        "//benchmark:fixtures",
+        "//filter_kkt:filter_kkt",
+        "//kruskal:kruskal",
+    ],
+)
+
+cc_test(
     name = "regression_test",
     srcs = ["test/regression_test.cpp"],
     copts = ["-std=c++17"],

@@ -13,6 +13,36 @@ The objectives of this projects are the following:
 and it simplifies the design/analysis of the algorithm.
 2. We are at all times dealing with __undirected graphs__!!
 
+### Filter-KKT: a fast algorithm in KKT's outline
+
+[`filter_kkt/filter_kkt.hpp`](filter_kkt/filter_kkt.hpp) is a header-only minimum
+spanning forest algorithm that keeps KKT's outline (contract, sample, discard by
+the cycle property, recurse) and replaces each step with a cheaper one: Kruskal
+on the lightest edges as the contraction and the sample, a bit table of the
+largest component as the filter, and a bucketed radix Kruskal underneath.
+[`docs/filter-kkt.md`](docs/filter-kkt.md) describes it, including a per-edge
+form of the sampling lemma and why KKT's uniform sample did not pay in practice.
+
+```cpp
+#include "filter_kkt/filter_kkt.hpp"
+std::vector<int> ids = fkkt::minimum_spanning_forest(n, edges);   // (from, to, cost, id) tuples
+```
+
+In the [24 November 2026 campaign](benchmark/results/filter-kkt-2026-11-24/README.md)
+(single thread, Apple M3 Max, 32-bit integer weights) it was:
+
+- 1.2 to 3.9 times faster than a tuned radix-sort Kruskal on 26 of 27 graphs
+  with one to 17 million vertices, and 10% slower on one adversarial input;
+- 5 to 13 times faster than the PBBS serial minimum-spanning-forest code;
+- 4.5 to 122 times faster than this repository's KKT on 13 of its fixtures,
+  and 1.6 times faster on a star.
+
+```bash
+make -j8 fkkt-test                         # certified fixtures and a randomized stress test
+make -j8 fkkt-bench fkkt-bench-external    # the second target downloads PBBS and ParlayLib
+./bin/fkkt_bench --family gnm --n 1000000 --ratio 8 --stats
+```
+
 ### How to build the project
 
 For a dependency-free C++17 build and correctness tests, run:

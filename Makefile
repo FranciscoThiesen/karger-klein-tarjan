@@ -32,7 +32,7 @@ OBJS = $(SRCS:%.cpp=$(BUILD_DIR)/%.o)
 # Headers
 HDRS = $(wildcard */*.hpp)
 
-.PHONY: all clean test benchmark scaling-benchmark diverse-benchmark work-sweep shape-work common-work mst-search mst-search-large-stack debug
+.PHONY: all clean test benchmark scaling-benchmark diverse-benchmark work-sweep shape-work common-work mst-search mst-search-large-stack debug fkkt-test fkkt-bench fkkt-bench-external
 
 all: $(BIN_DIR)/test_runner $(BIN_DIR)/regression_runner
 
@@ -187,11 +187,68 @@ $(BIN_DIR)/benchmark: benchmark/mst_benchmark.cpp $(OBJS)
 debug:
 	$(MAKE) CXXFLAGS="$(DEBUG_FLAGS)" BUILD_DIR="$(BUILD_DIR)/debug" BIN_DIR="$(BIN_DIR)/debug" all
 
-test: $(BIN_DIR)/test_runner $(BIN_DIR)/regression_runner $(BIN_DIR)/contraction_runner $(BIN_DIR)/certificate_test
+test: $(BIN_DIR)/test_runner $(BIN_DIR)/regression_runner $(BIN_DIR)/contraction_runner $(BIN_DIR)/certificate_test fkkt-test
 	$(BIN_DIR)/test_runner
 	$(BIN_DIR)/regression_runner
 	$(BIN_DIR)/contraction_runner
 	$(BIN_DIR)/certificate_test
+
+# ---- Filter-KKT (filter_kkt/filter_kkt.hpp, header-only) ---------------------
+
+FKKT_HDRS = filter_kkt/filter_kkt.hpp common/edge.hpp
+FKKT_FIXTURES = benchmark/graph_fixtures.hpp benchmark/extended_graph_fixtures.hpp benchmark/common_graph_fixtures.hpp
+FKKT_BENCH_SRCS = benchmark/fkkt_bench.cpp benchmark/fkkt_repo_adapters.cpp
+FKKT_BENCH_DEPS = $(FKKT_BENCH_SRCS) benchmark/fkkt_repo_adapters.hpp benchmark/fkkt_graphs.hpp benchmark/strong_baselines.hpp $(FKKT_FIXTURES) $(FKKT_HDRS) $(OBJS)
+
+# Certified-fixture test (exact edge sets) and a randomized stress test
+# (ties, negative weights, disconnected inputs, every internal path forced).
+fkkt-test: $(BIN_DIR)/filter_kkt_test $(BIN_DIR)/fkkt_stress
+	$(BIN_DIR)/filter_kkt_test
+	$(BIN_DIR)/fkkt_stress 200
+
+$(BIN_DIR)/filter_kkt_test: test/filter_kkt_test.cpp $(FKKT_HDRS) $(FKKT_FIXTURES) benchmark/mst_certificate.hpp $(BUILD_DIR)/kruskal/kruskal.o $(BUILD_DIR)/union_find/union_find.o
+	@mkdir -p $(BIN_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -I. $(filter %.cpp %.o,$^) $(LDFLAGS) -o $@
+
+$(BIN_DIR)/fkkt_stress: benchmark/fkkt_stress.cpp benchmark/fkkt_graphs.hpp $(FKKT_HDRS)
+	@mkdir -p $(BIN_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -I. $< $(LDFLAGS) -o $@
+
+# Benchmark harness: Filter-KKT, tuned baselines and the repository's solvers.
+fkkt-bench: $(BIN_DIR)/fkkt_bench
+
+$(BIN_DIR)/fkkt_bench: $(FKKT_BENCH_DEPS)
+	@mkdir -p $(BIN_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -I. -Ibenchmark $(filter %.cpp %.o,$^) $(LDFLAGS) -o $@
+
+# The same harness plus third-party codes (PBBS serial MST, ParlayLib
+# filter-Kruskal). benchmark/external/fetch.sh downloads them at pinned
+# revisions into $(BUILD_DIR)/external; nothing third-party is tracked here.
+EXTERNAL_DIR = .build/external/pbbsbench
+EXTERNAL_OBJ = $(BUILD_DIR)/external/obj
+EXTERNAL_CXXFLAGS = -std=c++17 -O3 -march=native -DNDEBUG -DPARLAY_SEQUENTIAL -w
+
+fkkt-bench-external: $(BIN_DIR)/fkkt_bench_ext
+
+$(EXTERNAL_DIR)/.fetched: benchmark/external/fetch.sh
+	./benchmark/external/fetch.sh
+	@touch $@
+
+$(EXTERNAL_OBJ)/pbbs_serial_mst.o: $(EXTERNAL_DIR)/.fetched
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(EXTERNAL_CXXFLAGS) -I$(EXTERNAL_DIR) -c $(EXTERNAL_DIR)/benchmarks/minSpanningForest/bench/serialMST.C -o $@
+
+$(EXTERNAL_OBJ)/pbbs_adapter.o: benchmark/external/pbbs_adapter.cpp benchmark/external/external_baselines.hpp $(EXTERNAL_DIR)/.fetched
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(EXTERNAL_CXXFLAGS) -I. -I$(EXTERNAL_DIR) -c $< -o $@
+
+$(EXTERNAL_OBJ)/parlay_adapter.o: benchmark/external/parlay_adapter.cpp benchmark/external/external_baselines.hpp $(EXTERNAL_DIR)/.fetched
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(EXTERNAL_CXXFLAGS) -I. -I$(EXTERNAL_DIR)/parlaylib/include -I$(EXTERNAL_DIR)/parlaylib/examples -c $< -o $@
+
+$(BIN_DIR)/fkkt_bench_ext: $(FKKT_BENCH_DEPS) $(EXTERNAL_OBJ)/pbbs_serial_mst.o $(EXTERNAL_OBJ)/pbbs_adapter.o $(EXTERNAL_OBJ)/parlay_adapter.o
+	@mkdir -p $(BIN_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -I. -Ibenchmark -DFKKT_EXTERNAL_BASELINES $(filter %.cpp %.o,$^) $(LDFLAGS) -o $@
 
 clean:
 	rm -rf $(BUILD_DIR) $(BIN_DIR)

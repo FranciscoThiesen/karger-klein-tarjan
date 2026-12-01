@@ -1,0 +1,44 @@
+gnm_n10K_r8  n=10000 m=80000 m/n=8 weights=u31 order=shuffled forest_edges=9999 (generated in 0.000388875 s)
+  fkkt                   median      0.369 ms   min      0.354 ms       4.61 ns/edge
+  fkkt_core              median      0.346 ms   min      0.339 ms       4.33 ns/edge     0.94x fkkt
+  kruskal_radix          median      0.529 ms   min      0.508 ms       6.62 ns/edge     1.43x fkkt
+  filter_kruskal_radix   median      0.864 ms   min      0.855 ms      10.80 ns/edge     2.34x fkkt
+  filter_kruskal         median      1.222 ms   min      1.201 ms      15.27 ns/edge     3.31x fkkt
+  kruskal_std            median      3.266 ms   min      3.233 ms      40.82 ns/edge     8.85x fkkt
+  prim                   median      1.538 ms   min      1.490 ms      19.22 ns/edge     4.17x fkkt
+  boruvka                median      1.170 ms   min      1.156 ms      14.63 ns/edge     3.17x fkkt
+  fkkt stats: calls=2 filter_rounds=1 depth=1 light=23299 reserve=0 (kept 0, finished 0) core_edges=1135 heavy=56701 giant_hits=55566 component_hits=0 label_hits=0 survivors=1135 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.02 select 0.05 core 0.19 reserve 0.00 label 0.05 sample 0.00 filter 0.05 residual 0.01
+gnm_n100K_r8  n=100000 m=800000 m/n=8 weights=u31 order=shuffled forest_edges=99999 (generated in 0.00488537 s)
+  fkkt                   median      3.375 ms   min      3.357 ms       4.22 ns/edge
+  fkkt_core              median      3.913 ms   min      3.835 ms       4.89 ns/edge     1.16x fkkt
+  kruskal_radix          median      6.093 ms   min      6.050 ms       7.62 ns/edge     1.81x fkkt
+  filter_kruskal_radix   median      9.716 ms   min      9.680 ms      12.14 ns/edge     2.88x fkkt
+  filter_kruskal         median     13.043 ms   min     12.991 ms      16.30 ns/edge     3.86x fkkt
+  kruskal_std            median     40.132 ms   min     40.076 ms      50.17 ns/edge    11.89x fkkt
+  prim                   median     20.850 ms   min     20.660 ms      26.06 ns/edge     6.18x fkkt
+  boruvka                median     15.448 ms   min     15.396 ms      19.31 ns/edge     4.58x fkkt
+  fkkt stats: calls=2 filter_rounds=1 depth=1 light=225366 reserve=0 (kept 0, finished 0) core_edges=12886 heavy=574634 giant_hits=561748 component_hits=0 label_hits=0 survivors=12886 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.23 select 0.49 core 1.87 reserve 0.00 label 0.20 sample 0.00 filter 0.55 residual 0.07
+gnm_n250K_r32  n=250000 m=8000000 m/n=32 weights=u31 order=shuffled forest_edges=249999 (generated in 0.0762617 s)
+  fkkt                   median     14.966 ms   min     14.899 ms       1.87 ns/edge
+  fkkt_core              median     20.735 ms   min     20.173 ms       2.59 ns/edge     1.39x fkkt
+  kruskal_radix          median     44.352 ms   min     43.914 ms       5.54 ns/edge     2.96x fkkt
+  filter_kruskal_radix   median     63.549 ms   min     63.196 ms       7.94 ns/edge     4.25x fkkt
+  filter_kruskal         median     72.132 ms   min     71.808 ms       9.02 ns/edge     4.82x fkkt
+  kruskal_std            median    435.744 ms   min    434.755 ms      54.47 ns/edge    29.12x fkkt
+  prim                   median    171.550 ms   min    169.904 ms      21.44 ns/edge    11.46x fkkt
+  boruvka                median    139.165 ms   min    134.655 ms      17.40 ns/edge     9.30x fkkt
+  fkkt stats: calls=1 filter_rounds=1 depth=0 light=549059 reserve=1515719 (kept 40043, finished 1) core_edges=0 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.34 select 6.84 core 4.74 reserve 3.23 label 0.00 sample 0.00 filter 0.00 residual 0.00
+gnm_n100K_r2  n=100000 m=200000 m/n=2 weights=u31 order=shuffled forest_edges=98075 (generated in 0.00130554 s)
+  fkkt                   median      1.913 ms   min      1.880 ms       9.57 ns/edge
+  fkkt_core              median      1.897 ms   min      1.861 ms       9.49 ns/edge     0.99x fkkt
+  kruskal_radix          median      2.632 ms   min      2.614 ms      13.16 ns/edge     1.38x fkkt
+  filter_kruskal_radix   median      5.291 ms   min      5.244 ms      26.45 ns/edge     2.77x fkkt
+  filter_kruskal         median      8.551 ms   min      8.512 ms      42.76 ns/edge     4.47x fkkt
+  kruskal_std            median     10.176 ms   min     10.137 ms      50.88 ns/edge     5.32x fkkt
+  prim                   median      9.981 ms   min      9.911 ms      49.91 ns/edge     5.22x fkkt
+  boruvka                median      5.958 ms   min      5.919 ms      29.79 ns/edge     3.11x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=200000 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00

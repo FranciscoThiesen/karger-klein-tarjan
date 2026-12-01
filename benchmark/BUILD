@@ -7,6 +7,40 @@ cc_library(
 )
 
 cc_library(
+    name = "fkkt_graphs",
+    hdrs = ["fkkt_graphs.hpp"],
+    deps = ["//common:edge"],
+    visibility = ["//visibility:public"],
+)
+
+# Randomized correctness stress for Filter-KKT.
+cc_test(
+    name = "fkkt_stress",
+    srcs = ["fkkt_stress.cpp"],
+    args = ["200"],
+    copts = ["-std=c++17"],
+    deps = [":fkkt_graphs", "//common:edge", "//filter_kkt:filter_kkt"],
+)
+
+# Filter-KKT against tuned baselines and the repository's original solvers.
+cc_binary(
+    name = "fkkt_bench",
+    srcs = ["fkkt_bench.cpp", "fkkt_repo_adapters.cpp", "fkkt_repo_adapters.hpp", "strong_baselines.hpp"],
+    copts = ["-std=c++17"],
+    deps = [
+        ":fixtures",
+        ":fkkt_graphs",
+        "//boruvka:boruvka",
+        "//common:edge",
+        "//filter_kkt:filter_kkt",
+        "//kkt:kkt",
+        "//kruskal:kruskal",
+        "//prim:prim",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
     name = "work_metrics",
     hdrs = ["work_metrics.hpp"],
     deps = ["//common:work_stats"],

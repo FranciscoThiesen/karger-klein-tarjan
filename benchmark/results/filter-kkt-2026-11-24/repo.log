@@ -1,0 +1,115 @@
+random_4  n=262144 m=1048576 m/n=4 weights=fixture order=fixture forest_edges=262143 (generated in 0.165121 s)
+  fkkt                   median      9.638 ms   min      9.544 ms       9.19 ns/edge
+  kruskal_radix          median     15.529 ms   min     15.424 ms      14.81 ns/edge     1.61x fkkt
+  repo_kkt               median     96.826 ms   min     95.681 ms      92.34 ns/edge    10.05x fkkt
+  repo_kruskal           median     63.219 ms   min     63.092 ms      60.29 ns/edge     6.56x fkkt
+  repo_prim              median    269.916 ms   min    266.982 ms     257.41 ns/edge    28.00x fkkt
+  repo_boruvka           median    125.919 ms   min    125.063 ms     120.09 ns/edge    13.06x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=1048576 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+random_32  n=262144 m=8388608 m/n=32 weights=fixture order=fixture forest_edges=262143 (generated in 2.908 s)
+  fkkt                   median     17.143 ms   min     16.236 ms       2.04 ns/edge
+  kruskal_radix          median     75.715 ms   min     75.399 ms       9.03 ns/edge     4.42x fkkt
+  repo_kkt               median   1513.982 ms   min   1426.485 ms     180.48 ns/edge    88.31x fkkt
+  repo_kruskal           median    535.989 ms   min    535.730 ms      63.89 ns/edge    31.27x fkkt
+  repo_prim              median    773.248 ms   min    752.217 ms      92.18 ns/edge    45.10x fkkt
+  repo_boruvka           median    332.729 ms   min    326.469 ms      39.66 ns/edge    19.41x fkkt
+  fkkt stats: calls=1 filter_rounds=1 depth=0 light=606469 reserve=1566120 (kept 32181, finished 1) core_edges=0 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.34 select 7.12 core 5.80 reserve 3.79 label 0.00 sample 0.00 filter 0.00 residual 0.00
+random_128  n=65536 m=8388608 m/n=128 weights=fixture order=fixture forest_edges=65535 (generated in 2.83973 s)
+  fkkt                   median      9.470 ms   min      9.271 ms       1.13 ns/edge
+  kruskal_radix          median     69.765 ms   min     69.626 ms       8.32 ns/edge     7.37x fkkt
+  repo_kkt               median   1158.001 ms   min   1107.730 ms     138.04 ns/edge   122.28x fkkt
+  repo_kruskal           median    532.352 ms   min    531.245 ms      63.46 ns/edge    56.21x fkkt
+  repo_prim              median    307.540 ms   min    298.519 ms      36.66 ns/edge    32.47x fkkt
+  repo_boruvka           median    172.712 ms   min    171.101 ms      20.59 ns/edge    18.24x fkkt
+  fkkt stats: calls=1 filter_rounds=1 depth=0 light=143348 reserve=356562 (kept 9212, finished 1) core_edges=0 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.36 select 7.33 core 1.37 reserve 0.59 label 0.00 sample 0.00 filter 0.00 residual 0.00
+hub  n=262144 m=1048576 m/n=4 weights=fixture order=fixture forest_edges=262143 (generated in 0.199048 s)
+  fkkt                   median     10.663 ms   min      9.811 ms      10.17 ns/edge
+  kruskal_radix          median     16.428 ms   min     16.046 ms      15.67 ns/edge     1.54x fkkt
+  repo_kkt               median     48.064 ms   min     47.334 ms      45.84 ns/edge     4.51x fkkt
+  repo_kruskal           median     62.996 ms   min     62.669 ms      60.08 ns/edge     5.91x fkkt
+  repo_prim              median    274.469 ms   min    269.156 ms     261.75 ns/edge    25.74x fkkt
+  repo_boruvka           median     85.664 ms   min     84.695 ms      81.70 ns/edge     8.03x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=1048576 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+grid  n=262144 m=523264 m/n=1.99609 weights=fixture order=fixture forest_edges=262143 (generated in 0.0256515 s)
+  fkkt                   median      6.069 ms   min      5.907 ms      11.60 ns/edge
+  kruskal_radix          median      9.284 ms   min      9.277 ms      17.74 ns/edge     1.53x fkkt
+  repo_kkt               median     41.147 ms   min     40.910 ms      78.63 ns/edge     6.78x fkkt
+  repo_kruskal           median     32.123 ms   min     32.070 ms      61.39 ns/edge     5.29x fkkt
+  repo_prim              median    108.010 ms   min    106.836 ms     206.42 ns/edge    17.80x fkkt
+  repo_boruvka           median    121.007 ms   min    119.066 ms     231.25 ns/edge    19.94x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=523264 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+geometric_grid  n=262144 m=1045506 m/n=3.98829 weights=fixture order=fixture forest_edges=262143 (generated in 0.12732 s)
+  fkkt                   median      9.429 ms   min      9.125 ms       9.02 ns/edge
+  kruskal_radix          median     14.777 ms   min     14.684 ms      14.13 ns/edge     1.57x fkkt
+  repo_kkt               median     66.016 ms   min     65.243 ms      63.14 ns/edge     7.00x fkkt
+  repo_kruskal           median     63.850 ms   min     63.766 ms      61.07 ns/edge     6.77x fkkt
+  repo_prim              median    193.144 ms   min    191.857 ms     184.74 ns/edge    20.49x fkkt
+  repo_boruvka           median    144.466 ms   min    142.966 ms     138.18 ns/edge    15.32x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=1045506 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+clustered  n=65536 m=1048591 m/n=16.0002 weights=fixture order=fixture forest_edges=65535 (generated in 0.18891 s)
+  fkkt                   median      4.526 ms   min      4.421 ms       4.32 ns/edge
+  kruskal_radix          median     11.890 ms   min     11.793 ms      11.34 ns/edge     2.63x fkkt
+  repo_kkt               median     53.369 ms   min     52.783 ms      50.90 ns/edge    11.79x fkkt
+  repo_kruskal           median     59.658 ms   min     59.609 ms      56.89 ns/edge    13.18x fkkt
+  repo_prim              median     79.847 ms   min     79.356 ms      76.15 ns/edge    17.64x fkkt
+  repo_boruvka           median     40.118 ms   min     39.796 ms      38.26 ns/edge     8.86x fkkt
+  fkkt stats: calls=2 filter_rounds=1 depth=1 light=143594 reserve=348728 (kept 8944, finished 0) core_edges=15 heavy=556269 giant_hits=556254 component_hits=0 label_hits=0 survivors=15 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.32 select 0.90 core 1.16 reserve 0.82 label 0.12 sample 0.00 filter 1.17 residual 0.00
+complete  n=4096 m=8386560 m/n=2047.5 weights=fixture order=fixture forest_edges=4095 (generated in 0.45486 s)
+  fkkt                   median     15.756 ms   min     15.063 ms       1.88 ns/edge
+  kruskal_radix          median     65.354 ms   min     65.244 ms       7.79 ns/edge     4.15x fkkt
+  repo_kkt               median    624.485 ms   min    620.466 ms      74.46 ns/edge    39.64x fkkt
+  repo_kruskal           median    538.226 ms   min    537.045 ms      64.18 ns/edge    34.16x fkkt
+  repo_prim              median     95.909 ms   min     95.670 ms      11.44 ns/edge     6.09x fkkt
+  repo_boruvka           median     74.322 ms   min     74.048 ms       8.86 ns/edge     4.72x fkkt
+  fkkt stats: calls=3 filter_rounds=2 depth=2 light=7493 reserve=20866 (kept 0, finished 0) core_edges=32732 heavy=9005786 giant_hits=8346334 component_hits=1 label_hits=0 survivors=659451 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.35 select 7.09 core 0.07 reserve 0.00 label 0.09 sample 0.00 filter 6.95 residual 1.18
+planted_tree  n=262144 m=1048576 m/n=4 weights=fixture order=fixture forest_edges=262143 (generated in 0.132952 s)
+  fkkt                   median      6.537 ms   min      5.192 ms       6.23 ns/edge
+  kruskal_radix          median     11.275 ms   min     11.191 ms      10.75 ns/edge     1.72x fkkt
+  repo_kkt               median     94.563 ms   min     93.364 ms      90.18 ns/edge    14.47x fkkt
+  repo_kruskal           median     63.014 ms   min     62.120 ms      60.09 ns/edge     9.64x fkkt
+  repo_prim              median    275.393 ms   min    271.578 ms     262.64 ns/edge    42.13x fkkt
+  repo_boruvka           median    123.481 ms   min    123.302 ms     117.76 ns/edge    18.89x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=1048576 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+preferential_attachment  n=65536 m=262134 m/n=3.99985 weights=fixture order=fixture forest_edges=65535 (generated in 0.0135567 s)
+  fkkt                   median      2.239 ms   min      2.215 ms       8.54 ns/edge
+  kruskal_radix          median      3.103 ms   min      3.085 ms      11.84 ns/edge     1.39x fkkt
+  repo_kkt               median     14.990 ms   min     14.975 ms      57.18 ns/edge     6.70x fkkt
+  repo_kruskal           median     14.237 ms   min     14.119 ms      54.31 ns/edge     6.36x fkkt
+  repo_prim              median     49.277 ms   min     48.636 ms     187.99 ns/edge    22.01x fkkt
+  repo_boruvka           median     20.307 ms   min     20.125 ms      77.47 ns/edge     9.07x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=262134 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+small_world  n=65536 m=262144 m/n=4 weights=fixture order=fixture forest_edges=65535 (generated in 0.0115769 s)
+  fkkt                   median      1.982 ms   min      1.956 ms       7.56 ns/edge
+  kruskal_radix          median      3.385 ms   min      3.355 ms      12.91 ns/edge     1.71x fkkt
+  repo_kkt               median     13.476 ms   min     13.341 ms      51.41 ns/edge     6.80x fkkt
+  repo_kruskal           median     14.434 ms   min     14.368 ms      55.06 ns/edge     7.28x fkkt
+  repo_prim              median     38.942 ms   min     38.853 ms     148.55 ns/edge    19.64x fkkt
+  repo_boruvka           median     24.393 ms   min     24.379 ms      93.05 ns/edge    12.30x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=262144 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+random_tree  n=262144 m=262143 m/n=0.999996 weights=fixture order=fixture forest_edges=262143 (generated in 0.0202352 s)
+  fkkt                   median      2.793 ms   min      2.788 ms      10.66 ns/edge
+  kruskal_radix          median      3.713 ms   min      3.654 ms      14.17 ns/edge     1.33x fkkt
+  repo_kkt               median     18.556 ms   min     18.406 ms      70.79 ns/edge     6.64x fkkt
+  repo_kruskal           median     14.640 ms   min     14.536 ms      55.85 ns/edge     5.24x fkkt
+  repo_prim              median     42.364 ms   min     41.900 ms     161.60 ns/edge    15.17x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=262143 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00
+hierarchical_path  n=262144 m=262143 m/n=0.999996 weights=fixture order=fixture forest_edges=262143 (generated in 0.0103111 s)
+  fkkt                   median      2.567 ms   min      2.521 ms       9.79 ns/edge
+  kruskal_radix          median      2.620 ms   min      2.577 ms      10.00 ns/edge     1.02x fkkt
+  repo_kkt               median     49.207 ms   min     48.907 ms     187.71 ns/edge    19.17x fkkt
+  repo_kruskal           median     13.732 ms   min     13.704 ms      52.39 ns/edge     5.35x fkkt
+  repo_prim              median     27.480 ms   min     26.589 ms     104.83 ns/edge    10.71x fkkt
+  fkkt stats: calls=1 filter_rounds=0 depth=0 light=0 reserve=0 (kept 0, finished 0) core_edges=262143 heavy=0 giant_hits=0 component_hits=0 label_hits=0 survivors=0 sampled=0 direct_finishes=0 sorted_input=0
+  fkkt phases (ms): pilot 0.00 select 0.00 core 0.00 reserve 0.00 label 0.00 sample 0.00 filter 0.00 residual 0.00

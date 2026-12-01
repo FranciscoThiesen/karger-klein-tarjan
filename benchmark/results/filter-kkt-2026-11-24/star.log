@@ -1,0 +1,7 @@
+star  n=262144 m=262143 m/n=0.999996 weights=fixture order=fixture forest_edges=262143 (generated in 0.0112275 s)
+  fkkt                   median      2.899 ms   min      2.824 ms      11.06 ns/edge
+  kruskal_radix          median      2.544 ms   min      2.500 ms       9.70 ns/edge     0.88x fkkt
+  repo_kkt               median      4.671 ms   min      4.448 ms      17.82 ns/edge     1.61x fkkt
+  repo_kruskal           median     13.135 ms   min     13.079 ms      50.11 ns/edge     4.53x fkkt
+  repo_prim              median     54.509 ms   min     52.205 ms     207.94 ns/edge    18.81x fkkt
+  repo_boruvka           median     21.912 ms   min     18.970 ms      83.59 ns/edge     7.56x fkkt
