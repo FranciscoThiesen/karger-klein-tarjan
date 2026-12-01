@@ -380,17 +380,13 @@ inline bool unite_sorted_cold(UnionFind& uf, int& comps, const Rec* t, std::size
 }
 
 // Estimate, from a few records, the fraction of a bucket whose endpoints are
-// already connected. Read-only.
-inline double dead_fraction(const UnionFind& uf, const Rec* s, std::size_t len) {
+// already connected. Uses compressing finds so every probe stays amortized O(alpha(n)).
+inline double dead_fraction(UnionFind& uf, const Rec* s, std::size_t len) {
     constexpr std::size_t kProbes = 24;
-    const std::int32_t* p = uf.data();
-    const auto root = [p](int x) {
-        while (p[x] >= 0) x = p[x];
-        return x;
-    };
     const std::size_t step = len / kProbes;
     std::size_t dead = 0;
-    for (std::size_t i = 0; i < kProbes; ++i) dead += root(s[i * step].u) == root(s[i * step].v);
+    for (std::size_t i = 0; i < kProbes; ++i)
+        dead += uf.find_flat(s[i * step].u) == uf.find_flat(s[i * step].v);
     return static_cast<double>(dead) / static_cast<double>(kProbes);
 }
 

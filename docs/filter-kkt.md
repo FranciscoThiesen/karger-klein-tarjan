@@ -93,13 +93,13 @@ a constant factor.
 | Component labels | O(n α(n)) |
 | Recursion | Geometric while rounds are good (under 30% of heavy edges survive); otherwise one bucketed Kruskal over the rest, O(m α(n)). Depth is capped at 6 |
 
-Three qualifications. The linear bound leans on radix sorting fixed-width keys;
+Two qualifications. The linear bound leans on radix sorting fixed-width keys;
 on badly skewed weights a bucket can be split again up to about 11 times, a
-constant tied to the key width. The per-bucket probe walks to roots without
-compressing paths, so strictly each probe is O(log n) rather than amortized
-α(n); compressing there would close the gap and has not been done. And this is
-an argument from the code: operation counts have not been instrumented the way
-this repository's KKT counts its work.
+constant tied to the key width. And this is an argument from the code:
+operation counts have not been instrumented the way this repository's KKT
+counts its work. (The 24 November 2026 campaign measured commit `bed7b4c1`,
+where the per-bucket probe walked to roots without path compression;
+`dead_fraction` now uses `find_flat` so probes stay amortized α(n).)
 
 On random-like inputs with a million vertices the time is roughly 2 ns per edge
 for the two passes plus 20 to 25 ns per vertex for the light prefix. Wall time
