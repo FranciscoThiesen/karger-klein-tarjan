@@ -74,28 +74,32 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
         }
 
         edges1.reserve(min(n, total_edges));
+        vector<int> succ(n, -1);
+        KKT_WORK_ADD(initialized_slots, n);
         KKT_WORK_ADD(contraction_vertex_visits, n);
         for (int vertex = 0; vertex < n; ++vertex) {
+            if (vertex + kPrefetchDist < n) {
+                const int pf_idx = edge_index(vertex + kPrefetchDist);
+                if (pf_idx != -1) __builtin_prefetch(&P.graph_edges[pf_idx]);
+            }
             const int selected_index = edge_index(vertex);
             if (selected_index == -1) continue;
             const Edge& edge = P.graph_edges[selected_index];
             const int other = edge.from == vertex ? edge.to : edge.from;
+            succ[vertex] = other;
             if (vertex <= other || edge_index(other) != selected_index) {
                 edges1.push_back(edge.id);
             }
         }
+        vector<std::uint64_t>().swap(minimum);
 
         const int unassigned = -n - 1;
         first_component.assign(n, unassigned);
         KKT_WORK_ADD(initialized_slots, n);
-        const auto successor = [&](int vertex) {
-            const Edge& edge = P.graph_edges[edge_index(vertex)];
-            return edge.from == vertex ? edge.to : edge.from;
-        };
         KKT_WORK_ADD(contraction_vertex_visits, n);
         for (int start = 0; start < n; ++start) {
             if (first_component[start] != unassigned) continue;
-            if (edge_index(start) == -1) {
+            if (succ[start] == -1) {
                 first_component[start] = first_component_count++;
                 continue;
             }
@@ -105,7 +109,7 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
                 KKT_WORK_ADD(contraction_vertex_visits, 1);
                 KKT_WORK_ADD(contraction_arc_visits, 1);
                 first_component[vertex] = marker;
-                vertex = successor(vertex);
+                vertex = succ[vertex];
             }
             assert(first_component[vertex] >= 0 || first_component[vertex] == marker);
             const int component = first_component[vertex] >= 0
@@ -115,7 +119,7 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
                 KKT_WORK_ADD(contraction_vertex_visits, 1);
                 KKT_WORK_ADD(contraction_arc_visits, 1);
                 first_component[vertex] = component;
-                vertex = successor(vertex);
+                vertex = succ[vertex];
             }
         }
     }
@@ -216,39 +220,41 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
     };
     vector<int> edges2;
     edges2.reserve(min(static_cast<size_t>(first_active_count), first_crossing_edges));
+    vector<int> succ2(first_component_count, -1);
+    KKT_WORK_ADD(initialized_slots, first_component_count);
     KKT_WORK_ADD(contraction_vertex_visits, first_component_count);
     for (int component = 0; component < first_component_count; ++component) {
+        if (component + kPrefetchDist < first_component_count) {
+            const int pf_idx = second_edge_index(component + kPrefetchDist);
+            if (pf_idx != -1) __builtin_prefetch(&P.graph_edges[pf_idx]);
+        }
         const int selected_index = second_edge_index(component);
         if (selected_index == -1) continue;
         const Edge& edge = P.graph_edges[selected_index];
         const int from = first_component[edge.from];
         const int to = first_component[edge.to];
         const int other = from == component ? to : from;
+        succ2[component] = other;
         if (component <= other || second_edge_index(other) != selected_index) {
             edges2.push_back(edge.id);
         }
     }
+    vector<std::uint64_t>().swap(minimum2);
 
     const int unassigned = -first_component_count - 1;
     vector<int> second_component(first_component_count, unassigned);
     KKT_WORK_ADD(initialized_slots, first_component_count);
-    const auto second_successor = [&](int component) {
-        const Edge& edge = P.graph_edges[second_edge_index(component)];
-        const int from = first_component[edge.from];
-        const int to = first_component[edge.to];
-        return from == component ? to : from;
-    };
     int second_component_count = 0;
     KKT_WORK_ADD(contraction_vertex_visits, first_component_count);
     for (int start = 0; start < first_component_count; ++start) {
-        if (second_edge_index(start) == -1 || second_component[start] != unassigned) continue;
+        if (succ2[start] == -1 || second_component[start] != unassigned) continue;
         const int marker = -start - 1;
         int component = start;
         while (second_component[component] == unassigned) {
             KKT_WORK_ADD(contraction_vertex_visits, 1);
             KKT_WORK_ADD(contraction_arc_visits, 1);
             second_component[component] = marker;
-            component = second_successor(component);
+            component = succ2[component];
         }
         assert(second_component[component] >= 0 || second_component[component] == marker);
         const int assigned = second_component[component] >= 0
@@ -258,7 +264,7 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
             KKT_WORK_ADD(contraction_vertex_visits, 1);
             KKT_WORK_ADD(contraction_arc_visits, 1);
             second_component[component] = assigned;
-            component = second_successor(component);
+            component = succ2[component];
         }
     }
 
@@ -271,9 +277,8 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
         const int K = second_component_count;
         KKT_WORK_ADD(contraction_vertex_visits, n);
         for (int vertex = 0; vertex < n; ++vertex) {
-            const int first = first_component[vertex];
-            first_component[vertex] = second_edge_index(first) == -1
-                ? -1 : second_component[first];
+            const int sc = second_component[first_component[vertex]];
+            first_component[vertex] = sc < 0 ? -1 : sc;
         }
         std::uint64_t best[kSmallQuotientLimit * kSmallQuotientLimit];
         for (int a = 0; a < K; ++a) {
@@ -324,9 +329,8 @@ FusedContractionResult fused_two_step_contraction(const problem& P)
     // edges and compact active round-2 components on the fly in a single pass.
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int vertex = 0; vertex < n; ++vertex) {
-        const int first = first_component[vertex];
-        first_component[vertex] = second_edge_index(first) == -1
-            ? -1 : second_component[first];
+        const int sc = second_component[first_component[vertex]];
+        first_component[vertex] = sc < 0 ? -1 : sc;
     }
 
     vector<int> compact2(second_component_count, -1);
@@ -403,16 +407,24 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
     // Only an edge's endpoints can select it. If both do, the first endpoint
     // in vertex order emits it; otherwise its sole selecting endpoint does.
     // This preserves selected-ID order without an m-sized duplicate bitmap.
+    vector<int> succ(n, -1);
+    KKT_WORK_ADD(initialized_slots, n);
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int vertex = 0; vertex < n; ++vertex) {
+        if (vertex + kMinPrefetchDist < n) {
+            const int pf_idx = unpack_min_edge(smallest_incident_edge[vertex + kMinPrefetchDist]);
+            if (pf_idx != -1) __builtin_prefetch(&P.graph_edges[pf_idx]);
+        }
         const int edge_index = unpack_min_edge(smallest_incident_edge[vertex]);
         if (edge_index == -1) continue;
         const Edge& edge = P.graph_edges[edge_index];
         const int other = edge.from == vertex ? edge.to : edge.from;
+        succ[vertex] = other;
         if (vertex <= other || unpack_min_edge(smallest_incident_edge[other]) != edge_index) {
             selected_edges.push_back(edge.id);
         }
     }
+    vector<std::uint64_t>().swap(smallest_incident_edge);
 
     // Each non-isolated vertex points to its cheapest-edge neighbor. The
     // weak components of this functional graph are exactly the components
@@ -425,15 +437,11 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
     const int unassigned = -n - 1;
     vector<int> super_node_id(n, unassigned);
     KKT_WORK_ADD(initialized_slots, n);
-    const auto successor = [&](int vertex) {
-        const Edge& edge = P.graph_edges[unpack_min_edge(smallest_incident_edge[vertex])];
-        return edge.from == vertex ? edge.to : edge.from;
-    };
     int next_component_id = 0;
     KKT_WORK_ADD(contraction_vertex_visits, n);
     for (int start = 0; start < n; ++start) {
         if (super_node_id[start] != unassigned) continue;
-        if (smallest_incident_edge[start] == UINT64_MAX) {
+        if (succ[start] == -1) {
             super_node_id[start] = next_component_id++;
             continue;
         }
@@ -445,7 +453,7 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
             KKT_WORK_ADD(contraction_vertex_visits, 1);
             KKT_WORK_ADD(contraction_arc_visits, 1);
             super_node_id[vertex] = marker;
-            vertex = successor(vertex);
+            vertex = succ[vertex];
         }
         assert(super_node_id[vertex] >= 0 || super_node_id[vertex] == marker);
         const int component = super_node_id[vertex] >= 0
@@ -455,7 +463,7 @@ pair<vector<int>, problem> boruvka_step(const problem& P)
             KKT_WORK_ADD(contraction_vertex_visits, 1);
             KKT_WORK_ADD(contraction_arc_visits, 1);
             super_node_id[vertex] = component;
-            vertex = successor(vertex);
+            vertex = succ[vertex];
         }
     }
 
